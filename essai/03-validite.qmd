@@ -1,0 +1,21 @@
+# Établir la validité : preuves, contrôles et confiance
+
+*Trame de travail issue du plan ; chapitre à rédiger.*
+
+**Question directrice :** quelles garanties permettent d’accorder du crédit à un résultat produit avec l’IA ?
+
+## 1. Séparer les dimensions de l’évaluation
+
+<!-- Développer à partir de la carte des arguments et des sources examinées. -->
+
+## 2. Comparer les moyens de contrôle
+
+<!-- Développer à partir de la carte des arguments et des sources examinées. -->
+
+## 3. Définir l’indépendance d’un contrôle
+
+<!-- Développer à partir de la carte des arguments et des sources examinées. -->
+
+## 4. Rendre la confiance révisable
+
+<!-- Développer à partir de la carte des arguments et des sources examinées. -->

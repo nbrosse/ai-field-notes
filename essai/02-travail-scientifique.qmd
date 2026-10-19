@@ -1,0 +1,21 @@
+# Ce que l’IA transforme dans le travail scientifique
+
+*Trame de travail issue du plan ; chapitre à rédiger.*
+
+**Question directrice :** quelles activités changent, dans quelles conditions et avec quelles nouvelles dépendances ?
+
+## 1. Distinguer les formes d’automatisation
+
+<!-- Développer à partir de la carte des arguments et des sources examinées. -->
+
+## 2. Examiner l’accélération à l’échelle du travail complet
+
+<!-- Développer à partir de la carte des arguments et des sources examinées. -->
+
+## 3. Interroger le choix des problèmes
+
+<!-- Développer à partir de la carte des arguments et des sources examinées. -->
+
+## 4. Formuler des scénarios conditionnels
+
+<!-- Développer à partir de la carte des arguments et des sources examinées. -->

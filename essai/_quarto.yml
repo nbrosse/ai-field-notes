@@ -1,0 +1,32 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "L’IA et les sciences"
+  subtitle: "Produire, comprendre et constituer des connaissances — document de travail"
+  chapters:
+    - index.qmd
+    - 01-finalites.qmd
+    - 02-travail-scientifique.qmd
+    - 03-validite.qmd
+    - 04-comprehension.qmd
+    - 05-savoir-collectif.qmd
+    - 06-institutions.qmd
+    - conclusion.qmd
+    - references.qmd
+
+lang: fr
+bibliography: references.bib
+format:
+  html:
+    toc: true
+  pdf:
+    documentclass: scrreprt
+    papersize: a4
+    toc: true
+    pdf-engine: lualatex
+    latex-auto-install: false
+
+execute:
+  enabled: false

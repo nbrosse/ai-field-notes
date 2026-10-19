@@ -1,0 +1,6 @@
+# Références {.unnumbered}
+
+Les références citées dans le texte apparaîtront ici au fil de la rédaction. La première sélection documentaire et ses limites sont décrites dans les notes de lecture du dépôt.
+
+::: {#refs}
+:::
