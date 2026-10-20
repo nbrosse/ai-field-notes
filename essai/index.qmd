@@ -1,7 +1,0 @@
-# Ouverture {.unnumbered}
-
-*Architecture de travail : les chapitres contiennent à ce stade leur question et leur cheminement, pas encore l’essai rédigé.*
-
-Comment l’IA transforme-t-elle les conditions dans lesquelles un résultat devient une connaissance scientifique ? Cette question organise la réflexion : finalités de la science, transformations du travail, garanties de validité, compréhension, constitution d’un savoir collectif et conditions institutionnelles.
-
-La rédaction commencera par les chapitres sur la validité et la compréhension. L’introduction sera développée après stabilisation de l’argument. Les distinctions proposées et les hypothèses institutionnelles restent à discuter.
