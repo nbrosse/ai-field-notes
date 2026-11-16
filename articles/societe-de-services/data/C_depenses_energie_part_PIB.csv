@@ -1,0 +1,29 @@
+# Dépenses d'énergie primaire en part du PIB : points de repère chiffrés cités dans le texte des sources (PAS une série complète numérisée)
+# Sources : (1) F. Fizaine & V. Court (2016), « Energy expenditure, economic growth, and the minimum EROI of society », Energy Policy 95:172-186, doi:10.1016/j.enpol.2016.04.039 ; manuscrit accepté (CC-BY) https://figshare.com/articles/journal_contribution/Energy_expenditure_economic_growth_and_the_minimum_EROI_of_society/23461730 , section 3.1 et 4.1 ; consulté le 2026-11-08.
+#   Estimation « first best » : bois de feu inclus comme énergie marchande ; nourriture humaine et fourrage EXCLUS pour les États-Unis et le monde.
+# (2) P. King, J. Maxwell & D. Donovan (2015), cités par Fizaine & Court (2016, section 1.2) : 44 pays, 1978-2010, coût de l'énergie (charbon, pétrole, gaz, électricité non fossile) en part du produit mondial brut.
+# (3) Royaume-Uni : Fizaine & Court (2016, section 4.1) à partir des données de Fouquet (2008, 2011, 2014) ; valeurs approximatives (fourchettes) lues dans le texte, pas dans un tableau.
+# Unité : % du PIB (ou du produit mondial brut). « seuil » = niveau estimé au-delà duquel la croissance du PIB des États-Unis devient statistiquement nulle (1960-2010 ; IC à 95 % : 9 %-13,1 %).
+zone,annee,part_PIB_pct,perimetre,source
+Etats-Unis,1850,16,toutes énergies marchandes y c. bois (bois = 14 points),Fizaine_Court_2016
+Etats-Unis,1900,8,idem (décennie 1900),Fizaine_Court_2016
+Etats-Unis,1910-1945,14,idem (ordre de grandeur moyen),Fizaine_Court_2016
+Etats-Unis,1945,8,idem (début de la baisse 1945-1973),Fizaine_Court_2016
+Etats-Unis,1973,4,idem (fin de la baisse 1945-1973),Fizaine_Court_2016
+Etats-Unis,1974,10,idem (1er choc pétrolier),Fizaine_Court_2016
+Etats-Unis,1979,14.5,idem (2e choc pétrolier),Fizaine_Court_2016
+Etats-Unis,1998,4.2,idem (minimum),Fizaine_Court_2016
+Etats-Unis,2008,7.8,idem,Fizaine_Court_2016
+Etats-Unis,2009,5.7,idem,Fizaine_Court_2016
+Etats-Unis,2010-2012,7,idem (environ),Fizaine_Court_2016
+Etats-Unis,moyenne 1850-1950,11,idem,Fizaine_Court_2016
+Etats-Unis,moyenne 1950-2012,5.7,idem,Fizaine_Court_2016
+Etats-Unis,seuil 1960-2010,11,niveau au-delà duquel la croissance devient nulle (IC95 % 9-13.1),Fizaine_Court_2016
+Monde,1979,10.3,fossiles + électricité non fossile (44 pays),King_Maxwell_Donovan_2015
+Monde,1998,3.0,idem,King_Maxwell_Donovan_2015
+Monde,2008,8.1,idem,King_Maxwell_Donovan_2015
+Royaume-Uni,fin Moyen Âge,30-40,énergie hors nourriture humaine (fourrage inclus),Fizaine_Court_2016_d_apres_Fouquet
+Royaume-Uni,fin Moyen Âge,50-70,toutes énergies y c. nourriture humaine,Fizaine_Court_2016_d_apres_Fouquet
+Royaume-Uni,1850,9.5,charbon seul,Fizaine_Court_2016_d_apres_Fouquet
+Etats-Unis,1850,2,charbon seul,Fizaine_Court_2016
+Monde,1850,1.5,charbon seul,Fizaine_Court_2016

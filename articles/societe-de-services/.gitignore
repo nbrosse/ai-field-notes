@@ -1,0 +1,5 @@
+build/
+# Exception à la règle racine « données jamais versionnées » : les CSV de l'article
+# sont de petits extraits sourcés, nécessaires pour compiler les figures.
+!data/
+!data/*.csv

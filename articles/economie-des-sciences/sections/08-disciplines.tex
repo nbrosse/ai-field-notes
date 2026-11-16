@@ -1,0 +1,110 @@
+\section{Les disciplines n'ont pas la même économie}
+\label{sec:disciplines}
+
+Parler de « la science » en bloc cache des économies très différentes. Un mathématicien a besoin d'un salaire, d'une bibliothèque et de collègues. Un physicien des particules a besoin d'un accélérateur partagé par vingt pays. Un biologiste a besoin de réactifs, d'animaux et de postdoctorants. Cette section compare cinq grands domaines : leur coût, la taille de leurs équipes, leur lien avec l'industrie et leur financeur principal. Sauf mention contraire, les chiffres de publications portent sur la \emph{science académique} ; les intensités de R\&D sectorielles portent sur la \emph{R\&D des entreprises}.
+
+\subsection{Les mathématiques : peu d'équipement, et une force française}
+
+Les mathématiques demandent peu d'équipement. Aux États-Unis, la recherche fondamentale fédérale en mathématiques et statistique reçoit 585\,M\$ en 2024, contre 2\,829\,M\$ pour la physique et 17\,606\,M\$ pour les sciences de la vie \parencite{ncses2026fedfunds}. Elle reçoit donc beaucoup moins \emph{au total}. Ce n'est pas un coût par chercheur : il faudrait diviser par les effectifs de chaque champ, que l'on n'a pas ici. La dépense est surtout faite de salaires.
+
+C'est aussi la discipline où la France pèse le plus (\cref{fig:ost-france}).
+\begin{itemize}
+  \item L'indice de spécialisation de l'Observatoire des sciences et techniques (OST, Hcéres) vaut 1,7 pour la France en 2017--2022 : la part des mathématiques dans ses publications est 1,7 fois la moyenne mondiale \parencite{ost2024position}. OpenAlex donne un ordre de grandeur voisin (1,6 à 1,7 selon le comptage).
+  \item Dans cinq revues de premier rang (2010--2022), la France signe 13,8\,\% des articles, au deuxième rang derrière les États-Unis (41,2\,\%) \parencite{ost2024position}.
+  \item Sur les 68 médailles Fields de 1936 à 2026, la France en compte 14 en comptage fractionnaire par affiliation, contre 29,5 pour les États-Unis et 9,5 pour le Royaume-Uni \parencite{imu2026fields,wikipedia2026fields}.
+  \item Huit médaillés sont liés à l'IHÉS, fondé en 1958 par Léon Motchane sur le modèle de l'Institute for Advanced Study de Princeton \parencite{ihes2026history}.
+\end{itemize}
+Le comptage par nationalité, courant dans la presse française, donnerait un autre chiffre ; il n'est pas calculé ici.
+
+\begin{figure}[t]\centering\input{figures/fig-ost-france}\caption{France : indice de spécialisation scientifique par discipline, 2017--2022. L'indice rapporte la part d'une discipline dans les publications françaises à sa part dans le monde (1 = moyenne mondiale). Source : OST-Hcéres, Web of Science, comptage fractionnaire, tableau 3b \parencite{ost2024position} ; \texttt{data/fig\_ost\_france.csv}. Sciences humaines et sociales exclues.}\label{fig:ost-france}\end{figure}
+
+\subsection{La physique : grandes machines et mégacollaborations}
+
+La physique des particules, l'astronomie et la fusion reposent sur des infrastructures mutualisées entre États.
+\begin{itemize}
+  \item Le CERN reçoit 1\,222 millions de francs suisses (MCHF) de ses États membres en 2024. Le barème suit le revenu national : Allemagne 21,1\,\%, Royaume-Uni 15,1\,\%, France 13,4\,\% (164\,MCHF). La part française baisse : 14,1\,\% en 2018, 13,0\,\% en 2026 \parencite{cern2024contributions}.
+  \item Aux États-Unis, l'Office of Science du département de l'Énergie (DOE) dispose de 8,24\,Md\$ en 2024, dont 1,20\,Md\$ pour la physique des hautes énergies et 2,63\,Md\$ pour les sciences fondamentales de l'énergie (Basic Energy Sciences), programme qui gère notamment les sources de lumière et de neutrons \parencite{crs2024doesc}.
+  \item ITER : la Cour des comptes européenne relève que l'estimation à achèvement des obligations de Fusion for Energy (F4E), l'entreprise commune européenne pour ITER, passe de 21,6 à 25,8\,Md€ (valeur 2024) entre fin 2023 et fin 2024 \parencite[§~2.35, p.~38]{eca2025jointundertakings}. Ce n'est pas un coût de l'UE seule : F4E est financée par Euratom et par la France, pays hôte.
+\end{itemize}
+Ces machines produisent des articles à plusieurs centaines ou milliers d'auteurs. En 2023, 0,7\,\% des articles de physique dépassent 100 auteurs (OpenAlex, \texttt{data/D\_taille\_equipes\_openalex.csv}).
+
+\begin{piege}[Piège : la spécialisation en physique]
+En comptage entier, OpenAlex donne à la France un indice de 2,38 en physique-astronomie pour l'année 2023. L'OST, en comptage fractionnaire, donne 1,2 pour 2017--2022 \parencite{ost2024position}. L'écart vient des grandes collaborations : un article du CERN signé par vingt pays compte une fois entière pour chacun d'eux. Limité aux articles d'un seul pays, OpenAlex descend à 1,58 (\cref{sec:mesurer}). Pour la physique, on retient donc l'OST.
+\end{piege}
+
+\subsection{La chimie : la plus industrielle}
+
+La chimie est la première industrie fondée sur la science. Les colorants synthétiques, depuis la mauvéine de Perkin (1856), en sont l'exemple le plus net ; les firmes allemandes dominent ensuite jusqu'en 1914 \parencite{murmann2003knowledge}. Aux États-Unis, la chimie pèse lourd dans les laboratoires industriels de l'entre-deux-guerres \parencite{mowery1995boundaries}. Le détail est en \cref{sec:labo}.
+
+Aujourd'hui, la chimie est devenue une industrie à intensité de R\&D moyenne. Parmi les 2\,000 premiers investisseurs mondiaux en R\&D (exercice 2023), elle consacre 2,4\,\% de ses ventes à la R\&D, contre 13,5\,\% pour l'ensemble du secteur de la santé, 10,9\,\% pour le logiciel et 8,2\,\% pour le matériel informatique ; la moyenne est de 5,1\,\% \parencite{nindl2024scoreboard}. Ce sont des données sur la R\&D des entreprises, rapportées aux ventes et non à la valeur ajoutée.
+
+Côté publications, les deux sources ne donnent pas tout à fait le même résultat.
+\begin{itemize}
+  \item L'OST (Web of Science, comptage fractionnaire, 2017--2022) : la chimie est une spécialité de la Chine (indice 1,7) et de l'Inde (1,6), pas de la France (0,8) ni de l'Allemagne (0,9) \parencite{ost2024position}.
+  \item OpenAlex (comptage entier, 2023, hors sciences humaines et sociales) : Inde 1,50, Chine 1,30, mais aussi Allemagne 1,31 ; France 1,05.
+\end{itemize}
+La Chine et l'Inde sont spécialisées dans les deux cas. Pour l'Allemagne, le verdict dépend de la convention (\cref{sec:geo}).
+
+\subsection{Le biomédical : le budget dominant}
+
+Le biomédical est le premier poste de la recherche publique américaine. Le budget des National Institutes of Health (NIH) passe de 52,7\,M\$ en 1950 à 3,4\,Md\$ en 1980, 17,8\,Md\$ en 2000 et 47,7\,Md\$ en 2023 \parencite{nih2025almanac}. Le budget est doublé entre 1998 et 2003, puis il recule en volume. En dollars 2024 (déflateur du PIB, \cite{bea2026deflator}), il passe de 44,3\,Md\$ en 2003 à 39,1\,Md\$ en 2015, puis remonte à 48,9\,Md\$ en 2023. La National Science Foundation (NSF), toutes disciplines confondues, dispose de 9,06\,Md\$ en 2024, cinq fois moins \parencite{harris2026nsf}.
+
+La part des sciences de la vie dans la recherche fondamentale fédérale reflète cette bascule. Elle passe de 36,2\,\% en 1970 à 57,3\,\% en 2008 \parencite{nsf1998fedfunds,ncses2016fedfunds}, puis à 37,1\,\% en 2024 \parencite{ncses2026fedfunds}. La baisse récente est à lire avec prudence : depuis 2021, une nouvelle nomenclature crée une catégorie « autres champs » de 4,5\,Md\$, et une partie de la recherche du NIH est classée en biologie plutôt qu'en médecine.
+
+Le modèle de financement diffère de celui de la physique. Il ne passe pas par quelques grandes machines, mais par des milliers de projets individuels évalués par les pairs (\cref{sec:modeles}).
+
+\subsection{L'informatique et l'IA : la bascule vers le privé}
+
+L'IA est le cas le plus net de transfert de la frontière vers les entreprises (\cref{fig:ia-industrie}).
+\begin{itemize}
+  \item Dans la base Epoch AI, les modèles notables purement industriels passent de 50\,\% en 2020 à 92\,\% en 2025 ; les modèles purement universitaires tombent à 2\,\% \parencite{epoch2026models}. L'AI Index, sur la même base, retient « près de 90\,\% » pour 2024 \parencite{hai2025aiindex}.
+  \item Le calcul d'entraînement le plus élevé passe de $3{,}1\times10^{23}$\,FLOP (GPT-3, 2020) à $5\times10^{25}$ (GPT-4, 2023) et $9{,}4\times10^{26}$ en 2026. Le coût estimé du calcul passe de 2,1\,M\$ (GPT-3) à 37\,M\$ (GPT-4) et 388\,M\$ (Grok~4, 2025) \parencite{epoch2026models}. Ce coût est celui de la location du calcul, pas celui du projet.
+  \item Aux États-Unis et au Canada, 40,9\,\% des nouveaux docteurs en IA partent dans l'industrie en 2011, et 70,7\,\% en 2022 \parencite{hai2024aiindex}. L'AI Index 2026 signale un retournement partiel : la hausse des nouveaux docteurs entre 2022 et 2024 est partie dans l'académie \parencite{hai2026aiindex}.
+\end{itemize}
+L'informatique est un autre champ où la Chine et l'Inde sont spécialisées : indices de 1,3 et 1,5 à l'OST (2017--2022) \parencite{ost2024position}. En volume, elles signent 29,5\,\% et 9,8\,\% des articles mondiaux du domaine en 2023 (OpenAlex, comptage entier). Ce sont des parts, pas des indices. Dans les pays riches, l'informatique de pointe se fait en entreprise et se publie souvent en conférence, ce que le type « article » couvre mal.
+
+\begin{figure}[t]\centering\input{figures/fig-ia-industrie}\caption{Modèles d'IA notables selon le type d'organisation, par année de publication, 2010--2025 (\% du nombre de modèles). « Avec au moins une entreprise » inclut les collaborations avec des universités. Source : Epoch AI, \emph{Notable AI Models} \parencite{epoch2026models}, agrégation propre ; \texttt{data/D\_epoch\_modeles\_notables.csv}. La « notabilité » est un critère éditorial d'Epoch ; les années anciennes comptent peu de modèles (10 en 2010, 109 en 2025).}\label{fig:ia-industrie}\end{figure}
+
+\subsection{Des équipes de plus en plus grandes}
+
+Partout, les équipes grossissent, mais à des niveaux très différents (\cref{fig:equipes}). En moyenne, un article de mathématiques a 1,28 auteur en 1960 et 2,62 en 2023 ; un article de biochimie-génétique passe de 1,88 à 6,76. La part des articles à un seul auteur tombe de 80\,\% à 26\,\% en mathématiques, et de 47\,\% à 8\,\% en biochimie (OpenAlex, \texttt{data/D\_taille\_equipes\_openalex.csv}).
+
+Ces chiffres recoupent la littérature.
+\begin{itemize}
+  \item Sur le Web of Science, \textcite{wuchty2007teams} trouvent que la taille moyenne des équipes en sciences passe de 1,9 à 3,5 auteurs entre 1955 et 2000. Un article d'équipe a 6,3 fois plus de chances qu'un article solo d'atteindre 1\,000 citations.
+  \item \textcite{jones2009burden} y voit un « fardeau de la connaissance ». Chaque génération doit apprendre davantage avant d'innover : l'âge à la première invention augmente de 0,66 an par décennie, et les équipes d'inventeurs passent de 1,73 à 2,33 personnes (brevets américains, 1975--1999).
+  \item \textcite{jones2011dynamics} montrent que l'âge moyen des travaux primés par un Nobel augmente de 13,4 ans en physique, 10,2 en chimie et 7,4 en médecine, entre les travaux d'avant 1905 et ceux d'après 1985.
+\end{itemize}
+
+\begin{figure}[t]\centering\input{figures/fig-equipes}\caption{Nombre moyen d'auteurs par article selon le champ, monde, 1960--2023. Moyenne calculée sur les articles de 1 à 100 auteurs ; les très grandes collaborations sont donc exclues. Source : OpenAlex \parencite{priem2022openalex}, champ principal de l'article ; \texttt{data/D\_taille\_equipes\_openalex.csv}. La couverture d'OpenAlex change au cours de la période (\cref{sec:mesurer}).}\label{fig:equipes}\end{figure}
+
+\subsection{Récapitulatif}
+
+Le \cref{tab:disciplines} résume ces économies. Les cases sont qualitatives ; les chiffres qui les fondent sont dans le texte.
+
+\begin{table}[t]
+\centering\small
+\caption{L'économie de cinq grands domaines. Synthèse de cette section. « Coût » désigne l'équipement nécessaire par chercheur, hors salaires communs à tous ; c'est un jugement qualitatif, pas un calcul. « Financeur principal » porte sur la R\&D, et non sur les publications.}
+\label{tab:disciplines}
+\begin{tabularx}{\linewidth}{l L L L L}
+\toprule
+Domaine & Coût & Taille des équipes (2023) & Lien avec l'industrie & Financeur principal \\
+\midrule
+Mathématiques & Faible : salaires, pas d'équipement & 2,6 auteurs en moyenne & Faible & État (universités, organismes) \\
+Physique & Très élevé : grandes infrastructures & 5,2 ; collaborations de plus de 100 auteurs & Moyen (instruments, énergie) & États, souvent à plusieurs (CERN, ITER) \\
+Chimie & Moyen : laboratoire, équipement & 5,2 & Très fort et ancien & Entreprises pour la R\&D (2,4\,\% des ventes) ; publications surtout académiques \\
+Biomédical & Élevé : réactifs, animaux, essais & 6 à 7 & Fort (secteur de la santé, intensité 13,5\,\%) & État par projets (NIH), entreprises \\
+Informatique, IA & Faible en théorie, très élevé pour le calcul & 3,5 & Dominant pour l'IA & Entreprises \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{retenir}
+\begin{itemize}
+  \item Les mathématiques demandent peu d'équipement et restent la force de la France : indice 1,7 à l'OST, 14 médailles Fields en fractionnaire.
+  \item La physique vit de grandes machines partagées entre États ; pour sa spécialisation, il faut un comptage fractionnaire.
+  \item La chimie a été la première industrie fondée sur la science ; elle est aujourd'hui moins intensive en R\&D que la santé ou le logiciel.
+  \item Le biomédical domine la recherche publique américaine, avec un financement par projets.
+  \item En IA, la frontière est passée aux entreprises en une décennie. Le coût du calcul y joue un rôle, avec d'autres facteurs : l'accès aux données, les salaires et l'intégration aux produits.
+\end{itemize}
+\end{retenir}

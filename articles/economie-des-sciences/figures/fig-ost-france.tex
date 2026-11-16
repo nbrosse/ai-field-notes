@@ -1,0 +1,15 @@
+% Indice de spécialisation scientifique de la France, 2017-2022 (OST-Hcéres). Données : data/fig_ost_france.csv
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.62\linewidth, height=6cm,
+  xmin=0, xmax=2, bar width=8pt,
+  xlabel={Indice de spécialisation (1 = moyenne mondiale)},
+  symbolic y coords={Biologie appliquée et écologie,Chimie,Ingénierie,Recherche médicale,Informatique,Biologie fondamentale,Physique,Sciences de l'univers,Mathématiques},
+  ytick=data, y tick label style={font=\footnotesize},
+  nodes near coords, nodes near coords style={font=\footnotesize},
+  grid=major, grid style={gray!20},
+  extra x ticks={1}, extra x tick style={grid style={black, thick}},
+]
+\addplot[fill=pFR!60, draw=pFR] table[x=indice, y=discipline] {data/fig_ost_france.csv};
+\end{axis}
+\end{tikzpicture}

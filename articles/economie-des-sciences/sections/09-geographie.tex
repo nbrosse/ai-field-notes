@@ -1,0 +1,123 @@
+\section{Géographie mondiale : les déplacements du centre}
+\label{sec:geo}
+
+Le centre de la science s'est déplacé plusieurs fois depuis la Renaissance. Cette section suit ces déplacements avec plusieurs indicateurs : les prix, les publications, la R\&D et les brevets. Ils ne mesurent pas la même chose. Les prix et les publications relèvent de la \emph{science académique}. La dépense intérieure de R\&D (DIRD) et les brevets relèvent de la \emph{R\&D totale}, dominée par les entreprises.
+
+\subsection{Une succession de centres}
+
+\textcite{yuasa1962center} définit le « centre » de la science comme le pays qui produit plus de 25\,\% des réalisations scientifiques mondiales, comptées dans des chronologies de découvertes. Selon lui, le centre se déplace tous les 80 à 100 ans : Italie, Angleterre, France, Allemagne, puis États-Unis. Les dates varient selon les sources secondaires, et l'article original n'a pas été consulté\nonverifie.
+\begin{itemize}
+  \item Une version courante donne : Italie 1540--1610, Angleterre 1660--1730, France 1770--1830, Allemagne 1810--1920, États-Unis depuis 1920.
+  \item Une autre donne : Italie 1504--1610, Royaume-Uni 1660--1750, France 1760--1840, Allemagne 1875--1920, États-Unis depuis 1920.
+\end{itemize}
+Les dates sont fragiles. L'ordre lui-même n'est pas neutre : la méthode compte des découvertes recensées dans des chronologies occidentales, et l'ordre hérite de ce biais. Il décrit le centre de la science telle que ces chronologies la retiennent.
+
+\textcite{bendavid1971scientist} explique ces déplacements par les institutions : la centralisation française contre la concurrence entre universités allemandes. Cette thèse, classique et discutée, est présentée en \cref{sec:etat}.
+
+Les prix Nobel donnent une mesure plus récente (\cref{fig:nobel}, \cref{sec:mesurer}). Par affiliation :
+\begin{itemize}
+  \item l'Allemagne obtient 29\,\% des prix scientifiques de 1901 à 1940 ;
+  \item les États-Unis en obtiennent 59\,\% de 1951 à 2000 et 57\,\% de 2001 à 2026 ;
+  \item la France en obtient 13\,\% de 1901 à 1940, 3\,\% de 1951 à 2000, puis 5\,\% de 2001 à 2026 \parencite{nobel2026api}.
+\end{itemize}
+Le prix arrive des décennies après la découverte : c'est un indicateur retardé.
+
+\paragraph{Hors d'Europe, 1850--1950.} La science moderne s'implante aussi ailleurs avant 1950, surtout en Asie.
+\begin{itemize}
+  \item Au Japon, le gouvernement de l'ère Meiji crée Tokyo Daigaku en 1877. Elle devient l'Université impériale en 1886 \parencite{utokyo2026chronology}.
+  \item En 1917, le Japon fonde RIKEN, un institut de physique et de chimie, sur le modèle de la Kaiser-Wilhelm-Gesellschaft allemande (\cref{sec:labo}) \parencite{riken2026history}.
+  \item Deux prix Nobel de physique en témoignent : Raman, en Inde, en 1930 ; Yukawa, en 1949, affilié au Japon et aux États-Unis \parencite{nobel2026api}.
+\end{itemize}
+Ces prix restent rares : de 1901 à 1950, l'Inde et le Japon réunis obtiennent 1,5 lauréat sur 163, en comptage fractionnaire par affiliation (\texttt{data/A\_nobel\_pays\_decennie.csv}).
+
+\subsection{Les publications depuis 1980 : l'arrivée de la Chine}
+
+La \cref{fig:parts-publications} montre la part de chaque pays dans les articles mondiaux.
+\begin{itemize}
+  \item La Chine dépasse le Japon en 2004. Elle passe devant les États-Unis une première fois en 2011 (533\,320 articles contre 508\,754), repasse derrière de 2012 à 2020, puis les dépasse durablement à partir de 2021 (642\,432 contre 641\,232). En 2024, elle signe 0,93 million d'articles, contre 0,61 million pour les États-Unis \parencite{priem2022openalex,openalex2026api}.
+  \item La part des États-Unis passe de 29,6\,\% en 2000--2004 à 13,1\,\% en 2024.
+  \item La France passe d'environ 5,5\,\% en 2000--2004 à 2,6\,\% en 2024. Son nombre d'articles reste pourtant stable, entre 120\,000 et 140\,000 par an depuis 2015 : c'est un recul relatif.
+  \item L'Inde dépasse la France en 2016 et le Royaume-Uni en 2020.
+\end{itemize}
+Les parts s'arrêtent en 2024 : l'année 2025 d'OpenAlex est encore incomplète.
+
+\begin{figure}[t]\centering\input{figures/fig-parts-publications}\caption{Part des pays dans les articles mondiaux, 1980--2024, en \% des articles dont le pays d'affiliation est connu. Comptage entier : un article franco-américain compte pour les deux pays, et la somme dépasse 100\,\%. Source : OpenAlex, type « article » \parencite{priem2022openalex,openalex2026api} ; \texttt{data/A\_openalex\_pays\_annuel.csv}. Ruptures : la part des articles avec un pays connu passe de 30\,\% (1980) à 77\,\% (2022--2024) ; le saut de 2019--2022 vient de l'indexation. Pays aux frontières actuelles (Allemagne réunifiée).}\label{fig:parts-publications}\end{figure}
+
+Trois avertissements.
+\begin{itemize}
+  \item \textbf{La couverture change.} La part des articles dont le pays est connu passe de 30\,\% en 1980 à 77\,\% en 2022--2024. Le saut de 2019--2022 vient d'une meilleure indexation, pas de la science. Une part peut donc varier sans que la production réelle change.
+  \item \textbf{Le creux chinois vers 2015 est sans doute un artefact.} La part de la Chine tombe de 22,5\,\% en 2011 à 12,7\,\% en 2016, puis remonte à 19,9\,\% en 2024 (\cref{fig:parts-publications}). Sur la même période, le nombre total d'« articles » d'OpenAlex plafonne, alors que le total des travaux continue de croître. Une reclassification des types de documents est probable. Il ne faut pas lire ce creux comme un recul de la science chinoise.
+  \item \textbf{La baisse française appelle la même prudence.} Le nombre d'articles dont le pays est connu passe de 2,80 millions en 2015 à 4,68 millions en 2024, en partie grâce à une meilleure indexation. La part de la France baisse donc aussi parce que le dénominateur grossit. Le recul relatif est réel, mais son ampleur dépend de la base ; les notes de cet article ne contiennent pas de série comparable de l'Observatoire des sciences et techniques (OST).
+\end{itemize}
+
+\subsection{La R\&D : la Chine à parité avec les États-Unis}
+
+En R\&D totale, le basculement est aussi rapide (\cref{tab:parts-dird}). Dans l'ensemble formé par les pays de l'OCDE, la Chine et Taipei, la part de la Chine passe de 2,3\,\% en 1995 à 29,5\,\% en 2024. Celle de la France passe de 6,9\,\% à 2,8\,\% \parencite{oecd2026msti}. Ce dénominateur n'est pas le monde : il manque notamment l'Inde, la Russie et le Brésil.
+
+\begin{table}[t]
+\centering\small
+\caption{Part de chaque pays dans la DIRD de l'ensemble « OCDE + Chine + Taipei », en \%, en dollars constants de 2020 en parités de pouvoir d'achat (PPA). Calcul sur OCDE, \emph{Main Science and Technology Indicators} (MSTI) \parencite{oecd2026msti} ; \texttt{data/fig\_parts\_dird.csv}. Ruptures : Chine en 2000, Royaume-Uni en 2014 (révision de la R\&D des entreprises par l'office statistique britannique, ONS) ; Chine 2024 estimée. Les PPA augmentent le poids de la Chine par rapport aux taux de change courants.}
+\label{tab:parts-dird}
+\begin{tabular}{lrrrr}
+\toprule
+ & 1995 & 2000 & 2010 & 2024 \\
+\midrule
+États-Unis & 36,6 & 38,0 & 31,9 & 29,1 \\
+Chine & 2,3 & 4,2 & 14,9 & 29,5 \\
+UE27 & 29,2 & 27,9 & 24,5 & 17,4 \\
+Japon & 15,0 & 13,6 & 10,7 & 7,0 \\
+Allemagne & 9,7 & 9,3 & 7,8 & 5,5 \\
+Corée & 2,4 & 2,4 & 4,0 & 4,9 \\
+Royaume-Uni & 4,5 & 4,1 & 3,3 & 3,7\textsuperscript{a} \\
+France & 6,9 & 5,8 & 4,6 & 2,8 \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize \textsuperscript{a} 2023.}
+\end{tabular}
+\end{table}
+
+En 2024, la DIRD chinoise atteint 859\,Md\$ PPA (estimation), contre 848\,Md\$ pour les États-Unis : le ratio est de 1,01, contre 0,06 en 1995 \parencite{oecd2026msti}. La Chine compte 3,18 millions de chercheurs en équivalent temps plein en 2024, contre 1,73 million aux États-Unis en 2023.
+
+Mais cette R\&D est très orientée vers l'aval. La recherche fondamentale ne représente que 4,5 à 6,0\,\% de la DIRD chinoise de 1991 à 2019, et 6,9\,\% en 2024. Elle représente 14,6\,\% aux États-Unis et 20,6\,\% en France (2023) \parencite{oecd2026msti}. Les entreprises exécutent 77,7\,\% de la R\&D chinoise. La parité porte sur la R\&D totale, pas sur la science académique.
+
+\subsection{Les brevets}
+
+Les brevets montrent le même basculement. L'office chinois dépasse l'office américain en 2011, l'année où la Chine passe une première fois devant les États-Unis en articles. En 2024, il reçoit 1,83 million de demandes, soit 49\,\% des 3,725 millions de demandes mondiales ; l'office américain en reçoit 603\,194 et l'office français 14\,129 \parencite{worldbank2026wdi}. Ces chiffres comptent les dépôts par office, pas la nationalité des déposants. Les offices européens paraissent faibles aussi parce qu'une partie des dépôts passe par l'Office européen des brevets, non compté ici.
+
+\subsection{D'autres trajectoires}
+
+\paragraph{La Russie : un effondrement.} Le nombre de chercheurs russes passe de 992\,600 en 1990 à 525\,300 en 1994, soit $-47$\,\% en quatre ans. Sur la même période, la DIRD réelle baisse de 77\,\%, et son poids passe de 2,03\,\% du PIB en 1990 à 0,74\,\% en 1992 \parencite{gokhberg1997russian,hse2007indikatory}. Depuis 2000, la Russie stagne entre 1,0 et 1,2\,\% du PIB. La part de l'État dans le financement remonte : 54,8\,\% en 2000, environ 68\,\% dans les années 2010 \parencite{oecd2026msti}.
+
+\paragraph{La Corée : une montée par le privé.} La DIRD coréenne passe de 0,26\,\% du PIB en 1965 à 1,95\,\% en 1990 \parencite{chung2007excelsior}, puis à 5,13\,\% en 2024 \parencite{oecd2026msti}. La part de l'État dans le financement tombe d'environ 90\,\% en 1965 à 19\,\% en 1990, selon un calcul sur les montants de Chung. Les deux séries ne sont pas raccordées : l'OCDE donne 1,66\,\% en 1991. Elle dépasse le Japon en intensité de R\&D en 2010 (\cref{sec:marche}).
+
+\paragraph{L'Inde : beaucoup d'articles, peu de R\&D.} L'Inde consacre 0,65\,\% de son PIB à la R\&D en 2020, après un pic à 0,86\,\% en 2008 \parencite{worldbank2026wdi}. Elle compte 250 à 259 chercheurs par million d'habitants (2018--2020), environ un trentième de la Corée. Elle est pourtant, parmi les dix pays suivis ici, le troisième producteur d'articles d'OpenAlex en 2024 (6,4\,\%).
+
+\paragraph{Le Japon : la recherche dans l'entreprise.} Au Japon, la R\&D est d'abord une affaire d'entreprises. Plusieurs grands groupes se dotent d'un laboratoire central de recherche.
+\begin{itemize}
+  \item Hitachi crée le sien en 1942 \parencite{hitachi2026crl}.
+  \item Toyota crée ses laboratoires centraux de R\&D en 1960 \parencite{toyota2026history}.
+  \item Toshiba crée son laboratoire central en 1961, après des laboratoires d'usine depuis 1899 \parencite{toshiba2026history}.
+\end{itemize}
+En 2024, les entreprises exécutent 78,9\,\% de la DIRD japonaise et en financent 77,5\,\%. L'État n'en finance que 16,7\,\% (estimation). La recherche fondamentale représente 11,6\,\% de la DIRD, moins qu'aux États-Unis \parencite{oecd2026msti}. Une intensité élevée (3,62\,\% du PIB en 2024) peut donc aller avec une part faible de fondamental.
+
+\paragraph{L'Allemagne : quatre sociétés de recherche.} La DIRD allemande atteint 3,13\,\% du PIB en 2024 (provisoire) ; les entreprises en exécutent 68\,\% \parencite{oecd2026msti}. Hors des universités, la recherche publique est organisée en quatre grandes sociétés, chacune avec un profil.
+\begin{itemize}
+  \item \textbf{Max-Planck} : la recherche fondamentale. Un peu plus de 2,2\,Md€ de fonds publics en 2025, environ 26\,700 salariés et 85 instituts \parencite{mpg2026facts}. C'est l'héritière de la Kaiser-Wilhelm-Gesellschaft (\cref{sec:labo}).
+  \item \textbf{Fraunhofer} : la recherche appliquée sous contrat. Un volume d'activité de 3,6\,Md€ en 2025, dont 966\,M€ de recettes industrielles ; 30\,898 salariés \parencite{fraunhofer2026finances,fraunhofer2026employees}.
+  \item \textbf{Helmholtz} : les grands centres et les grandes infrastructures. 6,19\,Md€ en 2024, dont 36\,\% de ressources sur contrats ; 47\,650 salariés dans 18 centres \parencite{helmholtz2025facts}.
+  \item \textbf{Leibniz} : des instituts thématiques et des services scientifiques. 2,24\,Md€ en 2025, 21\,704 salariés et 96 établissements \parencite{leibniz2026figures}.
+\end{itemize}
+Ces budgets ne sont pas comparables entre eux : fonds publics seuls pour Max-Planck, volume d'activité pour Fraunhofer, budget total pour Helmholtz et Leibniz. Chaque société a son créneau. En France, au contraire, organismes et universités se partagent les mêmes unités mixtes (\cref{sec:marche}).
+
+\paragraph{Le monde.} Selon l'UNESCO, le monde compte 8,854 millions de chercheurs en équivalent temps plein en 2018, et la R\&D mondiale représente 1,79\,\% du PIB. De 2014 à 2018, la Chine explique 44\,\% de la hausse de la R\&D mondiale \parencite{unesco2021science}. L'Afrique subsaharienne y consacre 0,51\,\% de son PIB. La Banque mondiale donne 2,22\,\% pour la même année \parencite{worldbank2026wdi} : elle calcule une moyenne pondérée des pays déclarants, sans estimer ceux qui ne déclarent pas.
+
+\begin{piege}[Piège : compter les pays]
+Les parts par pays dépendent de plusieurs conventions.
+\begin{itemize}
+  \item \textbf{Entier ou fractionnaire.} En comptage entier, un article à dix pays compte dix fois. Les petits pays très collaboratifs et les grandes collaborations sont gonflés (\cref{sec:disciplines}).
+  \item \textbf{Couverture de la base.} Le Web of Science sélectionne des revues ; OpenAlex en inclut beaucoup plus, y compris régionales. Les parts changent avec la base.
+  \item \textbf{Dénominateur.} « OCDE + Chine » n'est pas le monde. L'UNESCO et la Banque mondiale ne donnent pas la même intensité mondiale.
+  \item \textbf{PPA ou taux de change.} Les parités de pouvoir d'achat augmentent le poids des pays où les salaires sont bas, comme la Chine.
+  \item \textbf{Office ou nationalité.} Un brevet est compté là où il est déposé, pas là où il a été inventé.
+\end{itemize}
+Une seule règle : ne comparer que des chiffres produits avec la même convention.
+\end{piege}

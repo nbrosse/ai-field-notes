@@ -1,0 +1,104 @@
+# URSS puis Russie : effectifs scientifiques et depense de R&D, 1913-2005. Format long. Consulte le 2026-11-11.
+# NARKHOZ_SRC : "Number of Scientists (1940-1986)", nombre de "nauchnye rabotniki" (travailleurs scientifiques) en URSS, milliers, d apres Narodnoe khozyaistvo SSSR (annuaires statistiques), mis en ligne par la Slavic Research Center Library / Soviet History Archive : https://www.marxists.org/history/ussr/government/economics/statistics/scientists.htm
+#   DEFINITION SOVIETIQUE (Narkhoz RSFSR 1960, notes) : academiciens et membres correspondants, TOUS les titulaires d un doctorat ou d une candidature et les titres de professeur, docent, assistant, chercheur, QUEL QUE SOIT leur emploi, plus les personnes faisant de la recherche dans les instituts ou de l enseignement-recherche dans le superieur. Concept plus large que "chercheur" Frascati (inclut tout l enseignement superieur).
+# BSE_1977 : depenses pour la science "du budget de l Etat et d autres sources", milliards de roubles courants, d apres la Grande Encyclopedie sovietique (3e ed.), article URSS, citee par https://dic.academic.ru/dic.nsf/ruwiki/18286 . Source secondaire : NON VERIFIE sur l original. 1913 = 11,6 milliers de travailleurs scientifiques (meme source ; Narkhoz RSFSR 1960 donne 8,0 pour le territoire de la RSFSR).
+# CSRS1997 : Gokhberg, Peck & Gacs (eds.) (1997), Russian Applied R&D, IIASA RR-97-7, annexes A2.1 (personnel de R&D, Russie seule) et A3.1 (DIRD, millions de roubles ; prix constants 1989 ; % PIB), d apres le Centre for Science Research and Statistics (CSRS, Moscou). https://pure.iiasa.ac.at/id/file/182543
+# HSE2007 : Indikatory nauki 2007 (HSE/ISSEK), Principaux indicateurs, p.12-13 (fin d annee, effectifs physiques) : https://hse.ru/data/2011/10/24/1268874284/Indik_Nauki_2007-2.pdf
+# Pour la suite (1989-2020, ETP, normes OCDE) : voir C_ocde_msti_long.csv (pays = Russie). ATTENTION : les chercheurs du MSTI (ETP selon l OCDE : 621 790 en 1994) ne coincident pas avec les effectifs physiques russes (525 300 en 1994).
+# Ruptures : URSS jusqu en 1989 ; Russie (RSFSR) a partir de 1989. Les deux series ne se raccordent pas (la Russie representait environ deux tiers de la science sovietique : NON VERIFIE).
+territoire,annee,indicateur,valeur,unite,source_code
+URSS,1913,travailleurs_scientifiques,11.6,milliers,BSE_1977
+URSS,1940,travailleurs_scientifiques,98.3,milliers,NARKHOZ_SRC
+URSS,1947,travailleurs_scientifiques,145.6,milliers,NARKHOZ_SRC
+URSS,1950,travailleurs_scientifiques,162.5,milliers,NARKHOZ_SRC
+URSS,1953,travailleurs_scientifiques,191.9,milliers,NARKHOZ_SRC
+URSS,1955,travailleurs_scientifiques,223.9,milliers,NARKHOZ_SRC
+URSS,1958,travailleurs_scientifiques,284,milliers,NARKHOZ_SRC
+URSS,1960,travailleurs_scientifiques,354.2,milliers,NARKHOZ_SRC
+URSS,1961,travailleurs_scientifiques,404.1,milliers,NARKHOZ_SRC
+URSS,1962,travailleurs_scientifiques,524.5,milliers,NARKHOZ_SRC
+URSS,1963,travailleurs_scientifiques,566,milliers,NARKHOZ_SRC
+URSS,1964,travailleurs_scientifiques,612,milliers,NARKHOZ_SRC
+URSS,1965,travailleurs_scientifiques,664.6,milliers,NARKHOZ_SRC
+URSS,1966,travailleurs_scientifiques,712.4,milliers,NARKHOZ_SRC
+URSS,1967,travailleurs_scientifiques,770,milliers,NARKHOZ_SRC
+URSS,1968,travailleurs_scientifiques,822.9,milliers,NARKHOZ_SRC
+URSS,1969,travailleurs_scientifiques,883.4,milliers,NARKHOZ_SRC
+URSS,1970,travailleurs_scientifiques,927.7,milliers,NARKHOZ_SRC
+URSS,1971,travailleurs_scientifiques,1002.9,milliers,NARKHOZ_SRC
+URSS,1972,travailleurs_scientifiques,1056,milliers,NARKHOZ_SRC
+URSS,1973,travailleurs_scientifiques,1108.5,milliers,NARKHOZ_SRC
+URSS,1974,travailleurs_scientifiques,1169.7,milliers,NARKHOZ_SRC
+URSS,1975,travailleurs_scientifiques,1223.4,milliers,NARKHOZ_SRC
+URSS,1976,travailleurs_scientifiques,1253.5,milliers,NARKHOZ_SRC
+URSS,1977,travailleurs_scientifiques,1279.6,milliers,NARKHOZ_SRC
+URSS,1978,travailleurs_scientifiques,1314,milliers,NARKHOZ_SRC
+URSS,1979,travailleurs_scientifiques,1340.6,milliers,NARKHOZ_SRC
+URSS,1980,travailleurs_scientifiques,1373.3,milliers,NARKHOZ_SRC
+URSS,1981,travailleurs_scientifiques,1411.2,milliers,NARKHOZ_SRC
+URSS,1982,travailleurs_scientifiques,1431.7,milliers,NARKHOZ_SRC
+URSS,1983,travailleurs_scientifiques,1440,milliers,NARKHOZ_SRC
+URSS,1984,travailleurs_scientifiques,1463.8,milliers,NARKHOZ_SRC
+URSS,1985,travailleurs_scientifiques,1491.3,milliers,NARKHOZ_SRC
+URSS,1986,travailleurs_scientifiques,1500.5,milliers,NARKHOZ_SRC
+URSS,1940,depense_science,0.3,Md roubles courants,BSE_1977
+URSS,1965,depense_science,6.9,Md roubles courants,BSE_1977
+URSS,1970,depense_science,11.2,Md roubles courants,BSE_1977
+URSS,1975,depense_science,17.4,Md roubles courants,BSE_1977
+Russie,1989,chercheurs,1118.8,milliers (effectifs physiques),CSRS1997
+Russie,1989,personnel_rd_total,2215.6,milliers (effectifs physiques),CSRS1997
+Russie,1990,chercheurs,992.6,milliers (effectifs physiques),CSRS1997
+Russie,1990,personnel_rd_total,1943.4,milliers (effectifs physiques),CSRS1997
+Russie,1991,chercheurs,878.5,milliers (effectifs physiques),CSRS1997
+Russie,1991,personnel_rd_total,1677.8,milliers (effectifs physiques),CSRS1997
+Russie,1992,chercheurs,804.0,milliers (effectifs physiques),CSRS1997
+Russie,1992,personnel_rd_total,1532.6,milliers (effectifs physiques),CSRS1997
+Russie,1993,chercheurs,644.9,milliers (effectifs physiques),CSRS1997
+Russie,1993,personnel_rd_total,1315.0,milliers (effectifs physiques),CSRS1997
+Russie,1994,chercheurs,525.3,milliers (effectifs physiques),CSRS1997
+Russie,1994,personnel_rd_total,1106.2,milliers (effectifs physiques),CSRS1997
+Russie,1989,dird_prix_1989,10903.7,M roubles constants 1989,CSRS1997
+Russie,1989,dird_pct_pib,1.9,% PIB,CSRS1997
+Russie,1990,dird_prix_1989,10898.2,M roubles constants 1989,CSRS1997
+Russie,1990,dird_pct_pib,2.03,% PIB,CSRS1997
+Russie,1991,dird_prix_1989,7243.2,M roubles constants 1989,CSRS1997
+Russie,1991,dird_pct_pib,1.43,% PIB,CSRS1997
+Russie,1992,dird_prix_1989,3203.7,M roubles constants 1989,CSRS1997
+Russie,1992,dird_pct_pib,0.74,% PIB,CSRS1997
+Russie,1993,dird_prix_1989,3031.9,M roubles constants 1989,CSRS1997
+Russie,1993,dird_pct_pib,0.77,% PIB,CSRS1997
+Russie,1994,dird_prix_1989,2517.2,M roubles constants 1989,CSRS1997
+Russie,1994,dird_pct_pib,0.82,% PIB,CSRS1997
+Russie,1995,chercheurs,518.7,milliers (effectifs physiques),HSE2007
+Russie,1995,personnel_rd_total,1061.0,milliers (effectifs physiques),HSE2007
+Russie,1995,dird_pct_pib,0.85,% PIB,HSE2007
+Russie,1996,chercheurs,484.8,milliers (effectifs physiques),HSE2007
+Russie,1996,personnel_rd_total,990.7,milliers (effectifs physiques),HSE2007
+Russie,1996,dird_pct_pib,0.97,% PIB,HSE2007
+Russie,1997,chercheurs,455.1,milliers (effectifs physiques),HSE2007
+Russie,1997,personnel_rd_total,934.6,milliers (effectifs physiques),HSE2007
+Russie,1997,dird_pct_pib,1.04,% PIB,HSE2007
+Russie,1998,chercheurs,417.0,milliers (effectifs physiques),HSE2007
+Russie,1998,personnel_rd_total,855.2,milliers (effectifs physiques),HSE2007
+Russie,1998,dird_pct_pib,0.95,% PIB,HSE2007
+Russie,1999,chercheurs,420.2,milliers (effectifs physiques),HSE2007
+Russie,1999,personnel_rd_total,872.4,milliers (effectifs physiques),HSE2007
+Russie,1999,dird_pct_pib,1.0,% PIB,HSE2007
+Russie,2000,chercheurs,426.0,milliers (effectifs physiques),HSE2007
+Russie,2000,personnel_rd_total,887.7,milliers (effectifs physiques),HSE2007
+Russie,2000,dird_pct_pib,1.05,% PIB,HSE2007
+Russie,2001,chercheurs,422.2,milliers (effectifs physiques),HSE2007
+Russie,2001,personnel_rd_total,885.6,milliers (effectifs physiques),HSE2007
+Russie,2001,dird_pct_pib,1.18,% PIB,HSE2007
+Russie,2002,chercheurs,414.7,milliers (effectifs physiques),HSE2007
+Russie,2002,personnel_rd_total,870.9,milliers (effectifs physiques),HSE2007
+Russie,2002,dird_pct_pib,1.25,% PIB,HSE2007
+Russie,2003,chercheurs,409.8,milliers (effectifs physiques),HSE2007
+Russie,2003,personnel_rd_total,858.5,milliers (effectifs physiques),HSE2007
+Russie,2003,dird_pct_pib,1.28,% PIB,HSE2007
+Russie,2004,chercheurs,401.4,milliers (effectifs physiques),HSE2007
+Russie,2004,personnel_rd_total,839.3,milliers (effectifs physiques),HSE2007
+Russie,2004,dird_pct_pib,1.15,% PIB,HSE2007
+Russie,2005,chercheurs,391.1,milliers (effectifs physiques),HSE2007
+Russie,2005,personnel_rd_total,813.2,milliers (effectifs physiques),HSE2007
+Russie,2005,dird_pct_pib,1.07,% PIB,HSE2007

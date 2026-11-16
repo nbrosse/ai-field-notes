@@ -1,0 +1,157 @@
+\section{Ce que disent (et ne disent pas) les modèles}
+\label{sec:modeles}
+
+Les économistes ont proposé plusieurs mécanismes pour expliquer la transformation structurelle. Certains datent des années 1940 à 1960 et ont été écrits pour une économie où l'industrie montait encore. On les présente ici comme des grilles de lecture. Pour chacun, on regarde ce que les données confirment et ce qu'elles contredisent. Les équations sont regroupées dans des encadrés que l'on peut sauter.
+
+\subsection{La « maladie des coûts » de Baumol}
+
+\paragraph{L'idée.} \textcite{baumol1967unbalanced} distingue deux types d'activités. Dans les secteurs « progressifs » (agriculture, industrie), la productivité du travail croît vite grâce aux machines et à l'énergie. Dans les secteurs « stagnants » (un quatuor à cordes, une classe, un soin), le travail \emph{est} le produit : il faut toujours quatre musiciens pour jouer un quatuor de Schubert, comme au XIX\textsuperscript{e} siècle (l'exemple vient de Baumol et Bowen, 1966). Comme les salaires s'égalisent à peu près entre secteurs, le coût relatif des services stagnants augmente sans cesse. Si la demande pour ces services réagit peu à leur prix, leur part dans l'emploi et dans la dépense augmente.
+
+\begin{derivation}[Le modèle de Baumol en quelques lignes]
+Deux secteurs, progressif $m$ et stagnant $s$, avec $Y_i = A_i L_i$ et une productivité qui croît au taux $g_i$, avec $g_m > g_s$. Le salaire $w$ est le même partout, donc les prix sont proportionnels aux coûts unitaires : $p_i = w/A_i$ et
+\begin{equation}
+\frac{p_s}{p_m} = \frac{A_m}{A_s}, \qquad \text{qui croît au taux } g_m - g_s > 0.
+\end{equation}
+Les ménages ont une demande CES d'élasticité de substitution $\sigma$ : $C_s/C_m \propto (p_s/p_m)^{-\sigma}$. Avec $C_i = Y_i$, on obtient la répartition de l'emploi et des dépenses :
+\begin{equation}
+\frac{L_s}{L_m} = \frac{p_s C_s}{p_m C_m} \propto \left(\frac{A_m}{A_s}\right)^{1-\sigma}, \qquad \frac{C_s}{C_m} \propto \left(\frac{A_m}{A_s}\right)^{-\sigma}.
+\end{equation}
+Si $\sigma < 1$ (biens et services sont complémentaires), l'emploi et la part \emph{nominale} des services augmentent, alors que leur part \emph{réelle} baisse. Si $\sigma = 0$ (Leontief), les parts réelles sont constantes.
+
+La croissance agrégée de la productivité est une moyenne des croissances sectorielles, pondérée par les parts nominales $s_i$ :
+\begin{equation}
+g \approx \sum_i s_i\, g_i .
+\end{equation}
+Quand $s_s \to 1$, $g \to g_s$ : la croissance converge vers celle du secteur le plus lent. C'est la « maladie de la croissance » de Baumol.
+\end{derivation}
+
+\paragraph{Ce que confirment les données.}
+\begin{itemize}
+  \item \textbf{Les prix relatifs.} En France, le prix d'une unité de valeur ajoutée de l'administration, de l'enseignement et de la santé (branches O à Q) est multiplié par environ 2,5 par rapport à celui d'une unité de valeur ajoutée manufacturière entre 1975 et 2025 (\cref{fig:prix-relatifs}). Le ratio passe de 0,42 à 1,05 \parencite{eurostat_nama}. Dans l'indice des prix à la consommation, entre 1996 et 2025, les services augmentent de 72\,\% et les biens industriels hors énergie de 14\,\% ; l'enseignement augmente de 109\,\%, la santé de 44\,\%, et les communications baissent de 52\,\%.
+  \item \textbf{Les productivités.} De 1995 à 2024, la productivité horaire croît de 2,5\,\% par an dans le manufacturier français et de 0,4\,\% par an dans les branches O à Q (\cref{tab:productivite}).
+  \item \textbf{Les parts nominales et réelles.} La part des services dans la valeur ajoutée monte beaucoup plus en valeur qu'en volume (\cref{fig:france-va}). Le manufacturier, peu changé en volume, correspond au cas $\sigma$ proche de 0. Mais la part réelle des services monte elle aussi, de quelques points : Baumol seul ne le prédit pas. Il faut un effet revenu (la loi d'Engel, ci-dessous) ou une sous-estimation des gains de qualité des services. Sur les branches américaines de 1948 à 2001, \textcite{nordhaus2008baumol} confirme les trois prédictions : les prix relatifs des secteurs stagnants montent, leur part réelle baisse, et la réallocation ralentit la productivité agrégée.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig-prix-relatifs}
+\caption{France : prix relatif de la valeur ajoutée par branche (déflateur de la branche rapporté au déflateur de l'ensemble, 2015 = 1), 1975--2025. Source : Eurostat, nama\_10\_a10 \parencite{eurostat_nama}, \texttt{data/D\_prix\_relatifs.csv}. Les branches à forte croissance de productivité (manufacturier, information-communication) voient leurs prix relatifs baisser ; l'administration, l'enseignement, la santé et la construction voient les leurs monter.}
+\label{fig:prix-relatifs}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Croissance annuelle moyenne de la valeur ajoutée en volume par heure travaillée, en \%. Calcul sur Eurostat, nama\_10\_a10 et nama\_10\_a10\_e \parencite{eurostat_nama}, \texttt{data/D\_productivite\_secteurs.csv}.}
+\label{tab:productivite}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+Branche & \multicolumn{5}{c}{France} & Allemagne \\
+\cmidrule(lr){2-6}
+ & 1975--95 & 1995--07 & 2007--19 & 2019--24 & 1995--2024 & 1995--2024 \\
+\midrule
+Ensemble & 2,76 & 1,59 & 0,63 & $-$0,27 & 0,87 & 1,09 \\
+Manufacturier (C) & 3,90 & 4,18 & 1,63 & 0,62 & 2,50 & 1,92 \\
+Information-communication (J) & 2,02 & 4,03 & 1,51 & 0,98 & 2,46 & 3,21 \\
+Finance, assurance (K) & 2,29 & 2,00 & 1,72 & 0,31 & 1,59 & 0,05 \\
+Commerce, transport, hôtellerie (G--I) & 3,37 & 1,69 & 0,40 & $-$0,74 & 0,73 & 1,70 \\
+Services aux entreprises (M--N) & $-$0,67 & $-$0,32 & $-$0,32 & $-$0,72 & $-$0,39 & $-$0,71 \\
+Admin., enseignement, santé (O--Q) & 1,02 & 0,14 & 0,80 & 0,09 & 0,40 & 0,34 \\
+Construction (F) & 2,15 & 0,04 & $-$0,98 & $-$2,42 & $-$0,81 & $-$0,89 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Ce que le modèle ne dit pas, ou dit mal.}
+\begin{itemize}
+  \item \textbf{Tous les services ne sont pas stagnants.} L'information-communication a des gains de productivité comparables à ceux de l'industrie ; la finance, en France, s'en approche (\cref{tab:productivite}). Le vrai clivage passe entre les services relationnels ou manuels (soin, enseignement, restauration) et les services codifiables (logiciel, télécommunications, une partie de la finance), plutôt qu'entre biens et services.
+  \item \textbf{La stagnation est en partie un artefact de mesure.} La production non marchande est comptée à son coût (\cref{sec:mesurer}). Une meilleure qualité des soins à coût égal n'apparaît pas. La croissance négative de la productivité des services aux entreprises (M--N) reflète peut-être en partie des effets de composition (intérim, sous-traitance) et la mesure de leurs prix.
+  \item \textbf{Le modèle est muet sur l'énergie.} Les gains du secteur « progressif » y tombent du ciel ($A_m$ croît de façon exogène). Or, entre 1800 et 1973, une grande partie de ces gains est venue d'une hausse massive de l'énergie par travailleur (\cref{sec:fossile}). On y revient plus bas.
+\end{itemize}
+
+\subsection{La loi d'Engel : on mange de moins en moins de son revenu}
+
+\paragraph{L'idée.} Quand le revenu augmente, la part de l'alimentation dans les dépenses baisse, alors que celle de la santé, de l'éducation et des loisirs augmente. C'est la « loi d'Engel » (1857), l'un des faits les plus robustes de l'économie empirique. Les modèles modernes de transformation structurelle combinent cet effet revenu avec l'effet prix de Baumol \parencite{herrendorf2014growth}. Les préférences sont « non homothétiques » : il faut un minimum de nourriture, et au-delà on achète autre chose. Sur un large panel de pays, \textcite{comin2021structural} estiment que l'effet revenu explique l'essentiel de la réallocation sectorielle de l'emploi, plus des trois quarts dans une version de travail de leur article.
+
+\paragraph{Ce que confirment les données.} L'effet revenu explique bien la baisse de l'agriculture dans l'emploi et dans la dépense, et la montée des services de santé, d'éducation et de loisirs. Il explique aussi pourquoi les pays pauvres d'aujourd'hui restent agricoles (Inde, \cref{sec:tertiarisation}).
+
+\paragraph{Limites.} Les deux effets, prix et revenu, se confondent dans les séries temporelles, puisque les revenus et les prix relatifs évoluent ensemble. Leur part respective dépend de la spécification des préférences. Selon \textcite{herrendorf2014growth}, le diagnostic dépend aussi de la mesure choisie : la valeur ajoutée sectorielle ou les dépenses finales par type de produit. Une partie des « services » consommés est d'ailleurs incorporée dans les biens (distribution, transport, marketing).
+
+\subsection{Les « vieux » modèles : Clark, Fourastié et la mécanisation impossible}
+
+\textcite{clark1940conditions} et \textcite{fourastie1949grand} reposent sur l'idée que le tertiaire est peu mécanisable, ce qui lui permettrait d'absorber indéfiniment les emplois libérés ailleurs. Les données leur donnent largement raison sur la tendance : les services emploient 81\,\% des actifs français en 2025. Elles leur donnent tort sur l'hypothèse. Le travail de bureau s'est beaucoup mécanisé, comme le montre le recul des employés administratifs (\cref{sec:main-ecran}), et une partie des services (télécommunications, finance, logiciel) est devenue très productive. Le cas de l'IA générative, qui touche d'abord les métiers de bureau, prolonge ce mouvement (\cref{sec:perspectives}).
+
+\subsection{L'énergie dans la fonction de production : un débat ouvert}
+
+C'est ici que le désaccord est le plus profond, et le plus important pour notre question.
+
+\paragraph{La position standard : le théorème des parts de coût.} Dans la comptabilité de la croissance (Solow, Denison), l'effet d'un facteur de production sur le PIB est mesuré par sa part dans les coûts. Le théorème de \textcite{hulten1978growth} étend ce raisonnement aux intrants intermédiaires comme l'énergie.
+
+\begin{derivation}[Élasticité et part de coût]
+Soit $Y = F(K, L, E)$, avec $E$ l'énergie. L'élasticité de production de l'énergie est $\varepsilon_E = \partial \ln Y / \partial \ln E$ : elle mesure la variation du PIB, en \%, quand l'énergie varie de 1\,\%. En concurrence parfaite et à rendements constants, l'entreprise égalise la productivité marginale de l'énergie à son prix réel, $\partial Y/\partial E = p_E/p$, donc
+\begin{equation}
+\varepsilon_E = \frac{p_E\, E}{p\, Y} = \text{part de l'énergie dans les coûts}.
+\end{equation}
+Dans les pays de l'OCDE, cette part vaut aujourd'hui environ 5 à 8\,\%. D'où l'argument : une baisse de 10\,\% de l'énergie disponible ne coûterait que 0,5 à 0,8\,\% de PIB.
+
+Ce résultat est vrai \emph{au premier ordre}, pour de petites variations. \textcite{baqaee2019macroeconomic} montrent qu'avec des complémentarités, une élasticité de substitution faible entre l'énergie et les autres facteurs, l'effet d'un \emph{grand} choc sur un intrant à faible part de coût peut être très supérieur à sa part. Une CES illustre le mécanisme :
+\begin{equation}
+Y = \Big[\alpha\, (A\,X)^{\frac{\rho-1}{\rho}} + (1-\alpha)\, (B\,E)^{\frac{\rho-1}{\rho}}\Big]^{\frac{\rho}{\rho-1}},
+\end{equation}
+où $X$ agrège le capital et le travail. Si $\rho \to 0$, la production devient $\min(AX, BE)$ : l'énergie est limitante, quelle que soit sa part de coût.
+\end{derivation}
+
+\paragraph{La position « biophysique ».} Plusieurs auteurs soutiennent que l'énergie est un facteur bien plus important que ne le dit sa part de coût.
+\begin{itemize}
+  \item \textcite{giraud2014dependent} estiment, sur 33 pays de 1970 à 2011, un modèle à correction d'erreur. Ils trouvent une élasticité de long terme du PIB à l'énergie primaire de l'ordre de 0,6, contre une part de coût de 8 à 10\,\% dans leurs données\nonverifie, et une causalité au sens de Granger de l'énergie vers le PIB.
+  \item \textcite{ayres2009economic} remplacent l'énergie brute par le « travail utile », c'est-à-dire l'exergie (la part de l'énergie qui peut être convertie en travail mécanique) multipliée par le rendement de conversion. Le résidu de Solow, ce qu'on appelle d'habitude « progrès technique », se réduit alors fortement : une grande partie du progrès technique du XX\textsuperscript{e} siècle serait un gain de rendement thermodynamique.
+  \item \textcite{kummel2011second} et \textcite{lindenberger2017economic} estiment des fonctions de production sans imposer les parts de coût. Pour l'Allemagne et les États-Unis, ils trouvent une élasticité de l'énergie bien supérieure à sa part, et une élasticité du travail bien inférieure à la sienne.
+  \item \textcite{keen2019note} rappellent que capital et travail sans énergie ne produisent rien : l'énergie n'est pas un intrant parmi d'autres.
+  \item \textcite{fizaine2016energy} trouvent qu'aux États-Unis, de 1960 à 2010, la croissance devient nulle quand la dépense d'énergie dépasse environ 11\,\% du PIB (intervalle de confiance à 95\,\% : 9 à 13\,\%). Les épisodes de 1974 (10\,\%) et de 1979--1981 (jusqu'à 14,5\,\%) sont au-dessus ou proches de ce seuil ; en 2008, la dépense (7,8\,\%) reste nettement en dessous.
+\end{itemize}
+Gaël Giraud a aussi développé avec d'autres le modèle GEMMES \parencite{bovari2018coping}, un modèle macroéconomique « stock-flux cohérent » qui intègre la dette privée, le partage salaires--profits et les dommages climatiques. Ce n'est pas une estimation de l'élasticité, mais un modèle de scénarios. Les positions publiques de Jean-Marc Jancovici et du Shift Project \parencite{shift2021petrole} vont dans le même sens. Elles relèvent du débat public et de l'expertise. Le statut des sources compte : l'estimation de Giraud et Kahraman est un document de travail, celles de Kümmel, Lindenberger, Fizaine et Court sont publiées dans des revues à comité de lecture, comme celles du camp standard.
+
+\begin{pont}[Pont avec le ML : cointégration et causalité de Granger]
+Le PIB, l'énergie et le capital croissent ensemble depuis deux siècles : n'importe quelle régression de l'un sur l'autre donne une corrélation forte, comme deux courbes d'apprentissage qu'on régresserait l'une sur l'autre. On parle de séries \emph{non stationnaires}. La \emph{cointégration} teste si l'écart entre deux telles séries reste stable à long terme ; un \emph{modèle à correction d'erreur} décrit comment elles reviennent vers cette relation. La \emph{causalité au sens de Granger} teste si le passé de l'une améliore la prédiction de l'autre : c'est de la prédictibilité, pas de la causalité au sens d'une intervention. Une variable omise qui pousse les deux séries (la démographie, le capital) peut produire une « causalité de Granger » sans lien causal direct.
+\end{pont}
+
+\paragraph{La réponse standard.} \textcite{stern2011role}, dans une revue de référence, \emph{concède} une partie de l'argument : énergie et PIB sont cointégrés, et l'énergie cause le PIB au sens de Granger quand on tient compte du capital. Mais pour lui, l'énergie n'est déterminante que lorsqu'elle est rare. \textcite{stern2012role} estiment, sur deux siècles de données suédoises, une élasticité de substitution entre l'énergie et le couple capital-travail inférieure à 1. Quand l'énergie est rare, elle bride la production (un régime malthusien). Quand elle est abondante, on retrouve le modèle de Solow, où le progrès technique domine. Avant 1950, l'énergie est un moteur majeur de la croissance suédoise ; après, c'est surtout le progrès technique. Sur 1850--1950, \textcite{kander2014economic} nuancent : dès 1890, le progrès technique qui augmente l'efficacité du travail devient le premier moteur, l'énergie moderne restant un contributeur important.
+
+\paragraph{Le test récent : le gaz russe en Allemagne.} En 2022, l'Allemagne perd l'essentiel de son gaz russe. Les modèles avaient prévu une perte de 0,5 à 3\,\% du PIB \parencite{bachmann2024whatif} ; des économistes de la tradition biophysique ont contesté ces estimations, qu'ils jugeaient trop optimistes \parencite{kummel2022whatif}\nonverifie. Après coup, la consommation de gaz a baissé d'environ 20\,\% (de 26\,\% dans l'industrie), pour une contraction d'un trimestre suivie d'une stagnation \parencite{moll2023power}. Le test est favorable à la position « substitution ». Il a ses limites : un seul pays, un seul vecteur énergétique, un accès au gaz naturel liquéfié mondial et des prix élevés en partie reportés sur d'autres pays. Ce n'est pas le test d'une baisse \emph{mondiale} de l'énergie disponible.
+
+\begin{table}[t]
+\centering\small
+\caption{Le débat énergie--croissance : ce sur quoi les deux camps s'accordent et ce qui les sépare. Synthèse à partir de \textcite{stern2011role}, \textcite{giraud2014dependent}, \textcite{baqaee2019macroeconomic} et \textcite{moll2023power}.}
+\label{tab:debat-energie}
+\begin{tabularx}{\linewidth}{L L}
+\toprule
+Points d'accord & Points de désaccord \\
+\midrule
+Énergie et PIB sont cointégrés sur longue période. & L'élasticité marginale actuelle : 0,05 à 0,08 (part de coût) ou environ 0,6 dans certaines estimations économétriques, fragiles. \\
+Un grand choc sur l'énergie peut coûter bien plus que sa part de coût (non-linéarité). & La valeur de l'élasticité de substitution, donc l'ampleur des grands chocs ; l'échelle pertinente (un pays ou le monde). \\
+L'énergie était le facteur limitant de l'économie organique ; le charbon a été central dans le décollage. & Le rôle d'une contrainte future d'approvisionnement (pétrole, gaz) ou de décarbonation. \\
+L'intensité énergétique du PIB baisse dans les pays riches. & Le sens du découplage observé : réel, ou en partie dû à la délocalisation (territoire ou empreinte). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Deux notions utiles : EROI et effet rebond.}
+\begin{itemize}
+  \item L'\emph{EROI} (\emph{energy return on investment}) rapporte l'énergie obtenue à l'énergie dépensée pour l'obtenir. Il baisse quand les gisements les plus faciles s'épuisent. \textcite{brockway2019eroi} estiment l'EROI mondial des combustibles fossiles à environ 30 pour 1 au stade primaire, mais à environ 6 pour 1 au stade final, une fois comptées les pertes de raffinage et de transport. À ce stade, il est proche de celui de l'éolien et du solaire. C'est un argument central du camp biophysique : une énergie plus coûteuse à extraire laisse moins d'énergie nette pour le reste de l'économie.
+  \item L'\emph{effet rebond} désigne la hausse de consommation qui suit un gain d'efficacité : un moteur plus sobre rend le kilomètre moins cher, donc on roule plus. \textcite{brockway2021rebound} concluent qu'à l'échelle d'une économie, ce rebond pourrait effacer plus de la moitié des économies d'énergie attendues. Il explique en partie pourquoi le découplage reste difficile (\cref{sec:dematerialisation}).
+\end{itemize}
+
+\paragraph{Faiblesses de chaque camp.} Les estimations biophysiques reposent sur des séries non stationnaires et colinéaires : capital, travail et énergie croissent ensemble. Les élasticités y sont fragiles et dépendent de la spécification. La causalité de Granger ne distingue pas bien « l'énergie fait la croissance » de « la croissance tire la demande d'énergie ». Une méta-analyse de la littérature \parencite{bruns2014granger} trouve un biais de publication : une fois celui-ci corrigé, les tests ne montrent pas d'effet causal net de l'énergie vers le PIB, mais un effet robuste du PIB vers la consommation d'énergie. Le camp biophysique doit aussi expliquer pourquoi un facteur dont l'élasticité serait de 0,6 ne représente que 5 à 8\,\% des coûts : qui capte la différence ?
+
+Le camp standard, lui, raisonne à la marge et en monnaie. Il prédit bien la baisse de la part de l'énergie quand son prix baisse (l'éclairage divisé par 3\,000), mais cette part dit peu de chose de ce qui se passerait si la \emph{quantité} disponible chutait fortement. Ses modèles de grands chocs \parencite{baqaee2019macroeconomic} dépendent d'une élasticité de substitution mal connue. Le camp biophysique propose une lecture physique du progrès technique, mais elle repose sur des séries de rendement construites par les mêmes auteurs ; le camp standard l'explique autrement, par la recherche, le capital humain et l'innovation.
+
+\paragraph{Position de cet article.} Pour comprendre la transformation structurelle, l'énergie n'est pas un détail. Le passage de l'agriculture à l'industrie, puis aux services, a été rendu possible par une multiplication par cinq à dix de l'énergie disponible par habitant. Dans plusieurs pays (France, Italie, Japon), la désindustrialisation de l'emploi coïncide avec la fin de cette croissance (\cref{sec:fossile}). Pour les petites variations d'aujourd'hui, la part de coût est sans doute un guide correct. Pour les grands chocs et le long terme, aucune des deux approches n'a gagné. Les données disponibles ne permettent pas de trancher, et les contraintes à venir (décarbonation, épuisement) sont précisément de grands chocs.
+
+\begin{retenir}
+\begin{itemize}
+  \item Le modèle de Baumol est en bonne partie confirmé par les données : les prix relatifs des services stagnants montent, et leur part monte surtout en valeur. Mais la hausse de leur part réelle demande aussi un effet revenu. Mais tous les services ne sont pas stagnants, et la productivité du non-marchand est mal mesurée.
+  \item La loi d'Engel explique la baisse de l'agriculture et la montée des services de santé, d'éducation et de loisirs.
+  \item L'hypothèse de Fourastié d'un tertiaire non mécanisable est fausse pour le travail de bureau.
+  \item Le rôle de l'énergie dans la croissance est un débat ouvert. Le camp standard s'appuie sur les parts de coût (5 à 8\,\%), le camp biophysique sur des élasticités estimées bien plus fortes mais fragiles. Les deux admettent qu'un grand choc peut coûter bien plus que la part de coût ; ils divergent sur l'élasticité de substitution, donc sur l'ampleur. L'expérience allemande de 2022 plaide pour une substitution assez forte à l'échelle d'un pays ; elle ne dit rien d'un choc mondial.
+\end{itemize}
+\end{retenir}

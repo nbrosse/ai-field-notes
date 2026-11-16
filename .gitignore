@@ -2,3 +2,7 @@ essai/_book/
 essai/.quarto/
 .quarto/
 *_files/
+
+# LaTeX
+build/
+*.blg

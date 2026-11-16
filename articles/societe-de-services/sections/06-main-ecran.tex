@@ -1,0 +1,91 @@
+\section{La main et l'écran : ce que recouvrent les « services »}
+\label{sec:main-ecran}
+
+Le mot « services » regroupe des métiers qui n'ont presque rien en commun : une aide-soignante, un trader, un livreur, une professeure, un développeur, une caissière. Pour savoir ce que font les gens, il faut regarder les professions, pas les secteurs (\cref{sec:mesurer}).
+
+\subsection{Une classification simple : bureau ou manuel}
+
+La nomenclature internationale des professions (ISCO-08) compte neuf grands groupes. On les regroupe en deux blocs.
+\begin{itemize}
+  \item \textbf{Bureau, ou « devant un écran »} : groupe 1 (directeurs et cadres de direction), groupe 2 (professions intellectuelles et scientifiques), groupe 3 (professions intermédiaires et techniciens) et groupe 4 (employés administratifs).
+  \item \textbf{Manuel ou de contact} : groupe 5 (services directs aux personnes et vente), groupe 6 (agriculteurs), groupe 7 (artisans et ouvriers qualifiés), groupe 8 (conducteurs de machines et de véhicules) et groupe 9 (emplois élémentaires : nettoyage, manutention, aides de cuisine).
+\end{itemize}
+
+Cette classification est simple et comparable entre pays. Deux indicateurs construits à partir du contenu des tâches vont dans le même sens. D'après \textcite{dingel2020home}, aux États-Unis, 65 à 100\,\% des emplois de gestion, d'informatique, d'enseignement et de soutien administratif sont faisables à distance (mais 5\,\% seulement pour les praticiens de santé), contre 0 à 28\,\% des emplois manuels et de vente. D'après nos calculs sur les scores de l'OIT \parencite{gmyrek2025genai}, en moyenne non pondérée des professions, le score d'exposition à l'IA générative est de 0,35 à 0,54 pour les groupes 1 à 4, contre 0,15 à 0,26 pour les groupes 5 à 9.
+
+\begin{piege}[Piège : les cas ambigus]
+\begin{itemize}
+  \item Le groupe 2 contient les médecins et une partie des infirmiers (ISCO 22) et les enseignants (ISCO 23), et le groupe 3 les infirmiers et techniciens de santé (ISCO 32). Ces métiers sont de contact, pas d'écran. En France en 2025, ils pèsent 3,2 + 4,7 + 3,4 = 11,3\,\% de l'emploi. Si on les retire, la part « strictement devant un écran » tombe d'environ 58\,\% à environ 47\,\% (calcul sur des données à deux chiffres : un ordre de grandeur).
+  \item Les frontières entre groupes 2 et 3 dépendent des conventions nationales : les soignants allemands sont surtout codés en 3, les français en 2. Il vaut mieux raisonner sur la somme 1 à 3.
+  \item « Devant un écran » est un attribut des tâches plus que des métiers. Un technicien de maintenance utilise une tablette, une caissière un terminal.
+  \item Les séries ont des ruptures : passage de l'ISCO-88 à l'ISCO-08 en 2011, nouvelle enquête Emploi et PCS 2020 en France en 2021. On ne compare pas les groupes un à un de part et d'autre d'une rupture.
+\end{itemize}
+\end{piege}
+
+\subsection{Résultats : 58\,\% de bureau, 40\,\% de manuel}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig-isco-pays}
+\caption{Répartition de l'emploi par grand groupe de profession ISCO-08, dernière année disponible (2025, sauf Royaume-Uni : 2019). Europe : Eurostat, enquête sur les forces de travail \parencite{eurostat_lfsa_egais} ; États-Unis : ILOSTAT \parencite{ilostat_emp_ocu}. Le trait pointillé marque la part des groupes 1 à 4 en France (58,3\,\%).}
+\label{fig:isco-pays}
+\end{figure}
+
+\Cref{fig:isco-pays} donne la répartition par pays. En France en 2025, 58,3\,\% des emplois relèvent des groupes de bureau (1 à 4) et 40,0\,\% des groupes manuels (5 à 9). La France est proche de l'Allemagne (60,2 / 38,8) et des États-Unis (60,8 / 39,2), au-dessus de l'Italie (49,2 / 49,8) et de l'Espagne (46,6 / 53,0), et en dessous de la Suède (63,3 / 36,1). La moyenne de l'Union à 27 est à 54,1 / 44,9.
+
+Le détail montre trois choses.
+\begin{itemize}
+  \item \textbf{Les services manuels pèsent plus que les ouvriers.} En France, les services aux personnes et la vente (groupe 5, 14,0\,\%) et les emplois élémentaires (groupe 9, 8,3\,\%) font ensemble 22\,\% de l'emploi. Les artisans et ouvriers (groupes 7 et 8) n'en font que 15\,\%. À deux chiffres, les plus gros métiers manuels sont les aides-soignants et aides à domicile (4,7\,\%), les vendeurs (4,3\,\%), les agents de nettoyage (4,0\,\%), les conducteurs de véhicules (3,7\,\%) et la restauration et la coiffure (3,5\,\%). Ce sont aussi des métiers d'avenir : avec le vieillissement, les projections de France Stratégie et de la DARES placent les aides-soignants (+110\,000) et les aides à domicile (+98\,000) parmi les plus fortes créations nettes d'emplois entre 2019 et 2030 \parencite{francestrategie2022metiers}.
+  \item \textbf{Deux emplois manuels sur trois sont dans les services} : 45\,\% dans les services marchands, 22\,\% dans les services non marchands. Seuls 15\,\% sont dans l'industrie manufacturière \parencite{eurostat_lfsa_eisn2}.
+  \item \textbf{L'Allemagne a plus d'employés administratifs (12,3\,\% contre 7,8\,\%)}, l'Espagne et l'Italie plus de vendeurs, de serveurs et d'ouvriers. La France, elle, a une forte part de professions intellectuelles (25,5\,\%, part gonflée par la rupture de 2021 ; groupes 2 et 3 ensemble : 43,1\,\%).
+\end{itemize}
+
+\subsection{L'industrie est elle-même à moitié un bureau}
+
+Le croisement du secteur et de la profession est l'un des résultats les plus parlants. En 2019, dernière année où le Royaume-Uni figure dans les données, 48\,\% des emplois de l'industrie manufacturière française sont des emplois de bureau : cadres, ingénieurs, techniciens et employés administratifs \parencite{eurostat_lfsa_eisn2}. En 2025, c'est 45\,\% (48\,\% dans l'industrie hors construction, \cref{tab:secteur-profession}). En 2019, c'est le cas de 46,5\,\% des emplois en Allemagne, 53\,\% au Royaume-Uni, mais de 40\,\% en Italie et 36\,\% en Espagne. Inversement, 44\,\% des emplois des services marchands français sont manuels ou de contact en 2019 (37\,\% en 2025, après la rupture de série de 2021).
+
+\begin{table}[t]
+\centering\small
+\caption{France, 2025 : part des emplois de bureau (ISCO 1 à 4) et manuels (5 à 9) par secteur, et répartition des deux blocs entre secteurs. Source : Eurostat, lfsa\_eisn2 \parencite{eurostat_lfsa_eisn2}, \texttt{data/B\_secteur\_profession.csv}.}
+\label{tab:secteur-profession}
+\begin{tabularx}{\linewidth}{L>{\centering\arraybackslash}p{2cm}>{\centering\arraybackslash}p{2cm}>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{2.2cm}}
+\toprule
+Secteur & Bureau (\% du secteur) & Manuel (\% du secteur) & Part des emplois de bureau (\%) & Part des emplois manuels (\%) \\
+\midrule
+Agriculture & 13,6 & 85,7 & 0,5 & 5,0 \\
+Industrie hors construction & 47,9 & 51,0 & 10,7 & 16,5 \\
+\quad dont manufacturier & 45,2 & 54,2 & 8,5 & 14,9 \\
+Construction & 36,0 & 63,1 & 4,1 & 10,5 \\
+Services marchands & 61,3 & 37,4 & 50,2 & 44,7 \\
+Services non marchands & 67,3 & 30,2 & 33,5 & 21,9 \\
+\midrule
+Total & 58,3 & 40,0 & 100 & 100 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La tertiarisation ne se confond donc pas avec la bureaucratisation. Il y a des emplois de bureau dans l'usine, et des emplois manuels partout dans les services. La vraie évolution est celle des professions.
+\begin{itemize}
+  \item En France, la part des cadres passe de 8,0\,\% de l'emploi en 1982 à 23,0\,\% en 2024. Celle des ouvriers passe de 29,9\,\% à 18,0\,\%. Les cadres sont plus nombreux que les ouvriers depuis 2019 \parencite{insee2025professions,penicaud2025photographie}.
+  \item La part des groupes ISCO 1 à 4 progresse de 49,5\,\% en 1995 à 53,2\,\% en 2010 (ISCO-88), puis de 53,7\,\% en 2011 à 58,3\,\% en 2025 (ISCO-08) \parencite{eurostat_lfsa_egais}.
+  \item Les employés administratifs (groupe 4) reculent presque partout : en France, de 14,2\,\% en 2000 à 11,4\,\% en 2010 (ISCO-88), puis de 9,6\,\% en 2011 à 7,8\,\% en 2025 (ISCO-08). Le traitement de texte, les tableurs et les logiciels de gestion ont déjà automatisé une bonne partie du travail de bureau routinier.
+\end{itemize}
+
+\subsection{Polarisation, puis montée en qualification}
+
+Au tournant des années 2000, plusieurs travaux ont décrit une « polarisation » de l'emploi. Les métiers du milieu, routiniers (employés de bureau, ouvriers qualifiés, opérateurs), reculent ; les métiers très qualifiés et les services peu qualifiés progressent \parencite{autor2003skill,autor2013services}. \textcite{goos2014polarization} le mesurent sur seize pays européens entre 1993 et 2010. Pour la France, la part des heures travaillées dans les professions du milieu baisse de 8,6 points ; les professions du haut gagnent 4,4 points, celles du bas 4,2 points. Les services aux personnes (ISCO 51) et les services élémentaires (91) tirent la hausse du bas.
+
+Sur la période récente, la tendance semble changer. Entre 2011 et 2019, avec un regroupement grossier à un chiffre, la part du haut (groupes 1 à 3) progresse de 44,1\,\% à 46,5\,\%, celle du milieu routinier (4, 7 et 8) recule légèrement, de 24,9\,\% à 24,0\,\%, et celle des services du bas (5 et 9) recule aussi, de 27,0\,\% à 25,2\,\%. C'est une montée en qualification plus qu'une polarisation. Ce calcul est indicatif : il n'utilise pas le classement par salaires de Goos, Manning et Salomons.
+
+\subsection{Télétravail : une pratique répandue mais partielle}
+
+L'écran a une conséquence pratique : une partie du travail peut se faire ailleurs. \textcite{dingel2020home} estiment qu'environ 38\,\% des emplois français sont télétravaillables, comme en Allemagne (37\,\%), un peu moins qu'au Royaume-Uni ou en Suède (43--44\,\%). En 2024, 18\,\% des salariés français télétravaillent au moins un jour par semaine, et 48\,\% des cadres \parencite{penicaud2025photographie}. D'après Eurostat \parencite{eurostat_lfsa_ehomp}, la part des personnes en emploi qui travaillent à domicile, habituellement ou parfois, dépasse 36\,\% en France en 2025, Ce chiffre inclut le travail à domicile occasionnel et les indépendants. Il n'est pas comparable au potentiel de Dingel et Neiman, qui suppose un télétravail complet : le télétravail effectif des salariés, au moins un jour par semaine (18\,\%), reste bien en dessous de ce potentiel.
+
+\begin{retenir}
+\begin{itemize}
+  \item En France, environ 58\,\% des emplois sont de bureau (ISCO 1 à 4) et 40\,\% manuels ou de contact. Si l'on retire les soignants et enseignants, environ 47\,\% des emplois sont « strictement devant un écran ».
+  \item Les services manuels (soin, vente, nettoyage, restauration, transport) emploient plus que l'industrie : deux emplois manuels sur trois sont dans les services.
+  \item L'industrie manufacturière est à moitié faite d'emplois de bureau. La frontière entre industrie et services passe moins entre secteurs qu'entre fonctions.
+  \item Les métiers routiniers du milieu ont reculé de 1993 à 2010 (polarisation) ; depuis, c'est surtout le haut qui progresse.
+\end{itemize}
+\end{retenir}

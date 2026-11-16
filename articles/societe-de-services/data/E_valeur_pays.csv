@@ -1,0 +1,23 @@
+# Comparaison internationale de la valeur produite par habitant et par heure, annee 2024.
+# Sources (extraction API SDMX OCDE, consultee le 2026-11-08) :
+#  - OCDE, Productivity database, dataflow OECD.SDD.TPS,DSD_PDB@DF_PDB,2.0 (activite _T = economie totale).
+#    https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,2.0/FRA+DEU+GBR+USA+ITA+JPN+KOR+ESP.A.......?startPeriod=2022
+#    pib_hab_ppa_usd_courants = GDPPOP, USD_PPP_PS, prix courants et PPA courantes (PRICE_BASE=V) ;
+#    pib_hab_ppa_usd2020 = GDPPOP, prix constants et PPA de 2020 (PRICE_BASE=LR) ;
+#    pib_heure_ppa_usd_courants = GDPHRS, USD_PPP_H, prix courants, PPA courantes ; pib_heure_ppa_usd2020 = idem, prix et PPA 2020 ;
+#    heures_par_travailleur = HRSAV, heures annuelles moyennes effectivement travaillees par personne en emploi (comptabilite nationale).
+#  - OCDE, Infra-annual labour statistics, Employment rate, dataflow OECD.SDD.TPS,DSD_LFS@DF_IALFS_EMP_WAP_Q,1.0, frequence annuelle,
+#    sexes reunis, 15-64 ans, non desaisonnalise (EMP_WAP, % de la population de 15-64 ans).
+#    https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_EMP_WAP_Q,1.0/FRA+DEU+GBR+USA+ITA+JPN+KOR+ESP........A?startPeriod=2023
+# Avertissements OCDE : les heures annuelles servent a comparer des tendances, pas des niveaux entre pays (sources nationales heterogenes).
+# Les valeurs 2025 existent dans la base (estimations recentes) ; 2024 retenu comme derniere annee consolidee. Valeurs arrondies.
+# Identite : PIB/hab = PIB/heure x heures/travailleur x (emploi/population). Unites : dollars US en PPA ; heures/an ; %.
+pays,code_iso,annee,pib_hab_ppa_usd_courants,pib_hab_ppa_usd2020,pib_heure_ppa_usd_courants,pib_heure_ppa_usd2020,heures_par_travailleur,taux_emploi_15_64_pct,indice_pib_hab_FR100,indice_pib_heure_FR100
+France,FRA,2024,62648,55085,93.1,81.9,1513,68.8,100,100
+Allemagne,DEU,2024,73957,60997,99.9,82.4,1345,77.2,118,107
+Royaume-Uni,GBR,2024,62814,54271,84.2,72.7,1538,74.8,100,90
+Etats-Unis,USA,2024,86146,72375,100.1,84.1,1702,71.9,138,108
+Italie,ITA,2024,62288,52029,80.7,67.4,1715,62.2,99,87
+Japon,JPN,2024,54232,46845,59.9,51.8,1617,79.4,87,64
+Coree du Sud,KOR,2024,61051,53406,59.4,52.0,1860,69.5,97,64
+Espagne,ESP,2024,58054,45857,78.4,62.0,1644,66.1,93,84

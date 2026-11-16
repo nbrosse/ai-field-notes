@@ -1,0 +1,20 @@
+% France : part des services et du manufacturier dans la VA, en valeur et en volume. Données : data/fig_france_va.csv (INSEE)
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=6.5cm, xmin=1949, xmax=2025, ymin=0, ymax=90,
+  xlabel={Année}, ylabel={Part de la valeur ajoutée (\%)},
+  x tick label style={/pgf/number format/1000 sep={}},
+  grid=major, grid style={gray!20},
+  legend style={at={(0.98,0.5)}, anchor=east, font=\footnotesize, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+  legend cell align=left,
+]
+\addplot[serv, very thick] table[x=annee, y=serv_nominal] {data/fig_france_va.csv};
+\addlegendentry{Services, valeur}
+\addplot[serv, very thick, dashed] table[x=annee, y=serv_volume] {data/fig_france_va.csv};
+\addlegendentry{Services, volume (prix 2020)}
+\addplot[indus, very thick] table[x=annee, y=manuf_nominal] {data/fig_france_va.csv};
+\addlegendentry{Manufacturier, valeur}
+\addplot[indus, very thick, dashed] table[x=annee, y=manuf_volume] {data/fig_france_va.csv};
+\addlegendentry{Manufacturier, volume (prix 2020)}
+\end{axis}
+\end{tikzpicture}

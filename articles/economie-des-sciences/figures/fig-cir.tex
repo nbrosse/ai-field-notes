@@ -1,0 +1,20 @@
+% France : coût du crédit d'impôt recherche, 2003-2026, et subvention du CNRS. Données : data/fig_cir.csv
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=6.3cm,
+  xmin=2002, xmax=2027, ymin=0, ymax=9000,
+  xlabel={Année}, ylabel={Millions d'euros courants},
+  x tick label style={/pgf/number format/1000 sep={}},
+  y tick label style={/pgf/number format/1000 sep={\,}},
+  grid=major, grid style={gray!20}, unbounded coords=jump,
+  legend style={at={(0.02,0.98)}, anchor=north west, font=\footnotesize, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+  legend cell align=left,
+]
+\addplot[ybar, area legend, bar width=5pt, fill=entr!50, draw=entr] table[x=annee, y=cir_creance] {data/fig_cir.csv};
+\addlegendentry{CIR : créance déclarée}
+\addplot[entr, only marks, mark=square*, mark size=2.2pt] table[x=annee, y=cir_depense_fiscale] {data/fig_cir.csv};
+\addlegendentry{CIR : dépense fiscale (PLF)}
+\addplot[etat, only marks, mark=*, mark size=2.6pt] table[x=annee, y=cnrs_scsp] {data/fig_cir.csv};
+\addlegendentry{CNRS : subvention de l'État}
+\end{axis}
+\end{tikzpicture}

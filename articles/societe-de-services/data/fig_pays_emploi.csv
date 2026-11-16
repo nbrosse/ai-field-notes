@@ -1,0 +1,14 @@
+# Dérivé de A_pays_emploi_secteurs.csv par scripts/derive_figures.py.
+# 1970 : GGDC 10-Sector (persons engaged ; Allemagne = RFA). 2024 : estimations modélisées OIT (WDI).
+# Industrie y compris construction. Parts en % de l'emploi.
+pays,agri1970,indus1970,serv1970,agri2024,indus2024,serv2024
+Inde,72.0,11.6,16.4,42.4,25.4,32.3
+Chine,80.8,10.2,9.0,22.2,31.6,46.2
+Corée du Sud,49.0,18.0,33.0,5.2,23.7,71.1
+Italie,20.2,38.5,41.3,3.4,26.7,69.9
+Japon,18.8,33.1,48.1,2.9,23.3,73.8
+Allemagne,8.4,46.5,45.1,1.1,26.3,72.6
+France,13.8,37.1,49.2,2.4,19.5,78.1
+États-Unis,3.2,28.9,67.9,1.6,19.0,79.4
+Royaume-Uni,3.1,43.2,53.7,0.9,16.1,83.0
+Pays-Bas,5.8,35.2,59.0,1.7,14.0,84.2

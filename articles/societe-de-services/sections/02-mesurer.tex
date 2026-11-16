@@ -1,0 +1,60 @@
+\section{Mesurer : ce que disent (et cachent) les statistiques}
+\label{sec:mesurer}
+
+Avant de raconter l'histoire, il faut savoir ce que l'on compte. Les chiffres de cet article reposent sur cinq choix de mesure. Chacun change la réponse à la question « la France est-elle une économie de services ? ».
+
+\subsection{Secteurs et professions}
+
+Les comptes nationaux classent un emploi selon l'activité de l'\emph{établissement} qui l'emploie. C'est la nomenclature NACE en Europe, appelée NAF en France. On regroupe en général :
+\begin{itemize}
+  \item l'\textbf{agriculture} (avec la sylviculture et la pêche) ;
+  \item l'\textbf{industrie} au sens large : les mines, l'industrie manufacturière, l'énergie, l'eau et la construction ;
+  \item les \textbf{services} : tout le reste, du commerce à la santé en passant par la banque et l'administration.
+\end{itemize}
+
+Une comptable employée par Airbus est donc comptée dans l'industrie. Si Airbus externalise sa comptabilité à un cabinet, elle passe dans les services, alors qu'elle fait le même travail. Inversement, un agent de nettoyage employé par un hôpital est dans les services, comme un ingénieur logiciel.
+
+Les enquêtes Emploi classent aussi les personnes selon leur \emph{profession}, c'est-à-dire ce qu'elles font. La nomenclature internationale est l'ISCO-08 ; en France, l'INSEE utilise les PCS. Pour séparer les métiers de bureau des métiers manuels (\cref{sec:main-ecran}), c'est la profession qui compte, pas le secteur.
+
+\subsection{Personnes, heures et populations actives}
+
+On peut compter des personnes ou des heures, des actifs (y compris les chômeurs, comme dans les recensements anciens) ou des personnes en emploi. Les ordres de grandeur sont les mêmes, mais les écarts atteignent plusieurs points. Pour la France des années 1954--1968, les recensements donnent 5 à 7 points d'industrie de plus que les comptes nationaux de l'INSEE \parencite{owid2017hrv,insee2026emploi}. Les deux sources classent différemment les artisans et les transports, et comptent ou non les chômeurs. Les figures de cet article signalent toujours le changement de source.
+
+\subsection{Valeur nominale et volume}
+
+La part d'un secteur dans le PIB peut se calculer à prix courants (en valeur nominale) ou à prix constants (en volume). La différence est énorme pour la question qui nous occupe.
+\begin{itemize}
+  \item Un smartphone de 2025 coûte à peu près le prix d'un téléphone de 2010. Il fait beaucoup plus de choses, et les statistiques en tiennent compte (en partie) : en volume, la production a beaucoup augmenté.
+  \item Une coupe de cheveux de 2025 ressemble à une coupe de 1975, mais elle coûte beaucoup plus cher en euros constants.
+\end{itemize}
+
+Quand la productivité augmente vite dans un secteur, ses prix relatifs baissent, et sa part en valeur diminue même si l'on en consomme autant. En France, la part des services dans la valeur ajoutée augmente de 30 points depuis 1949 en valeur, et d'environ 7 points en volume (\cref{sec:tertiarisation}). Une grande partie de la « tertiarisation » de la valeur ajoutée est donc un effet de prix.
+
+\begin{piege}[Piège : les volumes anciens]
+Les volumes « chaînés » de l'INSEE ne sont pas additifs : la somme des secteurs ne fait pas exactement le total, avec un écart d'environ 8\,\% en 1949. Plus on s'éloigne de l'année de référence, plus les parts en volume dépendent de conventions de calcul. Les volumes à prix fixes (GGDC, prix de 2005) sont encore plus déformés loin de la base. Pour la Corée de 1953, ils donnent 74\,\% de services en volume contre 40\,\% en valeur. On retient donc les ordres de grandeur, pas la décimale.
+\end{piege}
+
+\subsection{Le non-marchand compté à son coût}
+
+Comment mesurer la production d'une école publique ou d'un hôpital, qui ne vendent pas leurs services à un prix de marché ? La comptabilité nationale \parencite[SEC 2010, §\,3.49 et 3.51]{esa2010} évalue la production non marchande à la somme de ses coûts : salaires, consommations intermédiaires, usure du capital et impôts sur la production. Aucun profit n'est imputé.
+
+La convention est raisonnable, mais elle a des conséquences fortes :
+\begin{itemize}
+  \item une hausse du salaire des enseignants augmente mécaniquement « la valeur » produite par l'école ;
+  \item une meilleure qualité des soins à coût constant n'apparaît pas dans la valeur ;
+  \item la productivité du non-marchand, mesurée en volume, est en grande partie une construction statistique.
+\end{itemize}
+En France en 2025, les rémunérations représentent 75\,\% de la valeur ajoutée des administrations publiques \parencite{eurostat2026gov}. Ce point compte beaucoup pour juger la « valeur » d'une économie où l'administration, l'éducation, la santé et l'action sociale (branches O à Q) occupent 29\,\% de l'emploi (\cref{sec:valeur}).
+
+\subsection{Le territoire et l'empreinte}
+
+Les émissions de CO$_2$, la consommation de matières ou d'énergie peuvent être mesurées sur le \emph{territoire} (ce qui est émis ou extrait en France) ou en \emph{empreinte} (ce qui est émis ou extrait, partout dans le monde, pour satisfaire la demande finale française). Une économie qui importe ses objets voit ses émissions territoriales baisser, alors que son empreinte peut stagner. Pour une économie de services, c'est la seconde mesure qui dit si elle est vraiment « dématérialisée » (\cref{sec:dematerialisation}).
+
+\begin{retenir}
+\begin{itemize}
+  \item Le secteur dit où l'on travaille, la profession dit ce que l'on fait. Une partie de la tertiarisation est une simple réaffectation statistique, due à l'externalisation.
+  \item La montée des services est beaucoup plus forte en valeur qu'en volume, parce que les prix des biens baissent relativement à ceux des services.
+  \item La production non marchande est comptée à son coût. Sa « valeur » et sa « productivité » sont donc des conventions.
+  \item Pour les questions physiques (énergie, matières, carbone), il faut regarder l'empreinte, pas seulement le territoire.
+\end{itemize}
+\end{retenir}

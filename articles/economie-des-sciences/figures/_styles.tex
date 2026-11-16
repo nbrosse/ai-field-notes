@@ -1,0 +1,10 @@
+% Styles communs aux figures (inclus par le préambule).
+\pgfplotsset{
+  % garder seulement les lignes où la colonne #1 vaut #2
+  discard if not/.style 2 args={
+    x filter/.append code={%
+      \edef\tempa{\thisrow{#1}}\edef\tempb{#2}%
+      \ifx\tempa\tempb\else\def\pgfmathresult{nan}\fi}},
+  csvdata/.style={col sep=comma, comment chars={\#}, empty cells with={nan}},
+}
+\pgfplotstableset{col sep=comma, comment chars={\#}, empty cells with={nan}}

@@ -1,0 +1,37 @@
+% France : parts de l'emploi par secteur, 1400-2025. Données : data/A_france_emploi_secteurs.csv
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=7.2cm,
+  xmin=1390, xmax=2030, ymin=0, ymax=85,
+  xlabel={Année}, ylabel={Part de l'emploi (\%)},
+  xtick={1400,1500,1600,1700,1800,1900,2000},
+  x tick label style={/pgf/number format/1000 sep={}},
+  grid=major, grid style={gray!20},
+  unbounded coords=jump,
+  legend style={at={(0.02,0.5)}, anchor=west, font=\footnotesize, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+  legend cell align=left,
+]
+% INSEE 1949-2025 (traits pleins)
+\addplot[agri, very thick] table[x=annee, y=agriculture, discard if not={source_code}{INSEE_CNA2020_T6208}] {data/A_france_emploi_secteurs.csv};
+\addlegendentry{Agriculture}
+\addplot[indus, very thick] table[x=annee, y=industrie, discard if not={source_code}{INSEE_CNA2020_T6208}] {data/A_france_emploi_secteurs.csv};
+\addlegendentry{Industrie (y c. construction)}
+\addplot[serv, very thick] table[x=annee, y=services, discard if not={source_code}{INSEE_CNA2020_T6208}] {data/A_france_emploi_secteurs.csv};
+\addlegendentry{Services}
+\addplot[indus, thick, densely dashdotted] table[x=annee, y=industrie_hors_construction, discard if not={source_code}{INSEE_CNA2020_T6208}] {data/A_france_emploi_secteurs.csv};
+\addlegendentry{Industrie hors construction}
+% Allen : agriculture seule, avant 1800
+\addplot[agri, only marks, mark=o, mark size=2pt]
+  table[x=annee, y=agriculture, discard if not={source_code}{ALLEN2000_via_BG2013}] {data/A_france_emploi_secteurs.csv};
+\addlegendentry{Agriculture, estimations (Allen)}
+% Recensements 1856-1968 (tirets)
+\addplot[agri, thick, dashed, mark=*, mark size=1pt, forget plot]
+  table[x=annee, y=agriculture, discard if not={source_code}{HRV2014_Mitchell}] {data/A_france_emploi_secteurs.csv};
+\addplot[indus, thick, dashed, mark=*, mark size=1pt, forget plot]
+  table[x=annee, y=industrie, discard if not={source_code}{HRV2014_Mitchell}] {data/A_france_emploi_secteurs.csv};
+\addplot[serv, thick, dashed, mark=*, mark size=1pt, forget plot]
+  table[x=annee, y=services, discard if not={source_code}{HRV2014_Mitchell}] {data/A_france_emploi_secteurs.csv};
+\addlegendimage{gray, thick, dashed, mark=*, mark size=1pt}
+\addlegendentry{Recensements (tirets)}
+\end{axis}
+\end{tikzpicture}

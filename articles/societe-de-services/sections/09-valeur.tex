@@ -1,0 +1,125 @@
+\section{Où est la valeur ?}
+\label{sec:valeur}
+
+Revenons à la question de départ. La France est une économie de services. Quelle valeur crée-t-elle, et comment le savoir ? On propose de remplacer l'opposition « biens contre services » par quatre questions : la valeur est-elle bien mesurée ? Est-elle échangeable avec le reste du monde ? Est-elle créée ou captée ? Où est-elle produite ?
+
+\subsection{Ce que produit l'économie française, comparée}
+
+La mesure la plus directe de la valeur produite reste le PIB, avec toutes ses limites. \Cref{tab:valeur-pays} compare la France à sept pays en 2024.
+
+\begin{table}[h]
+\centering\small
+\caption{PIB par habitant et par heure travaillée (dollars à parité de pouvoir d'achat courants), heures annuelles par travailleur et taux d'emploi des 15--64 ans, 2024. Source : OCDE, base de données sur la productivité \parencite{oecd2026productivity}, \texttt{data/E\_valeur\_pays.csv}.}
+\label{tab:valeur-pays}
+\begin{tabular}{lcccc}
+\toprule
+Pays & PIB par habitant & PIB par heure & Heures par travailleur & Taux d'emploi (\%) \\
+\midrule
+États-Unis & 86\,146 & 100,1 & 1\,702 & 71,9 \\
+Allemagne & 73\,957 & 99,9 & 1\,345 & 77,2 \\
+Royaume-Uni & 62\,814 & 84,2 & 1\,538 & 74,8 \\
+France & 62\,648 & 93,1 & 1\,513 & 68,8 \\
+Italie & 62\,288 & 80,7 & 1\,715 & 62,2 \\
+Corée du Sud & 61\,051 & 59,4 & 1\,860 & 69,5 \\
+Espagne & 58\,054 & 78,4 & 1\,644 & 66,1 \\
+Japon & 54\,232 & 59,9 & 1\,617 & 79,4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trois constats s'en dégagent.
+\begin{itemize}
+  \item \textbf{Par heure travaillée, la France est parmi les plus productifs} : 93 dollars, contre 100 aux États-Unis et en Allemagne, et 84 au Royaume-Uni, pourtant plus tertiarisé. La Corée et le Japon, très industriels, sont autour de 60. Une économie de services n'est donc pas forcément une économie peu productive : tout dépend de quels services, et de la productivité de l'industrie qui reste.
+  \item \textbf{Par habitant, la France est dans la moyenne} : au niveau du Royaume-Uni et de l'Italie, 15\,\% sous l'Allemagne et 27\,\% sous les États-Unis. L'écart avec l'Allemagne ne vient pas de la productivité horaire, mais d'un taux d'emploi plus faible (69\,\% contre 77\,\%), surtout chez les jeunes et les seniors. L'écart avec les États-Unis vient aussi des heures travaillées.
+  \item \textbf{Une partie de la valeur a été prise en temps libre.} Un travailleur français faisait environ 3\,170 heures par an en 1870, et environ 1\,490 en 2023 \parencite{huberman2007times}. Les gains de productivité des deux derniers siècles ont servi à produire plus, mais aussi à travailler deux fois moins. Ce loisir n'entre pas dans le PIB, mais c'est aussi de la valeur.
+\end{itemize}
+
+\subsection{Une part de la valeur est conventionnelle : le non-marchand}
+
+La dépense publique atteint 57,3\,\% du PIB en France en 2025, contre 49,8\,\% dans la zone euro et 50,1\,\% en Allemagne \parencite{eurostat2026gov}. L'écart d'environ 8 points avec la zone euro vient surtout de la protection sociale (23,7\,\% du PIB contre 20,0\,\%) et de la santé (8,9\,\% contre 7,4\,\%, données 2024).
+
+Ce chiffre ne veut pas dire que l'État « produit » 57\,\% du PIB. La dépense publique comprend surtout des transferts (retraites, prestations) qui financent de la consommation privée. La valeur ajoutée des administrations publiques représente 18,6\,\% de la valeur ajoutée en France, contre 12,2\,\% en Allemagne et 13,7\,\% en Italie. La branche « administration, enseignement, santé et action sociale » (O à Q), qui comprend aussi le privé, pèse 21,8\,\% de la valeur ajoutée et 29\,\% de l'emploi français, contre 20,3\,\% et 27\,\% en Allemagne.
+
+Pour près d'un emploi français sur trois, la « valeur » produite est donc mesurée par son coût, au moins pour la partie publique (\cref{sec:mesurer}). Avec l'effet Baumol, ce coût augmente plus vite que les prix des biens (\cref{fig:prix-relatifs}). Une part de la hausse de la dépense publique de santé et d'éducation est donc mécanique : elle reflète des prix relatifs, pas forcément une inefficacité. C'est le nœud budgétaire français. Un pays qui socialise une grande partie de ses services stagnants verra leur poids dans ses prélèvements augmenter, à qualité de service constante.
+
+\subsection{La valeur échangeable : un déficit de biens, un excédent de services}
+
+Un pays doit payer ses importations. \Cref{fig:france-balance} montre comment la France le fait.
+
+\begin{figure}[t]
+\centering
+\input{figures/fig-france-balance}
+\caption{France : soldes des échanges de biens et de services et solde courant, balance des paiements, 1999--2025, en milliards d'euros courants. Source : Banque de France via Eurostat, bop\_c6\_a, \texttt{data/D\_france\_balance\_biens\_services.csv}. Le solde des biens au sens des douanes est plus dégradé : $-69$\,Md€ en 2025 \parencite{douanes2026annuel}.}
+\label{fig:france-balance}
+\end{figure}
+
+\begin{itemize}
+  \item Le solde des biens passe d'un léger excédent en 2000 à un déficit chronique : $-33$\,Md€ en 2007, $-37$\,Md€ en 2019, $-135$\,Md€ en 2022 (choc des prix de l'énergie), $-58$\,Md€ en 2025.
+  \item Le solde des services est excédentaire : $+13$\,Md€ en 2000, $+68$\,Md€ en 2022, $+45$\,Md€ en 2025. Il repose sur quelques postes : le tourisme ($+20$\,Md€ en 2025), les services financiers ($+14$\,Md€) et les autres services aux entreprises (conseil, ingénierie, R\&D : $+13$\,Md€). Le transport a atteint $+33$\,Md€ en 2022, lors du boom du fret maritime.
+  \item Le solde des services informatiques et de télécommunications se dégrade : $-2$\,Md€ en 2019, $-7$\,Md€ en 2025. La France importe de plus en plus de services numériques.
+\end{itemize}
+
+La France pèse ainsi plus dans le commerce mondial des services (4,6\,\% des exportations mondiales en 2024) que dans celui des marchandises (2,8\,\%, contre 4,7\,\% en 2000) \parencite{worldbank2026wdi}. Elle se situe entre deux modèles. L'Allemagne a un énorme excédent de biens ($+186$\,Md€ en 2025) et un déficit de services ($-76$\,Md€, surtout le tourisme de ses résidents). Le Royaume-Uni a un gros déficit de biens ($-149$\,Md€ en 2019) compensé en partie par un excédent de services ($+118$\,Md€), surtout financiers.
+
+\begin{retenir}[À retenir : la réponse au malaise]
+L'économie française ne vit pas sans industrie : elle en consomme beaucoup, mais en importe une part croissante. Ses services exportés (tourisme, finance, ingénierie) paient une partie de ses biens importés, pas la totalité. Le solde courant est proche de l'équilibre, entre $-2,1$\,\% (2020) et $+0,6$\,\% du PIB de 2019 à 2025, grâce aussi aux revenus que rapportent les entreprises françaises implantées à l'étranger.
+\end{retenir}
+
+\subsection{La valeur produite ailleurs : les multinationales}
+
+Une partie de la valeur créée par les entreprises françaises est produite hors de France.
+\begin{itemize}
+  \item En 2022, les filiales à l'étranger des multinationales françaises emploient 7,0 millions de salariés, 57\,\% des effectifs de ces groupes, et réalisent 51\,\% de leur chiffre d'affaires \parencite{insee2024firmes}. Un tiers de ces emplois, environ 2,3 millions, est industriel : c'est l'équivalent de 80\,\% de l'emploi manufacturier en France, avec des champs différents.
+  \item L'automobile est l'exemple le plus net. Renault et PSA (aujourd'hui Stellantis, hors ex-FCA) produisaient en France 41\,\% de leurs véhicules légers en 2007 (2,5 millions) et 21\,\% en 2024 (1,1 million) \parencite{ccfa2025analyse}.
+  \item Cette valeur revient en partie. Le revenu national brut de la France dépasse son PIB de 1 à 3\,\% depuis 2000 (101,7\,\% en 2025). Les revenus nets des investissements directs à l'étranger atteignent $+76$\,Md€ en 2025, contre $+8$\,Md€ en 2000. Les revenus de portefeuille sont en revanche négatifs ($-49$\,Md€) et se dégradent avec la dette détenue par des non-résidents.
+\end{itemize}
+
+Le jugement dépend du point de vue. Si l'on regarde le revenu, les dividendes, la R\&D et les sièges, la stratégie internationale des grands groupes rapporte. Si l'on regarde le savoir-faire productif, les sous-traitants, les territoires et la souveraineté, elle a un coût.
+
+\subsection{Créer ou capter de la valeur}
+
+La comptabilité nationale traite comme une création de valeur toute activité rémunérée par le marché. Certains services peuvent pourtant capter de la valeur plus qu'ils n'en créent.
+\begin{itemize}
+  \item \textbf{La finance.} \textcite{philippon2015finance} estime qu'aux États-Unis, le coût unitaire de l'intermédiation financière, environ 1,5 à 2\,\% des actifs intermédiés par an, n'a pas baissé depuis plus d'un siècle, malgré l'informatique. Sa valeur ajoutée est mesurée par ce qu'elle facture, et ce coût unitaire n'a pas baissé : elle n'est pas devenue plus efficace.
+  \item \textbf{La courbe du sourire.} Sur un iPhone 4 vendu 549 dollars en 2010, Apple captait 58,5\,\% de la valeur, les matières premières 21,9\,\%, et le travail chinois d'assemblage et de composants 1,8\,\% \parencite{kraemer2011capturing}. La valeur va à la conception et à la marque (et, pour l'iPad, à la distribution : 15\,\%), plus qu'à la fabrication. Le profit d'Apple mesure son pouvoir de marché autant que sa contribution productive.
+  \item \textbf{Les « bullshit jobs ».} \textcite{graeber2018bullshit} a popularisé l'idée qu'une grande part des emplois, de 20 à 50\,\% selon lui, serait perçue comme inutile par ceux qui les occupent. La vérification empirique est décevante pour cette thèse. Sur l'enquête européenne sur les conditions de travail, \textcite{soffia2022alienation} trouvent 4,8\,\% de salariés qui disent faire « rarement ou jamais » un travail utile en 2015 (7,8\,\% en 2005). Ces salariés ne sont pas concentrés dans la finance ou l'administration ; les agents de nettoyage et les éboueurs sont au-dessus de la moyenne. Le sentiment d'inutilité tient au management plus qu'au métier.
+  \item \textbf{Une grille normative.} \textcite{mazzucato2018value} soutient que la comptabilité nationale compte comme production des rentes (finance, brevets, plateformes) et sous-évalue l'apport de l'État. C'est une position, pas un résultat empirique, mais elle aide à formuler la question.
+\end{itemize}
+
+\subsection{Faut-il réindustrialiser ?}
+
+\paragraph{La France, parmi les plus désindustrialisés.} Le manufacturier représente 11,2\,\% de la valeur ajoutée française en 2025, contre 16,1\,\% en 2000. Il en représente 19,4\,\% en Allemagne, 16,7\,\% en Italie et 15,6\,\% dans la zone euro (2024) \parencite{eurostat_nama}. En part du PIB, la France est à 9,5\,\%, contre 7,7\,\% au Royaume-Uni, 10,5\,\% aux États-Unis (2021), 17,6\,\% en Allemagne, 18,9\,\% en Suisse et 27,4\,\% en Corée \parencite{worldbank2026wdi}.
+
+\paragraph{Les explications avancées.}
+\begin{itemize}
+  \item \textbf{Le coût du travail et les marges.} C'est le diagnostic du rapport \textcite{gallois2012pacte}, qui a conduit au CICE et au Pacte de responsabilité.
+  \item \textbf{Les impôts de production}, plus lourds qu'ailleurs : 3,6\,\% de la valeur ajoutée des entreprises en France contre 0,5\,\% en Allemagne selon \textcite{martin2019impots}. Ils pèsent davantage sur l'industrie, intensive en capital et en foncier. La comparaison est discutée, car les périmètres diffèrent.
+  \item \textbf{Le positionnement en milieu de gamme}, sensible aux prix, souvent évoqué mais difficile à chiffrer.
+  \item \textbf{La stratégie des multinationales}, qui produisent à l'étranger, y compris pour le marché français (voir plus haut).
+\end{itemize}
+
+\paragraph{Les arguments pour l'industrie.}
+\begin{itemize}
+  \item \textbf{Elle concentre l'innovation.} Les branches manufacturières exécutent 66\,\% de la R\&D des entreprises françaises en 2023, pour environ 11\,\% de la valeur ajoutée \parencite{sies2025dird}.
+  \item \textbf{Elle a des rendements croissants et des effets d'entraînement} : ce sont les « lois de Kaldor » \parencite{kaldor1966causes}.
+  \item \textbf{Elle produit des biens échangeables}, qui paient les importations.
+  \item \textbf{La crise sanitaire et la crise énergétique} ont rappelé la valeur de la souveraineté productive.
+\end{itemize}
+
+\paragraph{Les arguments sceptiques.}
+\begin{itemize}
+  \item \textbf{La baisse est en partie comptable}, due à l'externalisation et à la baisse des prix relatifs. En volume, le manufacturier est à peu près stable (\cref{fig:france-va}).
+  \item \textbf{La France a un avantage comparatif réel dans certains services.}
+  \item \textbf{Le coût public des politiques industrielles est élevé} : 26,8\,Md€ par an de soutien depuis 2020, et des résultats jugés « peu concluants » par la Cour des comptes \parencite{courdescomptes2024industrie}.
+\end{itemize}
+
+Le baromètre de l'État compte un solde net d'ouvertures de sites industriels de $+176$ en 2022, $+201$ en 2023, $+88$ en 2024 et $+19$ en 2025 \parencite{dge2026barometre}. La réindustrialisation est réelle, mais modeste, et elle ralentit.
+
+\begin{retenir}
+\begin{itemize}
+  \item Près d'un tiers de l'emploi français produit des services mesurés en partie à leur coût. Leur valeur est réelle mais mal mesurée, et leur prix augmente mécaniquement avec l'effet Baumol, ce qui pèse sur les finances publiques.
+  \item La France a un déficit chronique en biens et un excédent en services, concentré sur le tourisme, la finance et l'ingénierie. Les revenus des multinationales françaises complètent la balance.
+  \item Une partie de la valeur des services est captée plutôt que créée (rentes, pouvoir de marché), mais la thèse des emplois massivement inutiles n'est pas confirmée par les enquêtes.
+  \item La France est l'un des pays les plus désindustrialisés d'Europe. L'industrie compte plus que son poids, par la R\&D, les exportations et la souveraineté, mais la réindustrialisation coûte cher et avance lentement.
+\end{itemize}
+\end{retenir}

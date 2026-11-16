@@ -1,0 +1,216 @@
+% F.bib -- compléments : valeur produite, productivité longue, désindustrialisation, femmes, logement, énergie, soin, IA
+% Consulté le 2026-11-08. DOI vérifiés par l'API Crossref ; URL vérifiées par téléchargement ou consultation. Voir notes/F-complements.md.
+
+@misc{oecd2026productivity,
+  author     = {{OCDE}},
+  title      = {Productivity database ({DSD\_PDB@DF\_PDB}, v2.0) et Infra-annual labour statistics, Employment rate ({DSD\_LFS@DF\_IALFS\_EMP\_WAP\_Q})},
+  year       = {2026},
+  url        = {https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,2.0/},
+  urldate    = {2026-11-08},
+  annotation = {Données 2024 (voir data/E\_valeur\_pays.csv). PIB/habitant en PPA courantes : France 62~648~\$, Allemagne 73~957, Royaume-Uni 62~814, États-Unis 86~146, Italie 62~288, Japon 54~232, Corée 61~051, Espagne 58~054. PIB par heure travaillée : France 93,1~\$, Allemagne 99,9, Royaume-Uni 84,2, États-Unis 100,1, Italie 80,7, Japon 59,9, Corée 59,4, Espagne 78,4. Heures annuelles par travailleur : France 1~513, Allemagne 1~345, États-Unis 1~702, Corée 1~860. Taux d'emploi des 15--64 ans : France 68,8~\%, Allemagne 77,2~\%, Japon 79,4~\%, Italie 62,2~\%. Selon l'OCDE, les niveaux d'heures se comparent mal d'un pays à l'autre.}
+}
+
+@article{huberman2007times,
+  author     = {Huberman, Michael and Minns, Chris},
+  title      = {The times they are not changin': Days and hours of work in {Old} and {New Worlds}, 1870--2000},
+  journal    = {Explorations in Economic History},
+  volume     = {44},
+  number     = {4},
+  pages      = {538--567},
+  year       = {2007},
+  doi        = {10.1016/j.eeh.2007.03.002},
+  annotation = {Heures annuelles par travailleur, reprises par Our World in Data (annual-working-hours-per-worker), raccordées à la Penn World Table 11.0 à partir de 1950. France : 3~168~h (1870), 3~115~h (1900), 2~933~h (1913). La PWT donne 2~351~h (1950) et 1~487~h (2023). Pas de donnée avant 1870. Valeurs lues dans le CSV d'OWID, pas dans l'article lui-même.}
+}
+
+@article{bergeaud2016productivity,
+  author     = {Bergeaud, Antonin and Cette, Gilbert and Lecat, Rémy},
+  title      = {Productivity Trends in Advanced Countries between 1890 and 2012},
+  journal    = {Review of Income and Wealth},
+  volume     = {62},
+  number     = {3},
+  pages      = {420--444},
+  year       = {2016},
+  doi        = {10.1111/roiw.12185},
+  url        = {http://www.longtermproductivity.com/download/BCLDatabase_online_v2.7.xlsx},
+  annotation = {Base Long-Term Productivity, v2.7 (février 2026, Banque de France), productivité horaire en dollars 2020 PPA. Taux de croissance annuels moyens calculés par nous (data/E\_productivite\_longue.csv). France : 5,6~\% en 1950--1973, 2,9~\% en 1973--1995, 0,7~\% en 2005--2019. En 1950--1973 : Allemagne 5,9~\%, Royaume-Uni 3,7~\%, États-Unis 2,7~\%. En 1973--1995 : Allemagne 3,3~\%, Royaume-Uni 2,1~\%, États-Unis 1,3~\%. L'article met en évidence deux vagues de productivité : une grande, après la seconde révolution industrielle, et une petite, liée aux TIC.}
+}
+
+@techreport{demmou2010desindustrialisation,
+  author      = {Demmou, Lilas},
+  title       = {La désindustrialisation en {France}},
+  institution = {Direction générale du Trésor},
+  type        = {Les Cahiers de la DG Trésor / Document de travail},
+  number      = {2010-01},
+  year        = {2010},
+  url         = {https://www.tresor.economie.gouv.fr/Articles/40bd46a0-80ec-45ca-a6eb-8188b4511e54/files/607b4417-04f7-4095-a295-4dfab49fc167},
+  annotation  = {Version de juin 2010 lue (une version de février 2010 existe). De 1980 à 2007, l'industrie perd 1~913~500 emplois (−36~\%), soit 71~000 par an. Synthèse (p.~5) des parts des pertes expliquées. Externalisation vers les services : 25~\% (« entre un cinquième et un quart »). Gains de productivité et déformation de la demande : 29~\%. Commerce extérieur : 13~\% en approche comptable, [9~\%, 70~\%] en approche économétrique. Sur 2000--2007, ces parts deviennent 5~\%, 65~\%, 28~\% et [9~\%, 80~\%]. Les effets ne s'additionnent pas à 100~\%. L'industrie utilisait 275~000 intérimaires en 2006 (DARES). Version courte : Trésor-Éco n°~77 (septembre 2010). Version revue : Économie et Statistique n°~438--440.}
+}
+
+@article{malgouyres2017impact,
+  author     = {Malgouyres, Clément},
+  title      = {The Impact of {Chinese} Import Competition on the Local Structure of Employment and Wages: Evidence from {France}},
+  journal    = {Journal of Regional Science},
+  volume     = {57},
+  number     = {3},
+  pages      = {411--441},
+  year       = {2017},
+  doi        = {10.1111/jors.12303},
+  annotation = {Chiffres lus dans la version de travail (Banque de France, document de travail n°~603, 2016), pas dans l'article publié. Zones d'emploi françaises, 1995--2007. Chaque emploi manufacturier détruit par la concurrence chinoise en détruit environ 1,5 hors du manufacturier dans la même zone ; l'effet est bien moindre en heures ou en revenus. La concurrence chinoise expliquerait environ 13~\% du recul de l'emploi manufacturier en 2001--2007 (16~000 emplois perdus sur la première période, 88~000 sur la seconde). Elle polarise l'emploi manufacturier.}
+}
+
+@book{marchand2010mutations,
+  author     = {Marchand, Olivier},
+  title      = {50 ans de mutations de l'emploi},
+  publisher  = {Insee},
+  series     = {Insee Première},
+  number     = {1312},
+  year       = {2010},
+  url        = {https://www.insee.fr/fr/statistiques/fichier/version-html/1283207/ip1312.pdf},
+  annotation = {D'après les recensements : en 1962, environ 19 millions de personnes ont un emploi, « dont les deux tiers [sont] des hommes ». En 2007, elles sont environ 26 millions, réparties à 53~\% d'hommes et 47~\% de femmes. La montée de l'emploi féminin, surtout salarié, s'engage au milieu des années 1960.}
+}
+
+@misc{insee2025professions,
+  author     = {{Insee}},
+  title      = {Professions et secteurs d'activité, dans Emploi, chômage, revenus du travail, Insee Références, édition 2025},
+  year       = {2025},
+  url        = {https://www.insee.fr/fr/statistiques/8376826},
+  urldate    = {2026-11-08},
+  annotation = {Enquête Emploi 2024. Le tertiaire emploie 87,0~\% des femmes en emploi, contre 66,7~\% des hommes et 76,6~\% de l'ensemble. Industrie : 7,9~\% des femmes, 17,1~\% des hommes. La part des femmes dans l'emploi, déduite par nous de ces chiffres, est d'environ 48,8~\% (calcul, non publié tel quel).}
+}
+
+@article{ngai2017gender,
+  author     = {Ngai, L. Rachel and Petrongolo, Barbara},
+  title      = {Gender Gaps and the Rise of the Service Economy},
+  journal    = {American Economic Journal: Macroeconomics},
+  volume     = {9},
+  number     = {4},
+  pages      = {1--44},
+  year       = {2017},
+  doi        = {10.1257/mac.20150253},
+  annotation = {Modèle à trois secteurs (biens, services, production domestique), où les femmes ont un avantage comparatif dans les services. La montée des services, due à la transformation structurelle et à la marchandisation du travail domestique, augmente les salaires relatifs et les heures marchandes des femmes. Chiffres de la version de travail (CEP DP 1204, 2013), États-Unis 1968--2009 : le modèle explique environ un tiers de la hausse du ratio de salaire femmes/hommes (0,64 à 0,77), 44~\% de la hausse des heures marchandes féminines et 11~\% de la baisse des heures masculines. Les chiffres de la version publiée n'ont pas été vérifiés.}
+}
+
+@misc{insee2026cna,
+  author     = {{Insee}},
+  title      = {Comptes nationaux annuels base 2020 : tableaux 6.201 (valeur ajoutée par branche), 6.208 (emploi par branche) et consommation effective des ménages par fonction},
+  year       = {2026},
+  url        = {https://www.insee.fr/fr/statistiques/8988821},
+  urldate    = {2026-11-08},
+  annotation = {Chiffres 2024 (data/E\_logement.csv). La branche L (activités immobilières) produit 380,3~Md€ de VA, soit 14,5~\% de la VA totale, et emploie 405~800 personnes (1,3~\% de l'emploi). Les loyers imputés atteignent 220,5~Md€ (7,5~\% du PIB), dont 193,8~Md€ pour les propriétaires occupants de leur résidence principale (6,6~\% du PIB). Les loyers réellement payés s'élèvent à 76,8~Md€.}
+}
+
+@techreport{giraud2014dependent,
+  author      = {Giraud, Gaël and Kahraman, Zeynep},
+  title       = {How Dependent is Growth from Primary Energy? {The} Dependency Ratio of Energy in 33 Countries (1970--2011)},
+  institution = {Centre d'économie de la Sorbonne},
+  type        = {Documents de travail du CES},
+  number      = {2014.97},
+  year        = {2014},
+  url         = {https://shs.hal.science/halshs-01151590v1},
+  annotation  = {Modèle à correction d'erreur estimé sur 33 pays, 1970--2011. Le « dependency ratio » de long terme du PIB à l'énergie primaire par habitant est compris entre 0,6 et 0,7 : 10~\% d'énergie en plus ou en moins s'accompagnent d'environ 6 à 7~\% de PIB par habitant. Il vaut environ 0,6 pour l'OCDE et moins de 0,2 pour le capital, alors que la part de l'énergie dans les coûts n'est que d'environ 0,08. L'énergie cause au sens de Granger le PIB. Aucune publication en revue trouvée (non vérifié de façon exhaustive).}
+}
+
+@article{bruns2014granger,
+  author     = {Bruns, Stephan B. and Gross, Christian and Stern, David I.},
+  title      = {Is There Really {Granger} Causality Between Energy Use and Output?},
+  journal    = {The Energy Journal},
+  volume     = {35},
+  number     = {4},
+  pages      = {101--134},
+  year       = {2014},
+  doi        = {10.5547/01956574.35.4.5},
+  annotation = {Méta-analyse des tests de causalité de Granger entre énergie et PIB, avec correction du biais de publication et du surajustement des VAR sur petits échantillons. La littérature prise dans son ensemble ne montre aucun effet causal réel. Un effet robuste va en revanche du PIB vers l'énergie quand on contrôle les prix de l'énergie.}
+}
+
+@article{brockway2019eroi,
+  author     = {Brockway, Paul E. and Owen, Anne and Brand-Correa, Lina I. and Hardt, Lukas},
+  title      = {Estimation of global final-stage energy-return-on-investment for fossil fuels with comparison to renewable energy sources},
+  journal    = {Nature Energy},
+  volume     = {4},
+  number     = {7},
+  pages      = {612--621},
+  year       = {2019},
+  doi        = {10.1038/s41560-019-0425-z},
+  annotation = {Manuscrit accepté lu (White Rose eprint 148748). Pour les fossiles, sur la période 1995--2011, l'EROI mondial est d'environ 30:1 au stade primaire mais d'environ 6:1 au stade final, et il baisse. Au stade final, il est donc proche de l'EROI des renouvelables (électricité renouvelable : typiquement 5:1 à 20:1).}
+}
+
+@article{brockway2021rebound,
+  author     = {Brockway, Paul E. and Sorrell, Steve and Semieniuk, Gregor and Heun, Matthew Kuperus and Court, Victor},
+  title      = {Energy efficiency and economy-wide rebound effects: A review of the evidence and its implications},
+  journal    = {Renewable and Sustainable Energy Reviews},
+  volume     = {141},
+  pages      = {110781},
+  year       = {2021},
+  doi        = {10.1016/j.rser.2021.110781},
+  annotation = {Revue des estimations de l'effet rebond macroéconomique. Malgré des méthodes très diverses, les résultats concordent : le rebond pourrait effacer plus de la moitié des économies d'énergie attendues des gains d'efficacité. Il est mal représenté dans les modèles intégrés, si bien que les scénarios sous-estimeraient la croissance de la demande d'énergie.}
+}
+
+@article{hamilton1983oil,
+  author     = {Hamilton, James D.},
+  title      = {Oil and the Macroeconomy since {World War II}},
+  journal    = {Journal of Political Economy},
+  volume     = {91},
+  number     = {2},
+  pages      = {228--248},
+  year       = {1983},
+  doi        = {10.1086/261140},
+  annotation = {Toutes les récessions américaines d'après-guerre sauf une (1960--61) ont été précédées, avec environ trois trimestres de décalage, d'une forte hausse du prix du pétrole brut. L'auteur précise que cette corrélation ne prouve pas la causalité. Lu dans le résumé (RePEc).}
+}
+
+@article{hamilton2009causes,
+  author     = {Hamilton, James D.},
+  title      = {Causes and Consequences of the Oil Shock of 2007--08},
+  journal    = {Brookings Papers on Economic Activity},
+  volume     = {2009},
+  number     = {1},
+  pages      = {215--261},
+  year       = {2009},
+  doi        = {10.1353/eca.0.0047},
+  annotation = {Le choc de 2007--08 vient d'une demande forte face à une production mondiale qui stagne, et non d'une rupture d'offre. Ses effets ressemblent pourtant à ceux des chocs précédents (consommation, achats d'automobiles). Sans lui, 2007T4--2008T3 n'aurait probablement pas été une récession aux États-Unis.}
+}
+
+@article{comin2021structural,
+  author     = {Comin, Diego and Lashkari, Danial and Mestieri, Martí},
+  title      = {Structural Change With Long-Run Income and Price Effects},
+  journal    = {Econometrica},
+  volume     = {89},
+  number     = {1},
+  pages      = {311--374},
+  year       = {2021},
+  doi        = {10.3982/ECTA16317},
+  annotation = {Préférences CES non homothétiques, estimées sur données de ménages (États-Unis, Inde) et sur un panel de 39 pays après 1945. Le résumé publié dit que les effets revenu expliquent « the bulk » de la réallocation sectorielle. La révision NBER w21595 d'octobre 2019 précise : plus de 75~\% de la réallocation sectorielle de l'emploi prédite par le modèle. Ce pourcentage n'a pas été vérifié dans le texte publié.}
+}
+
+@techreport{francestrategie2022metiers,
+  author      = {{France Stratégie} and {Dares}},
+  title       = {Les métiers en 2030},
+  institution = {France Stratégie et Dares},
+  type        = {Rapport du groupe Prospective des métiers et qualifications},
+  year        = {2022},
+  month       = mar,
+  url         = {https://strategie.gouv.fr/files/files/%C3%89v%C3%A9nement/2023-03-16_metiers_2030-france_strategie_rec.pdf},
+  annotation  = {L'URL renvoie à la présentation de France Stratégie du 16 mars 2023 ; le rapport lui-même n'a pas pu être téléchargé. Créations nettes d'emplois cumulées 2019--2030 (France métropolitaine) : aides-soignants +110~000, aides à domicile +98~000, infirmiers +113~000, ingénieurs informatiques +115~000. Le déséquilibre potentiel atteindrait 224~000 pour les aides à domicile. Postes à pourvoir (environ 305~000 pour les aides à domicile, 290~000 pour les aides-soignants) : NON VÉRIFIÉ.}
+}
+
+@article{brynjolfsson2025generative,
+  author     = {Brynjolfsson, Erik and Li, Danielle and Raymond, Lindsey},
+  title      = {Generative {AI} at Work},
+  journal    = {The Quarterly Journal of Economics},
+  volume     = {140},
+  number     = {2},
+  pages      = {889--942},
+  year       = {2025},
+  doi        = {10.1093/qje/qjae044},
+  annotation = {Étude sur 5~172 agents de support client. L'assistant d'IA générative augmente le nombre de problèmes résolus par heure de 15~\% en moyenne dans la version publiée (14~\% dans le document de travail NBER w31161 de 2023). Les gains sont forts pour les agents peu expérimentés, faibles pour les plus qualifiés, dont la qualité baisse légèrement.}
+}
+
+@techreport{humlum2025large,
+  author      = {Humlum, Anders and Vestergaard, Emilie},
+  title       = {Large Language Models, Small Labor Market Effects},
+  institution = {National Bureau of Economic Research},
+  type        = {NBER Working Paper},
+  number      = {33777},
+  year        = {2025},
+  doi         = {10.3386/w33777},
+  annotation  = {Enquêtes d'adoption des chatbots appariées aux registres administratifs danois (11 professions exposées). Version de mai 2025 : effets nuls, précisément estimés, sur les revenus et les heures, avec des intervalles qui excluent des effets moyens de plus de 1~\%. Les utilisateurs déclarent gagner environ 3~\% de leur temps (2,8~\%). La révision de mars 2026, au titre modifié, exclut des effets de plus de 2~\% deux ans après ChatGPT et souligne une réorganisation des tâches. Non publié en revue (page NBER consultée).}
+}

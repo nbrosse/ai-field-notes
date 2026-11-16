@@ -1,0 +1,107 @@
+% Préambule de l'article « De la Renaissance à la société de services » (dérivé de course/preambule.tex).
+% Projet : IA et économie (eco-lab). Les macros de notation sont dans la section « Notations » ci-dessous.
+
+% --- Langue et polices ---------------------------------------------------
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{french}
+\setotherlanguage{english}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+% --- Mise en page ---------------------------------------------------------
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1em}   % filet de sécurité contre les lignes trop longues
+\usepackage{booktabs,tabularx,array,longtable,multirow}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+% --- Maths ----------------------------------------------------------------
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{amsthm}
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{exemple}{Exemple}
+
+% --- Figures --------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric,shapes.misc,calc,backgrounds,decorations.pathreplacing,bayesnet,matrix}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% --- Couleurs et encadrés -------------------------------------------------
+\usepackage{xcolor}
+\definecolor{rc}{HTML}{1F5F8B}      % bleu : à retenir
+\definecolor{warn}{HTML}{A23B2A}    % rouge : piège
+\definecolor{bridge}{HTML}{2E7D32}  % vert : pont économétrie / ML
+\definecolor{open}{HTML}{7B4FA0}    % violet : questions ouvertes
+\definecolor{deriv}{HTML}{6B6B6B}   % gris : dérivation
+\usepackage[most]{tcolorbox}
+\tcbset{boxstyle/.style={breakable,enhanced,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small}}
+\newtcolorbox{retenir}[1][À retenir]{boxstyle,colback=rc!5,colframe=rc,title={#1}}
+\newtcolorbox{piege}[1][Piège]{boxstyle,colback=warn!5,colframe=warn,title={#1}}
+% Même idée vue par l'économètre et par le chercheur en ML
+\newtcolorbox{pont}[1][Pont économétrie -- ML]{boxstyle,colback=bridge!5,colframe=bridge,title={#1}}
+\newtcolorbox{ouvert}[1][Questions ouvertes]{boxstyle,colback=open!5,colframe=open,title={#1}}
+\newtcolorbox{derivation}[1][Dérivation]{boxstyle,colback=white,colframe=deriv,title={#1}}
+% Fiche de modèle : \begin{fiche}{Nom du modèle (auteurs, année)} ... \end{fiche}
+\newtcolorbox{fiche}[1]{boxstyle,colback=rc!2,colframe=rc!60,title={#1}}
+% Mention d'un point non vérifié
+\newcommand{\nonverifie}{\textsuperscript{\textcolor{warn}{\,[non vérifié]}}}
+
+% --- Bibliographie --------------------------------------------------------
+\usepackage[backend=biber,style=authoryear,maxcitenames=2,maxbibnames=6,uniquelist=false,giveninits=true,doi=false,isbn=false,url=true]{biblatex}
+\addbibresource{references.bib}
+
+% --- Liens et renvois -----------------------------------------------------
+\usepackage[hidelinks]{hyperref}
+\usepackage[french,noabbrev]{cleveref}
+
+% --- Notations (cf. PLAN.md) ---------------------------------------------
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\sg}{\operatorname{sg}}     % stop-gradient
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\ii}{\mathrm{i}}            % unité imaginaire
+
+% --- Notations économiques ------------------------------------------------
+\newcommand{\cF}{\mathcal{F}}           % information disponible : \cF_t
+\newcommand{\Et}{\E_t}                % espérance conditionnelle à \cF_t : \Et[x_{t+1}] ou \Et x_{t+1}
+\newcommand{\iid}{\text{i.i.d.}}
+\newcommand{\plim}{\operatorname*{plim}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\CRPS}{\operatorname{CRPS}}
+\newcommand{\ATE}{\mathrm{ATE}}
+\newcommand{\CATE}{\mathrm{CATE}}
+\newcommand{\indep}{\perp\!\!\!\perp}   % indépendance
+\newcommand{\diff}{\mathrm{d}}          % différentielle droite : \diff t
+\newcommand{\1}{\mathbf{1}}             % indicatrice : \1\{\cdot\}
+
+% --- Ajouts propres à l'article ------------------------------------------
+\usepackage{pgfplotstable}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{every axis/.append style={font=\small, tick label style={font=\footnotesize}}}
+% Palette des secteurs (figures)
+\definecolor{agri}{HTML}{6B8E23}
+\definecolor{indus}{HTML}{8B5A2B}
+\definecolor{serv}{HTML}{1F5F8B}
+\definecolor{servb}{HTML}{7FA7C9}
+\input{figures/_styles}

@@ -1,0 +1,288 @@
+# Parts de quelques sous-grands groupes ISCO-08 (2 chiffres) dans l'emploi total, en %
+# Source : Eurostat, EFT/LFS, table lfsa_egai2d "Employed persons by detailed occupation (ISCO-08 two digit level)", age=Y_GE15, sex=T, unite milliers ; DOI 10.2908/LFSA_EGAI2D
+#   URL API : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfsa_egai2d/A..Y_GE15.T.THS_PER.FR+DE+IT+ES+SE+UK+EU27_2020?format=SDMX-CSV
+# Consultation : 2026-11-08. part_pct = 100 * effectif du sous-groupe / emploi total (milliers).
+# Objet : documenter les cas ambigus de la partition ecran (1-4) / manuel (5-9) : 22 sante, 23 enseignants, 32 sante intermediaire sont classes "ecran" mais travaillent au contact ;
+#   51-54 et 91 sont les "services manuels" (restauration, vente, soin, securite, nettoyage).
+# ATTENTION : au niveau 2 chiffres, les series francaises presentent des ruptures fortes (ex. OC41 1,4 % en 2011 -> 3,3 % en 2019 ; OC24 1,9 -> 4,4 ; 2021 : PCS 2020). Allemagne : OC41 instable (2019 vs 2011/2025). Utiliser surtout les niveaux d'une annee donnee.
+pays,annee,isco2d,libelle,part_pct,milliers
+FR,2011,22,"Professionnels de la sante (medecins, infirmiers cadres...)",2.6,680.5
+FR,2011,23,Enseignants,5.5,1405.6
+FR,2011,25,Specialistes TIC,1.3,337.0
+FR,2011,24,Specialistes administration/commerce,1.9,499.3
+FR,2011,32,Professions intermediaires de la sante,2.6,665.3
+FR,2011,41,Employes de bureau generaux,1.4,357.8
+FR,2011,51,"Services directs aux particuliers (restauration, coiffure...)",3.9,1007.2
+FR,2011,52,Vendeurs,5.8,1484.8
+FR,2011,53,"Soins personnels (aides-soignants, aides a domicile)",6.2,1592.9
+FR,2011,54,Services de protection,1.2,301.6
+FR,2011,83,Conducteurs de vehicules,3.8,970.4
+FR,2011,91,Aides de menage et nettoyage,5.7,1469.2
+FR,2011,93,Manoeuvres mines/BTP/industrie/transport,3.1,799.5
+FR,2011,94,Assistants de fabrication alimentation,0.4,108.4
+FR,2019,22,"Professionnels de la sante (medecins, infirmiers cadres...)",2.5,671.1
+FR,2019,23,Enseignants,4.7,1266.5
+FR,2019,25,Specialistes TIC,1.8,492.2
+FR,2019,24,Specialistes administration/commerce,4.4,1202.4
+FR,2019,32,Professions intermediaires de la sante,3.3,895.6
+FR,2019,41,Employes de bureau generaux,3.3,898.6
+FR,2019,51,"Services directs aux particuliers (restauration, coiffure...)",4.1,1117.3
+FR,2019,52,Vendeurs,5.7,1544.4
+FR,2019,53,"Soins personnels (aides-soignants, aides a domicile)",4.8,1297.7
+FR,2019,54,Services de protection,1.3,353.4
+FR,2019,83,Conducteurs de vehicules,3.9,1058.3
+FR,2019,91,Aides de menage et nettoyage,5.7,1543.7
+FR,2019,93,Manoeuvres mines/BTP/industrie/transport,2.2,604.6
+FR,2019,94,Assistants de fabrication alimentation,0.7,177.1
+FR,2025,22,"Professionnels de la sante (medecins, infirmiers cadres...)",3.2,943.5
+FR,2025,23,Enseignants,4.7,1372.9
+FR,2025,25,Specialistes TIC,3.0,893.0
+FR,2025,24,Specialistes administration/commerce,6.2,1825.2
+FR,2025,32,Professions intermediaires de la sante,3.4,989.3
+FR,2025,41,Employes de bureau generaux,3.2,954.9
+FR,2025,51,"Services directs aux particuliers (restauration, coiffure...)",3.5,1033.1
+FR,2025,52,Vendeurs,4.3,1273.1
+FR,2025,53,"Soins personnels (aides-soignants, aides a domicile)",4.7,1366.8
+FR,2025,54,Services de protection,1.5,446.5
+FR,2025,83,Conducteurs de vehicules,3.7,1078.6
+FR,2025,91,Aides de menage et nettoyage,4.0,1176.0
+FR,2025,93,Manoeuvres mines/BTP/industrie/transport,2.3,666.1
+FR,2025,94,Assistants de fabrication alimentation,0.7,204.8
+DE,2011,22,"Professionnels de la sante (medecins, infirmiers cadres...)",2.2,867.3
+DE,2011,23,Enseignants,3.9,1508.6
+DE,2011,25,Specialistes TIC,1.7,671.0
+DE,2011,24,Specialistes administration/commerce,3.0,1153.8
+DE,2011,32,Professions intermediaires de la sante,5.3,2062.0
+DE,2011,41,Employes de bureau generaux,6.2,2392.6
+DE,2011,51,"Services directs aux particuliers (restauration, coiffure...)",5.1,1981.1
+DE,2011,52,Vendeurs,7.3,2829.0
+DE,2011,53,"Soins personnels (aides-soignants, aides a domicile)",1.7,651.9
+DE,2011,54,Services de protection,1.1,407.9
+DE,2011,83,Conducteurs de vehicules,3.4,1310.7
+DE,2011,91,Aides de menage et nettoyage,3.0,1156.1
+DE,2011,93,Manoeuvres mines/BTP/industrie/transport,3.6,1395.0
+DE,2011,94,Assistants de fabrication alimentation,0.7,285.6
+DE,2019,22,"Professionnels de la sante (medecins, infirmiers cadres...)",2.4,1003.1
+DE,2019,23,Enseignants,3.8,1629.2
+DE,2019,25,Specialistes TIC,2.0,847.7
+DE,2019,24,Specialistes administration/commerce,3.5,1468.6
+DE,2019,32,Professions intermediaires de la sante,6.3,2668.5
+DE,2019,41,Employes de bureau generaux,3.8,1604.6
+DE,2019,51,"Services directs aux particuliers (restauration, coiffure...)",4.7,2012.2
+DE,2019,52,Vendeurs,6.9,2912.0
+DE,2019,53,"Soins personnels (aides-soignants, aides a domicile)",1.4,587.3
+DE,2019,54,Services de protection,0.9,389.2
+DE,2019,83,Conducteurs de vehicules,3.2,1364.7
+DE,2019,91,Aides de menage et nettoyage,2.9,1226.3
+DE,2019,93,Manoeuvres mines/BTP/industrie/transport,3.0,1288.1
+DE,2019,94,Assistants de fabrication alimentation,0.9,383.5
+DE,2025,22,"Professionnels de la sante (medecins, infirmiers cadres...)",2.7,1162.8
+DE,2025,23,Enseignants,5.9,2512.7
+DE,2025,25,Specialistes TIC,2.7,1150.5
+DE,2025,24,Specialistes administration/commerce,4.4,1856.4
+DE,2025,32,Professions intermediaires de la sante,6.3,2661.4
+DE,2025,41,Employes de bureau generaux,6.4,2709.8
+DE,2025,51,"Services directs aux particuliers (restauration, coiffure...)",4.7,2012.7
+DE,2025,52,Vendeurs,5.8,2460.4
+DE,2025,53,"Soins personnels (aides-soignants, aides a domicile)",2.1,911.6
+DE,2025,54,Services de protection,1.3,564.9
+DE,2025,83,Conducteurs de vehicules,3.2,1346.0
+DE,2025,91,Aides de menage et nettoyage,2.9,1236.8
+DE,2025,93,Manoeuvres mines/BTP/industrie/transport,2.7,1169.2
+DE,2025,94,Assistants de fabrication alimentation,0.8,347.0
+IT,2011,22,"Professionnels de la sante (medecins, infirmiers cadres...)",1.6,356.0
+IT,2011,23,Enseignants,5.4,1227.6
+IT,2011,25,Specialistes TIC,0.5,105.4
+IT,2011,24,Specialistes administration/commerce,1.6,372.3
+IT,2011,32,Professions intermediaires de la sante,3.1,706.5
+IT,2011,41,Employes de bureau generaux,5.5,1239.7
+IT,2011,51,"Services directs aux particuliers (restauration, coiffure...)",4.6,1035.8
+IT,2011,52,Vendeurs,7.8,1752.7
+IT,2011,53,"Soins personnels (aides-soignants, aides a domicile)",2.3,509.2
+IT,2011,54,Services de protection,1.5,335.8
+IT,2011,83,Conducteurs de vehicules,3.6,815.3
+IT,2011,91,Aides de menage et nettoyage,4.4,1002.6
+IT,2011,93,Manoeuvres mines/BTP/industrie/transport,1.7,395.2
+IT,2011,94,Assistants de fabrication alimentation,0.3,75.4
+IT,2019,22,"Professionnels de la sante (medecins, infirmiers cadres...)",1.8,416.5
+IT,2019,23,Enseignants,5.6,1297.8
+IT,2019,25,Specialistes TIC,0.9,206.8
+IT,2019,24,Specialistes administration/commerce,2.4,545.1
+IT,2019,32,Professions intermediaires de la sante,3.5,819.8
+IT,2019,41,Employes de bureau generaux,5.6,1302.5
+IT,2019,51,"Services directs aux particuliers (restauration, coiffure...)",5.4,1252.8
+IT,2019,52,Vendeurs,7.6,1755.4
+IT,2019,53,"Soins personnels (aides-soignants, aides a domicile)",3.2,730.6
+IT,2019,54,Services de protection,1.4,321.5
+IT,2019,83,Conducteurs de vehicules,3.2,744.1
+IT,2019,91,Aides de menage et nettoyage,4.5,1052.4
+IT,2019,93,Manoeuvres mines/BTP/industrie/transport,2.0,461.0
+IT,2019,94,Assistants de fabrication alimentation,0.4,95.4
+IT,2025,22,"Professionnels de la sante (medecins, infirmiers cadres...)",1.7,399.3
+IT,2025,23,Enseignants,5.6,1345.5
+IT,2025,25,Specialistes TIC,0.8,190.6
+IT,2025,24,Specialistes administration/commerce,2.7,659.2
+IT,2025,32,Professions intermediaires de la sante,3.4,820.9
+IT,2025,41,Employes de bureau generaux,5.9,1413.4
+IT,2025,51,"Services directs aux particuliers (restauration, coiffure...)",5.9,1419.4
+IT,2025,52,Vendeurs,7.4,1776.3
+IT,2025,53,"Soins personnels (aides-soignants, aides a domicile)",3.2,765.4
+IT,2025,54,Services de protection,1.2,285.5
+IT,2025,83,Conducteurs de vehicules,3.0,711.7
+IT,2025,91,Aides de menage et nettoyage,4.0,976.7
+IT,2025,93,Manoeuvres mines/BTP/industrie/transport,2.0,493.6
+IT,2025,94,Assistants de fabrication alimentation,0.4,99.5
+ES,2011,22,"Professionnels de la sante (medecins, infirmiers cadres...)",3.4,621.6
+ES,2011,23,Enseignants,5.2,956.2
+ES,2011,25,Specialistes TIC,0.8,147.4
+ES,2011,24,Specialistes administration/commerce,1.6,293.3
+ES,2011,32,Professions intermediaires de la sante,1.1,197.8
+ES,2011,41,Employes de bureau generaux,2.6,471.3
+ES,2011,51,"Services directs aux particuliers (restauration, coiffure...)",7.0,1292.0
+ES,2011,52,Vendeurs,8.3,1535.3
+ES,2011,53,"Soins personnels (aides-soignants, aides a domicile)",3.6,671.3
+ES,2011,54,Services de protection,2.4,439.6
+ES,2011,83,Conducteurs de vehicules,5.0,915.1
+ES,2011,91,Aides de menage et nettoyage,6.8,1243.6
+ES,2011,93,Manoeuvres mines/BTP/industrie/transport,3.0,560.5
+ES,2011,94,Assistants de fabrication alimentation,0.6,109.1
+ES,2019,22,"Professionnels de la sante (medecins, infirmiers cadres...)",3.8,749.0
+ES,2019,23,Enseignants,5.6,1106.7
+ES,2019,25,Specialistes TIC,1.0,195.4
+ES,2019,24,Specialistes administration/commerce,2.3,453.9
+ES,2019,32,Professions intermediaires de la sante,1.3,249.8
+ES,2019,41,Employes de bureau generaux,2.7,527.2
+ES,2019,51,"Services directs aux particuliers (restauration, coiffure...)",8.1,1592.4
+ES,2019,52,Vendeurs,7.9,1557.9
+ES,2019,53,"Soins personnels (aides-soignants, aides a domicile)",3.5,687.2
+ES,2019,54,Services de protection,2.3,451.0
+ES,2019,83,Conducteurs de vehicules,4.9,964.6
+ES,2019,91,Aides de menage et nettoyage,5.8,1147.4
+ES,2019,93,Manoeuvres mines/BTP/industrie/transport,3.4,665.9
+ES,2019,94,Assistants de fabrication alimentation,0.8,163.1
+ES,2025,22,"Professionnels de la sante (medecins, infirmiers cadres...)",3.8,839.8
+ES,2025,23,Enseignants,5.6,1244.2
+ES,2025,25,Specialistes TIC,1.4,316.8
+ES,2025,24,Specialistes administration/commerce,2.9,653.1
+ES,2025,32,Professions intermediaires de la sante,1.3,286.5
+ES,2025,41,Employes de bureau generaux,2.3,520.5
+ES,2025,51,"Services directs aux particuliers (restauration, coiffure...)",4.5,1007.5
+ES,2025,52,Vendeurs,9.9,2207.7
+ES,2025,53,"Soins personnels (aides-soignants, aides a domicile)",3.9,865.7
+ES,2025,54,Services de protection,2.3,503.4
+ES,2025,83,Conducteurs de vehicules,5.0,1102.0
+ES,2025,91,Aides de menage et nettoyage,5.3,1183.8
+ES,2025,93,Manoeuvres mines/BTP/industrie/transport,3.5,785.9
+ES,2025,94,Assistants de fabrication alimentation,0.9,195.3
+SE,2011,22,"Professionnels de la sante (medecins, infirmiers cadres...)",4.5,210.3
+SE,2011,23,Enseignants,6.8,313.3
+SE,2011,25,Specialistes TIC,2.7,124.7
+SE,2011,24,Specialistes administration/commerce,4.5,206.7
+SE,2011,32,Professions intermediaires de la sante,1.1,52.6
+SE,2011,41,Employes de bureau generaux,1.3,58.9
+SE,2011,51,"Services directs aux particuliers (restauration, coiffure...)",3.7,171.8
+SE,2011,52,Vendeurs,6.0,277.3
+SE,2011,53,"Soins personnels (aides-soignants, aides a domicile)",10.2,469.6
+SE,2011,54,Services de protection,1.1,48.6
+SE,2011,83,Conducteurs de vehicules,4.7,218.2
+SE,2011,91,Aides de menage et nettoyage,1.9,90.0
+SE,2011,93,Manoeuvres mines/BTP/industrie/transport,1.1,52.7
+SE,2011,94,Assistants de fabrication alimentation,1.3,61.2
+SE,2019,22,"Professionnels de la sante (medecins, infirmiers cadres...)",4.8,244.7
+SE,2019,23,Enseignants,6.7,344.4
+SE,2019,25,Specialistes TIC,4.1,211.6
+SE,2019,24,Specialistes administration/commerce,6.2,317.5
+SE,2019,32,Professions intermediaires de la sante,1.2,62.0
+SE,2019,41,Employes de bureau generaux,1.0,52.4
+SE,2019,51,"Services directs aux particuliers (restauration, coiffure...)",3.4,174.0
+SE,2019,52,Vendeurs,4.6,238.0
+SE,2019,53,"Soins personnels (aides-soignants, aides a domicile)",9.1,469.3
+SE,2019,54,Services de protection,0.9,46.5
+SE,2019,83,Conducteurs de vehicules,3.6,184.2
+SE,2019,91,Aides de menage et nettoyage,1.6,81.8
+SE,2019,93,Manoeuvres mines/BTP/industrie/transport,1.1,58.9
+SE,2019,94,Assistants de fabrication alimentation,1.3,66.1
+SE,2025,22,"Professionnels de la sante (medecins, infirmiers cadres...)",5.2,278.9
+SE,2025,23,Enseignants,6.4,339.4
+SE,2025,25,Specialistes TIC,5.6,296.8
+SE,2025,24,Specialistes administration/commerce,7.7,408.5
+SE,2025,32,Professions intermediaires de la sante,1.2,65.6
+SE,2025,41,Employes de bureau generaux,0.8,43.8
+SE,2025,51,"Services directs aux particuliers (restauration, coiffure...)",3.3,174.5
+SE,2025,52,Vendeurs,3.9,206.4
+SE,2025,53,"Soins personnels (aides-soignants, aides a domicile)",8.3,440.6
+SE,2025,54,Services de protection,0.9,45.5
+SE,2025,83,Conducteurs de vehicules,3.7,195.7
+SE,2025,91,Aides de menage et nettoyage,1.6,84.1
+SE,2025,93,Manoeuvres mines/BTP/industrie/transport,0.9,46.0
+SE,2025,94,Assistants de fabrication alimentation,1.4,73.2
+UK,2011,22,"Professionnels de la sante (medecins, infirmiers cadres...)",3.9,1136.6
+UK,2011,23,Enseignants,4.7,1377.6
+UK,2011,25,Specialistes TIC,2.6,765.3
+UK,2011,24,Specialistes administration/commerce,6.3,1845.5
+UK,2011,32,Professions intermediaires de la sante,1.1,323.2
+UK,2011,41,Employes de bureau generaux,0.9,277.0
+UK,2011,51,"Services directs aux particuliers (restauration, coiffure...)",4.0,1163.6
+UK,2011,52,Vendeurs,6.7,1966.8
+UK,2011,53,"Soins personnels (aides-soignants, aides a domicile)",6.5,1900.6
+UK,2011,54,Services de protection,1.8,525.0
+UK,2011,83,Conducteurs de vehicules,3.4,1004.4
+UK,2011,91,Aides de menage et nettoyage,2.3,679.1
+UK,2011,93,Manoeuvres mines/BTP/industrie/transport,3.4,984.3
+UK,2011,94,Assistants de fabrication alimentation,1.5,426.2
+UK,2019,22,"Professionnels de la sante (medecins, infirmiers cadres...)",4.2,1375.2
+UK,2019,23,Enseignants,4.7,1543.9
+UK,2019,25,Specialistes TIC,3.2,1052.3
+UK,2019,24,Specialistes administration/commerce,7.1,2314.9
+UK,2019,32,Professions intermediaires de la sante,1.2,386.5
+UK,2019,41,Employes de bureau generaux,0.7,219.3
+UK,2019,51,"Services directs aux particuliers (restauration, coiffure...)",3.8,1241.6
+UK,2019,52,Vendeurs,5.5,1793.5
+UK,2019,53,"Soins personnels (aides-soignants, aides a domicile)",6.5,2110.8
+UK,2019,54,Services de protection,1.7,548.3
+UK,2019,83,Conducteurs de vehicules,3.5,1149.4
+UK,2019,91,Aides de menage et nettoyage,2.1,694.2
+UK,2019,93,Manoeuvres mines/BTP/industrie/transport,3.0,990.9
+UK,2019,94,Assistants de fabrication alimentation,1.5,504.3
+UE27,2011,22,"Professionnels de la sante (medecins, infirmiers cadres...)",2.5,4676.1
+UE27,2011,23,Enseignants,4.9,9229.6
+UE27,2011,25,Specialistes TIC,1.3,2384.8
+UE27,2011,24,Specialistes administration/commerce,2.7,4996.0
+UE27,2011,32,Professions intermediaires de la sante,2.7,5120.2
+UE27,2011,41,Employes de bureau generaux,3.6,6790.2
+UE27,2011,51,"Services directs aux particuliers (restauration, coiffure...)",4.6,8684.3
+UE27,2011,52,Vendeurs,7.4,13817.9
+UE27,2011,53,"Soins personnels (aides-soignants, aides a domicile)",3.1,5709.8
+UE27,2011,54,Services de protection,1.6,3013.5
+UE27,2011,83,Conducteurs de vehicules,4.4,8137.4
+UE27,2011,91,Aides de menage et nettoyage,3.9,7214.1
+UE27,2011,93,Manoeuvres mines/BTP/industrie/transport,2.9,5385.8
+UE27,2011,94,Assistants de fabrication alimentation,0.6,1052.3
+UE27,2019,22,"Professionnels de la sante (medecins, infirmiers cadres...)",2.8,5644.0
+UE27,2019,23,Enseignants,4.9,9773.6
+UE27,2019,25,Specialistes TIC,1.8,3603.7
+UE27,2019,24,Specialistes administration/commerce,3.8,7612.5
+UE27,2019,32,Professions intermediaires de la sante,3.1,6123.4
+UE27,2019,41,Employes de bureau generaux,3.3,6602.4
+UE27,2019,51,"Services directs aux particuliers (restauration, coiffure...)",4.9,9810.5
+UE27,2019,52,Vendeurs,7.1,14123.9
+UE27,2019,53,"Soins personnels (aides-soignants, aides a domicile)",3.0,6040.9
+UE27,2019,54,Services de protection,1.5,3054.4
+UE27,2019,83,Conducteurs de vehicules,4.3,8551.8
+UE27,2019,91,Aides de menage et nettoyage,3.7,7328.7
+UE27,2019,93,Manoeuvres mines/BTP/industrie/transport,2.7,5395.6
+UE27,2019,94,Assistants de fabrication alimentation,0.7,1453.8
+UE27,2025,22,"Professionnels de la sante (medecins, infirmiers cadres...)",3.2,6651.8
+UE27,2025,23,Enseignants,5.4,11315.7
+UE27,2025,25,Specialistes TIC,2.6,5488.2
+UE27,2025,24,Specialistes administration/commerce,5.0,10369.5
+UE27,2025,32,Professions intermediaires de la sante,3.0,6359.4
+UE27,2025,41,Employes de bureau generaux,3.9,8176.6
+UE27,2025,51,"Services directs aux particuliers (restauration, coiffure...)",4.5,9332.4
+UE27,2025,52,Vendeurs,6.6,13853.0
+UE27,2025,53,"Soins personnels (aides-soignants, aides a domicile)",3.3,6918.5
+UE27,2025,54,Services de protection,1.6,3236.1
+UE27,2025,83,Conducteurs de vehicules,4.2,8694.1
+UE27,2025,91,Aides de menage et nettoyage,3.2,6778.6
+UE27,2025,93,Manoeuvres mines/BTP/industrie/transport,2.6,5339.6
+UE27,2025,94,Assistants de fabrication alimentation,0.7,1545.2

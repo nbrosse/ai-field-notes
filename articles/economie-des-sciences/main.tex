@@ -1,0 +1,40 @@
+% De l'Académie au laboratoire mondial : article éducatif, novembre 2026.
+% Compilation : latexmk (cf. .latexmkrc) ; PDF dans build/main.pdf.
+% Données des figures : data/*.csv (sources en tête de chaque fichier).
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+\numberwithin{equation}{section}
+
+\title{\textbf{De l'Académie au laboratoire mondial}\\[6pt]
+  \large Économie et société des sciences, de la Renaissance à aujourd'hui :\\ la France, les grands pays et le monde}
+\author{}
+\date{Novembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/00-resume}
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/01-introduction}
+\input{sections/02-mesurer}
+\input{sections/03-mecenes-academies}
+\input{sections/04-science-etat}
+\input{sections/05-laboratoire-usine}
+\input{sections/06-big-science}
+\input{sections/07-marche-metriques}
+\input{sections/08-disciplines}
+\input{sections/09-geographie}
+\input{sections/10-modeles}
+\input{sections/11-perspectives}
+
+\appendix
+\input{sections/A-sources}
+
+\printbibliography[heading=bibintoc,title={Références}]
+
+\end{document}

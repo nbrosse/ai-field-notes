@@ -1,0 +1,44 @@
+# Émissions de GES de la France : inventaire territorial vs empreinte carbone, 1990-2025
+# Source principale : SDES (ministère de la Transition écologique), « Chiffres clés du climat - France, Europe et Monde - Édition 2026 », fichier de données https://www.statistiques.developpement-durable.gouv.fr/media/9822/download?inline (feuilles p58 et p74) ; page web https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/chiffres-cles-du-climat/fr/18-empreinte-carbone-et-emissions-territoriales ; consulté le 2026-11-08
+# territoriales_MtCO2e : inventaire national format Secten (Citepa, 2026) = somme des 6 secteurs (industrie de l'énergie, industrie manufacturière et construction, transports, résidentiel/tertiaire, agriculture/sylviculture, déchets), HORS UTCATF, hors transport international ; 2025 = estimation préliminaire. utcatf_MtCO2e : puits net (négatif), pour information.
+# empreinte_MtCO2e = interieures_hors_export + importees (SDES-Insee 2026 ; tous GES hors UTCATF ; 1990-2009 rétropolées à partir du calcul 2010 ; 2025 provisoire). interieures_hors_export = émissions directes des ménages + production intérieure destinée à la demande finale française. importees = émissions associées aux importations (hors ré-exportations), y c. consommations intermédiaires.
+# part_importee_pct = importees / empreinte x 100 ; empreinte_tCO2e_par_hab = empreinte / population (population SDES).
+# empreinte_edition_oct2025_MtCO2e : même indicateur dans la publication SDES du 16/10/2025 « L'empreinte carbone de la France de 1990 à 2024 » (xlsx https://www.statistiques.developpement-durable.gouv.fr/media/8724/download?inline). Les séries sont RÉVISÉES d'une édition à l'autre (ex. 2023 : 644 Mt dans l'estimation de nov. 2024, 583 Mt en oct. 2025, ~590 Mt dans l'édition 2026). Toujours citer l'édition utilisée.
+# Unités : Mt CO2e (PRG à 100 ans), t CO2e par habitant.
+annee,territoriales_MtCO2e,utcatf_MtCO2e,empreinte_MtCO2e,interieures_hors_export_MtCO2e,importees_MtCO2e,part_importee_pct,empreinte_tCO2e_par_hab,population,empreinte_edition_oct2025_MtCO2e
+1990,546.9,-39.3,705.5,423.1,282.5,40.0,12.13,58175850,702.1
+1991,572.5,-41.1,706.7,436.4,270.3,38.2,12.09,58459020,703.1
+1992,561.5,-41.0,695.9,430.9,265.0,38.1,11.85,58739460,692.6
+1993,540.0,-43.8,648.7,421.0,227.7,35.1,11.00,58985630,646.0
+1994,531.7,-41.6,644.1,406.5,237.6,36.9,10.88,59199290,641.0
+1995,538.1,-44.5,664.4,404.3,260.1,39.1,11.18,59407280,660.3
+1996,556.4,-50.1,673.6,413.2,260.4,38.7,11.30,59611840,669.4
+1997,548.6,-51.4,641.5,389.1,252.5,39.4,10.73,59817000,637.2
+1998,562.5,-53.6,706.0,433.7,272.4,38.6,11.76,60032060,701.6
+1999,557.2,-57.2,702.1,435.5,266.6,38.0,11.64,60336260,698.0
+2000,551.9,-44.1,696.1,417.9,278.2,40.0,11.46,60745780,691.9
+2001,557.0,-54.6,704.6,427.1,277.4,39.4,11.52,61184370,700.4
+2002,550.6,-61.9,707.0,424.1,282.9,40.0,11.47,61623730,703.1
+2003,554.7,-65.9,743.2,431.9,311.3,41.9,11.98,62052540,739.1
+2004,554.3,-68.6,774.3,430.6,343.7,44.4,12.39,62501260,769.4
+2005,555.6,-68.6,787.5,426.7,360.8,45.8,12.51,62963880,782.4
+2006,544.9,-69.0,796.1,416.6,379.5,47.7,12.56,63393490,790.7
+2007,535.2,-68.3,812.6,410.9,401.8,49.4,12.74,63775330,806.9
+2008,530.3,-67.1,821.5,404.9,416.6,50.7,12.81,64121210,815.7
+2009,509.2,-57.8,752.3,401.7,350.6,46.6,11.67,64440700,747.6
+2010,513.1,-60.3,754.0,394.1,359.9,47.7,11.64,64748220,749.0
+2011,488.0,-60.6,745.0,370.0,375.0,50.3,11.45,65054620,740.1
+2012,490.7,-63.3,722.8,374.4,348.4,48.2,11.06,65361500,712.7
+2013,490.2,-67.2,715.1,372.9,342.1,47.8,10.89,65684280,705.0
+2014,457.4,-59.7,679.5,345.5,334.0,49.2,10.29,66020580,670.4
+2015,460.8,-56.6,651.4,347.0,304.4,46.7,9.82,66313880.00000001,647.9
+2016,463.7,-50.8,652.3,351.4,300.9,46.1,9.80,66563380.00000001,648.5
+2017,466.1,-45.8,659.8,351.7,308.1,46.7,9.87,66830340,655.5
+2018,446.5,-59.8,657.2,336.9,320.2,48.7,9.79,67134520,654.3
+2019,437.7,-54.9,639.1,331.8,307.3,48.1,9.48,67396260,637.3
+2020,398.0,-58.3,582.0,300.8,281.3,48.3,8.60,67717450,580.5
+2021,422.4,-50.9,624.8,312.9,312.0,49.9,9.19,67957750,619.8
+2022,405.8,-48.8,629.7,297.3,332.3,52.8,9.22,68279160,620.7
+2023,378.2,-50.2,590.4,286.2,304.2,51.5,8.61,68552650,582.6
+2024,367.0,-52.0,574.7,278.2,296.5,51.6,8.36,68775950,562.8
+2025,359.4,-51.3,571.0,275.3,295.7,51.8,8.28,68997450,

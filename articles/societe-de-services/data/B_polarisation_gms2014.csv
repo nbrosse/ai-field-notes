@@ -1,0 +1,25 @@
+# Polarisation de l'emploi en Europe, 1993-2010 : parts des heures travaillees par groupe de professions (classees par salaire moyen europeen de 1993)
+# Source : Goos M., Manning A., Salomons A. (2014), "Explaining Job Polarization: Routine-Biased Technological Change and Offshoring", American Economic Review 104(8):2509-2526,
+#   doi:10.1257/aer.104.8.2509, Table 2 (version publiee, copie LSE : https://researchonline.lse.ac.uk/id/eprint/59698/1/Manning_Explaining%20job_2016.pdf) ; donnees EU-LFS, ISCO-88 2 chiffres
+# Consultation : 2026-11-08
+# Groupes : 4 professions les moins payees (ISCO-88 51 services personnels et protection, 52 vendeurs, 91 elementaires services, 93 manoeuvres) ;
+#   9 intermediaires (41 employes de bureau, 42 guichet, 71-74 metiers de l'artisanat/industrie, 81-83 conducteurs/operateurs) ; 8 mieux payees (12, 13, 21, 22, 24, 31, 32, 34).
+# Unites : part_1993 en % des heures travaillees ; variation en points de pourcentage 1993-2010.
+# Moyenne europeenne (Table 1, emploi poole des 16 pays) : haut 31,67 % (+5,62 pts), milieu 46,75 % (-9,27 pts), bas 21,56 % (+3,65 pts).
+pays,bas_part_1993,bas_var_1993_2010,milieu_part_1993,milieu_var_1993_2010,haut_part_1993,haut_var_1993_2010
+Autriche,21.82,6.36,51.61,-10.44,26.57,4.08
+Belgique,17.49,3.00,48.50,-12.07,34.01,9.08
+Danemark,24.09,1.73,39.70,-10.30,36.21,8.56
+Finlande,20.24,-1.50,39.69,-10.60,40.06,12.10
+France,19.92,4.19,46.69,-8.60,33.39,4.41
+Allemagne,20.71,2.37,48.03,-6.74,31.26,4.37
+Grece,21.66,4.81,47.81,-10.65,30.54,5.84
+Irlande,21.13,3.68,48.21,-14.85,30.66,11.17
+Italie,27.01,6.06,51.04,-10.59,21.94,4.53
+Luxembourg,21.70,-2.38,49.91,-10.76,28.40,13.15
+Pays-Bas,16.78,1.99,37.90,-7.56,45.33,5.57
+Norvege,22.85,4.73,38.82,-8.47,38.34,3.74
+Portugal,25.75,0.73,47.46,-4.86,26.78,4.13
+Espagne,28.02,1.01,48.67,-11.95,23.30,10.93
+Suede,21.82,1.52,41.98,-9.55,36.20,8.03
+Royaume-Uni,16.88,4.17,43.64,-10.94,39.49,6.77

@@ -1,0 +1,40 @@
+# Pic de l emploi industriel / manufacturier : annee et niveau, calcules sur les series telles que publiees. Consulte le 2026-11-08.
+# ATTENTION : un "pic" depend de la fenetre couverte : GGDC commence en 1950 (ou plus tard) et finit vers 2010-2012 ; un maximum en debut ou en fin de fenetre (Etats-Unis 1953, Chine 2010-2011, Inde 2002-2009) n est pas forcement le pic historique. Royaume-Uni : pic de part industrielle plus ancien (env. 44-47 % des 1911-1955, cf. HRV/Broadberry).
+# INSEE_CNA2020_T6208 : https://www.insee.fr/fr/statistiques/fichier/8988823/T_6208_fr.xlsx ; GGDC10S_EMP : https://www.rug.nl/ggdc/docs/10sd_jan15_2014.xlsx (persons engaged).
+pays,serie,annee_pic,valeur,unite,source_code
+France,INSEE emploi industrie hors construction (niveau),1974,5.52,millions,INSEE_CNA2020_T6208
+France,INSEE emploi industrie y c. construction (niveau),1974,7.51,millions,INSEE_CNA2020_T6208
+France,INSEE emploi manufacturier (niveau),1974,5.25,millions,INSEE_CNA2020_T6208
+France,INSEE part industrie hors construction,1964,25.1,% emploi,INSEE_CNA2020_T6208
+France,INSEE part industrie y c. construction,1973,34.1,% emploi,INSEE_CNA2020_T6208
+France,INSEE part manufacturier,1974,23.8,% emploi,INSEE_CNA2020_T6208
+Chine,GGDC part manufacturier,1958,20.2,% emploi,GGDC10S_EMP
+Chine,GGDC part industrie y c. construction,2011,29.5,% emploi,GGDC10S_EMP
+Chine,GGDC emploi manufacturier (niveau),2010,145.9,millions,GGDC10S_EMP
+Allemagne (Ouest),GGDC part manufacturier,1970,35.8,% emploi,GGDC10S_EMP
+Allemagne (Ouest),GGDC part industrie y c. construction,1965,46.9,% emploi,GGDC10S_EMP
+Allemagne (Ouest),GGDC emploi manufacturier (niveau),1970,9.51,millions,GGDC10S_EMP
+France,GGDC part manufacturier,1973,25.8,% emploi,GGDC10S_EMP
+France,GGDC part industrie y c. construction,1973,37.1,% emploi,GGDC10S_EMP
+France,GGDC emploi manufacturier (niveau),1974,5.51,millions,GGDC10S_EMP
+Royaume-Uni,GGDC part manufacturier,1961,32.2,% emploi,GGDC10S_EMP
+Royaume-Uni,GGDC part industrie y c. construction,1955,45.9,% emploi,GGDC10S_EMP
+Royaume-Uni,GGDC emploi manufacturier (niveau),1966,8.54,millions,GGDC10S_EMP
+Inde,GGDC part manufacturier,2002,12.5,% emploi,GGDC10S_EMP
+Inde,GGDC part industrie y c. construction,2009,19.9,% emploi,GGDC10S_EMP
+Inde,GGDC emploi manufacturier (niveau),2009,56.57,millions,GGDC10S_EMP
+Italie,GGDC part manufacturier,1979,29.2,% emploi,GGDC10S_EMP
+Italie,GGDC part industrie y c. construction,1974,38.6,% emploi,GGDC10S_EMP
+Italie,GGDC emploi manufacturier (niveau),1980,6.21,millions,GGDC10S_EMP
+Japon,GGDC part manufacturier,1973,24.6,% emploi,GGDC10S_EMP
+Japon,GGDC part industrie y c. construction,1973,34.2,% emploi,GGDC10S_EMP
+Japon,GGDC emploi manufacturier (niveau),1992,15.16,millions,GGDC10S_EMP
+Coree du Sud,GGDC part manufacturier,1988,28.1,% emploi,GGDC10S_EMP
+Coree du Sud,GGDC part industrie y c. construction,1991,36.2,% emploi,GGDC10S_EMP
+Coree du Sud,GGDC emploi manufacturier (niveau),1991,5.05,millions,GGDC10S_EMP
+Pays-Bas,GGDC part manufacturier,1963,26.4,% emploi,GGDC10S_EMP
+Pays-Bas,GGDC part industrie y c. construction,1964,38.3,% emploi,GGDC10S_EMP
+Pays-Bas,GGDC emploi manufacturier (niveau),1964,1.34,millions,GGDC10S_EMP
+Etats-Unis,GGDC part manufacturier,1953,25.6,% emploi,GGDC10S_EMP
+Etats-Unis,GGDC part industrie y c. construction,1951,33.3,% emploi,GGDC10S_EMP
+Etats-Unis,GGDC emploi manufacturier (niveau),1979,21.05,millions,GGDC10S_EMP

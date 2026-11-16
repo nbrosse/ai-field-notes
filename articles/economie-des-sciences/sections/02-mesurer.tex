@@ -1,0 +1,102 @@
+\section{Mesurer la science}
+\label{sec:mesurer}
+
+Avant de raconter l'histoire, il faut savoir ce que l'on compte. On peut mesurer la science par cinq entrées : les personnes, les institutions, l'argent, la production et la reconnaissance. Chacune couvre une période différente et a ses propres biais.
+
+\subsection{Les personnes}
+
+Compter les chercheurs paraît simple. Ce ne l'est pas.
+\begin{itemize}
+  \item \textbf{Avant 1960}, il n'existe que des ordres de grandeur. \textcite{price1963little} estime qu'aux États-Unis, les diplômés scientifiques et techniques passent de 1\,000 en 1800 à 10\,000 en 1850, 100\,000 en 1900 et environ un million en 1963. Aucune série mondiale cohérente n'existe avant les enquêtes de l'UNESCO et de l'OCDE des années 1960--1970.
+  \item \textbf{Depuis}, on compte en équivalents temps plein (ETP), selon les règles de Frascati. Le monde compte 8,854 millions de chercheurs en ETP en 2018 \parencite{unesco2021science}. La France en compte 85\,500 en 1981 et 362\,023 en 2024 \parencite{oecd2026msti}.
+  \item \textbf{Les définitions nationales diffèrent.} Les statistiques soviétiques comptent tous les titulaires de grades et tout l'enseignement supérieur, quel que soit leur emploi : elles ne sont pas comparables aux chercheurs de Frascati.
+\end{itemize}
+Un « chercheur » de Frascati n'est pas forcément un universitaire. En France en 2024, 62\,\% des chercheurs en ETP travaillent dans des entreprises \parencite{oecd2026msti}.
+
+\subsection{Les institutions}
+
+On peut dater la création des académies, des écoles, des universités et des organismes. Ces dates donnent une chronologie, pas une mesure de l'activité. Elles sont aussi moins sûres qu'on ne le croit. Sur les 44 jalons français de la chronologie qui accompagne cet article, 16 seulement ont été confirmés dans une source consultée ici. Les autres sont des dates usuelles de l'historiographie, signalées \nonverifie\ quand elles apparaissent.
+
+\subsection{L'argent}
+
+La mesure moderne de l'argent de la recherche naît en 1963, avec le premier manuel de Frascati de l'OCDE \parencite{godin2005measurement}. Le manuel définit la R\&D et la découpe en trois types d'activité \parencite{oecd2015frascati} :
+\begin{itemize}
+  \item la \textbf{recherche fondamentale}, sans application particulière en vue ;
+  \item la \textbf{recherche appliquée}, orientée vers un objectif pratique ;
+  \item le \textbf{développement expérimental}, qui utilise les connaissances pour créer ou améliorer des produits et des procédés.
+\end{itemize}
+Il distingue aussi quatre secteurs : les entreprises, l'État, l'enseignement supérieur et les institutions sans but lucratif.
+
+L'indicateur central est la DIRD, la dépense intérieure de R\&D : toute la R\&D \emph{exécutée} sur le territoire. Il faut séparer deux questions.
+\begin{itemize}
+  \item \textbf{Qui exécute ?} En France, en 2024, les entreprises exécutent 66,0\,\% de la DIRD, l'enseignement supérieur 20,4\,\% et les administrations 12,0\,\% \parencite{oecd2026msti}.
+  \item \textbf{Qui finance ?} En 2023, les entreprises financent 54,1\,\% de la DIRD, l'État 33,1\,\% et l'étranger 8,6\,\%.
+\end{itemize}
+Le financement par l'État au sens de Frascati ne compte que les aides directes. Le crédit d'impôt recherche (CIR), aide fiscale, n'y figure pas. La baisse de la part de l'État est donc en partie compensée par une dépense que la statistique ne voit pas à cet endroit.
+
+\textcite{godin2006linear} rappelle que ce découpage n'est pas neutre. La séquence « fondamental, puis appliqué, puis développement » est le « modèle linéaire » de l'innovation, et ce sont justement les statistiques de R\&D qui l'ont consolidé.
+
+\paragraph{Période couverte.} En France, la série OCDE homogène commence en 1981. Avant, plusieurs concepts coexistent. En 1967, l'effort de recherche vaut 2,15\,\% du PNB selon le Sénat, 2,18\,\% du PIB selon la Délégation générale à la recherche scientifique et technique (DGRST), 2,16\,\% selon l'OCDE, et 2,30\,\% dans une autre publication de l'OCDE \parencite{senat1975recherche,dgrst1979structures,oecd1973netherlands}. Aucune estimation chiffrée d'avant 1958 n'a été trouvée dans les sources consultées. La série de l'OCDE, tirée de la base MSTI (\emph{Main Science and Technology Indicators}), a elle-même des ruptures. Leur liste complète est en annexe (\cref{sec:sources}).
+
+\subsection{La production : publications et brevets}
+
+\paragraph{Les publications.} OpenAlex, un index ouvert successeur de Microsoft Academic Graph, recense les travaux depuis le XVII\textsuperscript{e} siècle \parencite{priem2022openalex,openalex2026api}. Il compte 64\,344 articles en 1900, 243\,556 en 1950, 2,47 millions en 2000 et 6,08 millions en 2024. Il a trois défauts majeurs.
+\begin{itemize}
+  \item \textbf{La couverture des affiliations.} La part des articles dont le pays d'un auteur est connu vaut 14\,\% en 1950, 30\,\% en 1980, 44\,\% en 2010 et 77\,\% en 2022--2024. Le saut de 2019--2022 vient de l'indexation, pas de la science. Les parts par pays d'avant 1980 ne sont pas interprétables. En 1950, OpenAlex compte 3\,105 articles japonais et 347 français, ce qui est invraisemblable.
+  \item \textbf{Le type « article ».} Entre 2015 et 2024, le nombre d'articles plafonne vers 6 millions, alors que le total des travaux passe de 9,3 à 10,8 millions. C'est probablement un effet de reclassement des types.
+  \item \textbf{Le champ.} OpenAlex inclut beaucoup de revues absentes du Web of Science. Ses niveaux sont deux à trois fois plus élevés.
+\end{itemize}
+
+\paragraph{Les brevets.} Ils mesurent l'invention technique, plus proche de la R\&D totale que de la science académique. Les États-Unis en délivrent depuis 1790 \parencite{uspto2020activity}, la France depuis 1791 \parencite{galvezbehar2019patent}. Les séries de l'OMPI portent sur les \emph{offices}, pas sur la nationalité des déposants \parencite{wipo2015historical}. Depuis la création de l'Office européen des brevets (1977--1978), une grande partie des dépôts européens passe par lui. La baisse des demandes à l'office français, de 32\,174 en 1979 à 14\,129 en 2024, est donc surtout un artefact d'office.
+
+\subsection{La reconnaissance : les prix}
+
+Les prix Nobel (depuis 1901) et les médailles Fields (depuis 1936) mesurent le sommet de la science académique. Trois choix changent les classements.
+\begin{itemize}
+  \item \textbf{Affiliation ou naissance.} Sur 1901--2026, les États-Unis comptent 324 lauréats Nobel scientifiques par affiliation au moment du prix, mais 217 par pays de naissance. La Chine en compte 1,5 par affiliation et 8 par naissance \parencite{nobel2026api}. L'affiliation mesure la capacité d'un système à attirer et à équiper les chercheurs ; c'est la convention retenue ici.
+  \item \textbf{Le retard.} Le prix arrive souvent plusieurs décennies après la découverte. Le lieu du doctorat, celui du travail primé et celui du prix ne coïncident pas toujours \parencite{schlagberger2016nobel}.
+  \item \textbf{Les frontières.} Les pays sont ramenés aux frontières actuelles : Strasbourg en 1901--1918 compte pour la France, Breslau pour la Pologne.
+\end{itemize}
+
+\paragraph{Comptage entier ou fractionnaire.} Un article signé par un Français et un Allemand compte-t-il pour 1 dans chaque pays, ou pour 0,5 ? Le comptage \emph{entier} donne 1 à chacun, et la somme des parts dépasse 100\,\%. Le comptage \emph{fractionnaire} partage. L'écart est grand quand les collaborations sont grandes. En physique, l'indice de spécialisation de la France vaut 2,38 en 2023 dans OpenAlex, en comptage entier et hors sciences humaines et sociales au dénominateur. L'Observatoire des sciences et techniques (OST) donne 1,2 en comptage fractionnaire, sur 2017--2022 \parencite{openalex2026api,ost2024position}. Les périodes et les bases diffèrent. Le mode de comptage pèse lourd : si l'on ne garde que les articles dont tous les auteurs sont en France, l'indice OpenAlex tombe à 1,58 en 2023. Les grandes collaborations, comme celles du CERN, comptent en entier dans chaque pays.
+
+\subsection{Une croissance exponentielle}
+
+\textcite{price1963little} a été le premier à le formuler clairement : la science croît de façon exponentielle. Les effectifs et les publications doublent en 10 à 15 ans. Le doublement est de 10 ans pour les mesures larges, 15 ans pour une définition stricte, et approche 20 ans pour la science « de très haute qualité ». La population et le nombre d'universités, eux, doublent en environ 50 ans.
+
+\textcite{bornmann2021growth} confirment l'ordre de grandeur sur quatre bases bibliographiques : 4,10\,\% par an en moyenne, soit un doublement en 17,3 ans. Ils distinguent quatre périodes :
+\begin{itemize}
+  \item 1675--1809 : 2,87\,\% par an (doublement en 24,5 ans) ;
+  \item 1815--1882 : 5,62\,\% par an (12,6 ans) ;
+  \item 1881--1952 : 3,78\,\% par an (18,7 ans) ;
+  \item après 1952 : 5,08\,\% par an (14,0 ans).
+\end{itemize}
+
+Notre calcul sur OpenAlex, par régression log-linéaire, retrouve ces taux (\cref{fig:croissance-publications}). Sur 1900--2018, les articles croissent de 4,3\,\% par an (doublement en 16,4 ans). Sur 1952--2018, de 5,0\,\% par an. Les deux guerres se voient : 137\,979 articles en 1938, 104\,844 en 1945. Sur 1881--1952, OpenAlex donne une croissance plus faible (2,4\,\% par an) que Bornmann et al. Les taux dépendent de la base : sur 1980--2012, le Web of Science donne 2,96\,\% par an \parencite{bornmann2015growth}, contre 5,8\,\% pour OpenAlex, qui inclut davantage de revues régionales et non anglophones.
+
+\begin{figure}[t]
+\centering
+\input{figures/fig-croissance-publications}
+\caption{Travaux scientifiques publiés chaque année dans le monde, 1665--2024, échelle logarithmique. « Tous travaux » : articles, livres, chapitres, prépublications, jeux de données (hors paratexte) ; « Articles » : type \texttt{article}. Calcul de l'auteur sur l'API OpenAlex \parencite{openalex2026api}, comptes consultés le 11 novembre 2026 (base vivante). Avant 1800 environ, les comptes mêlent rééditions et dates erronées et ne forment pas une série de production. Le plateau des articles en 2015--2024 vient probablement d'un reclassement des types. 2025, incomplète, n'est pas tracée. Les niveaux sont deux à trois fois ceux du Web of Science.}
+\label{fig:croissance-publications}
+\end{figure}
+
+\begin{derivation}[Temps de doublement et « coefficient d'immédiateté »]
+Si une quantité croît au taux annuel $g$, elle vaut $N_t = N_0 (1+g)^t$. Elle double quand $(1+g)^T = 2$, soit
+\begin{equation}
+T = \frac{\ln 2}{\ln(1+g)} \approx \frac{0{,}693}{g} \approx \frac{70}{g\ (\text{en } \%)} .
+\end{equation}
+Avec $g = 4{,}10\,\%$, on trouve $T = 0{,}693/\ln 1{,}041 \approx 17{,}3$ ans, la valeur de Bornmann et al. À l'inverse, un doublement en 15 ans correspond à $g = 2^{1/15} - 1 \approx 4{,}7\,\%$ par an.
+
+Sur trois siècles, un doublement en 15 ans fait 20 doublements, soit un facteur $2^{20} \approx 10^6$.
+
+\textcite{price1963little} en tire une conséquence frappante. En croissance exponentielle continue au taux $r = \ln 2 / T$, le nombre de chercheurs entrés en carrière au cours des $L$ dernières années, rapporté à tous ceux qui sont jamais entrés, vaut
+\begin{equation}
+\frac{\int_{t-L}^{t} e^{rs}\,\diff s}{\int_{-\infty}^{t} e^{rs}\,\diff s} = 1 - e^{-rL} = 1 - 2^{-L/T}.
+\end{equation}
+Avec $T = 15$ ans et des carrières de $L = 45$ ans, on obtient $1 - 2^{-3} = 87{,}5\,\%$ : en 1963, près de neuf scientifiques sur dix ayant jamais vécu sont vivants.
+\end{derivation}
+
+\begin{piege}[Piège : science académique ou R\&D totale ?]
+Les publications, les prix et les « notables » mesurent la \textbf{science académique}. La DIRD, les chercheurs de Frascati et les brevets mesurent la \textbf{R\&D totale}, dominée par les entreprises et par le développement expérimental. En France, la recherche fondamentale ne représente que 20,6\,\% de la DIRD en 2023 ; aux États-Unis, 14,6\,\% la même année ; en Chine, 6,9\,\% en 2024 \parencite{oecd2026msti}. Dire « la France dépense 2,2\,\% de son PIB pour la science » mélange les deux niveaux : l'essentiel de cette somme finance le développement de produits dans les entreprises. De même, la théorie économique de la croissance par les idées porte sur la R\&D totale ; il ne faut pas la transposer sans précaution à l'université.
+\end{piege}

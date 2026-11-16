@@ -1,0 +1,18 @@
+# Decomposition de la valeur d'un iPhone 4 et d'un iPad 16 Go Wi-Fi (2010) par pays et activite ('courbe du sourire')
+# Source: Kraemer K.L., Linden G., Dedrick J. (2011), 'Capturing Value in Global Networks: Apple's iPad and iPhone', working paper, UC Irvine / UC Berkeley / Syracuse University, juillet 2011, Table 1 (estimations des auteurs)
+# URL: https://monthlyreview.org/wp-content/uploads/2015/07/10.1.1.466.3897.pdf (copie du PCIC working paper)
+# Consulte le 2026-11-08. Unite: dollars US de 2010 et % du prix 'retail' (iPhone: 549 USD, prix de gros recu par Apple, avant subvention operateur de 350 USD; iPad: 499 USD).
+# 'Value capture' = profits bruts (valeur ajoutee hors travail direct). Certaines sommes ne tombent pas juste (arrondis des auteurs).
+poste,iphone4_usd,iphone4_pct,ipad_usd,ipad_pct
+prix_retail,549,100.0,499,100.0
+distribution_et_detail,0,0.0,75,15.0
+profits_apple_conception_marketing,321,58.5,150,30.1
+profits_fournisseurs_US,13,2.4,12,2.4
+profits_Japon,3,0.5,7,1.4
+profits_Coree_du_Sud,26,4.7,34,6.8
+profits_Taiwan,3,0.5,7,1.4
+profits_UE,6,1.1,1,0.2
+profits_non_identifies,29,5.3,27,5.4
+travail_direct_non_identifie,19,3.5,25,5.0
+travail_direct_Chine_assemblage_et_composants,10,1.8,8,1.6
+matieres_premieres_et_intrants_hors_travail,120,21.9,154,30.9

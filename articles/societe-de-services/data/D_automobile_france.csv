@@ -1,0 +1,11 @@
+# Production automobile: groupes francais (Renault + Stellantis hors FCA) en France et dans le monde, et production totale en France
+# Source: CCFA (Comite des constructeurs francais d'automobiles), 'Analyse et statistiques, edition 2025', p. 4-5 (tableau 'Principales donnees', en milliers) et p. 6-7 (production mondiale par pays, source OICA)
+# URL: https://ccfa.fr/wp-content/uploads/2026/04/CCFA-2025-FR-4-5.pdf ; https://ccfa.fr/wp-content/uploads/2026/05/CCFA-2025-FR-6-7.pdf
+# Consulte le 2026-11-08. Unite: milliers de vehicules (vehicules legers = VP + VUL, hors vehicules industriels sauf mention). part_en_france_pct calculee (prod. en France / prod. mondiale des groupes).
+# production_totale_en_france_toutes_marques: OICA via CCFA (2023, 2024). Le chiffre 2005 (~3,5 millions selon la memoire courante) est NON VERIFIE et n'est pas reporte.
+annee,prod_mondiale_groupes_francais_vl,prod_en_france_groupes_francais_vl,dont_voitures_particulieres_en_france,part_en_france_pct,production_totale_en_france_toutes_marques,effectifs_industrie_automobile_france_milliers
+1997,3979,2493,2235,62.7,,
+2007,6131,2518,2165,41.1,,
+2019,7271,1885,1375,25.9,,232
+2023,5239,1212,735,23.1,1505,213
+2024,5025,1063,622,21.2,1358,207

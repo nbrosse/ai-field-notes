@@ -1,0 +1,49 @@
+# France : chronologie des institutions scientifiques et des reformes de la recherche, 1530-2020. Consulte le 2026-11-11.
+# type : academie | etablissement_enseignement | etablissement_recherche | organisme_recherche | agence_financement | administration | evaluation | loi_reforme | dispositif_fiscal
+# verifie : oui = date confirmee dans une source consultee pour ce dossier (colonne source) ; NON VERIFIE = date usuelle de l historiographie, non recontrolee ici (a verifier sur Legifrance / sites des institutions avant publication).
+# Sources : WP_ACAD = fr.wikipedia.org/wiki/Academie_des_sciences_(France) ; WP_CNRS = fr.wikipedia.org/wiki/Centre_national_de_la_recherche_scientifique ; WP_CNRSC = fr.wikipedia.org/wiki/Caisse_nationale_de_la_recherche_scientifique ; CNRS2021 = triptyque CNRS "L histoire du CNRS" (2021) ; CCOMPTES2013 = Cour des comptes 2013 sur le CIR ; EES2025 = Etat de l emploi scientifique 2025 ; MARNOT2004 ; DGRH2025.
+annee,institution,type,role,verifie,source
+1530,College royal (futur College de France),etablissement_enseignement,Lecteurs royaux hors de l Universite ; enseignement libre des savoirs nouveaux,NON VERIFIE,
+1635,Jardin royal des plantes medicinales (Jardin du roi),etablissement_recherche,Edit de 1635 ; enseignement de botanique chimie anatomie hors de la Faculte ; ouverture au public 1640,NON VERIFIE,
+1666,Academie royale des sciences,academie,"Creee par Colbert (premiere seance 22 decembre 1666) ; savants pensionnes par le roi : premiere professionnalisation de la recherche",oui,WP_ACAD
+1667,Observatoire de Paris,etablissement_recherche,Observatoire royal lie a l Academie,NON VERIFIE,
+1699,Reglement de l Academie royale des sciences,loi_reforme,"Reglement du 26 janvier 1699 : 70 membres (classes de pensionnaires, associes, eleves, honoraires) ; Academie sous protection royale",oui (date et effectif) ; repartition par classes NON VERIFIEE,WP_ACAD
+1747,Ecole des ponts et chaussees,etablissement_enseignement,Formation des ingenieurs du corps des Ponts,NON VERIFIE,
+1783,Ecole des mines,etablissement_enseignement,Formation des ingenieurs du corps des Mines,NON VERIFIE,
+1793,Museum national d histoire naturelle,etablissement_recherche,Transformation du Jardin du roi ; douze chaires de professeurs-chercheurs,NON VERIFIE,
+1793,Suppression des academies,loi_reforme,Dissolution de l Academie des sciences (8 aout 1793),oui,WP_ACAD
+1794,Ecole polytechnique (Ecole centrale des travaux publics),etablissement_enseignement,Ingenieurs d Etat formes aux mathematiques et a la physique ; modele des grandes ecoles,NON VERIFIE,
+1794,Ecole normale (an III ; future ENS),etablissement_enseignement,Formation des professeurs ; refondee en 1808 et 1845,NON VERIFIE,
+1794,Conservatoire national des arts et metiers,etablissement_enseignement,Techniques et arts mecaniques,NON VERIFIE,
+1795,Institut national des sciences et des arts,academie,Remplace les academies (22 aout 1795) ; premiere classe = sciences physiques et mathematiques,oui,WP_ACAD
+1808,Universite imperiale et facultes des sciences,etablissement_enseignement,Facultes napoleoniennes : collation des grades (baccalaureat licence doctorat) plus que recherche,NON VERIFIE,
+1868,Ecole pratique des hautes etudes (EPHE),etablissement_recherche,Creee par Victor Duruy : laboratoires et seminaires de recherche a l allemande,NON VERIFIE,
+1887,Institut Pasteur,etablissement_recherche,Fondation privee reconnue d utilite publique financee par souscription ; inauguree en 1888,NON VERIFIE,
+1896,Loi sur les universites,loi_reforme,Regroupement des facultes en universites (loi du 10 juillet 1896),NON VERIFIE,
+1901,Caisse des recherches scientifiques,agence_financement,Fonds alimente par des dons et une part du pari mutuel (date usuelle),NON VERIFIE,
+1930,Caisse nationale des sciences,agence_financement,Premier financement public de chercheurs a plein temps (campagne de Jean Perrin),NON VERIFIE,WP_CNRSC (nommee sans date)
+1935,Caisse nationale de la recherche scientifique,agence_financement,Fusion de la Caisse des recherches scientifiques et de la Caisse nationale des sciences (decret-loi du 30 octobre 1935),oui,WP_CNRSC
+1936,Sous-secretariat d Etat a la recherche scientifique,administration,Irene Joliot-Curie puis Jean Perrin sous le Front populaire,NON VERIFIE,
+1938,Centre national de la recherche scientifique appliquee (CNRSA),organisme_recherche,Recherche appliquee ; fusionne en 1939,NON VERIFIE (date),WP_CNRSC
+1939,CNRS,organisme_recherche,Decret-loi du 19 octobre 1939 : fusion de la CNRS (caisse) et du CNRSA ; "provoquer coordonner et encourager les recherches",oui,CNRS2021 ; WP_CNRS
+1945,Commissariat a l energie atomique (CEA),organisme_recherche,Ordonnance du 18 octobre 1945 ; EPIC du nucleaire civil et militaire,NON VERIFIE,
+1946,Institut national de la recherche agronomique (INRA),organisme_recherche,Recherche agronomique ; devient INRAE en 2020,NON VERIFIE (1946) ; fusion 2020 oui,DATAESR_RECRUT
+1958,Delegation generale a la recherche scientifique et technique (DGRST),administration,Coordination interministerielle et enveloppe recherche ; aupres du Premier ministre ; actions concertees,NON VERIFIE,
+1961,Centre national d etudes spatiales (CNES),organisme_recherche,Loi du 19 decembre 1961,NON VERIFIE,
+1964,INSERM,organisme_recherche,Succede a l Institut national d hygiene (1941) ; recherche biomedicale,NON VERIFIE,
+1966,Laboratoires associes CNRS-universites,loi_reforme,Ancetres des UMR : le CNRS finance et labellise des laboratoires universitaires,oui,CNRS2021 ; WP_CNRS
+1967,IRIA (futur INRIA 1979),organisme_recherche,Institut de recherche en informatique et automatique (Plan Calcul) ; INRIA en 1979,NON VERIFIE,
+1967,INAG (futur INSU),organisme_recherche,Institut national d astronomie et de geophysique du CNRS,oui,CNRS2021
+1972,IN2P3,organisme_recherche,Institut national de physique nucleaire et de physique des particules du CNRS,oui,CNRS2021
+1981,Conventions CIFRE,dispositif_fiscal,Theses en entreprise cofinancees par l Etat (ANRT),oui,EES2023
+1982,Loi d orientation et de programmation de la recherche,loi_reforme,Loi du 15 juillet 1982 ; statut d EPST ; chercheurs fonctionnaires titulaires,oui (EPST et titularisation 1982) ; date exacte NON VERIFIEE,CNRS2021
+1983,Credit d impot recherche (CIR),dispositif_fiscal,25 % de l accroissement des depenses de R&D ; plafond 3 MF,oui,CCOMPTES2013
+1984,Loi Savary et decret du 6 juin 1984,loi_reforme,Statut des enseignants-chercheurs (MCF et PR),oui (decret 84-431),DGRH2025
+2004,Reforme du CIR (part en volume),dispositif_fiscal,Part en volume + part en accroissement,oui,CCOMPTES2013 ; CNEPI2021
+2005,Agence nationale de la recherche (ANR),agence_financement,Financement sur projets (GIP 2005 ; etablissement public 2006),NON VERIFIE,
+2006,Pacte pour la recherche ; AERES,evaluation,Agence d evaluation de la recherche et de l enseignement superieur,NON VERIFIE,
+2007,Loi LRU (liberte et responsabilites des universites),loi_reforme,Autonomie budgetaire et RH des universites,NON VERIFIE,
+2008,Reforme du CIR,dispositif_fiscal,30 % du volume des depenses jusqu a 100 M EUR et 5 % au-dela,oui,CCOMPTES2013 ; CNEPI2021
+2010,Investissements d avenir (PIA / Grand emprunt),agence_financement,Programmes exceptionnels (Idex Labex Equipex) geres en partie par l ANR,NON VERIFIE,
+2013,HCERES remplace l AERES,evaluation,Loi du 22 juillet 2013 (cree en 2014),NON VERIFIE,
+2020,Loi de programmation de la recherche (LPR),loi_reforme,Loi n 2020-1674 du 24 decembre 2020 : trajectoire budgetaire 2021-2030 ; chaires de professeur junior ; CDI de mission,oui,EES2025

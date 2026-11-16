@@ -1,0 +1,71 @@
+# Repartition de l'emploi par grand groupe de profession (CITP/ISCO), en % de l'emploi total (15 ans et plus ; Etats-Unis : 16 ans et plus)
+# Sources : Eurostat, Enquete sur les forces de travail (EFT/LFS), table lfsa_egais "Employed persons by professional status and occupation" (wstatus=EMP, sex=T, age=Y_GE15), DOI 10.2908/LFSA_EGAIS
+#   URL API : https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfsa_egais/A.THS_PER.T.Y_GE15.EMP..FR+DE+IT+ES+SE+DK+UK+EU27_2020?format=SDMX-CSV
+#   Etats-Unis : ILOSTAT, indicateur EMP_TEMP_SEX_OCU_NB (Current Population Survey, microdonnees recodees en ISCO-08 par l'OIT), https://sdmx.ilo.org/rest/data/ILO,DF_EMP_TEMP_SEX_OCU_NB,1.0/USA.A..SEX_T.?format=csv
+# Consultation : 2026-11-08 (mise a jour Eurostat du 2026-10-30)
+# Unite : % de l'emploi total (colonne emploi_milliers = total en milliers de personnes) ; denominateur = total y compris forces armees (isco0) et non-reponses (nr)
+# Groupes : 1 Directeurs/cadres de direction ; 2 Professions intellectuelles et scientifiques ; 3 Professions intermediaires ; 4 Employes de type administratif ; 5 Personnel des services directs et vendeurs ;
+#   6 Agriculteurs et ouvriers qualifies agricoles ; 7 Metiers qualifies de l'industrie et de l'artisanat ; 8 Conducteurs d'installations et de machines, ouvriers de l'assemblage ; 9 Professions elementaires ; 0 Forces armees
+# ecran_1a4 = isco1+..+isco4 (proxy "devant un ecran / bureau") ; manuel_5a9 = isco5+..+isco9 ; manuel_hors5_6a9 = isco6+..+isco9 (manuel hors services et vente)
+# Regroupement 'polarisation' (a la Goos-Manning-Salomons, approximatif au niveau 1 chiffre) : haut_1a3 = isco1+2+3 ; milieu_routinier_4_7_8 = isco4+7+8 ; bas_services_5_9 = isco5+9 (isco6 agriculture exclu)
+# RUPTURES : avant 2011 = ISCO-88 (COM), a partir de 2011 = ISCO-08 -> NE PAS comparer directement 2010 et 2011 (ex. France : isco5 13,1 -> 17,0 ; isco4 11,4 -> 9,6).
+#   flag Eurostat : b = rupture de serie, d = definition differente (France 2021+ : nouveau questionnaire EFT et passage a la PCS 2020, transcodee en ISCO-08 ; isco2 +2,8 pts entre 2020 et 2021), u = faible fiabilite.
+#   Allemagne 2020 : rupture (integration du Mikrozensus). Royaume-Uni : derniere annee 2019 (sortie de l'UE). Etats-Unis 2003-2010 : codage ISCO-08 retrospectif par l'OIT (non verifie en detail) ; 2025 = moyenne sur 11 mois (shutdown d'octobre 2025).
+#   Etats-Unis 2020 : rupture (passage du CPS aux codes de profession du recensement 2018 / SOC 2018) : isco3 14,5 -> 17,4 et isco5 17,4 -> 14,5 entre 2019 et 2020 -> comparer 2011-2019 ou 2020-2025 seulement.
+pays,code,annee,classif,source,emploi_milliers,isco0,isco1,isco2,isco3,isco4,isco5,isco6,isco7,isco8,isco9,nr,flag,ecran_1a4,manuel_5a9,manuel_hors5_6a9,haut_1a3,milieu_routinier_4_7_8,bas_services_5_9
+France,FR,1995,ISCO-88,Eurostat lfsa_egais,21906.7,1.3,7.9,10.4,16.8,14.4,11.9,5.0,13.9,10.8,7.5,0.1,,49.5,49.1,37.2,35.1,39.1,19.4
+France,FR,2000,ISCO-88,Eurostat lfsa_egais,23122.3,1.2,7.5,10.5,17.5,14.2,12.6,4.2,13.4,10.9,7.9,0.2,,49.7,49.0,36.4,35.5,38.5,20.5
+France,FR,2005,ISCO-88,Eurostat lfsa_egais,24984.2,1.3,8.1,13.4,17.6,12.4,12.6,3.9,11.9,9.2,9.4,0.2,b,51.5,47.0,34.4,39.1,33.5,22.0
+France,FR,2010,ISCO-88,Eurostat lfsa_egais,25730.7,1.1,8.8,14.2,18.8,11.4,13.1,3.6,10.9,8.4,9.8,0.1,,53.2,45.8,32.7,41.8,30.7,22.9
+France,FR,2011,ISCO-08,Eurostat lfsa_egais,25758.8,1.1,7.4,16.6,20.1,9.6,17.0,2.9,8.4,6.9,10.0,0.0,,53.7,45.2,28.2,44.1,24.9,27.0
+France,FR,2019,ISCO-08,Eurostat lfsa_egais,27132.2,0.9,7.5,19.0,20.0,8.0,15.9,3.0,8.9,7.1,9.3,0.4,,54.5,44.2,28.3,46.5,24.0,25.2
+France,FR,2025,ISCO-08,Eurostat lfsa_egais,29382.9,0.7,7.4,25.5,17.6,7.8,14.0,2.4,9.2,6.1,8.3,1.0,d,58.3,40.0,26.0,50.5,23.1,22.3
+Allemagne,DE,1995,ISCO-88,Eurostat lfsa_egais,35780.5,0.6,6.0,11.5,18.8,13.1,10.8,2.2,18.8,7.7,7.8,2.6,,49.4,47.3,36.5,36.3,39.6,18.6
+Allemagne,DE,2000,ISCO-88,Eurostat lfsa_egais,36323.4,0.6,5.7,12.7,20.4,12.8,11.4,2.1,17.5,7.4,8.1,1.2,,51.6,46.5,35.1,38.8,37.7,19.5
+Allemagne,DE,2005,ISCO-88,Eurostat lfsa_egais,36361.2,0.6,5.4,14.5,21.5,12.4,12.0,1.9,15.3,7.1,7.9,1.4,b,53.8,44.2,32.2,41.4,34.8,19.9
+Allemagne,DE,2010,ISCO-88,Eurostat lfsa_egais,37992.2,0.5,5.8,15.3,22.0,11.9,12.4,1.8,14.3,6.7,8.2,1.3,b,55.0,43.4,31.0,43.1,32.9,20.6
+Allemagne,DE,2011,ISCO-08,Eurostat lfsa_egais,38785.9,0.4,4.9,17.4,20.3,12.1,15.1,1.5,12.4,6.3,8.4,1.0,b,54.7,43.7,28.6,42.6,30.8,23.5
+Allemagne,DE,2019,ISCO-08,Eurostat lfsa_egais,42398.5,0.4,5.0,18.2,23.0,12.3,13.9,1.3,12.0,6.0,7.8,0.1,,58.5,41.0,27.1,46.2,30.3,21.7
+Allemagne,DE,2025,ISCO-08,Eurostat lfsa_egais,42553.4,0.4,4.4,23.6,19.9,12.3,14.0,1.2,10.8,5.5,7.3,0.5,,60.2,38.8,24.8,47.9,28.6,21.3
+Italie,IT,1995,ISCO-88,Eurostat lfsa_egais,19969.8,0.9,3.2,9.4,14.2,13.5,15.8,4.2,20.0,9.4,9.4,0.0,,40.3,58.8,43.0,26.8,42.9,25.2
+Italie,IT,2000,ISCO-88,Eurostat lfsa_egais,20924.8,,4.3,10.3,16.5,13.8,15.8,3.2,17.8,9.5,8.8,0.0,,44.9,55.1,39.3,31.1,41.1,24.6
+Italie,IT,2005,ISCO-88,Eurostat lfsa_egais,22406.9,1.1,8.9,9.9,19.6,12.0,10.5,2.4,16.6,9.2,9.8,0.0,b,50.4,48.5,38.0,38.4,37.8,20.3
+Italie,IT,2010,ISCO-88,Eurostat lfsa_egais,22526.1,1.1,7.8,10.1,20.2,12.7,11.3,2.3,16.0,8.0,10.5,0.0,,50.8,48.1,36.8,38.1,36.7,21.8
+Italie,IT,2011,ISCO-08,Eurostat lfsa_egais,22597.6,1.1,4.0,13.4,17.5,12.5,16.1,2.5,15.6,7.3,10.1,0.0,,47.4,51.6,35.5,34.9,35.4,26.2
+Italie,IT,2019,ISCO-08,Eurostat lfsa_egais,23136.3,1.0,3.6,15.4,17.6,11.9,17.5,2.4,12.8,6.9,10.9,0.0,,48.5,50.5,33.0,36.6,31.6,28.4
+Italie,IT,2025,ISCO-08,Eurostat lfsa_egais,24117.2,1.0,4.0,16.0,17.4,11.8,17.6,2.2,13.2,6.2,10.6,0.0,,49.2,49.8,32.2,37.4,31.2,28.2
+Espagne,ES,1995,ISCO-88,Eurostat lfsa_egais,12494.5,0.4,8.3,10.2,7.4,10.1,14.0,6.8,17.4,11.1,14.4,0.0,,36.0,63.7,49.7,25.9,38.6,28.4
+Espagne,ES,2000,ISCO-88,Eurostat lfsa_egais,15440.2,0.5,7.8,11.5,9.6,9.8,14.3,4.5,17.0,10.6,14.3,0.0,,38.7,60.7,46.4,28.9,37.4,28.6
+Espagne,ES,2005,ISCO-88,Eurostat lfsa_egais,19206.9,0.5,6.9,12.6,11.5,9.4,15.3,3.0,16.8,9.2,14.9,0.0,b,40.4,59.2,43.9,31.0,35.4,30.2
+Espagne,ES,2010,ISCO-88,Eurostat lfsa_egais,18724.4,0.6,8.0,14.5,12.8,9.3,17.3,2.5,12.6,8.5,13.8,0.0,,44.6,54.7,37.4,35.3,30.4,31.1
+Espagne,ES,2011,ISCO-08,Eurostat lfsa_egais,18421.1,0.5,5.0,16.3,11.0,10.3,21.4,2.5,12.1,7.9,13.0,0.0,,42.6,56.9,35.5,32.3,30.3,34.4
+Espagne,ES,2019,ISCO-08,Eurostat lfsa_egais,19779.1,0.6,3.9,18.5,11.3,10.3,21.7,2.2,11.0,7.7,12.6,0.0,,44.0,55.2,33.5,33.7,29.0,34.3
+Espagne,ES,2025,ISCO-08,Eurostat lfsa_egais,22221.1,0.4,4.2,20.3,12.3,9.8,20.6,2.0,10.9,7.4,12.1,0.0,d,46.6,53.0,32.4,36.8,28.1,32.7
+Suede,SE,2000,ISCO-88,Eurostat lfsa_egais,4125.4,0.2,4.7,16.7,20.3,10.4,17.8,2.7,11.0,10.9,5.2,0.0,,52.1,47.6,29.8,41.7,32.3,23.0
+Suede,SE,2005,ISCO-88,Eurostat lfsa_egais,4336.4,0.2,4.9,19.2,19.9,9.2,18.6,2.2,9.6,10.1,5.9,0.1,b,53.2,46.4,27.8,44.0,28.9,24.5
+Suede,SE,2010,ISCO-88,Eurostat lfsa_egais,4523.7,0.2,5.4,19.6,21.3,8.0,18.6,2.0,9.7,9.1,5.9,0.1,,54.3,45.3,26.7,46.3,26.8,24.5
+Suede,SE,2011,ISCO-08,Eurostat lfsa_egais,4625.9,0.3,5.3,25.0,16.3,6.0,20.9,1.8,10.8,8.1,5.1,0.5,,52.6,46.7,25.8,46.6,24.9,26.0
+Suede,SE,2019,ISCO-08,Eurostat lfsa_egais,5131.6,0.3,6.2,29.7,18.4,6.0,18.1,1.5,9.3,5.7,4.6,0.1,,60.3,39.2,21.1,54.3,21.0,22.7
+Suede,SE,2025,ISCO-08,Eurostat lfsa_egais,5328.9,0.4,6.3,33.3,18.2,5.5,16.3,1.5,8.5,5.5,4.3,0.2,,63.3,36.1,19.8,57.8,19.5,20.6
+Danemark,DK,1995,ISCO-88,Eurostat lfsa_egais,2600.7,0.6,6.5,12.3,16.7,12.6,15.4,3.4,12.6,8.2,10.6,0.9,,48.1,50.2,34.8,35.5,33.4,26.0
+Danemark,DK,2000,ISCO-88,Eurostat lfsa_egais,2716.2,0.5,7.3,13.0,20.2,11.3,14.9,2.6,11.0,6.6,12.4,0.2,,51.8,47.5,32.6,40.5,28.9,27.3
+Danemark,DK,2005,ISCO-88,Eurostat lfsa_egais,2752.4,0.5,7.3,15.6,21.0,9.8,15.0,2.4,10.8,6.5,11.0,0.0,b,53.7,45.7,30.7,43.9,27.1,26.0
+Danemark,DK,2010,ISCO-88,Eurostat lfsa_egais,2661.4,0.5,4.8,17.3,24.0,9.6,17.2,2.2,9.2,5.3,10.0,0.0,,55.7,43.9,26.7,46.1,24.1,27.2
+Danemark,DK,2011,ISCO-08,Eurostat lfsa_egais,2659.5,0.3,2.9,25.5,16.9,8.9,19.3,2.1,8.9,5.2,10.0,0.0,,54.2,45.5,26.2,45.3,23.0,29.3
+Danemark,DK,2019,ISCO-08,Eurostat lfsa_egais,2877.7,0.5,3.1,27.7,17.9,6.6,19.0,1.6,7.4,5.1,10.4,0.7,,55.3,43.5,24.5,48.7,19.1,29.4
+Danemark,DK,2025,ISCO-08,Eurostat lfsa_egais,3098.4,0.5,3.1,29.1,16.5,7.4,18.9,1.3,6.9,4.3,9.7,2.4,,56.1,41.1,22.2,48.7,18.6,28.6
+Royaume-Uni,UK,1995,ISCO-88,Eurostat lfsa_egais,25988.7,0.5,14.9,14.8,8.2,16.4,14.2,1.2,12.5,8.4,8.5,0.5,,54.3,44.8,30.6,37.9,37.3,22.7
+Royaume-Uni,UK,2000,ISCO-88,Eurostat lfsa_egais,27263.1,0.4,15.2,16.1,8.8,16.3,15.3,1.0,11.4,7.6,7.8,0.2,,56.4,43.1,27.8,40.1,35.3,23.1
+Royaume-Uni,UK,2005,ISCO-88,Eurostat lfsa_egais,28736.9,0.3,14.7,13.7,12.5,14.0,16.6,1.1,9.6,6.8,10.5,0.2,b,54.9,44.6,28.0,40.9,30.4,27.1
+Royaume-Uni,UK,2010,ISCO-88,Eurostat lfsa_egais,29124.3,0.3,15.3,15.2,13.0,12.6,17.5,1.2,8.5,5.9,10.2,0.4,,56.1,43.3,25.8,43.5,27.0,27.7
+Royaume-Uni,UK,2011,ISCO-08,Eurostat lfsa_egais,29281.6,0.3,10.2,24.0,12.4,10.1,19.0,1.2,8.6,4.9,8.8,0.3,,56.7,42.5,23.5,46.6,23.6,27.8
+Royaume-Uni,UK,2019,ISCO-08,Eurostat lfsa_egais,32693.1,0.3,11.8,26.4,12.3,9.4,17.4,1.2,7.9,4.9,8.2,0.2,,59.9,39.6,22.2,50.5,22.2,25.6
+UE27,EU27_2020,2005,ISCO-88,Eurostat lfsa_egais,183033.5,0.7,7.2,13.3,16.2,10.5,12.7,5.6,14.9,9.0,9.5,0.4,b,47.2,51.7,39.0,36.7,34.4,22.2
+UE27,EU27_2020,2010,ISCO-88,Eurostat lfsa_egais,186895.5,0.7,7.3,14.5,17.1,10.3,13.5,4.9,13.4,8.4,9.6,0.4,,49.2,49.8,36.3,38.9,32.1,23.1
+UE27,EU27_2020,2011,ISCO-08,Eurostat lfsa_egais,186917.4,0.7,5.4,16.8,15.8,9.9,16.7,4.6,12.7,7.8,9.3,0.3,,47.9,51.1,34.4,38.0,30.4,26.0
+UE27,EU27_2020,2019,ISCO-08,Eurostat lfsa_egais,199871.9,0.6,5.2,19.3,16.7,9.4,16.5,3.6,11.8,7.7,8.9,0.2,,50.6,48.5,32.0,41.2,28.9,25.4
+UE27,EU27_2020,2025,ISCO-08,Eurostat lfsa_egais,208622.3,0.6,5.4,23.3,16.0,9.4,16.0,2.5,11.2,7.0,8.2,0.4,,54.1,44.9,28.9,44.7,27.6,24.2
+Etats-Unis,US,2003,"ISCO-08 (ILO, depuis SOC)",ILOSTAT EMP_TEMP_SEX_OCU_NB,137735.8,,9.7,19.3,15.2,11.9,17.2,0.5,11.3,6.7,8.3,0.0,,56.1,44.0,26.8,44.2,29.9,25.5
+Etats-Unis,US,2011,"ISCO-08 (ILO, depuis SOC)",ILOSTAT EMP_TEMP_SEX_OCU_NB,139869.2,,10.0,20.7,14.6,10.8,18.8,0.4,10.2,6.0,8.5,0.0,,56.1,43.9,25.1,45.3,27.0,27.3
+Etats-Unis,US,2019,"ISCO-08 (ILO, depuis SOC)",ILOSTAT EMP_TEMP_SEX_OCU_NB,157538.1,,11.1,22.5,14.5,9.9,17.4,0.4,9.3,5.9,9.1,0.0,,58.0,42.1,24.7,48.1,25.1,26.5
+Etats-Unis,US,2025,"ISCO-08 (ILO, depuis SOC)",ILOSTAT EMP_TEMP_SEX_OCU_NB,163492.9,,11.7,23.0,17.8,8.3,14.7,0.4,8.1,5.6,10.4,0.0,,60.8,39.2,24.5,52.5,22.0,25.1

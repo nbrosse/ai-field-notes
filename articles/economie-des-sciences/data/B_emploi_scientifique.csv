@@ -1,0 +1,82 @@
+# Emploi scientifique en France : recrutements de chercheurs (CR) et d enseignants-chercheurs (MCF), doctorats delivres, ages au premier poste, part des contractuels, salaires d entree. Format long. Consulte le 2026-11-11.
+# Les chercheurs en ETP par secteur (1981-2024) sont dans B_dird_france_msti.csv (OCDE MSTI).
+# Sources (source_code) :
+# DATAESR_RECRUT : MESR open data "fr-esr-epst-epic-fondations-recrutements-departs" : recrutements de CR par "concours unique" (laureats externes, non deja titulaires de l organisme), par EPST, 2014-2020. https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-epst-epic-fondations-recrutements-departs/  (INRA et IRSTEA fusionnent en INRAE en 2020).
+# CNRS_RA2024 : CNRS, Annual report 2024 (version anglaise) : 254 chercheurs recrutes en 2024. https://www.cnrs.fr/sites/default/files/page/2025-08/RA_CNRS2024_ENG.pdf
+# DGRH2025 : MESR-DGRH, Note n 2-2025, campagne de recrutement MCF et PR, session 2023 : 1 567 postes MCF publies, 1 273 pourvus par concours (1 436 au total y c. mutation et detachement) ; 563 PR par concours ; 2 358 postes publies (MCF+PR) en 2014, baisse de 32 % des postes autorises 2014-2021. https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-10/note-dgrh-n-2---2025---campagne-2023-pdf-38079.pdf
+# EES2023 : MESR-SIES, L etat de l emploi scientifique en France, rapport 2023 (indicateurs phares et tableau 29). https://www.vie-publique.fr/files/rapport/pdf/288692.pdf
+# EES2025 : MESR-SIES, L etat de l emploi scientifique en France 2025, indicateurs phares (mise a jour 25/03/2025). https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-05/l-tat-de-l-emploi-scientifique-en-france-2025---indicateurs-phares-36860.pdf
+# LPR_EI2020 : Etude d impact du projet de loi de programmation de la recherche (AN, n 3234, juillet 2020). https://www.assemblee-nationale.fr/15/pdf/projets/pl3234-ei.pdf
+# RUPTURES : doctorats delivres (enquete ecoles doctorales SIES) : 2020 affecte par le Covid ; EES2023 et EES2025 different pour 2021-2022 (revisions). Ages CR : jusqu en 2015 CR2 de 5 EPST, ensuite tous CR neo-recrutes. Part des contractuels des universites : sauts statistiques en 2015 et 2017.
+# Lacune : pas de serie longue (XIXe-XXe siecle) des doctorats delivres trouvee dans une source consultee ; pas de serie des recrutements MCF avant 2014 verifiee.
+indicateur,perimetre,annee,valeur,unite,note,source_code
+recrutements_CR_concours,CNRS,2014,279,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,CNRS,2015,288,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,CNRS,2016,287,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,CNRS,2017,286,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,CNRS,2018,294,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,CNRS,2019,244,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,CNRS,2020,238,personnes,,DATAESR_RECRUT
+recrutements_chercheurs,CNRS,2024,254,personnes,chercheurs recrutes (perimetre exact CR/DR non precise),CNRS_RA2024
+recrutements_CR_concours,INSERM,2014,76,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,INSERM,2015,60,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,INSERM,2016,58,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,INSERM,2017,60,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,INSERM,2018,60,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,INSERM,2019,60,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,INSERM,2020,34,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,INRA_INRAE,2014,41,personnes,INRA,DATAESR_RECRUT
+recrutements_CR_concours,INRA_INRAE,2015,32,personnes,INRA,DATAESR_RECRUT
+recrutements_CR_concours,INRA_INRAE,2016,36,personnes,INRA,DATAESR_RECRUT
+recrutements_CR_concours,INRA_INRAE,2017,37,personnes,INRA,DATAESR_RECRUT
+recrutements_CR_concours,INRA_INRAE,2018,32,personnes,INRA,DATAESR_RECRUT
+recrutements_CR_concours,INRA_INRAE,2019,34,personnes,INRA,DATAESR_RECRUT
+recrutements_CR_concours,INRA_INRAE,2020,33,personnes,INRAE,DATAESR_RECRUT
+recrutements_CR_concours,INRIA,2014,20,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,INRIA,2015,19,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,INRIA,2016,19,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,INRIA,2017,22,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,INRIA,2018,23,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,INRIA,2019,22,personnes,,DATAESR_RECRUT
+recrutements_CR_concours,INRIA,2020,24,personnes,,DATAESR_RECRUT
+postes_publies_MCF_PR,universites,2014,2358,postes,,DGRH2025
+postes_publies_MCF_PR,universites,2022,2098,postes,,DGRH2025
+postes_publies_MCF_PR,universites,2023,2280,postes,1 567 MCF + 713 PR,DGRH2025
+postes_publies_MCF,universites,2022,1351,postes,,DGRH2025
+postes_publies_MCF,universites,2023,1567,postes,,DGRH2025
+recrutements_MCF_concours,universites,2023,1273,personnes,1 436 postes MCF pourvus en tout (y c. mutation/detachement),DGRH2025
+recrutements_PR_concours,universites,2023,563,personnes,,DGRH2025
+neorecrutements_EC_titulaires,EPSCP,2020,1098,personnes,MCF+PR+assimiles ; departs definitifs 1 187,EES2023
+neorecrutements_EC_titulaires,EPSCP,2014-2020,9505,personnes (cumul),departs definitifs 9 975 sur la meme periode,EES2023
+doctorats_delivres,France,2009,13472,diplomes,dont sciences exactes 5 816 ; SHS 4 777 ; vivant 2 879,EES2025
+doctorats_delivres,France,2020,11806,diplomes,Covid,EES2023
+doctorats_delivres,France,2021,13590,diplomes,,EES2023
+doctorats_delivres,France,2022,13852,diplomes,,EES2025
+doctorats_delivres,France,2023,15187,diplomes,dont sciences exactes 7 269 ; SHS 4 342 ; vivant 3 576,EES2025
+premieres_inscriptions_doctorat,France,2009,19769,personnes,annee universitaire 2009-10,EES2025
+premieres_inscriptions_doctorat,France,2023,16449,personnes,annee universitaire 2023-24,EES2025
+doctorants,France,2009,81243,personnes,2009-10,EES2025
+doctorants,France,2023,69639,personnes,2023-24,EES2025
+age_moyen_soutenance,France,2007,30.7,ans,hors sante,EES2025
+age_moyen_soutenance,France,2023,30.3,ans,hors sante,EES2025
+age_moyen_laureats_CR,6 EPST,2007,31.0,ans,,EES2025
+age_moyen_laureats_CR,6 EPST,2014,32.3,ans,,EES2025
+age_moyen_laureats_CR,6 EPST,2022,34.6,ans,,EES2025
+age_moyen_laureats_CR,6 EPST,2023,34.4,ans,,EES2025
+age_moyen_laureats_MCF,universites,2007,32.7,ans,,EES2025
+age_moyen_laureats_MCF,universites,2014,33.8,ans,,EES2025
+age_moyen_laureats_MCF,universites,2022,35.3,ans,,EES2025
+age_moyen_laureats_MCF,universites,2023,35.3,ans,,EES2025
+part_contractuels_EC,universites,2014,29.0,% personnes physiques,y c. ATER et doctorants,EES2025
+part_contractuels_EC,universites,2022,34.2,% personnes physiques,y c. ATER et doctorants,EES2025
+part_contractuels_EC_hors_ATER_doctorants,universites,2014,7.7,% personnes physiques,,EES2025
+part_contractuels_EC_hors_ATER_doctorants,universites,2022,9.7,% personnes physiques,,EES2025
+part_contrats_temporaires,EPST,2014,21.3,% personnes physiques,hors formation et doctorants,EES2025
+part_contrats_temporaires,EPST,2022,21.9,% personnes physiques,hors formation et doctorants,EES2025
+effectifs_CR_DR_titulaires,6 EPST,2014,16647,personnes,,EES2025
+effectifs_CR_DR_titulaires,6 EPST,2022,16659,personnes,,EES2025
+effectifs_EC_titulaires,universites,2017,55680,personnes,,EES2025
+effectifs_EC_titulaires,universites,2022,55130,personnes,,EES2025
+salaire_entree_chercheurs_pct_OCDE,France,2013,63,% de la moyenne OCDE (PPA),salaire annuel brut d entree ; maximum de carriere = 84 %,LPR_EI2020
+salaire_debut_MCF_en_SMIC,France,1985,2.25,multiples du SMIC,salaire brut debut de grille,LPR_EI2020
+salaire_debut_MCF_en_SMIC,France,2018,1.53,multiples du SMIC,primes comprises (1.4 SMIC hors prime de fin d annee),LPR_EI2020

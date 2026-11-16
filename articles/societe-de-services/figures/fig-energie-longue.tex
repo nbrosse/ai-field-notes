@@ -1,0 +1,23 @@
+% Énergie par habitant, 1560-2009 (base Warde / Kander et al.). Données : data/fig_energie_longue.csv
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=7cm, xmin=1550, xmax=2015, ymin=0, ymax=210,
+  xlabel={Année}, ylabel={GJ par habitant et par an},
+  x tick label style={/pgf/number format/1000 sep={}},
+  grid=major, grid style={gray!20}, unbounded coords=jump,
+  legend style={at={(0.02,0.98)}, anchor=north west, font=\footnotesize, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+  legend cell align=left,
+]
+\addplot[black, very thick] table[x=annee, y=Angleterre_Galles] {data/fig_energie_longue.csv};
+\addlegendentry{Angleterre et Galles}
+\addplot[serv, very thick] table[x=annee, y=France] {data/fig_energie_longue.csv};
+\addlegendentry{France}
+\addplot[indus, thick] table[x=annee, y=Allemagne] {data/fig_energie_longue.csv};
+\addlegendentry{Allemagne}
+\addplot[agri, thick] table[x=annee, y=Italie] {data/fig_energie_longue.csv};
+\addlegendentry{Italie}
+\addplot[open, thick, dashed] table[x=annee, y=Pays-Bas] {data/fig_energie_longue.csv};
+\addlegendentry{Pays-Bas}
+\draw[gray, dashed] (axis cs:1973,0) -- (axis cs:1973,210) node[pos=0.97, left, font=\scriptsize] {1973};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,283 @@
+% A.bib -- mesure et series longues de la science : personnes, revues, publications, brevets, prix
+% Consulte le 2026-11-11. DOI verifies par resolution doi.org (API handles, code 200) et API Crossref ;
+% URL verifiees par telechargement. Voir notes/A-mesure-series-longues.md.
+
+@book{price1963little,
+  author    = {Price, Derek J. de Solla},
+  title     = {Little Science, Big Science},
+  publisher = {Columbia University Press},
+  address   = {New York},
+  year      = {1963},
+  note      = {Édition consultée : \emph{Little Science, Big Science\ldots{} and Beyond}, Columbia University Press, 1986 (chapitres de 1963 suivis de neuf articles), texte intégral Internet Archive, identifiant little-science-big-science-and-beyond},
+  url       = {https://archive.org/details/little-science-big-science-and-beyond},
+  annotation = {Texte fondateur de la scientométrie. Chap.~1 (« Prologue to a science of science », p.~5--8 de l'éd. 1986) : selon ce que l'on mesure, la taille de la science (effectifs ou publications) double en 10 à 15~ans ; 10~ans pour les mesures larges, 15~ans pour une définition plus stricte, environ 20~ans pour les travaux « de très haute qualité ». Il range dans la classe « 15~ans » les revues scientifiques, les membres des sociétés savantes, les composés chimiques connus et les résumés, et dans la classe « 20~ans » les découvertes importantes, les physiciens importants et le PNB. Population et nombre d'universités doublent en environ 50~ans. Un doublement en 15~ans sur trois siècles donne 20~doublements, soit un facteur d'environ un million depuis 1660. Ordre de grandeur de 1963 : environ 50\,000 périodiques scientifiques fondés, dont environ 30\,000 encore publiés, environ 6~millions d'articles au total et au moins 500\,000 de plus par an. Aux É.-U., les diplômés scientifiques et techniques passent de 1\,000 (1800) à 10\,000 (1850), 100\,000 (1900) puis environ 1~million (1963). « Coefficient d'immédiateté » : 87,5~\% des scientifiques ayant jamais vécu sont vivants, sous l'hypothèse d'un doublement en 15~ans et d'une carrière de 45~ans. Les \emph{American Men of Science} sont multipliés par 16 en 50~ans (doublement en environ 12,5~ans). Fig.~1.1 (reprise de \emph{Science Since Babylon}) : revues fondées depuis 1665 ; les journaux de résumés apparaissent quand il existe environ 300~revues. Fig.~1.9 : les universités européennes doublent tous les 100~ans environ jusqu'à 1460, puis tous les 66~ans.}
+}
+
+@book{price1961babylon,
+  author    = {Price, Derek J. de Solla},
+  title     = {Science Since Babylon},
+  publisher = {Yale University Press},
+  address   = {New Haven},
+  year      = {1961},
+  note      = {Édition augmentée 1975. Non consulté directement : exemplaires d'Internet Archive en prêt restreint},
+  annotation = {Origine de la courbe du nombre de revues scientifiques fondées depuis 1665 (\emph{Philosophical Transactions}, \emph{Journal des s\c{c}avans}) et de celle des universités européennes. Ces courbes sont reproduites dans \texttt{price1963little} (fig.~1.1 et 1.9). Les valeurs souvent citées (100~revues vers 1800, 1\,000 vers 1850, 10\,000 vers 1900) n'ont pas été lues dans ce livre : NON VÉRIFIÉ.}
+}
+
+@article{price1965networks,
+  author    = {Price, Derek J. de Solla},
+  title     = {Networks of Scientific Papers},
+  journal   = {Science},
+  volume    = {149},
+  number    = {3683},
+  pages     = {510--515},
+  year      = {1965},
+  doi       = {10.1126/science.149.3683.510},
+  annotation = {Premier réseau de citations entre articles : distribution très inégale des citations et notion de « front de recherche ». Cité pour situer la scientométrie ; pas de série chiffrée reprise ici.}
+}
+
+@article{bornmann2015growth,
+  author    = {Bornmann, Lutz and Mutz, R{\"u}diger},
+  title     = {Growth rates of modern science: A bibliometric analysis based on the number of publications and cited references},
+  journal   = {Journal of the Association for Information Science and Technology},
+  volume    = {66},
+  number    = {11},
+  pages     = {2215--2222},
+  year      = {2015},
+  doi       = {10.1002/asi.23329},
+  annotation = {Deux jeux de données : (a) les publications du Web of Science (WoS) jusqu'en 2012 ; (b) les références citées, par année de la référence, depuis le milieu du XVIIe siècle. Régression segmentée sur les références citées : trois phases, chacune avec un taux de croissance environ triple de la précédente. Moins de 1~\%/an jusqu'au milieu du XVIIIe siècle, 2 à 3~\%/an jusqu'à l'entre-deux-guerres, 8 à 9~\%/an jusqu'en 2010 (résumé). Selon \texttt{bornmann2021growth}, ce papier donne une croissance des publications WoS de 2,96~\%/an sur 1980--2012.}
+}
+
+@article{bornmann2021growth,
+  author    = {Bornmann, Lutz and Haunschild, Robin and Mutz, R{\"u}diger},
+  title     = {Growth rates of modern science: a latent piecewise growth curve approach to model publication numbers from established and new literature databases},
+  journal   = {Humanities and Social Sciences Communications},
+  volume    = {8},
+  pages     = {224},
+  year      = {2021},
+  doi       = {10.1057/s41599-021-00903-w},
+  url       = {https://www.nature.com/articles/s41599-021-00903-w.pdf},
+  annotation = {Quatre bases combinées : WoS (depuis 1900, requête du 30/08/2019), Scopus (depuis 1866), Dimensions (1665/1670--2018) et Microsoft Academic (depuis 1800/1805). Croissance non contrainte : 4,10~\%/an, soit un doublement en 17,3~ans. Modèle à quatre segments (p.~8) : (1) 1675--1809, 2,87~\%/an, doublement en 24,5~ans ; (2) 1815--1882 (révolution industrielle), 5,62~\%/an, 12,6~ans ; (3) 1881--1952 (crises et guerres), 3,78~\%/an, 18,7~ans ; (4) après 1952, 5,08~\%/an, 14,0~ans. Avec les documents de type inconnu, un cinquième segment apparaît : la Seconde Guerre mondiale (1940--1945). Par grand domaine : sciences de la vie 5,07~\%/an (14,0~ans) ; sciences physiques et techniques 5,51~\%/an (12,9~ans). Au Royaume-Uni, la croissance économique est un peu plus lente que la croissance scientifique.}
+}
+
+@misc{priem2022openalex,
+  author    = {Priem, Jason and Piwowar, Heather and Orr, Richard},
+  title     = {{OpenAlex}: A fully-open index of scholarly works, authors, venues, institutions, and concepts},
+  year      = {2022},
+  eprint    = {2205.01833},
+  archiveprefix = {arXiv},
+  doi       = {10.48550/arXiv.2205.01833},
+  annotation = {Article de présentation d'OpenAlex, successeur ouvert de Microsoft Academic Graph (licence CC0). Référence à citer pour les séries tirées de l'API.}
+}
+
+@online{openalex2026api,
+  author    = {{OurResearch}},
+  title     = {{OpenAlex} {API} -- endpoint \texttt{works}, agrégations \texttt{group\_by}},
+  year      = {2026},
+  url       = {https://api.openalex.org/works},
+  urldate   = {2026-11-11},
+  annotation = {Requêtes \texttt{group\_by=publication\_year} avec les filtres \texttt{type:article}, \texttt{primary\_location.source.type:journal}, \texttt{is\_paratext:false}, \texttt{authorships.countries:xx} et \texttt{authorships.countries:null}. Sans clé API, le budget gratuit est partagé par adresse IP. La pagination par curseur des \texttt{group\_by} renvoie 401 sans clé : le nombre de revues actives par an n'a donc pas pu être compté. Articles (\texttt{type:article}) : 64\,344 en 1900, 243\,556 en 1950, 2,47~M en 2000, 6,08~M en 2024. Tous types : 10,75~M en 2024. Part des articles avec un pays d'affiliation connu : 3,9~\% (1900), 13,7~\% (1950), 30~\% (1980), 39~\% (2000), 62~\% (2020), 77~\% (2024). Pas de code SU (URSS). Voir \texttt{data/A\_openalex\_*.csv}.}
+}
+
+@online{uspto2020activity,
+  author    = {{U.S. Patent and Trademark Office, Patent Technology Monitoring Team}},
+  title     = {U.S. Patent Activity, Calendar Years 1790 to the Present},
+  year      = {2020},
+  url       = {https://www.uspto.gov/web/offices/ac/ido/oeip/taf/h_counts.htm},
+  urldate   = {2026-11-11},
+  note      = {Page d'origine en 404 le 2026-11-11 ; consultée via l'Internet Archive, capture du 2024-12-27 : \url{http://web.archive.org/web/20241227161441/https://www.uspto.gov/web/offices/ac/ido/oeip/taf/h_counts.htm}},
+  annotation = {Demandes et délivrances annuelles depuis 1790, dernière année 2020. Brevets d'invention (\emph{utility}) délivrés : 3 en 1790, 41 en 1800, 702 en 1836, 12\,926 en 1880, 24\,656 en 1900, 43\,039 en 1950, 64\,429 en 1970, 157\,494 en 2000, 352\,066 en 2020. Demandes d'invention : 39\,673 en 1900, 597\,175 en 2020. Brevets délivrés à des résidents étrangers : 4\,408 en 1950, 223\,727 en 2020. Pas de série de demandes avant 1840. Les anciennes données viennent du \emph{Technology Assessment and Forecast, Seventh Report} (1977).}
+}
+
+@misc{wipo2015historical,
+  author    = {{Organisation Mondiale de la Propriété Intellectuelle (OMPI)}},
+  title     = {Patent applications and grants by patent office and origin (1883--1979), {WIPO} Statistics Database},
+  year      = {2015},
+  howpublished = {Fichier \texttt{wipo\_ip\_historical\_data.zip} (mai 2015)},
+  url       = {https://www.wipo.int/export/sites/www/ipstats/en/statistics/archive/historical_data/wipo_ip_historical_data.zip},
+  urldate   = {2026-11-11},
+  note      = {URL d'origine en 404 ; copie Internet Archive (capture 2022) : \url{http://web.archive.org/web/2022id_/https://www.wipo.int/export/sites/www/ipstats/en/statistics/archive/historical_data/wipo_ip_historical_data.zip}. Conditions OMPI : citer « WIPO Statistics Database »},
+  annotation = {Séries par office de dépôt depuis 1883 (États-Unis, Royaume-Uni, Allemagne et Canada dès 1883, France dès 1883--1885, Japon dès 1885, Russie/URSS dès 1883--1896, Corée dès 1947--1948). Demandes : France 12\,789 (1900), 16\,696 (1913), 36\,446 (1960), 32\,174 (1979) ; Allemagne 21\,925 (1900), 49\,532 (1913) ; Japon 2\,006 (1900), 174\,569 (1979) ; URSS 3\,064 (1900), 157\,750 (1979). Ventilation résidents / origine inconnue ou non-résidents (« XX ») selon les années.}
+}
+
+@online{worldbank2026wdi,
+  author    = {{Banque mondiale}},
+  title     = {World Development Indicators : IP.PAT.RESD et IP.PAT.NRES (demandes de brevets, résidents et non-résidents ; source OMPI)},
+  year      = {2026},
+  url       = {https://api.worldbank.org/v2/country/all/indicator/IP.PAT.RESD},
+  urldate   = {2026-11-11},
+  note      = {Dernière mise à jour 2026-10-08},
+  annotation = {Séries 1980--2024 par office national. Demandes totales en 2024 : Chine 1,83~M ; États-Unis 603\,194 ; Japon 306\,855 ; Allemagne 59\,262 ; France 14\,129 ; monde 3,725~M (1,372~M en 2000). Les dépôts à l'OEB ne figurent pas dans les offices nationaux européens.}
+}
+
+@article{galvezbehar2019patent,
+  author    = {Galvez-Behar, Gabriel},
+  title     = {The Patent System during the {French} Industrial Revolution: Institutional Change and Economic Effects},
+  journal   = {Jahrbuch f{\"u}r Wirtschaftsgeschichte / Economic History Yearbook},
+  volume    = {60},
+  number    = {1},
+  pages     = {31--56},
+  year      = {2019},
+  doi       = {10.1515/jbwg-2019-0003},
+  url       = {https://shs.hal.science/halshs-00544730/file/GGB-FRENCH-PATENT-SYSTEM-PRE-PRINT.pdf},
+  annotation = {Préprint HAL consulté. D'après la base historique de l'INPI : 16~demandes de privilège par an en moyenne dans les années 1780, puis 15~brevets par an en 1791--1801. Stagnation jusqu'au règne de Charles~X (1824--1830), hausse rapide ensuite, accélérée sous Louis-Philippe (loi de 1838 sur les juges de paix, exposition de 1839) puis par la loi du 5~juillet 1844. Les délivrances triplent entre le début des années 1840 et la fin des années 1850, puis restent stables jusqu'aux années 1870. Tableau~2 (brevets dont la durée est connue) : 1\,192 brevets d'invention et d'importation en 1791--1819, 1\,436 en 1820--1829, 3\,301 en 1830--1839. Paris concentre 53--55~\% des brevetés en 1841--1847, Londres 3--5~\%. Seuls 55~\% des brevets de 1844--1845 sont encore en vigueur après un an, et 16~\% après cinq ans. Graphique 1791--1870 sans valeurs tabulées.}
+}
+
+@book{galvezbehar2008republique,
+  author    = {Galvez-Behar, Gabriel},
+  title     = {La R{\'e}publique des inventeurs. {P}ropri{\'e}t{\'e} et organisation de l'innovation en {F}rance (1791--1922)},
+  publisher = {Presses universitaires de Rennes},
+  address   = {Rennes},
+  year      = {2008},
+  note      = {Non consulté (notice HAL halshs-00339140)},
+  annotation = {Ouvrage de référence sur le système français des brevets, de la loi de 1791 à 1922. Séries annuelles probables, mais NON VÉRIFIÉ : livre non consulté.}
+}
+
+@online{nobel2026api,
+  author    = {{Nobel Prize Outreach}},
+  title     = {Nobel Prize {API} v2.1 -- laureates},
+  year      = {2026},
+  url       = {https://api.nobelprize.org/2.1/laureates?limit=1500},
+  urldate   = {2026-11-11},
+  annotation = {1\,028~lauréats (personnes et organisations), dont 668~prix individuels en physique, chimie et médecine de 1901 à 2026. Les champs \texttt{affiliations[].countryNow} (pays actuel de l'institution au moment du prix) et \texttt{birth.place.countryNow} sont exploités dans \texttt{data/A\_nobel\_pays\_decennie.csv}. Sur 1901--2026, en affiliation fractionnaire : États-Unis 324, Royaume-Uni 89,5, Allemagne 72, France 35,5, Japon 20,5, Russie/URSS 11, Chine 1,5. En pays de naissance : États-Unis 217, Royaume-Uni 77, Allemagne 73, France 37, Japon 27, Russie 17, Chine 8.}
+}
+
+@article{schlagberger2016nobel,
+  author    = {Schlagberger, Elisabeth Maria and Bornmann, Lutz and Bauer, Johann},
+  title     = {At what institutions did {Nobel} laureates do their prize-winning work? {An} analysis of biographical information on {Nobel} laureates from 1994 to 2014},
+  journal   = {Scientometrics},
+  volume    = {109},
+  number    = {2},
+  pages     = {723--767},
+  year      = {2016},
+  doi       = {10.1007/s11192-016-2059-2},
+  annotation = {Étude de 155~lauréats de physique, chimie et médecine (1994--2014) à trois moments : le doctorat, le travail primé et le prix. Les États-Unis dominent aux trois moments. Seules UC Berkeley, Columbia et le MIT figurent en tête aux trois. La plupart des lauréats sont mobiles, surtout à l'intérieur d'un même pays (États-Unis d'abord, puis, loin derrière, Royaume-Uni, Japon et Allemagne). Utile pour distinguer trois conventions : affiliation au moment du prix, lieu du travail primé, naissance.}
+}
+
+@online{imu2026fields,
+  author    = {{International Mathematical Union}},
+  title     = {Fields Medal -- The Fields Medalists, chronologically listed},
+  year      = {2026},
+  url       = {https://www.mathunion.org/imu-awards/fields-medal},
+  urldate   = {2026-11-11},
+  annotation = {Liste officielle des lauréats, de 1936 à 2026 (2026 : Yu Deng, John Pardon, Jacob Tsimerman, Hong Wang). Pas de tableau des affiliations.}
+}
+
+@online{wikipedia2026fields,
+  author    = {{Wikipedia contributors}},
+  title     = {Fields Medal},
+  year      = {2026},
+  url       = {https://en.wikipedia.org/w/index.php?title=Fields_Medal&oldid=1382205561},
+  urldate   = {2026-11-11},
+  note      = {Révision 1382205561 du 2026-10-27},
+  annotation = {Colonne « Affiliation (when awarded) », utilisée pour \texttt{data/A\_fields\_medailles.csv}. Sur 68~médaillés de 1936 à 2026, en comptage fractionnaire : États-Unis 29,5, France 14, Royaume-Uni 9,5, URSS 2 (Novikov, Margulis), Japon 1,5, Italie 1, Allemagne 1, autres 8,5, sans affiliation 1 (Perelman). La France est deuxième en affiliation, avec environ un médaillé sur cinq (6,5 sur 18) en 1994--2010.}
+}
+
+@article{yuasa1962center,
+  author    = {Yuasa, Mitsutomo},
+  title     = {Center of scientific activity: its shift from the 16th to the 20th century},
+  journal   = {Japanese Studies in the History of Science},
+  number    = {1},
+  pages     = {57--75},
+  year      = {1962},
+  note      = {Non consulté (pas de DOI ; revue devenue \emph{Historia Scientiarum} en 1980). Titre d'après le catalogue CiNii (BB16664474) ; pages d'après des sources secondaires : NON VÉRIFIÉ},
+  annotation = {Article fondateur du « phénomène de Yuasa ». Un pays est « centre » s'il produit plus de 25~\% des réalisations scientifiques mondiales, comptées dans des chronologies de découvertes (définition rapportée par des sources secondaires). Le centre se déplacerait tous les 80 à 100~ans : Italie, Angleterre, France, Allemagne, États-Unis. Les dates diffèrent selon les sources secondaires (voir la section « Désaccords » des notes) : NON VÉRIFIÉ sur l'original.}
+}
+
+@article{zhao1985shifting,
+  author    = {Zhao, Hongzhou and Jiang, Guohua},
+  title     = {Shifting of world's scientific center and scientists' social ages},
+  journal   = {Scientometrics},
+  volume    = {8},
+  number    = {1--2},
+  pages     = {59--80},
+  year      = {1985},
+  doi       = {10.1007/BF02025221},
+  annotation = {Reprise quantitative du phénomène de Yuasa, reliée à l'âge des scientifiques. Non consulté (texte payant) : seules les métadonnées ont été vérifiées.}
+}
+
+@book{bendavid1971scientist,
+  author    = {Ben-David, Joseph},
+  title     = {The Scientist's Role in Society: A Comparative Study},
+  publisher = {Prentice-Hall},
+  address   = {Englewood Cliffs, NJ},
+  year      = {1971},
+  note      = {Non consulté directement},
+  annotation = {Sociologie comparée des centres scientifiques. Le centre passe de l'Italie à l'Angleterre, puis à la France, à l'Allemagne et aux États-Unis. Les déplacements s'expliquent par les structures institutionnelles : décentralisation et concurrence entre universités allemandes au XIXe siècle, puis départements et formation doctorale américains. Analyse qualitative, sans série chiffrée.}
+}
+
+@article{schich2014network,
+  author    = {Schich, Maximilian and Song, Chaoming and Ahn, Yong-Yeol and Mirsky, Alexander and Martino, Mauro and Barab{\'a}si, Albert-L{\'a}szl{\'o} and Helbing, Dirk},
+  title     = {A network framework of cultural history},
+  journal   = {Science},
+  volume    = {345},
+  number    = {6196},
+  pages     = {558--562},
+  year      = {2014},
+  doi       = {10.1126/science.1240064},
+  annotation = {Reconstitution de la mobilité intellectuelle sur deux millénaires à partir des lieux de naissance et de décès de plus de 150\,000~individus notables (résumé). L'article dégage des centres culturels en Europe et en Amérique du Nord, mais il ne porte pas spécifiquement sur les scientifiques. Seul le résumé a été lu : sources exactes et noms de villes NON VÉRIFIÉ, aucun chiffre par pays ou par discipline repris ici.}
+}
+
+@book{murray2003human,
+  author    = {Murray, Charles},
+  title     = {Human Accomplishment: The Pursuit of Excellence in the Arts and Sciences, 800 {B.C.} to 1950},
+  publisher = {HarperCollins},
+  address   = {New York},
+  year      = {2003},
+  note      = {Non consulté directement ; chiffres d'après des comptes rendus (New Criterion, 2004 ; Washington Examiner)},
+  annotation = {Inventaire de 4\,002 « figures significatives » dans 21~catégories, construit d'après 163 histoires, encyclopédies et chronologies. Dans les sciences, 97~\% des figures et événements seraient occidentaux (comptes rendus : NON VÉRIFIÉ dans le livre). Les comptages par pays ne sont pas reproduits ici, faute d'avoir consulté le livre. Limites connues : sources anglophones, notabilité rétrospective, arrêt en 1950.}
+}
+
+@article{laouenan2022database,
+  author    = {Laouenan, Morgane and Bhargava, Palaash and Eym{\'e}oud, Jean-Beno{\^i}t and Gergaud, Olivier and Plique, Guillaume and Wasmer, Etienne},
+  title     = {A cross-verified database of notable people, 3500{BC}--2018{AD}},
+  journal   = {Scientific Data},
+  volume    = {9},
+  pages     = {290},
+  year      = {2022},
+  doi       = {10.1038/s41597-022-01369-4},
+  annotation = {Base croisée de plusieurs éditions de Wikipedia et de Wikidata : 2,29~millions d'individus, soit une élite d'environ 1 sur 43\,000 des humains ayant vécu ; un tiers est absent de Wikipedia en anglais. Les auteurs documentent un biais anglo-saxon de l'édition anglaise et des taux d'erreur non négligeables au bas de la distribution de notabilité. C'est la base la plus propre pour compter les « notables » par pays et par siècle ; non téléchargée ici, vu sa taille.}
+}
+
+@article{serafinelli2022creativity,
+  author    = {Serafinelli, Michel and Tabellini, Guido},
+  title     = {Creativity over time and space},
+  journal   = {Journal of Economic Growth},
+  volume    = {27},
+  number    = {1},
+  pages     = {1--43},
+  year      = {2022},
+  doi       = {10.1007/s10887-021-09199-6},
+  annotation = {Individus notables nés en Europe du XIe au XIXe siècle (Freebase/Wikipedia), rapprochés des données urbaines. La production et l'attraction de talents créatifs vont avec les institutions urbaines qui protègent les libertés économiques et politiques ; la taille de la ville et les salaires réels ne prédisent pas les foyers créatifs. Concentration spatiale forte, mobilité stable au fil des siècles. Erratum : doi:10.1007/s10887-023-09225-9.}
+}
+
+@article{fortunato2018science,
+  author    = {Fortunato, Santo and Bergstrom, Carl T. and B{\"o}rner, Katy and Evans, James A. and Helbing, Dirk and Milojevi{\'c}, Sta{\v{s}}a and Petersen, Alexander M. and Radicchi, Filippo and Sinatra, Roberta and Uzzi, Brian and Vespignani, Alessandro and Waltman, Ludo and Wang, Dashun and Barab{\'a}si, Albert-L{\'a}szl{\'o}},
+  title     = {Science of science},
+  journal   = {Science},
+  volume    = {359},
+  number    = {6379},
+  pages     = {eaao0185},
+  year      = {2018},
+  doi       = {10.1126/science.aao0185},
+  annotation = {Synthèse de la « science de la science », point d'entrée pour un lecteur ML (réseaux de citations, carrières, équipes). Selon \texttt{bornmann2021growth}, cette revue rappelle que les premières études trouvaient une croissance exponentielle avec un doublement moyen en 15~ans.}
+}
+
+@report{unesco2021science,
+  author      = {{UNESCO}},
+  title       = {{UNESCO} Science Report: the Race Against Time for Smarter Development},
+  institution = {UNESCO Publishing},
+  address     = {Paris},
+  year        = {2021},
+  url         = {https://www.unesco.org/reports/science/2021/en/statistics},
+  urldate     = {2026-11-11},
+  annotation  = {Page « statistics » consultée : 8,854~millions de chercheurs en équivalent temps plein (ETP) dans le monde en 2018. Leur nombre a crû de 13,7~\% entre 2014 et 2018, trois fois plus vite que la population (4,6~\%). La DIRD mondiale a crû de 19,2~\% sur la même période et l'intensité de R\&D est passée de 1,73 à 1,79~\% du PIB. Annexe statistique par pays non exploitée ici (voir le thème R\&D).}
+}
+
+@online{wikidata2026query,
+  author    = {{Wikimedia Foundation}},
+  title     = {Wikidata Query Service},
+  year      = {2026},
+  url       = {https://query.wikidata.org/sparql},
+  urldate   = {2026-11-11},
+  annotation = {Comptages de l'auteur (requêtes SPARQL dans l'en-tête de \texttt{data/A\_wikidata\_scientifiques\_naissance.csv}) : mathématiciens, physiciens, chimistes, astronomes et biologistes par siècle de naissance (1400--1949) et pays actuel du lieu de naissance. La requête combinée (personnes distinctes toutes disciplines) a dépassé le délai du serveur ; seules les requêtes par discipline ont abouti.}
+}

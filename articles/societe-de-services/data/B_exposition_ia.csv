@@ -1,0 +1,71 @@
+# Exposition a l IA generative, par grand groupe de profession (ISCO-08) et agregats par pays/groupe de pays
+# Sources :
+#  - Gmyrek P., Berg J., Bescond D. (2023), ILO Working Paper 96, doi:10.54394/FHEM8239, https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@dgreports/@inst/documents/publication/wcms_890761.pdf (resume, section 3)
+#  - Gmyrek P. et al. (2025), ILO Working Paper 140, doi:10.54394/HETP0387, https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf (resume, section 10, Table A1)
+#  - Cazzaniga M. et al. (2024), IMF Staff Discussion Note SDN/2024/001, doi:10.5089/9798400262548.006 (section II.2)
+#  - Eloundou T., Manning S., Mishkin P., Rock D. (2024), Science 384(6702):1306-1308, doi:10.1126/science.adj0998 ; chiffres repris du preprint arXiv:2303.10130 v5
+# Consultation : 2026-11-08
+# Lignes "calcul de l auteur de la note" : Table A1 du WP140 (427 professions ISCO 4 chiffres, score moyen et ecart-type des taches) extraite du PDF et agregee par 1er chiffre ISCO,
+#   moyenne SIMPLE (non ponderee par l emploi) ; gradients 1-4 = professions "exposees" selon l OIT (gradient 4 = exposition la plus forte et homogene).
+# Aucune de ces sources ne publie de chiffre specifique a la France dans le texte consulte (le FMI ne donne que RU, US, Bresil, Inde, Colombie, Afrique du Sud ; l OIT des agregats regionaux).
+# Les mesures ne sont pas comparables entre elles (exposition des taches evaluee par GPT-4 / experts / O*NET ; seuils differents). Exposition != destruction d emplois.
+source,isco1,libelle,indicateur,valeur,unite,n_professions,note
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",1,"Directeurs, cadres de direction",score_moyen_non_pondere_professions_4chiffres,0.361,score 0-1 (moyenne simple des moyennes par profession),30,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",1,"Directeurs, cadres de direction",nb_professions_exposees_gradients_1a4,6,nombre de professions ISCO 4 chiffres,30,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",1,"Directeurs, cadres de direction",nb_professions_gradients_3_4,0,nombre de professions ISCO 4 chiffres,30,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",2,Professions intellectuelles et scientifiques,score_moyen_non_pondere_professions_4chiffres,0.386,score 0-1 (moyenne simple des moyennes par profession),92,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",2,Professions intellectuelles et scientifiques,nb_professions_exposees_gradients_1a4,39,nombre de professions ISCO 4 chiffres,92,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",2,Professions intellectuelles et scientifiques,nb_professions_gradients_3_4,20,nombre de professions ISCO 4 chiffres,92,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",3,Professions intermediaires,score_moyen_non_pondere_professions_4chiffres,0.346,score 0-1 (moyenne simple des moyennes par profession),82,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",3,Professions intermediaires,nb_professions_exposees_gradients_1a4,28,nombre de professions ISCO 4 chiffres,82,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",3,Professions intermediaires,nb_professions_gradients_3_4,10,nombre de professions ISCO 4 chiffres,82,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",4,Employes administratifs,score_moyen_non_pondere_professions_4chiffres,0.536,score 0-1 (moyenne simple des moyennes par profession),29,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",4,Employes administratifs,nb_professions_exposees_gradients_1a4,28,nombre de professions ISCO 4 chiffres,29,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",4,Employes administratifs,nb_professions_gradients_3_4,20,nombre de professions ISCO 4 chiffres,29,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",5,Services directs et vente,score_moyen_non_pondere_professions_4chiffres,0.256,score 0-1 (moyenne simple des moyennes par profession),39,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",5,Services directs et vente,nb_professions_exposees_gradients_1a4,7,nombre de professions ISCO 4 chiffres,39,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",5,Services directs et vente,nb_professions_gradients_3_4,1,nombre de professions ISCO 4 chiffres,39,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",6,Agriculteurs qualifies,score_moyen_non_pondere_professions_4chiffres,0.164,score 0-1 (moyenne simple des moyennes par profession),18,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",6,Agriculteurs qualifies,nb_professions_exposees_gradients_1a4,0,nombre de professions ISCO 4 chiffres,18,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",6,Agriculteurs qualifies,nb_professions_gradients_3_4,0,nombre de professions ISCO 4 chiffres,18,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",7,Metiers qualifies industrie/artisanat,score_moyen_non_pondere_professions_4chiffres,0.166,score 0-1 (moyenne simple des moyennes par profession),65,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",7,Metiers qualifies industrie/artisanat,nb_professions_exposees_gradients_1a4,1,nombre de professions ISCO 4 chiffres,65,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",7,Metiers qualifies industrie/artisanat,nb_professions_gradients_3_4,0,nombre de professions ISCO 4 chiffres,65,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",8,"Conducteurs de machines, assemblage",score_moyen_non_pondere_professions_4chiffres,0.198,score 0-1 (moyenne simple des moyennes par profession),39,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",8,"Conducteurs de machines, assemblage",nb_professions_exposees_gradients_1a4,1,nombre de professions ISCO 4 chiffres,39,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",8,"Conducteurs de machines, assemblage",nb_professions_gradients_3_4,0,nombre de professions ISCO 4 chiffres,39,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",9,Professions elementaires,score_moyen_non_pondere_professions_4chiffres,0.149,score 0-1 (moyenne simple des moyennes par profession),33,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",9,Professions elementaires,nb_professions_exposees_gradients_1a4,2,nombre de professions ISCO 4 chiffres,33,
+"OIT WP140 (2025), Table A1, calcul de l auteur de la note",9,Professions elementaires,nb_professions_gradients_3_4,0,nombre de professions ISCO 4 chiffres,33,
+"OIT WP96 (Gmyrek, Berg, Bescond 2023)",4,Employes administratifs,part_taches_haute_exposition,24,% des taches du groupe,,
+"OIT WP96 (Gmyrek, Berg, Bescond 2023)",4,Employes administratifs,part_taches_exposition_moyenne,58,% des taches du groupe,,
+"OIT WP96 (Gmyrek, Berg, Bescond 2023)",autres,Autres grands groupes,part_taches_haute_exposition_fourchette,1-4,% des taches du groupe,,
+"OIT WP96 (Gmyrek, Berg, Bescond 2023)",autres,Autres grands groupes,part_taches_exposition_moyenne_max,<=25,% des taches du groupe,,
+OIT WP96 (2023),total,Pays a haut revenu,emploi_potentiel_automatisation,5.5,% de l emploi,,
+OIT WP96 (2023),total,Pays a faible revenu,emploi_potentiel_automatisation,0.4,% de l emploi,,
+OIT WP96 (2023),total,Pays a haut revenu,emploi_potentiel_augmentation,13.4,% de l emploi,,
+OIT WP96 (2023),total,Pays a faible revenu,emploi_potentiel_augmentation,10.4,% de l emploi,,
+OIT WP96 (2023),total,"Pays a haut revenu, femmes",emploi_potentiel_automatisation,8.5,% de l emploi feminin,,
+OIT WP96 (2023),total,"Pays a haut revenu, hommes",emploi_potentiel_automatisation,3.9,% de l emploi masculin,,
+OIT WP140 (Gmyrek et al. 2025),total,Monde,emploi_expose_gradients_1a4,25,% de l emploi,,
+OIT WP140 (2025),total,Pays a haut revenu,emploi_expose_gradients_1a4,34,% de l emploi,,
+OIT WP140 (2025),total,Pays a faible revenu,emploi_expose_gradients_1a4,11,% de l emploi,,
+OIT WP140 (2025),total,Monde,emploi_gradient_4,3.3,% de l emploi,,
+OIT WP140 (2025),total,Pays a haut revenu,emploi_gradients_3_4,17.3,% de l emploi,,
+OIT WP140 (2025),total,"Pays a haut revenu, femmes",emploi_gradient_4,9.6,% de l emploi feminin,,
+OIT WP140 (2025),total,"Pays a haut revenu, hommes",emploi_gradient_4,3.5,% de l emploi masculin,,
+OIT WP140 (2025),total,"Pays a haut revenu, femmes",emploi_expose_gradients_1a4,41,% de l emploi feminin,,
+OIT WP140 (2025),total,"Pays a haut revenu, hommes",emploi_expose_gradients_1a4,28,% de l emploi masculin,,
+FMI SDN/2024/001 (Cazzaniga et al.),total,Monde,emploi_haute_exposition_IA,40,% de l emploi,,
+FMI SDN/2024/001,total,Economies avancees (moyenne),emploi_haute_exposition_IA,60,% de l emploi,,
+FMI SDN/2024/001,total,Economies avancees (moyenne),emploi_haute_exposition_haute_complementarite,27,% de l emploi,,
+FMI SDN/2024/001,total,Economies avancees (moyenne),emploi_haute_exposition_faible_complementarite,33,% de l emploi,,
+FMI SDN/2024/001,total,Economies emergentes,emploi_haute_exposition_IA,40,% de l emploi,,
+FMI SDN/2024/001,total,Pays a faible revenu,emploi_haute_exposition_IA,26,% de l emploi,,
+FMI SDN/2024/001,total,Royaume-Uni,emploi_haute_exposition_IA,~70,% de l emploi,,"""almost 70"""
+FMI SDN/2024/001,total,Etats-Unis,emploi_haute_exposition_IA,~60,% de l emploi,,
+FMI SDN/2024/001,total,Bresil,emploi_haute_exposition_IA,41,% de l emploi,,
+FMI SDN/2024/001,total,Inde,emploi_haute_exposition_IA,26,% de l emploi,,
+"Eloundou et al. (arXiv 2303.10130 v5, 2023)",total,Etats-Unis,travailleurs_avec_au_moins_10pct_taches_exposees,80,% des travailleurs,,version preprint ; chiffres de la version Science 2024 NON VERIFIES
+"Eloundou et al. (arXiv 2303.10130 v5, 2023)",total,Etats-Unis,travailleurs_avec_au_moins_50pct_taches_exposees,19,% des travailleurs,,idem
+"Eloundou et al. (arXiv 2303.10130 v5, 2023)",total,Etats-Unis,taches_acceleres_significativement_LLM_seul,15,% des taches,,47-56 % avec logiciels batis sur LLM

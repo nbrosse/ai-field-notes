@@ -1,0 +1,16 @@
+# Croissance annuelle moyenne de la productivite horaire du travail (PIB par heure travaillee), par sous-periode.
+# Source : Bergeaud, Cette & Lecat, Long-Term Productivity Database, version 2.7 (fevrier 2026), Banque de France,
+#   fichier http://www.longtermproductivity.com/download/BCLDatabase_online_v2.7.xlsx (telecharge le 2026-11-08),
+#   feuille "Labor Productivity" (dollars US 2020 PPA par heure). Reference a citer : Bergeaud, Cette & Lecat (2016),
+#   Review of Income and Wealth 62(3), 420-444.
+# Calcul (par nous) : taux de croissance annuel moyen compose entre les deux annees bornes, (P_fin/P_debut)^(1/n)-1, en %.
+# Sensible aux annees bornes (1913 et 1950 sont des points hauts/bas conjoncturels) ; Allemagne = frontieres variables dans la base.
+# Colonnes niveau_* : productivite horaire en dollars US 2020 PPA par heure.
+pays,code_iso,g_1890_1913,g_1913_1950,g_1950_1973,g_1973_1995,g_1995_2005,g_2005_2019,g_2019_2024,niveau_1950,niveau_1973,niveau_1995,niveau_2024
+France,FRA,1.99,1.80,5.58,2.86,1.65,0.68,-0.54,10.0,34.8,64.7,81.6
+Allemagne,DEU,1.66,0.71,5.95,3.30,1.62,0.82,0.26,8.1,30.5,62.3,83.0
+Royaume-Uni,GBR,0.79,1.26,3.66,2.14,2.24,0.48,0.44,14.9,34.1,54.3,74.0
+Etats-Unis,USA,1.46,2.63,2.72,1.28,2.46,1.16,1.73,21.3,39.6,52.3,85.5
+Italie,ITA,1.49,2.04,5.96,2.35,0.63,0.03,-0.07,10.1,38.1,63.6,67.8
+Japon,JPN,1.60,1.18,7.22,3.33,1.94,0.87,0.71,3.6,18.1,37.2,52.8
+Espagne,ESP,0.99,0.42,5.60,3.36,0.10,1.01,0.59,7.2,25.3,52.4,62.7

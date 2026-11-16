@@ -1,0 +1,29 @@
+# Etats-Unis avant 1945 : deux reperes. Consulte le 2026-11-11.
+# BUSH1945 : Bush, V. (1945), Science, the Endless Frontier, rapport du comite Bowman (annexe), estimations des depenses de recherche scientifique (sciences de la nature) en millions USD courants, 1930 et 1940. Texte cite : edition NSF du 75e anniversaire, https://nsf-gov-resources.nsf.gov/2023-04/EndlessFrontier75th_w.pdf . Bush lui-meme les juge "subject to a very considerable margin of error".
+# industrie (labos industriels + instituts de recherche industrielle), etat (federal + estimation des Etats), universites (sciences naturelles, y compris stations agricoles), instituts_dotes (Rockefeller Institute, Carnegie Institution...).
+# total et pct_pib : CALCULS ; PIB nominal = BEA via FRED, serie GDPA (92,160 Md USD en 1930 ; 102,899 Md USD en 1940), https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPA . Le concept n est PAS celui de Frascati (pas de developpement militaire) : a ne pas raccorder directement a la serie NCSES 1953.
+# MOWERY1995 : Mowery (1995), "The Boundaries of the U.S. Firm in R&D", NBER, tableau 5.1 (d apres Mowery 1981 et les enquetes du National Research Council) : scientifiques et ingenieurs employes dans les laboratoires de recherche industriels de l industrie manufacturiere ; chimie = part de la chimie seule.
+annee,indicateur,valeur,unite,source_code
+1930,depense_recherche_industrie,116,M USD courants,BUSH1945
+1930,depense_recherche_etat,24,M USD courants,BUSH1945
+1930,depense_recherche_universites,20,M USD courants,BUSH1945
+1930,depense_recherche_instituts_dotes,5.2,M USD courants,BUSH1945
+1930,depense_recherche_total,165.2,M USD courants (calcul),BUSH1945
+1930,depense_recherche_pct_pib,0.18,% PIB (calcul),BUSH1945
+1940,depense_recherche_industrie,240,M USD courants,BUSH1945
+1940,depense_recherche_etat,69,M USD courants,BUSH1945
+1940,depense_recherche_universites,31,M USD courants,BUSH1945
+1940,depense_recherche_instituts_dotes,4.5,M USD courants,BUSH1945
+1940,depense_recherche_total,344.5,M USD courants (calcul),BUSH1945
+1940,depense_recherche_pct_pib,0.33,% PIB (calcul),BUSH1945
+1944,depense_recherche_etat,720,M USD courants,BUSH1945
+1938,recherche_pure_total,40,M USD courants (avant-guerre),BUSH1945
+1938,recherche_appliquee_total,227,M USD courants (avant-guerre),BUSH1945
+1921,chercheurs_labos_industriels,2775,personnes,MOWERY1995
+1927,chercheurs_labos_industriels,6320,personnes,MOWERY1995
+1933,chercheurs_labos_industriels,10927,personnes,MOWERY1995
+1940,chercheurs_labos_industriels,27777,personnes,MOWERY1995
+1946,chercheurs_labos_industriels,45941,personnes,MOWERY1995
+1921,chercheurs_labos_industriels_chimie,1102,personnes,MOWERY1995
+1940,chercheurs_labos_industriels_chimie,7675,personnes,MOWERY1995
+1946,chercheurs_labos_industriels_chimie,14066,personnes,MOWERY1995

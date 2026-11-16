@@ -1,0 +1,46 @@
+\section{Sources, données et méthodes}
+\label{app:sources}
+
+Toutes les figures et la plupart des chiffres de l'article viennent de fichiers CSV placés dans le dossier \texttt{data/}. Chaque fichier commence par des lignes de commentaire qui donnent la source exacte, l'URL, la date de consultation (novembre 2026), les unités, les définitions et les ruptures de série. Les fichiers \texttt{data/fig\_*.csv} sont dérivés des autres par le script \texttt{scripts/derive\_figures.py}, qui ne fait que filtrer et pivoter. Les notes de recherche (\texttt{notes/*.md}) détaillent les faits stylisés, les désaccords entre sources et les points non vérifiés.
+
+\begin{table}[h]
+\centering\small
+\caption{Principales sources de données.}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.1cm} L >{\raggedright\arraybackslash\scriptsize}p{4.3cm}}
+\toprule
+Thème & Sources & Fichiers \\
+\midrule
+Emploi par secteur, avant 1850 & Allen (2000) via \textcite{broadberry2013africa} ; \textcite{broadberry2013britain} & \texttt{A\_france\_emploi\_secteurs}, \texttt{A\_pays\_emploi\_secteurs} \\
+Emploi par secteur, 1850--2024 & Recensements (Mitchell, via \textcite{owid2017hrv}) ; INSEE, comptes nationaux base 2020 \parencite{insee2026emploi} ; GGDC 10-Sector \parencite{timmer2015patterns} ; OIT \parencite{ilo2026modelled} & idem, \texttt{A\_pics\_emploi\_industriel} \\
+Valeur ajoutée en valeur et en volume & INSEE \parencite{insee2026va} ; GGDC & \texttt{A\_va\_nominal\_volume} \\
+Professions & Eurostat, enquête sur les forces de travail \parencite{eurostat_lfsa_egais,eurostat_lfsa_eisn2} ; ILOSTAT ; INSEE & \texttt{B\_*} \\
+Télétravail, exposition à l'IA & \textcite{dingel2020home} ; \textcite{gmyrek2023genai,gmyrek2025genai} ; \textcite{eloundou2024gpts} ; \textcite{cazzaniga2024genai} & \texttt{B\_teletravail}, \texttt{B\_exposition\_ia} \\
+Énergie, longue période & \textcite{warde2007energy} ; \textcite{kander2013power} via \textcite{rubiovaras2019data} ; \textcite{fouquet2014longrun} & \texttt{C\_energie\_longue\_periode} \\
+Énergie, 1965--2025 & Our World in Data, d'après l'Energy Institute \parencite{owid2026energy} & \texttt{C\_energie\_par\_hab\_recent}, \texttt{C\_energie\_mondiale\_par\_source} \\
+Carbone et matières & SDES \parencite{sdes2026climat,sdes2026matieres} ; Global Carbon Budget \parencite{gcb2025} & \texttt{C\_france\_empreinte\_carbone}, \texttt{C\_emissions\_conso\_prod\_pays}, \texttt{C\_empreinte\_matieres} \\
+Productivité, prix relatifs, finances publiques, balance des paiements & Eurostat \parencite{eurostat_nama,eurostat2026gov} ; Banque mondiale \parencite{worldbank2026wdi} ; douanes & \texttt{D\_*} \\
+Comparaisons de productivité, heures, logement, désindustrialisation & OCDE \parencite{oecd2026productivity} ; \textcite{bergeaud2016productivity} ; \textcite{huberman2007times} ; INSEE \parencite{insee2026cna} ; \textcite{demmou2010desindustrialisation} & \texttt{E\_*} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Classification des professions.} Les blocs « bureau » (ISCO-08, groupes 1 à 4) et « manuel ou de contact » (groupes 5 à 9) sont un choix de cet article (\cref{sec:main-ecran}). La variante « strictement devant un écran » retire en plus les codes ISCO 22 (professionnels de santé), 23 (enseignants) et 32 (professions intermédiaires de la santé), à partir des données à deux chiffres, fragiles d'une année sur l'autre.
+
+\paragraph{Ruptures de série.} Les principales ruptures sont :
+\begin{itemize}
+  \item le passage des recensements aux comptes nationaux en France, avec un recouvrement de 1949 à 1968 ;
+  \item le passage de l'ISCO-88 à l'ISCO-08 en 2011 ;
+  \item la nouvelle enquête Emploi et la PCS 2020 en France en 2021 ;
+  \item la sortie du Royaume-Uni des données d'Eurostat après 2019 ;
+  \item la méthode de comptage de l'électricité primaire (contenu électrique, contenu physique ou substitution), qui change beaucoup le niveau de l'énergie primaire française.
+\end{itemize}
+
+\paragraph{Points non vérifiés.} Sont marqués \nonverifie dans le texte :
+\begin{itemize}
+  \item l'élasticité de 0,6 attribuée à \textcite{giraud2014dependent}, connue par des résumés et non lue dans les tableaux ;
+  \item l'estimation de Wrigley sur la surface forestière équivalente au charbon britannique ;
+  \item les chiffres d'extraction mondiale du Panel international des ressources, lus seulement dans des sources secondaires ;
+  \item les chiffres de la version publiée d'\textcite{eloundou2024gpts}, connus par un résumé ;
+  \item la réaction de \textcite{kummel2022whatif} aux estimations du choc gazier allemand, dont le texte n'a pas été consulté.
+\end{itemize}

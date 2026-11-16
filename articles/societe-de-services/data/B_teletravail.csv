@@ -1,0 +1,220 @@
+# Teletravail : potentiel (part des emplois teletravaillables) et pratique effective
+# Sources :
+#  - Dingel J., Neiman B. (2020), "How many jobs can be done at home?", J. Public Econ. 189:104235, doi:10.1016/j.jpubeco.2020.104235 ; donnees pays :
+#    https://raw.githubusercontent.com/jdingel/DingelNeiman-workathome/master/country_correlates/output/country_workathome.csv (annee = annee des donnees OIT d emploi par profession)
+#  - Eurostat lfsa_ehomp "Employed persons working from home by professional status - % of total employment" (age 20-64, tous statuts), DOI 10.2908/LFSA_EHOMP,
+#    https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfsa_ehomp/ ; habituellement (USU) = au moins la moitie des jours travailles sur 4 semaines ; parfois (SMT) = moins souvent (definition EFT 2021+, formulation NON VERIFIEE en detail ; definitions differentes avant 2021)
+#  - Insee Premiere n 2044, "Une photographie du marche du travail en 2024", mars 2025, https://www.insee.fr/fr/statistiques/8391807
+#  - Sostero M. et al. (2020) JRC, et (2023) IZA J. Labor Policy, doi:10.2478/izajolp-2023-0006
+# Consultation : 2026-11-08. Ruptures Eurostat : France 2021 (nouveau questionnaire EFT, flag b/d) ; definitions du travail a domicile differentes de la notion Insee de teletravail.
+# NB : la mesure DN par pays repose sur la structure des professions (ISCO) x scores americains O*NET ; elle ne tient pas compte des differences de contenu des metiers entre pays.
+pays,annee,indicateur,valeur,unite,source
+UE27,2018,part_emploi_salarie_teletravaillable_technique,37.0,% de l emploi salarie,"Sostero et al. (2020), JRC Working Papers on Labour, Education and Technology 2020/05 (resume)"
+UE27,2018,part_emploi_salarie_teletravaillable_technique_version_2023,36.0,% de l emploi salarie,"Sostero et al. (2023), IZA Journal of Labor Policy 13(1) (resume)"
+Allemagne,2018,part_emplois_teletravaillables_DN,36.7,% de l emploi,"Dingel & Neiman (2020), country_workathome.csv (classement O*NET applique aux parts ISCO 2 chiffres de l OIT)"
+Danemark,2018,part_emplois_teletravaillables_DN,41.4,% de l emploi,"Dingel & Neiman (2020), country_workathome.csv (classement O*NET applique aux parts ISCO 2 chiffres de l OIT)"
+Espagne,2018,part_emplois_teletravaillables_DN,31.7,% de l emploi,"Dingel & Neiman (2020), country_workathome.csv (classement O*NET applique aux parts ISCO 2 chiffres de l OIT)"
+Etats-Unis,2019,part_emplois_teletravaillables_DN,41.6,% de l emploi,"Dingel & Neiman (2020), country_workathome.csv (classement O*NET applique aux parts ISCO 2 chiffres de l OIT)"
+France,2018,part_emplois_teletravaillables_DN,37.7,% de l emploi,"Dingel & Neiman (2020), country_workathome.csv (classement O*NET applique aux parts ISCO 2 chiffres de l OIT)"
+Italie,2018,part_emplois_teletravaillables_DN,35.0,% de l emploi,"Dingel & Neiman (2020), country_workathome.csv (classement O*NET applique aux parts ISCO 2 chiffres de l OIT)"
+Luxembourg,2018,part_emplois_teletravaillables_DN,53.4,% de l emploi,"Dingel & Neiman (2020), country_workathome.csv (classement O*NET applique aux parts ISCO 2 chiffres de l OIT)"
+Pays-Bas,2018,part_emplois_teletravaillables_DN,41.5,% de l emploi,"Dingel & Neiman (2020), country_workathome.csv (classement O*NET applique aux parts ISCO 2 chiffres de l OIT)"
+Pologne,2018,part_emplois_teletravaillables_DN,33.3,% de l emploi,"Dingel & Neiman (2020), country_workathome.csv (classement O*NET applique aux parts ISCO 2 chiffres de l OIT)"
+Roumanie,2018,part_emplois_teletravaillables_DN,21.8,% de l emploi,"Dingel & Neiman (2020), country_workathome.csv (classement O*NET applique aux parts ISCO 2 chiffres de l OIT)"
+Royaume-Uni,2018,part_emplois_teletravaillables_DN,43.5,% de l emploi,"Dingel & Neiman (2020), country_workathome.csv (classement O*NET applique aux parts ISCO 2 chiffres de l OIT)"
+Suede,2018,part_emplois_teletravaillables_DN,44.2,% de l emploi,"Dingel & Neiman (2020), country_workathome.csv (classement O*NET applique aux parts ISCO 2 chiffres de l OIT)"
+Suisse,2018,part_emplois_teletravaillables_DN,44.9,% de l emploi,"Dingel & Neiman (2020), country_workathome.csv (classement O*NET applique aux parts ISCO 2 chiffres de l OIT)"
+Etats-Unis,2018,part_emplois_teletravaillables_DN_OES,37.0,% des emplois (OES 2018),"Dingel & Neiman (2020), resume de la version du 19 juin 2020 (PDF du depot GitHub des auteurs) ; 46 % de la masse salariale"
+Etats-Unis,2018,part_masse_salariale_teletravaillable_DN,46.0,% des salaires,"Dingel & Neiman (2020), resume"
+France,2024,teletravail_au_moins_1_jour_par_semaine_cadres,48.4,% des salaries cadres,Insee Premiere n 2044 (mars 2025)
+France,2024,teletravail_au_moins_1_jour_par_semaine_salaries,18.2,% des salaries,"Insee Premiere n 2044 (Penicaud, mars 2025), enquete Emploi 2024"
+France,2024,teletravail_au_moins_une_fois_sur_4_semaines_prive_S1,22.0,% des salaries du prive (y.c. entreprises publiques),"Insee Analyses n 105 (mars 2025, avec la Dares) - chiffre lu dans un resume de recherche, NON VERIFIE sur le PDF"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 11 Management,87.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 13 Affaires et finance,88.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 15 Informatique et mathematiques,100.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 17 Architecture et ingenierie,61.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 19 Sciences,54.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 21 Services sociaux,37.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 23 Juridique,97.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 25 Enseignement,98.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,"teletravaillable_DN_par_groupe_SOC: 27 Arts, design, medias",76.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 29 Praticiens de sante,5.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 31 Aides de sante,2.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 33 Protection,6.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 35 Preparation et service des repas,0.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 37 Nettoyage et entretien,0.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 39 Soins personnels et services,26.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 41 Vente,28.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 43 Soutien administratif et bureau,65.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 45 Agriculture peche foret,1.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 47 Construction et extraction,0.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 49 Installation maintenance reparation,1.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 51 Production,1.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+Etats-Unis,2018,teletravaillable_DN_par_groupe_SOC: 53 Transport et manutention,3.0,% des emplois du groupe,"Dingel & Neiman (2020), Table 1 (base O*NET)"
+France,2024,teletravailleurs_1_jour_par_semaine,36.4,% des salaries teletravailleurs,Insee Premiere n 2044
+France,2024,teletravailleurs_2_jours_par_semaine,39.0,% des salaries teletravailleurs,Insee Premiere n 2044
+France,2024,teletravailleurs_3_jours_ou_plus,24.6,% des salaries teletravailleurs,Insee Premiere n 2044
+Allemagne,2006,travail_a_domicile_habituellement,4.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Allemagne,2010,travail_a_domicile_habituellement,3.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Allemagne,2015,travail_a_domicile_habituellement,3.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Allemagne,2019,travail_a_domicile_habituellement,5.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Allemagne,2020,travail_a_domicile_habituellement,13.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Allemagne,2021,travail_a_domicile_habituellement,17.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Allemagne,2022,travail_a_domicile_habituellement,14.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Allemagne,2023,travail_a_domicile_habituellement,13.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Allemagne,2024,travail_a_domicile_habituellement,13.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Allemagne,2025,travail_a_domicile_habituellement,13.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2006,travail_a_domicile_habituellement,4.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2010,travail_a_domicile_habituellement,11.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2015,travail_a_domicile_habituellement,9.4,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2019,travail_a_domicile_habituellement,8.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2020,travail_a_domicile_habituellement,17.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2021,travail_a_domicile_habituellement,18.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Danemark,2022,travail_a_domicile_habituellement,12.4,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2023,travail_a_domicile_habituellement,8.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Danemark,2024,travail_a_domicile_habituellement,8.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2025,travail_a_domicile_habituellement,7.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Espagne,2006,travail_a_domicile_habituellement,3.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Espagne,2010,travail_a_domicile_habituellement,3.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Espagne,2015,travail_a_domicile_habituellement,3.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Espagne,2019,travail_a_domicile_habituellement,4.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Espagne,2020,travail_a_domicile_habituellement,11.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Espagne,2021,travail_a_domicile_habituellement,9.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=bd
+Espagne,2022,travail_a_domicile_habituellement,7.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+Espagne,2023,travail_a_domicile_habituellement,7.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+Espagne,2024,travail_a_domicile_habituellement,7.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+Espagne,2025,travail_a_domicile_habituellement,8.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+France,2006,travail_a_domicile_habituellement,10.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+France,2010,travail_a_domicile_habituellement,11.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+France,2015,travail_a_domicile_habituellement,7.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+France,2019,travail_a_domicile_habituellement,7.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+France,2020,travail_a_domicile_habituellement,16.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+France,2021,travail_a_domicile_habituellement,17.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=bd
+France,2022,travail_a_domicile_habituellement,12.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+France,2023,travail_a_domicile_habituellement,11.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+France,2024,travail_a_domicile_habituellement,11.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=bd
+France,2025,travail_a_domicile_habituellement,11.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+Italie,2006,travail_a_domicile_habituellement,3.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2010,travail_a_domicile_habituellement,3.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2015,travail_a_domicile_habituellement,3.4,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2019,travail_a_domicile_habituellement,3.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2020,travail_a_domicile_habituellement,12.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2021,travail_a_domicile_habituellement,8.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Italie,2022,travail_a_domicile_habituellement,5.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2023,travail_a_domicile_habituellement,4.4,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2024,travail_a_domicile_habituellement,3.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2025,travail_a_domicile_habituellement,2.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2006,travail_a_domicile_habituellement,6.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Pays-Bas,2010,travail_a_domicile_habituellement,11.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2015,travail_a_domicile_habituellement,14.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2019,travail_a_domicile_habituellement,15.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2020,travail_a_domicile_habituellement,18.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2021,travail_a_domicile_habituellement,21.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Pays-Bas,2022,travail_a_domicile_habituellement,16.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2023,travail_a_domicile_habituellement,13.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2024,travail_a_domicile_habituellement,13.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2025,travail_a_domicile_habituellement,12.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Royaume-Uni,2006,travail_a_domicile_habituellement,3.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=u
+Royaume-Uni,2010,travail_a_domicile_habituellement,3.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Royaume-Uni,2015,travail_a_domicile_habituellement,3.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Royaume-Uni,2019,travail_a_domicile_habituellement,4.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2006,travail_a_domicile_habituellement,3.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2010,travail_a_domicile_habituellement,4.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2015,travail_a_domicile_habituellement,5.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2019,travail_a_domicile_habituellement,6.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2021,travail_a_domicile_habituellement,27.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Suede,2022,travail_a_domicile_habituellement,18.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2023,travail_a_domicile_habituellement,14.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2024,travail_a_domicile_habituellement,13.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2025,travail_a_domicile_habituellement,12.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2006,travail_a_domicile_habituellement,4.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2010,travail_a_domicile_habituellement,5.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2015,travail_a_domicile_habituellement,5.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2019,travail_a_domicile_habituellement,5.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2020,travail_a_domicile_habituellement,12.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2021,travail_a_domicile_habituellement,13.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+UE27,2022,travail_a_domicile_habituellement,10.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2023,travail_a_domicile_habituellement,9.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2024,travail_a_domicile_habituellement,9.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2025,travail_a_domicile_habituellement,8.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Allemagne,2006,travail_a_domicile_parfois,9.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Allemagne,2010,travail_a_domicile_parfois,9.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Allemagne,2015,travail_a_domicile_parfois,8.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Allemagne,2019,travail_a_domicile_parfois,7.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Allemagne,2020,travail_a_domicile_parfois,7.4,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Allemagne,2021,travail_a_domicile_parfois,7.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Allemagne,2022,travail_a_domicile_parfois,9.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Allemagne,2023,travail_a_domicile_parfois,10.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Allemagne,2024,travail_a_domicile_parfois,11.4,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Allemagne,2025,travail_a_domicile_parfois,11.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2006,travail_a_domicile_parfois,23.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2010,travail_a_domicile_parfois,19.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2015,travail_a_domicile_parfois,19.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2019,travail_a_domicile_parfois,21.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2020,travail_a_domicile_parfois,19.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2021,travail_a_domicile_parfois,18.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Danemark,2022,travail_a_domicile_parfois,23.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2023,travail_a_domicile_parfois,30.4,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Danemark,2024,travail_a_domicile_parfois,35.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Danemark,2025,travail_a_domicile_parfois,35.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Espagne,2006,travail_a_domicile_parfois,2.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Espagne,2010,travail_a_domicile_parfois,2.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Espagne,2015,travail_a_domicile_parfois,2.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Espagne,2019,travail_a_domicile_parfois,3.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Espagne,2020,travail_a_domicile_parfois,4.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Espagne,2021,travail_a_domicile_parfois,5.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=bd
+Espagne,2022,travail_a_domicile_parfois,6.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+Espagne,2023,travail_a_domicile_parfois,7.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+Espagne,2024,travail_a_domicile_parfois,7.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+Espagne,2025,travail_a_domicile_parfois,7.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+France,2006,travail_a_domicile_parfois,7.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+France,2010,travail_a_domicile_parfois,8.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+France,2015,travail_a_domicile_parfois,12.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+France,2019,travail_a_domicile_parfois,16.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+France,2020,travail_a_domicile_parfois,13.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+France,2021,travail_a_domicile_parfois,17.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=bd
+France,2022,travail_a_domicile_parfois,21.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+France,2023,travail_a_domicile_parfois,23.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+France,2024,travail_a_domicile_parfois,23.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=bd
+France,2025,travail_a_domicile_parfois,24.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=d
+Italie,2006,travail_a_domicile_parfois,1.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2010,travail_a_domicile_parfois,1.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2015,travail_a_domicile_parfois,1.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2019,travail_a_domicile_parfois,1.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2020,travail_a_domicile_parfois,1.4,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2021,travail_a_domicile_parfois,6.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Italie,2022,travail_a_domicile_parfois,7.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2023,travail_a_domicile_parfois,7.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2024,travail_a_domicile_parfois,6.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Italie,2025,travail_a_domicile_parfois,5.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2015,travail_a_domicile_parfois,22.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2019,travail_a_domicile_parfois,24.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2020,travail_a_domicile_parfois,23.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2021,travail_a_domicile_parfois,35.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Pays-Bas,2022,travail_a_domicile_parfois,40.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2023,travail_a_domicile_parfois,42.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2024,travail_a_domicile_parfois,42.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Pays-Bas,2025,travail_a_domicile_parfois,44.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Royaume-Uni,2006,travail_a_domicile_parfois,23.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=u
+Royaume-Uni,2010,travail_a_domicile_parfois,21.4,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Royaume-Uni,2015,travail_a_domicile_parfois,20.8,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Royaume-Uni,2019,travail_a_domicile_parfois,22.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2006,travail_a_domicile_parfois,9.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2010,travail_a_domicile_parfois,19.4,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2015,travail_a_domicile_parfois,26.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2019,travail_a_domicile_parfois,32.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2021,travail_a_domicile_parfois,19.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+Suede,2022,travail_a_domicile_parfois,27.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2023,travail_a_domicile_parfois,32.0,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2024,travail_a_domicile_parfois,33.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+Suede,2025,travail_a_domicile_parfois,33.1,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2006,travail_a_domicile_parfois,5.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2010,travail_a_domicile_parfois,6.3,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2015,travail_a_domicile_parfois,8.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2019,travail_a_domicile_parfois,9.2,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2020,travail_a_domicile_parfois,8.7,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2021,travail_a_domicile_parfois,10.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp flag=b
+UE27,2022,travail_a_domicile_parfois,12.6,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2023,travail_a_domicile_parfois,13.5,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2024,travail_a_domicile_parfois,13.9,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp
+UE27,2025,travail_a_domicile_parfois,14.4,% des personnes en emploi 20-64 ans,Eurostat lfsa_ehomp

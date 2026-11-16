@@ -1,0 +1,75 @@
+\section{Introduction : le paradoxe français}
+\label{sec:intro}
+
+\subsection{Trois chiffres qui ne vont pas ensemble}
+
+La France a une image de grande nation scientifique. Cette image repose sur des faits. Chaque puce indique le niveau mesuré : la science académique ou la R\&D totale (\cref{sec:intro-niveaux}).
+\begin{itemize}
+  \item \emph{Science académique.} En mathématiques, elle est la deuxième nation du monde pour les médailles Fields. Sur 68 médaillés de 1936 à 2026, 14 sont affiliés à une institution française au moment du prix (en comptage fractionnaire), contre 29,5 aux États-Unis et 9,5 au Royaume-Uni \parencite{imu2026fields,wikipedia2026fields}.
+  \item \emph{Science académique.} Sa spécialisation en mathématiques est nette : son indice de spécialisation y vaut 1,7 sur 2017--2022, c'est-à-dire 70\,\% de plus que son poids moyen dans les publications mondiales \parencite{ost2024position}.
+\end{itemize}
+
+D'autres chiffres racontent une histoire moins flatteuse.
+\begin{itemize}
+  \item \emph{R\&D totale.} \textbf{L'effort de recherche est plat.} La dépense intérieure de R\&D (DIRD) reste entre 2,0 et 2,3\,\% du PIB depuis trente ans, avec un pic de 2,33\,\% en 1993 ; elle vaut 2,18\,\% en 2024 \parencite{oecd2026msti}. La série a des ruptures, décrites en annexe (\cref{sec:sources}). Dans le même temps, la Corée est passée à 5,13\,\%, les États-Unis à 3,44\,\% et l'Allemagne à 3,13\,\% (en 2024).
+  \item \emph{R\&D des entreprises, face à la science académique.} \textbf{L'aide fiscale pèse plus lourd que le premier organisme de recherche.} Le crédit d'impôt recherche (CIR) coûte 7,8\,Md€ à l'État en 2024 \parencite{plf2026voies}. La subvention du CNRS est de 3,03\,Md€ la même année \parencite{an2024plf2025recherche}. Le CIR vaut donc 2,6 fois cette subvention. Ce rapport n'est qu'une image : les deux sommes ne financent pas le même niveau (\cref{sec:intro-niveaux}). \Cref{sec:marche} donne la comparaison pertinente, le CIR rapporté à la R\&D des entreprises.
+  \item \emph{Science académique.} \textbf{La part mondiale des publications baisse.} Parmi les articles dont le pays d'affiliation est connu dans OpenAlex, la France en signe 5,5\,\% en 2000--2004 et 2,6\,\% en 2024 (comptage entier). Son nombre d'articles, lui, reste à peu près stable, entre 120\,000 et 140\,000 par an depuis 2015 \parencite{openalex2026api}. Le recul est donc relatif. Les autres pays, la Chine surtout, croissent plus vite. Mais une partie de la baisse vient du dénominateur : OpenAlex couvre de plus en plus de revues, et le nombre d'articles avec un pays connu augmente de 67\,\% entre 2015 et 2024. L'année 2025, encore incomplète, n'est pas utilisée.
+\end{itemize}
+
+D'autres signaux vont dans le même sens.
+\begin{itemize}
+  \item \emph{R\&D totale.} La part de l'État dans le financement de la DIRD passe de 53,4\,\% en 1981 à 33,1\,\% en 2023 \parencite{oecd2026msti}.
+  \item \emph{Science académique.} Les chercheurs publics entrent plus tard et sont moins payés qu'ailleurs : l'âge moyen d'entrée des chargés de recherche passe de 31,0 ans en 2007 à 34,4 ans en 2023 \parencite{sies2025emploiphares}, et le salaire d'entrée vaut 63\,\% de la moyenne de l'OCDE en 2013, en parité de pouvoir d'achat \parencite{lpr2020etudeimpact} ; \cref{sec:marche} détaille ces chiffres.
+\end{itemize}
+
+\subsection{La question}
+
+Comment un pays peut-il à la fois produire des médailles Fields, dépenser plus en crédit d'impôt qu'en subvention à son grand organisme, et reculer dans les publications ? Ce texte propose une grille de lecture simple : la structure actuelle des sciences est un \emph{empilement} de couches institutionnelles. Chaque époque a ajouté sa couche. Les couches se recomposent plus qu'elles ne disparaissent : on ajoute plus souvent qu'on ne supprime. Il y a pourtant des suppressions, et le texte les signale : les académies en 1793, la Kaiser-Wilhelm-Gesellschaft devenue Max-Planck-Gesellschaft, l'Agence d'évaluation de la recherche et de l'enseignement supérieur (AERES) remplacée par le Haut Conseil de l'évaluation (HCERES), l'effondrement de la science soviétique.
+\begin{itemize}
+  \item Le mécénat et les académies. À Paris, dès 1666, le roi pensionne des savants : c'est l'origine de la science d'État à la française.
+  \item Le moment français (1789--1830). Il installe la dualité entre grandes écoles et facultés.
+  \item L'université de recherche allemande et le laboratoire industriel, d'abord dans la chimie, puis aux États-Unis.
+  \item La Big Science de la guerre et de la guerre froide. L'État devient stratège, et la R\&D devient une catégorie statistique.
+  \item Depuis 1980, la R\&D devient surtout privée. La science académique s'organise par projets, contrats et métriques. La Chine devient le premier producteur d'articles.
+\end{itemize}
+Les traits français d'aujourd'hui se lisent dans cet empilement. Les organismes, les grandes écoles et les universités coexistent parce qu'ils viennent de couches différentes.
+
+Une grille de lecture doit pouvoir être mise à l'épreuve. Le test retenu ici est la dualité entre organismes et universités. Si l'empilement est juste, cette dualité ne disparaît pas : elle se recompose. C'est ce que montrent les unités mixtes de recherche (UMR). Depuis les laboratoires associés de 1966, le CNRS et les universités ne fusionnent pas ; ils partagent des laboratoires, chacun gardant ses personnels et ses budgets (\cref{sec:big,sec:marche}).
+
+\subsection{Deux niveaux à ne jamais confondre}
+\label{sec:intro-niveaux}
+
+Le mot « science » recouvre deux objets très différents. On les distingue dans tout le texte.
+\begin{itemize}
+  \item La \textbf{science académique} : la recherche des universités et des organismes publics. On la mesure par les publications, les prix et les carrières de chercheurs.
+  \item La \textbf{R\&D totale}, au sens du manuel de Frascati de l'OCDE \parencite{oecd2015frascati}. Elle comprend toute la R\&D exécutée sur le territoire, y compris celle des entreprises. L'OCDE la découpe selon le secteur qui l'exécute :
+  \begin{itemize}
+    \item la BERD (\emph{business enterprise expenditure on R\&D}), exécutée par les entreprises, appelée DIRDE en France ;
+    \item la HERD (\emph{higher education expenditure on R\&D}), exécutée par l'enseignement supérieur ;
+    \item la GOVERD (\emph{government intramural expenditure on R\&D}), exécutée par l'État hors enseignement supérieur, c'est-à-dire surtout les organismes de recherche.
+  \end{itemize}
+  En France, les entreprises en exécutent 66,0\,\% en 2024 \parencite{oecd2026msti}. La recherche fondamentale ne représente que 20,6\,\% de la DIRD en 2023 ; le reste est de la recherche appliquée et du développement expérimental.
+\end{itemize}
+Le CIR finance la R\&D des entreprises, donc la BERD. Le CNRS fait de la science académique. Le rapport de 2,6 entre les deux est donc une image, pas une mesure : il compare deux politiques, pas deux postes d'un même budget. \Cref{sec:mesurer} détaille cette distinction.
+
+\subsection{Plan}
+
+\begin{itemize}
+  \item \Cref{sec:mesurer} explique ce que l'on sait compter (personnes, argent, publications, brevets, prix), sur quelle période, et avec quels biais.
+  \item \Cref{sec:academies,sec:etat,sec:labo,sec:big,sec:marche} suivent la chronologie : les mécènes et les académies avant 1789, la science d'État à la française (1789--1870), le laboratoire et l'usine (1870--1939), la Big Science (1939--1975), puis la massification, le marché et les métriques depuis 1975.
+  \item \Cref{sec:disciplines} montre que les disciplines n'ont pas la même économie : un mathématicien coûte surtout un salaire, un physicien des particules un accélérateur.
+  \item \Cref{sec:geo} décrit la géographie mondiale, et le basculement vers la Chine.
+  \item \Cref{sec:modeles} confronte les modèles économiques de la science aux données.
+  \item \Cref{sec:perspectives} discute ce qui pourrait changer, avec l'IA notamment.
+  \item \Cref{sec:sources} décrit les sources et les méthodes.
+\end{itemize}
+
+\subsection{Méthode}
+
+Les chiffres viennent de sources publiques : OCDE, ministère de la Recherche, Cour des comptes, OpenAlex, offices de brevets, Fondation Nobel. Ils sont dans les fichiers \texttt{data/*.csv} qui accompagnent l'article, avec leur source en tête de fichier. Certains comptages sont des calculs de l'auteur, par exemple sur OpenAlex ou Wikidata ; ils sont signalés comme tels.
+
+Les séries longues changent souvent de définition, de couverture ou de source. Chaque rupture est signalée dans le texte ou dans la légende des figures. Ce que nous n'avons pas pu vérifier dans une source consultée est marqué \nonverifie.
+
+\subsection{Lien avec l'article sur la société de services}
+
+Cet article prolonge un texte précédent sur la France comme économie de services. La R\&D en est un cas particulier. Dans les nomenclatures d'activité, la recherche-développement scientifique est une activité de services (division 72 de la NACE, section M) \parencite{eurostat2008nace}. Depuis le Système de comptabilité nationale de 2008, les dépenses de R\&D sont comptées comme un investissement, et non plus comme une consommation intermédiaire \parencite{ec2009sna}. La R\&D produit donc un actif immatériel, sans objet physique, et pose les mêmes questions de mesure que les autres services : comment évaluer une production qui ne se vend pas sur un marché ?

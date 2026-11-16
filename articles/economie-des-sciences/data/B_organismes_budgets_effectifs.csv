@@ -1,0 +1,271 @@
+# Organismes publics de recherche (CNRS surtout, CEA, autres EPST) : budgets et effectifs, points disponibles sur longue periode. Format long. Consulte le 2026-11-11.
+# ATTENTION aux unites de decompte, qui changent dans le temps : emplois budgetaires (avant 2006), ETPT sous plafond LOLF (depuis 2006), ETPT totaux (y c. contractuels sur ressources propres), personnes physiques payees au 31/12 (PPP). Non comparables sans precaution (la reponse ministerielle AN QE 7355 le souligne).
+# Sources (source_code) :
+# CNRS2021 : CNRS, triptyque "L histoire du CNRS" (juin 2021) : ~6 000 personnels en 1959, pres de 17 000 dix ans plus tard ; EPST et titularisation des personnels en 1982. https://www.cnrs.fr/sites/default/files/page/2021-11/JNE_TriptyqueHistoire_web.pdf
+# MARNOT2004 : B. Marnot, "Introduction au rapport d activite du CNRS de 1969", La revue pour l histoire du CNRS n 10 (2004) : 1970 = 9 705 ITA et 6 397 chercheurs ; budget 855,4 MF (1969) et 866,2 MF (1970) courants ; 4,9 Md F de 1999 en 1969 (pic), 4,7 en 1970. https://journals.openedition.org/histoire-cnrs/593
+# ANQE7355 : Assemblee nationale, question ecrite n 7355 (14e legislature), reponse du ministere : emplois budgetaires 1980 = 22 802 dont 8 657 chercheurs et 14 145 ITA ; 2010 = 28 087 ETPT sous plafond executes dont 11 316 chercheurs et 13 619 ITA ; masse salariale = 75,7 % de la subvention d Etat en 1980 (hors pensions) et 81,1 % en 2010 (y c. CAS pensions). https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE7355
+# CCOMPTES2025 : Cour des comptes, "Le CNRS, exercices 2013-2023" (mars 2025) : 2023 = 4,10 Md EUR de ressources nouvelles dont SCSP 2,96 Md EUR et ressources propres 1,13 Md EUR (contrats de recherche 917 M EUR) ; masse salariale 2,865 Md EUR ; tresorerie 1,40 Md EUR ; effectifs ETPT 2013/2022/2023 (tableau annexe n 2). Copie consultee : https://campusmatin.com/file/a706bd62d95ab4dcc9c1a4df08973ee9/rapport-cour-comptes-exercices-2013-2023-cnrs.pdf
+# CNRS_RSU2024 : CNRS, Rapport social unique 2024 : 34 701 agents payes au 31/12/2024 (33 855 en 2023, 33 238 en 2022), 11 053 contractuels, 68,2 % de permanents, 10 869 chercheurs permanents ; 33 416,7 ETPT dont 23 169,2 permanents et 10 247,5 contractuels (9 021,6 sur ressources propres). Copie : https://parite.math.cnrs.fr/Sources/RSU_2024.pdf
+# AN2024_PLF2025 : AN, rapport n 468 (17e leg.), annexe 36 Recherche, PLF 2025 : SCSP en AE LFI 2024 / PLF 2025 (M EUR) ; programme 172 = 8 643 M EUR AE et 8 201 M EUR CP en LFI 2024, 8 701 / 8 260 au PLF 2025. https://www.assemblee-nationale.fr/dyn/17/rapports/cion_fin/l17b0468-tiii-a36_rapport-fond.pdf
+# DATAESR_TBES : MESR, open data "fr-esr-tbes-personnels-epst-epic-fondation-par-type-contrat-emploi" (tableau de bord de l emploi scientifique), ETPT par statut, calcul part non permanents = 1 - permanents/total. https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-tbes-personnels-epst-epic-fondation-par-type-contrat-emploi/
+# Lacunes : pas de serie annuelle du budget du CNRS 1939-2012 dans les sources consultees (Guthleben 2009 et Picard 1990 non consultes en texte integral) ; CEA : seule la SCSP P172 (civil) est donnee, le budget total du CEA (~ civil + defense) n a pas ete verifie.
+organisme,annee,indicateur,valeur,unite,note,source_code
+CNRS,1959,personnels,6000,personnes,"ordre de grandeur (""quelque 6 000"")",CNRS2021
+CNRS,1969,personnels,17000,personnes,"ordre de grandeur (""pres de 17 000"")",CNRS2021
+CNRS,1969,budget,855.4,MF courants,,MARNOT2004
+CNRS,1970,budget,866.2,MF courants,,MARNOT2004
+CNRS,1969,budget,4900,MF de 1999,pic,MARNOT2004
+CNRS,1970,budget,4700,MF de 1999,,MARNOT2004
+CNRS,1970,chercheurs,6397,personnes,,MARNOT2004
+CNRS,1970,ita,9705,personnes,,MARNOT2004
+CNRS,1980,emplois_total,22802,emplois budgetaires,,ANQE7355
+CNRS,1980,chercheurs,8657,emplois budgetaires,,ANQE7355
+CNRS,1980,ita,14145,emplois budgetaires,,ANQE7355
+CNRS,1980,masse_salariale_pct_subvention,75.7,%,hors pensions,ANQE7355
+CNRS,2010,emplois_total,28087,ETPT sous plafond executes,,ANQE7355
+CNRS,2010,chercheurs,11316,ETPT sous plafond,,ANQE7355
+CNRS,2010,ita,13619,ETPT sous plafond,,ANQE7355
+CNRS,2010,masse_salariale_pct_subvention,81.1,%,y c. CAS pensions,ANQE7355
+CNRS,2013,effectif_total,33993,ETPT,,CCOMPTES2025
+CNRS,2013,titulaires,24548,ETPT,,CCOMPTES2025
+CNRS,2013,contractuels,9445,ETPT,,CCOMPTES2025
+CNRS,2013,chercheurs,15674,ETPT,dont 11 150 titulaires et 4 523 contractuels,CCOMPTES2025
+CNRS,2013,ita,16707,ETPT,ingenieurs techniciens administratifs ; dont 13 445 titulaires,CCOMPTES2025
+CNRS,2022,effectif_total,33976,ETPT,,CCOMPTES2025
+CNRS,2022,titulaires,23532,ETPT,,CCOMPTES2025
+CNRS,2022,contractuels,10445,ETPT,,CCOMPTES2025
+CNRS,2022,chercheurs,16459,ETPT,dont 10 999 titulaires et 5 460 contractuels,CCOMPTES2025
+CNRS,2022,ita,15898,ETPT,dont 12 583 titulaires,CCOMPTES2025
+CNRS,2023,effectif_total,34289,ETPT,,CCOMPTES2025
+CNRS,2023,titulaires,23255,ETPT,,CCOMPTES2025
+CNRS,2023,contractuels,11034,ETPT,,CCOMPTES2025
+CNRS,2023,ressources_nouvelles,4100,M EUR,,CCOMPTES2025
+CNRS,2023,scsp,2960,M EUR,subvention pour charges de service public,CCOMPTES2025
+CNRS,2023,ressources_propres,1130,M EUR,dont contrats de recherche 917,CCOMPTES2025
+CNRS,2023,masse_salariale,2865,M EUR,+20 % depuis 2013,CCOMPTES2025
+CNRS,2013,masse_salariale,2384,M EUR,calcule : 2 865 - 481,CCOMPTES2025
+CNRS,2023,tresorerie,1400,M EUR,500 fin 2013,CCOMPTES2025
+CNRS,2024,agents_payes_31dec,34701,personnes physiques,,CNRS_RSU2024
+CNRS,2024,contractuels_31dec,11053,personnes physiques,,CNRS_RSU2024
+CNRS,2024,chercheurs_permanents_31dec,10869,personnes physiques,,CNRS_RSU2024
+CNRS,2024,part_permanents_31dec,68.2,%,,CNRS_RSU2024
+CNRS,2024,etpt_total,33416.7,ETPT,dont 23 169.2 permanents ; 10 247.5 contractuels,CNRS_RSU2024
+CNRS,2024,scsp_ae_lfi,3032.5,M EUR,,AN2024_PLF2025
+CNRS,2025,scsp_ae_plf,3062.3,M EUR,,AN2024_PLF2025
+INSERM,2024,scsp_ae_lfi,726.9,M EUR,,AN2024_PLF2025
+INRAE,2024,scsp_ae_lfi,858.8,M EUR,,AN2024_PLF2025
+INRIA,2024,scsp_ae_lfi,196.4,M EUR,,AN2024_PLF2025
+IRD,2024,scsp_ae_lfi,228.1,M EUR,,AN2024_PLF2025
+CEA,2024,scsp_ae_lfi_p172,539.6,M EUR,part programme 172 seulement (civil) ; le CEA recoit aussi d autres programmes,AN2024_PLF2025
+P172,2024,ae_lfi,8643,M EUR,programme 172 Recherches scientifiques et technologiques pluridisciplinaires,AN2024_PLF2025
+P172,2024,cp_lfi,8201,M EUR,,AN2024_PLF2025
+P172,2025,ae_plf,8701,M EUR,,AN2024_PLF2025
+P172,2025,cp_plf,8260,M EUR,,AN2024_PLF2025
+CEA,2014,etpt_total,13396,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CEA,2014,part_non_permanents,14.6,% des ETPT,,DATAESR_TBES
+CEA,2015,etpt_total,13450,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CEA,2015,part_non_permanents,15.8,% des ETPT,,DATAESR_TBES
+CEA,2016,etpt_total,13485,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CEA,2016,part_non_permanents,15.8,% des ETPT,,DATAESR_TBES
+CEA,2017,etpt_total,13365,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CEA,2017,part_non_permanents,16.0,% des ETPT,,DATAESR_TBES
+CEA,2018,etpt_total,13403,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CEA,2018,part_non_permanents,15.8,% des ETPT,,DATAESR_TBES
+CEA,2019,etpt_total,13432,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CEA,2019,part_non_permanents,15.6,% des ETPT,,DATAESR_TBES
+CEA,2020,etpt_total,13807,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CEA,2020,part_non_permanents,16.6,% des ETPT,,DATAESR_TBES
+CIRAD,2014,etpt_total,1867,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CIRAD,2014,part_non_permanents,14.9,% des ETPT,,DATAESR_TBES
+CIRAD,2015,etpt_total,1850,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CIRAD,2015,part_non_permanents,14.5,% des ETPT,,DATAESR_TBES
+CIRAD,2016,etpt_total,1866,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CIRAD,2016,part_non_permanents,14.9,% des ETPT,,DATAESR_TBES
+CIRAD,2017,etpt_total,1853,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CIRAD,2017,part_non_permanents,15.1,% des ETPT,,DATAESR_TBES
+CIRAD,2018,etpt_total,1865,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CIRAD,2018,part_non_permanents,16.0,% des ETPT,,DATAESR_TBES
+CIRAD,2019,etpt_total,1847,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CIRAD,2019,part_non_permanents,16.1,% des ETPT,,DATAESR_TBES
+CIRAD,2020,etpt_total,1820,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CIRAD,2020,part_non_permanents,14.7,% des ETPT,,DATAESR_TBES
+CNES,2014,etpt_total,2602,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNES,2014,part_non_permanents,7.9,% des ETPT,,DATAESR_TBES
+CNES,2015,etpt_total,2663,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNES,2015,part_non_permanents,10.5,% des ETPT,,DATAESR_TBES
+CNES,2016,etpt_total,2608,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNES,2016,part_non_permanents,9.7,% des ETPT,,DATAESR_TBES
+CNES,2017,etpt_total,2594,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNES,2017,part_non_permanents,8.6,% des ETPT,,DATAESR_TBES
+CNES,2018,etpt_total,2568,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNES,2018,part_non_permanents,9.1,% des ETPT,,DATAESR_TBES
+CNES,2019,etpt_total,2542,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNES,2019,part_non_permanents,10.0,% des ETPT,,DATAESR_TBES
+CNES,2020,etpt_total,2528,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNES,2020,part_non_permanents,9.6,% des ETPT,,DATAESR_TBES
+CNRS,2014,etpt_total,33520,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNRS,2014,part_non_permanents,27.3,% des ETPT,,DATAESR_TBES
+CNRS,2015,etpt_total,32916,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNRS,2015,part_non_permanents,26.5,% des ETPT,,DATAESR_TBES
+CNRS,2016,etpt_total,32457,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNRS,2016,part_non_permanents,25.7,% des ETPT,,DATAESR_TBES
+CNRS,2017,etpt_total,32319,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNRS,2017,part_non_permanents,25.5,% des ETPT,,DATAESR_TBES
+CNRS,2018,etpt_total,32377,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNRS,2018,part_non_permanents,25.7,% des ETPT,,DATAESR_TBES
+CNRS,2019,etpt_total,32546,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNRS,2019,part_non_permanents,26.0,% des ETPT,,DATAESR_TBES
+CNRS,2020,etpt_total,32720,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+CNRS,2020,part_non_permanents,26.6,% des ETPT,,DATAESR_TBES
+Curie,2014,etpt_total,646,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Curie,2014,part_non_permanents,66.6,% des ETPT,,DATAESR_TBES
+Curie,2015,etpt_total,657,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Curie,2015,part_non_permanents,67.1,% des ETPT,,DATAESR_TBES
+Curie,2016,etpt_total,683,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Curie,2016,part_non_permanents,68.3,% des ETPT,,DATAESR_TBES
+Curie,2017,etpt_total,733,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Curie,2017,part_non_permanents,66.8,% des ETPT,,DATAESR_TBES
+Curie,2018,etpt_total,601,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Curie,2018,part_non_permanents,60.2,% des ETPT,,DATAESR_TBES
+Curie,2019,etpt_total,592,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Curie,2019,part_non_permanents,58.6,% des ETPT,,DATAESR_TBES
+Curie,2020,etpt_total,605,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Curie,2020,part_non_permanents,57.2,% des ETPT,,DATAESR_TBES
+IFPEN,2014,etpt_total,1843,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IFPEN,2014,part_non_permanents,12.7,% des ETPT,,DATAESR_TBES
+IFPEN,2015,etpt_total,1859,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IFPEN,2015,part_non_permanents,13.1,% des ETPT,,DATAESR_TBES
+IFPEN,2016,etpt_total,1868,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IFPEN,2016,part_non_permanents,14.7,% des ETPT,,DATAESR_TBES
+IFPEN,2017,etpt_total,1849,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IFPEN,2017,part_non_permanents,15.7,% des ETPT,,DATAESR_TBES
+IFPEN,2018,etpt_total,1840,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IFPEN,2018,part_non_permanents,15.6,% des ETPT,,DATAESR_TBES
+IFPEN,2019,etpt_total,1858,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IFPEN,2019,part_non_permanents,15.7,% des ETPT,,DATAESR_TBES
+IFPEN,2020,etpt_total,1820,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IFPEN,2020,part_non_permanents,14.8,% des ETPT,,DATAESR_TBES
+INED,2014,etpt_total,227,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INED,2014,part_non_permanents,35.6,% des ETPT,,DATAESR_TBES
+INED,2015,etpt_total,236,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INED,2015,part_non_permanents,35.5,% des ETPT,,DATAESR_TBES
+INED,2016,etpt_total,223,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INED,2016,part_non_permanents,33.2,% des ETPT,,DATAESR_TBES
+INED,2017,etpt_total,216,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INED,2017,part_non_permanents,31.8,% des ETPT,,DATAESR_TBES
+INED,2018,etpt_total,224,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INED,2018,part_non_permanents,35.7,% des ETPT,,DATAESR_TBES
+INED,2019,etpt_total,222,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INED,2019,part_non_permanents,35.8,% des ETPT,,DATAESR_TBES
+INED,2020,etpt_total,210,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INED,2020,part_non_permanents,31.1,% des ETPT,,DATAESR_TBES
+INRA,2014,etpt_total,9870,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRA,2014,part_non_permanents,18.0,% des ETPT,,DATAESR_TBES
+INRA,2015,etpt_total,9865,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRA,2015,part_non_permanents,18.7,% des ETPT,,DATAESR_TBES
+INRA,2016,etpt_total,9666,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRA,2016,part_non_permanents,18.3,% des ETPT,,DATAESR_TBES
+INRA,2017,etpt_total,9479,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRA,2017,part_non_permanents,18.0,% des ETPT,,DATAESR_TBES
+INRA,2018,etpt_total,9403,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRA,2018,part_non_permanents,18.6,% des ETPT,,DATAESR_TBES
+INRA,2019,etpt_total,9391,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRA,2019,part_non_permanents,19.3,% des ETPT,,DATAESR_TBES
+INRAE,2020,etpt_total,10420,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRAE,2020,part_non_permanents,19.8,% des ETPT,,DATAESR_TBES
+INRIA,2014,etpt_total,2721,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRIA,2014,part_non_permanents,53.5,% des ETPT,,DATAESR_TBES
+INRIA,2015,etpt_total,2628,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRIA,2015,part_non_permanents,51.3,% des ETPT,,DATAESR_TBES
+INRIA,2016,etpt_total,2574,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRIA,2016,part_non_permanents,51.7,% des ETPT,,DATAESR_TBES
+INRIA,2017,etpt_total,2495,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRIA,2017,part_non_permanents,51.7,% des ETPT,,DATAESR_TBES
+INRIA,2018,etpt_total,2543,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRIA,2018,part_non_permanents,52.5,% des ETPT,,DATAESR_TBES
+INRIA,2019,etpt_total,2555,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRIA,2019,part_non_permanents,52.5,% des ETPT,,DATAESR_TBES
+INRIA,2020,etpt_total,2639,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INRIA,2020,part_non_permanents,52.9,% des ETPT,,DATAESR_TBES
+INSERM,2014,etpt_total,8008,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INSERM,2014,part_non_permanents,37.3,% des ETPT,,DATAESR_TBES
+INSERM,2015,etpt_total,7942,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INSERM,2015,part_non_permanents,36.5,% des ETPT,,DATAESR_TBES
+INSERM,2016,etpt_total,7901,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INSERM,2016,part_non_permanents,35.4,% des ETPT,,DATAESR_TBES
+INSERM,2017,etpt_total,7921,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INSERM,2017,part_non_permanents,35.7,% des ETPT,,DATAESR_TBES
+INSERM,2018,etpt_total,7895,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INSERM,2018,part_non_permanents,35.7,% des ETPT,,DATAESR_TBES
+INSERM,2019,etpt_total,7926,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INSERM,2019,part_non_permanents,35.9,% des ETPT,,DATAESR_TBES
+INSERM,2020,etpt_total,7965,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+INSERM,2020,part_non_permanents,36.5,% des ETPT,,DATAESR_TBES
+IRD,2014,etpt_total,1996,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IRD,2014,part_non_permanents,28.6,% des ETPT,,DATAESR_TBES
+IRD,2015,etpt_total,1984,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IRD,2015,part_non_permanents,28.5,% des ETPT,,DATAESR_TBES
+IRD,2016,etpt_total,1953,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IRD,2016,part_non_permanents,28.0,% des ETPT,,DATAESR_TBES
+IRD,2017,etpt_total,1964,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IRD,2017,part_non_permanents,26.3,% des ETPT,,DATAESR_TBES
+IRD,2018,etpt_total,1969,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IRD,2018,part_non_permanents,25.8,% des ETPT,,DATAESR_TBES
+IRD,2019,etpt_total,1989,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IRD,2019,part_non_permanents,27.2,% des ETPT,,DATAESR_TBES
+IRD,2020,etpt_total,2032,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IRD,2020,part_non_permanents,29.4,% des ETPT,,DATAESR_TBES
+IRSTEA,2014,etpt_total,1255,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IRSTEA,2014,part_non_permanents,30.5,% des ETPT,,DATAESR_TBES
+IRSTEA,2015,etpt_total,1188,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IRSTEA,2015,part_non_permanents,28.4,% des ETPT,,DATAESR_TBES
+IRSTEA,2016,etpt_total,1155,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IRSTEA,2016,part_non_permanents,27.7,% des ETPT,,DATAESR_TBES
+IRSTEA,2017,etpt_total,1161,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IRSTEA,2017,part_non_permanents,28.1,% des ETPT,,DATAESR_TBES
+IRSTEA,2018,etpt_total,1165,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IRSTEA,2018,part_non_permanents,29.1,% des ETPT,,DATAESR_TBES
+IRSTEA,2019,etpt_total,1150,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+IRSTEA,2019,part_non_permanents,27.5,% des ETPT,,DATAESR_TBES
+Ifremer,2014,etpt_total,1497,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Ifremer,2014,part_non_permanents,15.6,% des ETPT,,DATAESR_TBES
+Ifremer,2015,etpt_total,1507,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Ifremer,2015,part_non_permanents,17.6,% des ETPT,,DATAESR_TBES
+Ifremer,2016,etpt_total,1498,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Ifremer,2016,part_non_permanents,17.8,% des ETPT,,DATAESR_TBES
+Ifremer,2017,etpt_total,1536,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Ifremer,2017,part_non_permanents,18.2,% des ETPT,,DATAESR_TBES
+Ifremer,2018,etpt_total,1521,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Ifremer,2018,part_non_permanents,18.1,% des ETPT,,DATAESR_TBES
+Ifremer,2019,etpt_total,1529,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Ifremer,2019,part_non_permanents,19.4,% des ETPT,,DATAESR_TBES
+Ifremer,2020,etpt_total,1549,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Ifremer,2020,part_non_permanents,19.3,% des ETPT,,DATAESR_TBES
+ONERA,2014,etpt_total,1865,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+ONERA,2014,part_non_permanents,10.8,% des ETPT,,DATAESR_TBES
+ONERA,2015,etpt_total,1864,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+ONERA,2015,part_non_permanents,12.0,% des ETPT,,DATAESR_TBES
+ONERA,2016,etpt_total,1878,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+ONERA,2016,part_non_permanents,14.2,% des ETPT,,DATAESR_TBES
+ONERA,2017,etpt_total,1865,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+ONERA,2017,part_non_permanents,15.7,% des ETPT,,DATAESR_TBES
+ONERA,2018,etpt_total,1856,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+ONERA,2018,part_non_permanents,15.7,% des ETPT,,DATAESR_TBES
+ONERA,2019,etpt_total,1858,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+ONERA,2019,part_non_permanents,15.5,% des ETPT,,DATAESR_TBES
+ONERA,2020,etpt_total,1896,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+ONERA,2020,part_non_permanents,16.4,% des ETPT,,DATAESR_TBES
+Pasteur,2014,etpt_total,1950,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Pasteur,2014,part_non_permanents,30.2,% des ETPT,,DATAESR_TBES
+Pasteur,2015,etpt_total,1971,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Pasteur,2015,part_non_permanents,30.2,% des ETPT,,DATAESR_TBES
+Pasteur,2016,etpt_total,2005,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Pasteur,2016,part_non_permanents,29.7,% des ETPT,,DATAESR_TBES
+Pasteur,2017,etpt_total,2182,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Pasteur,2017,part_non_permanents,33.9,% des ETPT,,DATAESR_TBES
+Pasteur,2018,etpt_total,2249,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Pasteur,2018,part_non_permanents,32.7,% des ETPT,,DATAESR_TBES
+Pasteur,2019,etpt_total,2255,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Pasteur,2019,part_non_permanents,32.4,% des ETPT,,DATAESR_TBES
+Pasteur,2020,etpt_total,2246,ETPT,tous emplois (sous et hors plafond),DATAESR_TBES
+Pasteur,2020,part_non_permanents,31.1,% des ETPT,,DATAESR_TBES

@@ -1,0 +1,18 @@
+# Etats-Unis : engagements federaux pour la recherche (fondamentale + appliquee) par grande discipline, FY2024 (et FY2025 preliminaire), milliers USD courants.
+# Source : NSF NCSES, Federal Funds for R&D FY2024-25 (NSF 26-316), tableau 23, https://ncses.nsf.gov/pubs/nsf26316 ; consulte le 2026-11-11. part_2024_pct = CALCUL (% de toutes disciplines).
+# Champ hors article (SHS) laisse pour completer le total : psychologie, sciences sociales, autres.
+discipline,fy2024_kusd,fy2025_kusd,part_2024_pct
+toutes_disciplines,99555831,95240517,100.0
+sciences_de_la_vie,38621587,37374038,38.8
+dont_biologie_biomedical,19370505,,19.5
+dont_sciences_de_la_sante,13507915,,13.6
+ingenierie,17551088,16345335,17.6
+sciences_physiques,12759020,12502808,12.8
+dont_physique,3973701,,4.0
+dont_chimie,2621709,,2.6
+informatique,6663906,5088411,6.7
+geosciences_atmosphere_ocean,5692611,5854183,5.7
+psychologie,5286266,5236510,5.3
+sciences_sociales,3137516,3053083,3.2
+mathematiques_statistiques,865374,891481,0.9
+autres_disciplines,8978464,8894669,9.0

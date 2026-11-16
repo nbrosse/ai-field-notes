@@ -1,0 +1,24 @@
+% France : énergie par habitant et par source, 1800-2009 (base Kander et al.). Données : data/fig_energie_france_sources.csv
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=6.8cm, xmin=1800, xmax=2009, ymin=0, ymax=150,
+  xlabel={Année}, ylabel={GJ par habitant et par an},
+  x tick label style={/pgf/number format/1000 sep={}},
+  stack plots=y, area style, enlargelimits=false,
+  legend style={at={(0.02,0.98)}, anchor=north west, font=\footnotesize, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+  legend cell align=left, reverse legend,
+]
+\addplot[fill=agri!70, draw=none] table[x=annee, y=muscles] {data/fig_energie_france_sources.csv} \closedcycle;
+\addlegendentry{Muscles (nourriture et fourrage)}
+\addplot[fill=agri!35!brown!60, draw=none] table[x=annee, y=bois] {data/fig_energie_france_sources.csv} \closedcycle;
+\addlegendentry{Bois}
+\addplot[fill=black!70, draw=none] table[x=annee, y=charbon] {data/fig_energie_france_sources.csv} \closedcycle;
+\addlegendentry{Charbon}
+\addplot[fill=indus!80, draw=none] table[x=annee, y=petrole] {data/fig_energie_france_sources.csv} \closedcycle;
+\addlegendentry{Pétrole}
+\addplot[fill=servb, draw=none] table[x=annee, y=gaz] {data/fig_energie_france_sources.csv} \closedcycle;
+\addlegendentry{Gaz}
+\addplot[fill=open!60, draw=none] table[x=annee, y=electricite_primaire] {data/fig_energie_france_sources.csv} \closedcycle;
+\addlegendentry{Électricité primaire (nucléaire, hydraulique…)}
+\end{axis}
+\end{tikzpicture}

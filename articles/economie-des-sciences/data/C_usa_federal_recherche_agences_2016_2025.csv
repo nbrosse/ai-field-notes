@@ -1,0 +1,30 @@
+# Etats-Unis : engagements federaux (obligations) pour la RECHERCHE (fondamentale + appliquee, hors developpement) et pour la recherche fondamentale, par agence, FY2016-FY2025, millions USD courants.
+# Source : NSF NCSES, Federal Funds for Research and Development: Fiscal Years 2024-25 (NSF 26-316), tableaux 77 (recherche) et 79 (recherche fondamentale), https://ncses.nsf.gov/pubs/nsf26316 ; consulte le 2026-11-11. 2025 = preliminaire.
+# Colonnes : total = toutes agences ; hhs = Health and Human Services (dont nih) ; doe = Energy (dont office_of_science) ; dod ; nasa ; nsf.
+# Ligne mesure=rd_totale : tableau 73 (R&D totale, developpement inclus) ; la R&D totale HHS 2020-2022 est gonflee par les depenses Covid (BARDA, vaccins).
+annee,mesure,total,hhs,nih,doe,office_of_science,dod,nasa,nsf
+2016,recherche,67105,32129,30698,9465,4524,7152,5613,5589
+2017,recherche,69871,33677,32419,9584,4485,7178,5745,5518
+2018,recherche,74588,36802,35276,10508,4968,7653,5293,5849
+2019,recherche,81118,38354,36929,11370,5054,8268,8111,5996
+2020,recherche,85305,44234,42664,10525,5470,8915,6394,6351
+2021,recherche,85915,42718,40546,10777,5506,9735,6779,6705
+2022,recherche,93832,48271,43589,11109,6124,10166,7305,6896
+2023,recherche,101256,52481,43994,12574,6491,11224,6793,7490
+2024,recherche,99556,48737,44508,13835,6713,13187,6161,6995
+2025,recherche,95241,47667,44129,13364,6680,11239,6138,6825
+2016,recherche_fondamentale,32293,15645,15558,4586,4455,2239,3281,4829
+2017,recherche_fondamentale,33271,16700,16625,4500,4402,2110,3426,4739
+2018,recherche_fondamentale,36195,18241,18173,5001,4867,2390,3282,5089
+2019,recherche_fondamentale,40017,19100,19020,5075,4924,2510,5689,5212
+2020,recherche_fondamentale,41547,21809,21737,5502,5339,2499,3839,5462
+2021,recherche_fondamentale,42266,21508,20995,5500,5361,2835,4201,5771
+2022,recherche_fondamentale,45414,22411,21899,6108,5973,3150,5058,5863
+2023,recherche_fondamentale,46981,22738,22581,6470,6312,3469,4798,6305
+2024,recherche_fondamentale,47494,22795,22656,6681,6538,4693,4356,5805
+2025,recherche_fondamentale,45361,22459,22343,6815,6680,3014,4413,5608
+2016,rd_totale,115833,32216,30698,12209,4524,44749,12404,5589
+2020,rd_totale,167403,60006,42664,13453,5470,66695,10538,6351
+2021,rd_totale,189640,76651,40546,13453,5506,70707,11215,6705
+2024,rd_totale,194243,48793,44508,16893,6713,97856,10905,6995
+2025,rd_totale,194056,47719,44129,16031,6680,93353,10936,6825
