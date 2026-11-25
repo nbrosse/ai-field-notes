@@ -6,3 +6,6 @@ essai/.quarto/
 # LaTeX
 build/
 *.blg
+
+# Python
+__pycache__/
