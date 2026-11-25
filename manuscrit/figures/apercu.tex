@@ -1,0 +1,29 @@
+% Aperçu autonome des figures du manuscrit.
+% Compiler depuis manuscrit/ :  lualatex -output-directory=build figures/apercu.tex
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{french}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\input{figures/_styles}
+\pagestyle{empty}
+\begin{document}
+\begin{figure}[h]
+\centering
+\input{figures/fig-variables-longues}
+{\small\textbf{Les grandes variables sur longue période (observations).} France en bleu, autres pays en gris. Fiabilité de la source (France) : points ou pointillés, estimations indirectes ; tirets, reconstructions ; traits pleins, statistiques officielles. Un trou marque une rupture de méthode (inégalités, 1980). Bandes de fond : les cinq périodes de la grille (avant 1780, 1780--1914, 1914--1945, 1945--1973, depuis 1973). Lignes 1--2 : production ; ligne 3 : travail et revenu ; ligne 4 : dépense. Sources : PIB par habitant et population, Maddison Project Database 2023 (Bolt et van Zanden, 2024) ; énergie, Warde (2007), Kander, Malanima et Warde (2013) ; productivité, Bergeaud, Cette et Lecat, v2.7 ; capital et inégalités, World Inequality Database ; emploi, Allen (2000), recensements via Herrendorf, Rogerson et Valentinyi (2014), INSEE ; heures, Huberman et Minns (2007) puis Penn World Table ; part des salaires, emplois du PIB et dépense publique, INSEE, comptes nationaux base 2020 ; prix, Eurostat. Avant 1950, les séries sont des reconstructions : lire des ordres de grandeur.\par}
+\end{figure}
+\clearpage
+\begin{figure}[h]
+\centering
+\input{figures/fig-modele-ia}
+{\small\textbf{Un modèle simple du choc de l'IA (scénarios, pas des prévisions).} Gain fort : la productivité du travail devant un écran triple d'ici 2050. Très rapide : elle est multipliée par 5, l'essentiel en 3 ans (2027--2029). Le chômage tient compte d'une limite à la reconversion : au plus 250\,000 changements de secteur par an, en plus des départs à la retraite non remplacés. Le patrimoine suit les profits (rendement constant). L'électricité suppose 0,1~kWh par heure de travail faite par l'IA (fourchette de 0,005 à 1). Les niveaux dépendent fortement des hypothèses, et le modèle ignore l'investissement, les exportations et la politique monétaire, qui amortissent le choc : seul le sens des effets est robuste. Source : \texttt{scripts/modele\_ia.py} ; paramètres, voir \texttt{modele-ia-sources.md} et \texttt{modele-ia-sources-energie-capital.md}.\par}
+\end{figure}
+\end{document}
