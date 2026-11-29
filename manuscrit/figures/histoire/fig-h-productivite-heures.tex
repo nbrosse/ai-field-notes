@@ -1,0 +1,34 @@
+% Chapitre « Les Trente Glorieuses » : productivité horaire, PIB par habitant et heures, France, indice 1950 = 100.
+% Données : data/fig_h_indices.csv (scripts/derive_figures_histoire.py), dérivé de fig_france_qualite.csv (Bergeaud–Cette–Lecat v2.7 ; Maddison 2023 ; heures, OWID/Penn World Table).
+% Valeurs 1950 : Y/L = 9,971 $/h ; Y/N = 8,266 milliers de $ ; heures = 2 350,96 h/an.
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+  set layers, width=0.92\linewidth, height=7.2cm,
+  xmin=1900, xmax=2025, ymin=30, ymax=1100,
+  xtick={1900,1925,1950,1973,2000,2025},
+  ytick={50,100,200,400,800}, yticklabels={50,100,200,400,800},
+  x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
+  y tick label style={font=\footnotesize},
+  ylabel={indice, 1950 = 100 (échelle log.)}, ylabel style={font=\footnotesize},
+  axis line style={texte2!60}, tick style={texte2!60},
+  ymajorgrids, grid style={gray!18}, unbounded coords=discard,
+  every axis plot/.append style={line width=1.3pt},
+]
+\begin{pgfonlayer}{axis background}
+  \fill[bande] ({axis cs:1945,30} |- {rel axis cs:0,0}) rectangle ({axis cs:1973,30} |- {rel axis cs:0,1});
+\end{pgfonlayer}
+\node[font=\footnotesize\bfseries, text=texte2] at (axis cs:1959,900) {Trente Glorieuses};
+% productivité horaire
+\addplot[france, dash pattern=on 2.5pt off 1.5pt] table[x=annee, y=yl_rec] {data/fig_h_indices.csv};
+\addplot[france] table[x=annee, y=yl_off] {data/fig_h_indices.csv};
+% PIB par habitant
+\addplot[indus, dash pattern=on 2.5pt off 1.5pt] table[x=annee, y=pib_rec] {data/fig_h_indices.csv};
+\addplot[indus] table[x=annee, y=pib_off] {data/fig_h_indices.csv};
+% heures par travailleur
+\addplot[agri] table[x=annee, y=h_off] {data/fig_h_indices.csv};
+\node[font=\footnotesize\bfseries, text=france, anchor=west] at (axis cs:1979,960) {productivité horaire};
+\node[font=\footnotesize\bfseries, text=indus, anchor=west] at (axis cs:1995,240) {PIB par habitant};
+\node[font=\footnotesize\bfseries, text=agri, anchor=west] at (axis cs:1990,52) {heures par travailleur};
+\node[font=\footnotesize, anchor=east, align=right] at (axis cs:1971,520) {1973 : productivité ×3,5\\depuis 1950};
+\end{semilogyaxis}
+\end{tikzpicture}
