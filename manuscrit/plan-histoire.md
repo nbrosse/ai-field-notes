@@ -2,6 +2,21 @@
 
 *Plan de travail. Décisions du 2026-11-29 : le projet devient deux manuscrits indépendants (voir l'index `plan.md`). Celui-ci raconte le chemin qui mène à la société d'aujourd'hui ; le second (`plan-modele-ia.md`) présente le modèle simple du choc de l'IA. Ossature LaTeX : `histoire.tex` et `histoire/`.*
 
+## État au 2026-11-29
+
+**Première version complète rédigée** (branche `manuscrit-histoire`), PDF : `build/histoire.pdf` (52 pages ; `make manuscrits`).
+- Tous les chapitres sont écrits selon le gabarit du chapitre pilote (`histoire/06-trente-glorieuses.tex`) : chapeau, accroche, encadrés, une figure forte (`figures/histoire/`), les quatre questions, Pour aller plus loin.
+- Chapitres de période : de 10 000 à 13 500 signes environ.
+- Chiffres : CSV de `data/`, ou vérifiés en ligne (DOI sur OpenAlex). Aucun *(à vérifier)* dans le texte.
+- Bibliographie : `histoire/references.bib` (fusion des articles, `scripts/merge_bib_histoire.py`) et les ajouts par chapitre dans `histoire/bib/`.
+- Une relecture indépendante a été faite et ses corrections appliquées (cohérence des chiffres entre chapitres, redites, définitions de base).
+
+Points encore fragiles, à revoir à la prochaine passe :
+- quelques faits viennent de sources secondaires : les luddites et la Standard Oil (via Wikipedia), et le turnover de Ford, 370 % (texte intégral de Raff et Summers non lu) ;
+- `dgrst1979structures` (effort de recherche français 1958–1967) : éditeur et date non vérifiés ;
+- le chapitre sur le savoir n'a qu'une figure américaine ;
+- les définitions de K/Y sont encore répétées entre les chapitres 3 et 5.
+
 ## Le propos
 
 À chaque grande transformation, une technique a rendu bon marché un type de travail, ou levé une limite physique. L'histoire montre ce qui arrive alors aux emplois, aux revenus et à la consommation. La société d'aujourd'hui en est le produit : elle est **récente**, **rare**, et repose sur **des conditions précises**. L'IA, qui rend bon marché le travail intellectuel, est la question d'arrière-plan : on la pose en ouverture, on y revient en conclusion, mais le manuscrit tient seul.

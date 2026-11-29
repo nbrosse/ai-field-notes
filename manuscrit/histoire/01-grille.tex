@@ -47,11 +47,15 @@ La première dit que ce qui est produit ($Y$) est consommé, investi, dépensé 
 Trois égalités en découlent. Elles paraissent arides, mais chacune raconte une histoire.
 
 \begin{reperes}
+\textbf{Quatre mots de base.} Le \textbf{PIB} est la valeur de tout ce qui est produit en un an dans un pays. La \textbf{valeur ajoutée} d'une entreprise ou d'un secteur est ce qu'il produit, moins ce qu'il achète à d'autres pour produire : la somme des valeurs ajoutées fait le PIB. Le \textbf{revenu national} est le revenu que reçoivent les habitants du pays : le PIB, moins l'usure du capital, plus les revenus nets venus de l'étranger. C'est à lui que l'on rapporte le patrimoine et les inégalités. Enfin, pour comparer des pays et des époques, on exprime le PIB en \textbf{dollars d'une année de référence, à parité de pouvoir d'achat} : on corrige à la fois l'inflation et les différences de prix entre pays, pour comparer ce que l'on peut réellement acheter.
+\end{reperes}
+
+\begin{reperes}
 \textbf{Le revenu par habitant.} $\dfrac{Y}{N} = \dfrac{Y}{L} \times \dfrac{L}{J} \times \dfrac{J}{N}$, où $J$ est le nombre de personnes en emploi. Le revenu par habitant est égal à la productivité horaire, multipliée par les heures par travailleur, puis par la part de la population qui travaille. En France, de 1950 à 2019, la productivité horaire est multipliée par 8,4, et les heures par travailleur par 0,64. Le PIB par habitant n'est multiplié que par 4,7 \parencite{bergeaud2016productivity,bolt2024maddison}. Une partie des gains a été prise en temps libre : des semaines plus courtes, des études plus longues, la retraite.
 
-\textbf{Le salaire.} $w = \dfrac{wL}{Y} \times \dfrac{Y}{L}$. Le salaire horaire est égal à la part des salaires dans la production, multipliée par la productivité. Les salaires ne suivent donc la productivité que si la part des salaires reste stable. Pendant la révolution industrielle anglaise, elle a baissé, et les salaires ont stagné pendant des décennies (chapitre~\ref{ch:charbon}). Pendant les Trente Glorieuses, elle est restée stable, et les salaires ont suivi (chapitre~\ref{ch:trente-glorieuses}).
+\textbf{Le salaire.} $w = \dfrac{wL}{Y} \times \dfrac{Y}{L}$. Le salaire horaire est égal à la part des salaires dans la production, multipliée par la productivité. Les salaires ne suivent donc la productivité que si la part des salaires reste stable. Pendant la révolution industrielle anglaise, elle a baissé selon l'historien Robert Allen, et les salaires ont stagné pendant des décennies (chapitre~\ref{ch:charbon}). Pendant les Trente Glorieuses, elle est restée stable, et les salaires ont suivi (chapitre~\ref{ch:trente-glorieuses}).
 
-\textbf{Le capital.} $\dfrac{rK}{Y} = r \times \dfrac{K}{Y}$. La part du capital dans le revenu est égale au rendement du capital multiplié par le capital rapporté au revenu. En France, le patrimoine national passe de 3,4 années de revenu national en 1973 à 6,1 en 2019 \parencite{wid2026}, alors que la part du capital dans la valeur ajoutée bouge peu, entre un tiers et deux cinquièmes. Le rendement moyen du patrimoine a donc baissé. La hausse du patrimoine vient surtout de celle des prix des actifs, l'immobilier et la Bourse, plutôt que de nouvelles machines. Ce calcul reste approximatif : le patrimoine est rapporté au revenu national, la part du capital à la valeur ajoutée, et les deux périmètres ne coïncident pas exactement.
+\textbf{Le capital.} $\dfrac{rK}{Y} = r \times \dfrac{K}{Y}$. La part du capital dans le revenu est égale au rendement du capital multiplié par le capital rapporté au revenu. En France, le patrimoine passe de 3,4 années de revenu national en 1973 à 6,1 en 2019 \parencite{wid2026}. La part du capital, elle, bouge peu : entre un tiers et deux cinquièmes du revenu. Le rendement moyen du patrimoine a donc baissé. Le patrimoine a surtout grossi parce que les prix de l'immobilier et des actions ont monté, plutôt que par de nouvelles machines. C'est un ordre de grandeur : les deux rapports n'ont pas tout à fait le même dénominateur.
 \end{reperes}
 
 \section{Cinq périodes, quatre questions}
@@ -73,11 +77,15 @@ La figure~\ref{fig:h-grille} rassemble douze de ces variables, sur la plus longu
 
 Le style du trait indique la fiabilité de la source : des points ou des pointillés pour les estimations indirectes, des tirets pour les reconstructions d'historiens, des traits pleins pour les statistiques officielles. On reviendra sur cette distinction au chapitre suivant. C'est la seule fois que la grille apparaît en entier. Chaque chapitre en reprendra ensuite le panneau qui porte son message, en plus grand.
 
-On peut déjà y lire les grandes lignes du livre. Le revenu par habitant ne décolle qu'avec l'énergie. Le capital et les inégalités dessinent un U : hauts avant 1914, effondrés entre 1914 et 1945, en remontée depuis 1980. Les heures de travail sont presque divisées par deux depuis 1870. Et l'emploi passe de la terre à l'usine, puis au bureau.
+On peut déjà y lire les grandes lignes du livre. Le revenu par habitant ne décolle qu'avec l'énergie. Le capital et les inégalités dessinent un U : hauts avant 1914, effondrés entre 1914 et 1945, en remontée depuis les années 1980 pour les inégalités, depuis 2000 pour le capital. Les heures de travail ont été divisées par plus de deux depuis 1870, d'environ 3\,200 à 1\,500 heures par an. Et l'emploi passe de la terre à l'usine, puis au bureau.
 
 \begin{figure}[p]
 \centering
-\makebox[\linewidth]{\resizebox{1.05\linewidth}{!}{\input{figures/fig-variables-longues}}}
+\resizebox{\linewidth}{!}{\input{figures/fig-variables-longues}}
 \caption[La grille des grandes variables]{\textbf{Les grandes variables sur longue période (observations).} France en bleu, autres pays en gris. Fiabilité de la source (France) : points ou pointillés, estimations indirectes ; tirets, reconstructions ; traits pleins, statistiques officielles. Un trou marque une rupture de méthode (inégalités, 1980). Bandes de fond : les cinq périodes. Lignes 1--2 : production ; ligne 3 : travail et revenu ; ligne 4 : dépense. Sources : PIB par habitant et population, Maddison Project Database 2023 \parencite{bolt2024maddison} ; énergie, \textcite{warde2007energy}, \textcite{kander2013power} ; productivité, \textcite{bergeaud2016productivity} ; capital et inégalités, World Inequality Database \parencite{wid2026} ; emploi, \textcite{allen2000economic}, recensements via \textcite{herrendorf2014growth}, INSEE ; heures, \textcite{huberman2007times} puis Penn World Table ; part des salaires, emplois du PIB et dépense publique, INSEE, comptes nationaux base 2020 ; prix, Eurostat. Avant 1950, les séries sont des reconstructions : lire des ordres de grandeur.}
 \label{fig:h-grille}
 \end{figure}
+
+\pourallerplusloin{%
+Thomas Piketty, \emph{Le Capital au XXI\textsuperscript{e} siècle}, Seuil, 2013 : le capital, le revenu et les inégalités sur trois siècles.\\
+Astrid Kander, Paolo Malanima et Paul Warde, \emph{Power to the People: Energy in Europe over the Last Five Centuries}, Princeton University Press, 2013 : l'énergie comme socle de l'économie.}
