@@ -1,7 +1,7 @@
 """Un modèle simple du choc de l'IA, à deux secteurs (France).
 
 Ce n'est pas une prévision : les paramètres sont des hypothèses, bornées
-quand c'est possible par l'histoire (voir plan.md, « Un modèle simple »).
+quand c'est possible par l'histoire (voir plan-modele-ia.md, « Un modèle simple »).
 
 Secteurs
   écran : le travail devant un écran, exposé à l'IA (~47 % des emplois)
@@ -17,8 +17,14 @@ Mécanismes, un par maillon de la grille
                 (la dépense fixe l'emploi : c'est la boucle de la consommation)
   capital     : patrimoine / revenu = part des profits / r, avec r fixé à son
                 niveau de 2025 (une hypothèse : la valeur suit les profits)
+  fuite       : une part `fuite` des profits en plus (au-delà de la part de 2025)
+                va à des propriétaires étrangers : elle n'est ni dépensée en
+                France, ni redistribuable, ni comptée dans le patrimoine national
   énergie     : électricité de l'IA = kWh par heure de travail faite par l'IA
-                x heures faites par l'IA ; capital physique = capacité x coût par GW
+                (en baisse de `baisse` par an) x heures faites par l'IA ;
+                capacité = électricité / (8 760 h x utilisation) ; capital
+                physique = capacité x coût par GW ; coût annuel = capacité x coût
+                total annuel par GW (amortissement des puces et du bâtiment, énergie)
   reconversion: chaque année, les emplois écran perdus sont absorbés par les
                 départs à la retraite (non remplacés) et par au plus RECONV
                 changements de secteur ; le reste attend au chômage
@@ -41,10 +47,21 @@ PART_ECRAN0 = 0.47     # part des emplois devant un écran (articles/societe-de-
 S_L0 = 0.65            # part des salaires dans la valeur ajoutée
 BETA0 = 6.2            # patrimoine national / revenu national, 2025 (WID)
 HEURES_AN = 1500       # heures travaillées par personne et par an (2025)
-KWH_PAR_H = 0.1        # électricité par heure de travail faite par l'IA (fourchette 0,005-1 ;
-                       # construction, voir modele-ia-sources-energie-capital.md)
-UTILISATION = 0.5      # taux d'utilisation des centres de données
-EUR_PAR_GW = 35.0      # milliards d'euros par GW de capacité, puces comprises (Epoch AI 2026)
+KWH_PAR_H = 0.1        # électricité par heure de travail faite par l'IA, en 2025, au compteur
+                       # (refroidissement compris) ; fourchette 0,005-1 ; construction,
+                       # voir modele-ia-sources-energie-capital.md
+BAISSE_KWH = 0.10      # baisse annuelle de ces kWh, nette de l'alourdissement des tâches
+                       # (hypothèse : l'AIE 2026 observe /10 par an par tâche, mais les tâches
+                       # s'alourdissent ; on retient une baisse lente et durable)
+UTILISATION = 0.5      # taux d'utilisation des centres de données (Epoch : 71 % pour un site IA ;
+                       # RTE : ~20 % de la puissance raccordée en 2030)
+PUE = 1.14             # électricité du site / électricité des serveurs (Epoch AI 2026)
+USD_PAR_EUR = 1.13     # dollars pour un euro, BCE août-novembre 2026 (moyenne ~1,136)
+# Epoch AI (2026) : 37,9 Md$ d'investissement et 8,5 Md$/an de coût total par GW de serveurs.
+# Ramenés au GW de puissance du site (division par le PUE) et en euros.
+EUR_PAR_GW = 37.9 / PUE / USD_PAR_EUR          # ~29 Md€ par GW de site, puces comprises
+COUT_AN_PAR_GW = 8.5 / PUE / USD_PAR_EUR       # ~6,5 Md€ par GW de site et par an
+SALAIRE_CHARGE = 40.0  # coût horaire moyen du travail, euros (ordre de grandeur, à vérifier)
 DEPARTS = 1 / 42       # part des travailleurs qui partent à la retraite chaque année
 RECONV = 0.25          # millions de personnes qui peuvent changer de secteur par an
                        # (record de l'exode rural, 0,8 point de l'emploi par an)
@@ -52,7 +69,7 @@ RECONV = 0.25          # millions de personnes qui peuvent changer de secteur pa
 
 def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10,
              c_w=0.9, c_k=0.6, b=0.4, tau=0.0, eta=0.0, sans_ia=False,
-             kwh=KWH_PAR_H, reconv=RECONV):
+             kwh=KWH_PAR_H, baisse=BAISSE_KWH, fuite=0.0, reconv=RECONV):
     """Simule 2025-2050 et renvoie une liste de lignes annuelles.
 
     gain   : gain de productivité maximal du secteur écran (x fois)
@@ -72,6 +89,11 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
              redistribuée aux ménages
     eta    : part des gains de productivité prise en baisse des heures
              (histoire de la France depuis 1950 : environ 0,2)
+    fuite  : part des profits supplémentaires versée à des propriétaires étrangers
+             (0,10 / 0,25 / 0,50 : jugement ; 83 % des dépenses de cloud et logiciels
+             des entreprises vont à des fournisseurs américains, Asterès 2025)
+    kwh    : électricité par heure de travail faite par l'IA en 2025
+    baisse : baisse annuelle de ces kWh
     """
     v0 = 1 / S_L0                      # valeur ajoutée par heure en 2025 (salaire = 1)
     sig0 = PART_ECRAN0                 # part de la dépense pour le secteur écran en 2025
@@ -80,6 +102,8 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
     emploi0 = ACTIFS * (1 - CHOMAGE0)
     d0 = emploi0 * v0
     g_aut = d0 * (1 - c_w * S_L0 - c_k * (1 - S_L0)) - c_w * b * (ACTIFS - emploi0)
+    assert 0 <= theta <= 1 and 0 <= fuite <= 1 and c_w <= 1 and c_k <= 1, "paramètres hors bornes"
+    assert g_aut > 0, "dépense autonome négative : c_w et c_k trop élevés"
 
     def prod_ecran(annee):
         """Productivité horaire du secteur écran (2025 = 1)."""
@@ -119,7 +143,9 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
         #   ménages = salaires + allocations + profits redistribués
         #   D = c_w x ménages + c_k x profits non redistribués + G
         ext = max(0.0, (1 - omega) - (1 - S_L0))  # profits en plus de la part de 2025
-        denom = 1 - c_w * omega * (1 - b) - c_w * tau * ext - c_k * ((1 - omega) - tau * ext)
+        ext_fr = (1 - fuite) * ext                # ... dont la part restée en France
+        denom = (1 - c_w * omega * (1 - b) - c_w * tau * ext_fr
+                 - c_k * ((1 - omega) - fuite * ext - tau * ext_fr))
         d = (c_w * b * h * ACTIFS + g_aut) / denom
 
         heures = omega * d
@@ -135,8 +161,18 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
         # qu'au rythme des départs non remplacés du secteur écran (les jeunes vont
         # ailleurs) et d'au plus `reconv` changements de secteur par an. Les postes
         # non pourvus restent vacants ; on néglige l'effet en retour sur la dépense.
+        # Embauches de débutants dans les métiers écran : départs moins postes perdus,
+        # bornées par les départs (si l'emploi écran remonte, le surplus est réembauché
+        # parmi les chômeurs, sans limite).
+        if prec is None:
+            embauches = DEPARTS * e_ecran
+        else:
+            dep = DEPARTS * prec["emploi_ecran"]
+            embauches = min(dep, max(0.0, dep + e_ecran - prec["emploi_ecran"]))
         if prec is not None:
-            capacite = DEPARTS * prec["emploi_ecran"] + reconv
+            # Les débutants qui n'entrent plus dans les métiers écran (départs non
+            # remplacés), plus les changements de secteur.
+            capacite = DEPARTS * prec["emploi_ecran"] - embauches + reconv
             e_main_pourvu = min(e_main, prec["emploi_main"] + capacite)
             attente = e_main - e_main_pourvu
             e_main = e_main_pourvu
@@ -146,18 +182,22 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
 
         salaires = heures
         alloc = b * h * (ACTIFS - emploi)
-        redistrib = tau * ext * d
+        redistrib = tau * ext_fr * d
         conso_reelle = c_w * (salaires + alloc + redistrib) / indice_prix
         pib_reel = v0 * (q_e * e_ecran + q_m * e_main) * h
 
         # Capital : la valeur du patrimoine suit les profits (rendement fixe).
         r0 = (1 - S_L0) / BETA0
-        beta = (1 - omega) / r0
+        beta = ((1 - omega) - fuite * ext) / r0   # seuls les profits restés en France
         # Travail fait par l'IA, en heures équivalentes de 2025 (milliards).
         h_ia = (q_e - 1) * e_ecran * h * HEURES_AN / 1000
-        twh_ia = h_ia * kwh
-        gw = twh_ia / (8.76 * UTILISATION)
-        capital_ia = gw * EUR_PAR_GW               # milliards d'euros
+        kwh_t = kwh * (1 - baisse) ** (annee - 2025)
+        twh_ia = h_ia * kwh_t
+        gw = twh_ia / (8.76 * UTILISATION)         # GW de puissance de site
+        capital_ia = gw * EUR_PAR_GW               # milliards d'euros, valeur à neuf
+        cout_ia = gw * COUT_AN_PAR_GW              # milliards d'euros par an
+        # Coût par heure : ne dépend pas du volume (kWh x coût du kWh fourni).
+        cout_h = kwh_t * COUT_AN_PAR_GW / (8.76 * UTILISATION)   # euros par heure
 
         ligne = dict(scenario=nom, annee=annee, prod_ecran=q_e,
                      prix_ecran=p_e, emploi_ecran=e_ecran, emploi_main=e_main,
@@ -165,7 +205,9 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
                      part_salaires=omega, heures=h, pib_reel=pib_reel,
                      conso_reelle=conso_reelle, tension=int(tension),
                      capital_revenu=beta, heures_ia_mds=h_ia, twh_ia=twh_ia,
-                     capital_ia_mds=capital_ia, attente=attente)
+                     capital_ia_mds=capital_ia, cout_ia_mds_an=cout_ia,
+                     cout_par_heure=cout_h, embauches_jeunes=embauches,
+                     part_fuite=fuite * ext, attente=attente)
         # Rythme de réallocation : baisse de l'emploi écran, en points de l'emploi total.
         ligne["realloc_pts"] = 0.0 if prec is None else \
             100 * (prec["emploi_ecran"] - e_ecran) / emploi
@@ -179,7 +221,7 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
     return lignes
 
 
-# Paramètres et sources : voir plan.md, « Un modèle simple pour anticiper le choc ».
+# Paramètres et sources : voir plan-modele-ia.md, « Un modèle simple pour anticiper le choc ».
 #   eps 0,4 : Comin, Lashkari et Mestieri (2021), Herrendorf et al. (2013) : < 1
 #   c_w - c_k = 0,3 : Onaran et Galanis (2014), France
 #   b 0,4 : environ 70 % du salaire net, mais 40 % des chômeurs non indemnisés
@@ -193,6 +235,8 @@ SCENARIOS = [
     ("fort, pause d'Engels", dict()),
     ("fort, gains captés", dict(theta=0.0)),
     ("fort, captés + redistribution", dict(theta=0.0, tau=0.5)),
+    ("fort, captés à l'étranger", dict(theta=0.0, fuite=0.25)),
+    ("fort, pause, à l'étranger", dict(fuite=0.25)),
     ("fort, pause + partage du travail", dict(eta=0.2)),
     ("fort, pause, demande élastique", dict(eps=1.2)),
     ("très rapide, pause d'Engels", dict(gain=10, milieu=2030, duree=8)),
@@ -216,6 +260,78 @@ def rythme_historique():
     return res
 
 
+def fr(x, dec=1):
+    """Nombre au format français pour LaTeX (virgule décimale)."""
+    return f"{x:.{dec}f}".replace(".", "{,}")
+
+
+def ecrire_tableaux(toutes):
+    """Tableaux LaTeX générés, pour que le document suive le code."""
+    with open(os.path.join(DATA, "tab_modele_resultats.tex"), "w") as f:
+        f.write("% Généré par scripts/modele_ia.py : ne pas modifier à la main.\n")
+        f.write("\\begin{tabular}{@{}lrrrrrr@{}}\n\\toprule\n")
+        f.write("Scénario & \\makecell[r]{Emplois écran\\\\2045 (M)} & \\makecell[r]{Pic de\\\\chômage} "
+                "& \\makecell[r]{Part des sal.\\\\(minimum)} & \\makecell[r]{Conso. réelle\\\\2045} "
+                "& \\makecell[r]{Patrimoine /\\\\revenu 2045} & \\makecell[r]{Électricité\\\\2045 (TWh)} \\\\\n\\midrule\n")
+        for nom, _ in SCENARIOS:
+            ls = [l for l in toutes if l["scenario"] == nom]
+            l45 = next(l for l in ls if l["annee"] == 2045)
+            pic = max(l["chomage"] for l in ls)
+            monte = ls[-1]["chomage"] >= pic - 1e-9 and pic > CHOMAGE0 + 0.01
+            smin = min(l["part_salaires"] for l in ls)
+            f.write(f"{nom} & {fr(l45['emploi_ecran'])} & {fr(100*pic, 0)}\\,\\%{'$^\\uparrow$' if monte else ''} "
+                    f"& {fr(100*smin, 0)}\\,\\% & {fr(l45['conso_reelle_i'], 0)} "
+                    f"& {fr(l45['capital_revenu'])} & {fr(l45['twh_ia'])} \\\\\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+
+    rets, cks = (0, 5, 10, 20), (0.5, 0.6, 0.7, 0.8)
+    with open(os.path.join(DATA, "tab_modele_sensibilite.tex"), "w") as f:
+        f.write("% Généré par scripts/modele_ia.py : ne pas modifier à la main.\n")
+        f.write("\\begin{tabular}{@{}l" + "r" * len(rets) + "@{}}\n\\toprule\n")
+        f.write("$c_k$ \\textbackslash{} retard (ans) & " + " & ".join(str(r) for r in rets) + " \\\\\n\\midrule\n")
+        for ck in cks:
+            pics = [max(l["chomage"] for l in scenario("s", c_k=ck, retard=r)) for r in rets]
+            f.write(fr(ck) + " & " + " & ".join(f"{fr(100*x)}\\,\\%" for x in pics) + " \\\\\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+
+    with open(os.path.join(DATA, "tab_modele_fuite.tex"), "w") as f:
+        f.write("% Généré par scripts/modele_ia.py : ne pas modifier à la main.\n")
+        fuites = (0, 0.1, 0.25, 0.5)
+        f.write("\\begin{tabular}{@{}l" + "r" * len(fuites) + "@{}}\n\\toprule\n")
+        f.write("Pic de chômage \\textbackslash{} fuite & " + " & ".join(fr(x, 2) for x in fuites) + " \\\\\n\\midrule\n")
+        for nom, p in (("Gain fort, prix après 10 ans", dict()), ("Gain fort, prix qui ne baissent pas", dict(theta=0.0))):
+            pics = [max(l["chomage"] for l in scenario("s", fuite=x, **p)) for x in fuites]
+            f.write(nom + " & " + " & ".join(f"{fr(100*x)}\\,\\%" for x in pics) + " \\\\\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+
+
+def ecrire_extensions():
+    """Données de figures/fig-modele-ia-extensions.tex."""
+    jeunes = {"sansia": dict(sans_ia=True), "prix": dict(retard=0), "pause": dict(),
+              "captes": dict(theta=0.0), "rapide": dict(gain=5, milieu=2028, duree=3, retard=0)}
+    chom = {"pause": dict(), "pausefr": dict(fuite=0.25),
+            "captes": dict(theta=0.0), "captesfr": dict(theta=0.0, fuite=0.25)}
+    cout = {"haut": dict(kwh=1.0, baisse=0.0), "central": dict(), "bas": dict(kwh=0.005)}
+    twh = {"b0": dict(baisse=0.0), "b10": dict(baisse=0.10), "b30": dict(baisse=0.30)}
+    series = {}
+    for k, p in jeunes.items():
+        series[f"jeunes_{k}"] = [1000 * l["embauches_jeunes"] for l in scenario(k, **p)]
+    for k, p in chom.items():
+        series[f"chom_{k}"] = [100 * l["chomage"] for l in scenario(k, **p)]
+    for k, p in cout.items():
+        series[f"cout_{k}"] = [l["cout_par_heure"] for l in scenario(k, retard=0, **p)]
+    for k, p in twh.items():
+        series[f"twh_{k}"] = [l["twh_ia"] for l in scenario(k, retard=0, **p)]
+    with open(os.path.join(DATA, "fig_modele_ia_ext.csv"), "w", newline="") as f:
+        f.write("# Données de figures/fig-modele-ia-extensions.tex (scripts/modele_ia.py).\n")
+        f.write("# jeunes : embauches de débutants dans les métiers écran (milliers/an) ; chom : % ;\n")
+        f.write("# cout : euros par heure de travail faite par l'IA ; twh : électricité de l'IA (TWh/an).\n")
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["annee"] + list(series))
+        for i, an in enumerate(range(2025, 2051)):
+            w.writerow([an] + [f"{series[k][i]:.5g}" for k in series])
+
+
 def main():
     toutes = []
     for nom, p in SCENARIOS:
@@ -225,12 +341,14 @@ def main():
             "emploi_ecran", "emploi_main", "part_emploi_ecran", "chomage",
             "part_salaires", "heures", "pib_reel_i", "conso_reelle_i",
             "realloc_pts", "tension", "capital_revenu", "heures_ia_mds", "twh_ia",
-            "capital_ia_mds", "attente"]
+            "capital_ia_mds", "attente", "cout_ia_mds_an", "cout_par_heure",
+            "embauches_jeunes", "part_fuite"]
     sortie = os.path.join(DATA, "modele_ia_scenarios.csv")
     with open(sortie, "w", newline="") as f:
         f.write("# Sorties du modèle scripts/modele_ia.py. Scénarios illustratifs, pas des prévisions.\n")
-        f.write("# emplois en millions ; chomage, part_salaires, part_emploi_ecran en fraction ; indices 2025 = 100.\n")
-        w = csv.writer(f)
+        f.write("# emplois et embauches en millions ; chomage, part_salaires, part_emploi_ecran, part_fuite\n")
+        f.write("# en fraction ; indices 2025 = 100 ; cout_par_heure en euros ; capital et coûts en Md€.\n")
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(cols)
         for l in toutes:
             w.writerow([l[c] if isinstance(l[c], (str, int)) else f"{l[c]:.4f}" for c in cols])
@@ -243,7 +361,7 @@ def main():
         f.write("# Extrait de modele_ia_scenarios.csv pour figures/fig-modele-ia.tex.\n")
         f.write("# Variables : emploi écran (M), chômage (%), consommation réelle (2025 = 100),\n")
         f.write("# patrimoine / revenu national (années), électricité de l'IA (TWh).\n")
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["annee"] + [f"{v}_{k}" for v in ("ecran", "chom", "conso", "ky", "twh") for k in fig])
         for an in range(2025, 2051):
             ligne = [an]
@@ -254,6 +372,9 @@ def main():
                     l = next(x for x in toutes if x["scenario"] == nom and x["annee"] == an)
                     ligne.append(f"{m * l[c]:.2f}")
             w.writerow(ligne)
+
+    ecrire_tableaux(toutes)
+    ecrire_extensions()
 
     print(f"{'scénario':34s} {'an':>4s} {'prod':>5s} {'écran':>6s} {'main':>6s} "
           f"{'chôm.':>6s} {'sal.':>5s} {'PIB':>5s} {'conso':>5s} {'réal.max':>8s}")
@@ -266,14 +387,10 @@ def main():
                   f"{l['emploi_main']:6.1f} {100*l['chomage']:5.1f}% {100*l['part_salaires']:4.0f}% "
                   f"{l['pib_reel_i']:5.0f} {l['conso_reelle_i']:5.0f} "
                   f"{rmax if an == 2045 else float('nan'):8.2f}{' *' if l['tension'] else ''}")
-    print("\nSensibilité (scénario central) : pic de chômage selon c_k et le retard")
-    print("c_k \\ retard " + "".join(f"{r:>8d}" for r in (0, 5, 10, 20)))
-    for ck in (0.5, 0.6, 0.7, 0.8):
-        pics = []
-        for r in (0, 5, 10, 20):
-            ls = scenario("s", c_k=ck, retard=r)
-            pics.append(max(l["chomage"] for l in ls))
-        print(f"{ck:12.1f}  " + "".join(f"{100*x:7.1f}%" for x in pics))
+    print(f"\ncoût par GW de site : {EUR_PAR_GW:.1f} Md€ ; coût total annuel : {COUT_AN_PAR_GW:.2f} Md€/GW")
+    l = scenario("c", retard=0)
+    print(f"coût par heure faite par l'IA (central) : {l[0]['cout_par_heure']:.3f} € en 2025, "
+          f"{l[20]['cout_par_heure']:.3f} € en 2045 (salaire chargé ≈ {SALAIRE_CHARGE:.0f} €)")
     for nom, (pts, an) in rythme_historique().items():
         print(f"histoire : baisse la plus rapide de la part {nom} : {pts:.2f} pt/an ({an}-{an+10})")
 

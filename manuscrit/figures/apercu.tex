@@ -10,6 +10,7 @@
 \usetikzlibrary{arrows.meta,calc}
 \usepackage{pgfplots}
 \usepackage{pgfplotstable}
+\usepackage{amsmath}
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{groupplots}
 \input{figures/_styles}
@@ -24,6 +25,12 @@
 \begin{figure}[h]
 \centering
 \input{figures/fig-modele-ia}
-{\small\textbf{Un modèle simple du choc de l'IA (scénarios, pas des prévisions).} Gain fort : la productivité du travail devant un écran triple d'ici 2050. Très rapide : elle est multipliée par 5, l'essentiel en 3 ans (2027--2029). Le chômage tient compte d'une limite à la reconversion : au plus 250\,000 changements de secteur par an, en plus des départs à la retraite non remplacés. Le patrimoine suit les profits (rendement constant). L'électricité suppose 0,1~kWh par heure de travail faite par l'IA (fourchette de 0,005 à 1). Les niveaux dépendent fortement des hypothèses, et le modèle ignore l'investissement, les exportations et la politique monétaire, qui amortissent le choc : seul le sens des effets est robuste. Source : \texttt{scripts/modele\_ia.py} ; paramètres, voir \texttt{modele-ia-sources.md} et \texttt{modele-ia-sources-energie-capital.md}.\par}
+{\small\textbf{Un modèle simple du choc de l'IA (scénarios, pas des prévisions).} Gain fort : la productivité du travail devant un écran triple d'ici 2050. Très rapide : elle est multipliée par 5, l'essentiel en 3 ans (2027--2029). Le chômage tient compte d'une limite à la reconversion : au plus 250\,000 changements de secteur par an, en plus des départs à la retraite non remplacés. Le patrimoine suit les profits (rendement constant) et ne compte que les profits restés en France. L'électricité suppose 0,1~kWh par heure de travail faite par l'IA en 2025 (fourchette de 0,005 à 1), en baisse de 10~\% par an. Les niveaux dépendent fortement des hypothèses, et le modèle ignore l'investissement, les exportations et la politique monétaire, qui amortissent le choc : seul le sens des effets est robuste. Source : \texttt{scripts/modele\_ia.py} ; paramètres, voir \texttt{modele-ia-sources.md} et \texttt{modele-ia-sources-energie-capital.md}.\par}
+\end{figure}
+\clearpage
+\begin{figure}[h]
+\centering
+\input{figures/fig-modele-ia-extensions}
+{\small\textbf{Extensions du modèle.} Embauches de débutants dans les métiers écran (départs à la retraite moins postes perdus) ; chômage quand 25~\% des profits en plus partent à l'étranger ; coût de l'IA par heure de travail faite ; électricité selon la baisse annuelle des kWh par heure. Source : \texttt{scripts/modele\_ia.py} ; document complet : \texttt{modele-ia.tex}.\par}
 \end{figure}
 \end{document}

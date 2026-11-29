@@ -52,6 +52,8 @@ Assumptions (explicit, own construction):
 | Central | 1-3 agent sessions of Couch-median type (~0.6 M tokens each, mostly cached, ~41 Wh), plus retries/verification | 40-150 Wh | **~0.1** |
 | High | Reasoning-heavy, multi-agent, long context, low cache hit, failed attempts (0.25-1.2 kWh sessions) | 0.5-2 kWh | **~1** |
 
+**Caveat.** The central case rests on Couch's napkin estimate (C), and above all on an unsourced equivalence: "1-3 agent sessions = 1 hour of human work". That equivalence is the model's free parameter, not a measured fact.
+
 Scaling to the model's 21 bn screen-hours/year (100% substitution, 2025-26 efficiency): low ~0.1 TWh, central ~2 TWh, high ~21 TWh, i.e. 0.02% / 0.5% / 5% of French 2025 consumption (451 TWh). The high case is about RTE's low 2035 DC projection (21 TWh). For comparison, a human's own screen equipment (laptop + monitor) is ~0.03-0.1 kWh/h (C, own estimate). Trends pull both ways: per-task efficiency x10/yr (IEA 2026) against more tokens per task (reasoning, agents).
 
 ## 4. Capital cost
@@ -70,9 +72,36 @@ Scaling to the model's 21 bn screen-hours/year (100% substitution, 2025-26 effic
 | France: second wave | +€93 bn announced in 2026 (giga DCs, Hauts-de-France) | AFP via Connaissance des Énergies (Jun 2026), link above | B | |
 | France: materialised | **No source found** quantifying € actually spent or MW commissioned; best proxy 5.8 GW "secured" (site + connection commitment) of 28.6 GW sought; colocation ~850 MW end-2025 (Rexecode) | AFP (Jun 2026); Rexecode via jechange.fr | B | Announced ≠ built |
 
-Derived capital needed (own calc, Epoch $38 bn/GW IT, 71% util.): 1 GW IT ≈ 1.14 GW facility ≈ 7 TWh/yr. Central 0.1 kWh/h-eq → 21 bn h needs ~2 TWh/yr ≈ 0.3 GW ≈ $11 bn (servers renewed every ~5 yr ≈ $2 bn/yr). High (1 kWh/h-eq) ≈ 3 GW ≈ $110 bn; low ≈ 0.015 GW ≈ $0.6 bn.
+Derived capital needed (own calc, Epoch $38 bn/GW IT, 71% util.): 1 GW IT ≈ 1.14 GW facility ≈ 7 TWh/yr. Central 0.1 kWh/h-eq → 21 bn h needs ~2 TWh/yr ≈ 0.3 GW ≈ $11 bn. Servers alone, renewed every ~5 yr: 0.3 × 21.2 / 5 ≈ $1.3 bn/yr (corrected: an earlier version divided the whole capex by 5). The better measure is the annual TCO: 0.3 × 8.5 ≈ $2.5 bn/yr. High (1 kWh/h-eq) ≈ 3 GW ≈ $110 bn; low ≈ 0.015 GW ≈ $0.6 bn.
 
-## 5. France national wealth
+**Energy is a small part of the cost.** Energy is ~7% of the TCO (0.59 of 8.5 $ bn/yr per GW); servers ~60%. The constraint is capital and grid connection, not the price of electricity.
+
+### Cost per hour-equivalent (used in `scripts/modele_ia.py`)
+
+Model constants: utilisation u = 0.5 (between Epoch's 71% for an AI site and RTE's ~20% of connected capacity in 2030); kWh "at the meter" (PUE included); PUE 1.14; 1.13 $/€.
+- Investment per GW of *facility* power: 37.9 / 1.14 / 1.13 ≈ **€29 bn** (the code previously used €35 bn).
+- Annual TCO per GW of facility power: 8.5 / 1.14 / 1.13 ≈ **€6.6 bn/yr**.
+- Cost per kWh delivered: 6.6 bn € / (8,760 h × 0.5 × 1 GW) ≈ €1.5/kWh, so **cost per hour-eq = kWh/h × 1.5 €** : low ~€0.008, central ~**€0.15**, high ~€1.5, against a loaded labour cost of ~€40/h (C, to check). This does not depend on volume. Prices charged today are higher (vendor margins), which is part of the "leak" below.
+- Trend: the model lowers kWh/h by 10%/yr net (assumption; IEA observes ≥10× per year per task, but tasks get heavier). Sensitivity 0-30%/yr.
+
+### Two distinctions to keep
+
+- **French uses ≠ sited in France.** ADEME: ~105 TWh for French uses in 2035, of which ~36.7 TWh located in France. The model's TWh are French *uses*; comparing them to RTE's 451 TWh assumes the compute is in France.
+- **Flows ≠ stocks.** The €109 bn (and +€93 bn) are gross announced investment flows over ~6 years; servers (~60% of capex) last ~5 years. The net stock will never reach these amounts, so the ratios to national wealth below are upper bounds. And much of this capital belongs to foreign investors (MGX, Brookfield, US hyperscalers), so it may not enter French national wealth at all.
+
+## 5. Foreign share of AI gains (parameter `fuite`)
+
+| Quantity | Value | Source | Grade | Note |
+|---|---|---|---|---|
+| Imports, telecom/computer/information services | €30.7 bn (2024), €32.7 bn (2025); balance −5.3 / −7.2 | Banque de France, *Balance des paiements 2025* (Jul 2026), pp. 51-54, https://www.banque-france.fr/system/files/2026-07/BDP2025_web.pdf | A | Deficit widening (−4.1 in 2023). Flows routed via Ireland (7.4 vs 2.4 € bn from US directly, 2023) |
+| Imports, charges for use of IP (licences) | €15.2 bn (2024), €15.7 bn (2025); balance +3.9 | same | A | Profits of US subsidiaries in France are FDI income, not imports |
+| Cloud market share, Europe 2024 | Amazon + Microsoft + Google ≈ 70%; European providers 15% (29% in 2017); market €61 bn | Synergy Research, https://srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15 | A | |
+| French firms' cloud and software spend going to US vendors | ~83% (€54 bn of €66 bn) | Asterès for Cigref (Apr 2025), https://asteres.fr/site/wp-content/uploads/2025/05/Etude-Asteres-La-dependance-technologique-aux-services-de-cloud-et-logiciels-americains-avril-2025.pdf | A (method fragile: 6 CIO interviews) | SMEs: ~37% non-European (B) |
+| EUR/USD 2026 | ~1.136 average Aug-Nov 2026 (1.094-1.170) | ECB reference rates, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html | A (average computed, not official) | Model uses 1.13 |
+
+**Bounding `fuite` (judgment).** The leak applies to the *extra profits* from AI, not to AI spending. Most of the productivity gain stays with user firms; part flows back to vendors through pricing power. Low 0.10 (competition lowers AI prices), central **0.25**, high 0.50 (oligopolistic vendors capture the rent: spending share ≈ 0.8 × half of the gain).
+
+## 6. France national wealth
 
 | Quantity | Value | Source | Grade | Note |
 |---|---|---|---|---|

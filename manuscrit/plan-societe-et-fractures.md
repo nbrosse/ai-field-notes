@@ -1,6 +1,8 @@
 # Quelle société se dessine avec l’IA ?
 ## Travail, inégalités et production du savoir
 
+*Une autre version du plan, plus narrative, centrée sur les générations. Depuis le 2026-11-29, le projet est fait de deux manuscrits (voir `plan.md`) : la partie I ci-dessous nourrit le manuscrit 1 (`plan-histoire.md`) — ses accroches concrètes, comme le budget d'une famille ou l'exode rural sur deux générations, vont avec la ligne éditoriale ; les parties II et III nourrissent le manuscrit 2 (`plan-modele-ia.md`).*
+
 ### Introduction — Qu’est-ce qu’une génération peut attendre de l’avenir ?
 
 Ouvrir sur une question familière aux familles comme aux enseignants. Quel conseil donner aujourd’hui à une personne de vingt ans qui choisit ses études ? Lui répondre suppose de se faire une idée des métiers auxquels elle pourra accéder, de ce qu’elle y apprendra et de l’indépendance qu’elle pourra en tirer. La même question se pose à un parent dont le métier change et qui devra encore l’exercer pendant vingt ans.
