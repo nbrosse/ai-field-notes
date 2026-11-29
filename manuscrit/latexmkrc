@@ -1,0 +1,2 @@
+# Les \addbibresource sont relatifs à manuscrit/ : biber doit les chercher ici, pas dans build/.
+$biber = 'biber --input-directory=. %O %S';

@@ -1,0 +1,18 @@
+% Infographie : les cinq périodes du livre, avec le régime énergétique et la part de l'agriculture dans l'emploi.
+% Chiffres : data/A_france_emploi_secteurs.csv (agriculture : 1700, 1913 ≈ 1901, 1946, 1973, 2025) ; data/fig_energie_longue.csv.
+\begin{tikzpicture}[font=\footnotesize,
+  per/.style={minimum height=1.0cm, align=center, text width=2.55cm, inner sep=2pt}]
+\def\w{2.75}
+\foreach \i/\c in {0/bande,1/white,2/bande,3/white,4/bande}{
+  \fill[\c] (\i*\w,0) rectangle ++(\w,4.3);}
+\draw[texte2!60] (0,0) rectangle (5*\w,4.3);
+\foreach \i/\t/\d in {0/{L'économie\\organique}/{avant 1780},1/{Le charbon et\\les machines}/{1780--1914},2/{Les chocs}/{1914--1945},3/{Les Trente\\Glorieuses}/{1945--1973},4/{La société\\de services}/{depuis 1973}}{
+  \node[per, font=\small\bfseries] at (\i*\w+\w/2,3.6) {\t};
+  \node[per, text=texte2] at (\i*\w+\w/2,2.85) {\d};}
+\node[anchor=west, font=\scriptsize\bfseries, text=agri] at (0.05,2.25) {énergie};
+\foreach \i/\t in {0/{bois, nourriture,\\animaux de trait},1/{le charbon},2/{charbon,\\début du pétrole},3/{le pétrole\\bon marché},4/{l'énergie\\plafonne}}{
+  \node[per] at (\i*\w+\w/2,1.75) {\t};}
+\node[anchor=west, font=\scriptsize\bfseries, text=agri] at (0.05,0.95) {agriculture (\% de l'emploi)};
+\foreach \i/\t in {0/{63\,\% en 1700},1/{41\,\% en 1901},2/{36\,\% en 1946},3/{11\,\% en 1973},4/{2\,\% en 2025}}{
+  \node[per] at (\i*\w+\w/2,0.45) {\t};}
+\end{tikzpicture}

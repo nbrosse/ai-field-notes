@@ -1,0 +1,24 @@
+# Heures annuelles moyennes travaillees par travailleur, longue periode (France, Allemagne, Royaume-Uni, Etats-Unis).
+# Source : Our World in Data, graphique "annual-working-hours-per-worker", CSV telecharge le 2026-11-08 :
+#   https://ourworldindata.org/grapher/annual-working-hours-per-worker.csv
+# OWID combine : 1870-1938 = Huberman & Minns (version de travail 2005, publiee : Explorations in Economic History 44(4), 2007, p.538-567,
+#   doi:10.1016/j.eeh.2007.03.002) ; 1950-2023 = Penn World Table 11.0 (Feenstra et al., indicateur avh).
+# RUPTURE de source entre 1938 et 1950 ; les heures 1938 (France 1760) refletent les 40 h du Front populaire et la crise, pas une tendance.
+# Pas de valeur vers 1850 dans cette source (debut 1870). Unite : heures par an et par personne en emploi.
+# Pour 2024, la base OCDE (voir E_valeur_pays.csv) donne France 1513 h (definition voisine mais pas identique a PWT).
+annee,France,Allemagne,Royaume_Uni,Etats_Unis,source
+1870,3168,3284,2755,3096,HubermanMinns2007
+1880,3165,3223,2740,3044,HubermanMinns2007
+1890,3119,3108,2669,2983,HubermanMinns2007
+1900,3115,3056,2656,2938,HubermanMinns2007
+1913,2933,2723,2656,2900,HubermanMinns2007
+1929,2198,2128,2257,2316,HubermanMinns2007
+1938,1760,2187,2200,1756,HubermanMinns2007
+1950,2350.96,2427.4,2022.62,2021.98,PWT11
+1960,2188.48,2181.09,1948.19,1968.41,PWT11
+1973,1920.43,1884.88,1722.84,1910.32,PWT11
+1990,1622.14,1582.58,1616.97,1836.18,PWT11
+2000,1542.14,1464.53,1567.9,1887.58,PWT11
+2010,1528.03,1425.37,1521.83,1773.37,PWT11
+2019,1504.38,1372.04,1544.63,1796.65,PWT11
+2023,1487.1,1335.27,1522.8,1788.88,PWT11

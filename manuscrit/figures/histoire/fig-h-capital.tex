@@ -1,0 +1,68 @@
+% Chapitre « Les chocs » : capital / revenu national (courbe en U) et part des 10 % les plus riches, 1820-2025.
+% Données : data/wid_capital_revenu.csv (WID, wnweal999i ; R.-U., É.-U., Allemagne en gris),
+%   data/fig_france_qualite.csv (France : ky_rec / ky_off, coupure 1970 ; top10_est / top10_rec / top10_off),
+%   data/wid_inegalites.csv (R.-U., É.-U., sptinc992j p90p100).
+% Valeurs France (K/Y) : 6,93 (1913), 2,25 (1925), 3,34 (1929), 2,99 (1945), 6,87 (2020).
+% Valeurs France (top 10 %) : 45,5 (1929), 31,4 (1945).
+\begin{tikzpicture}
+\begin{axis}[
+  name=ky, set layers, clip mode=individual,
+  width=0.9\linewidth, height=6.4cm,
+  xmin=1820, xmax=2025, ymin=0, ymax=9,
+  xtick={1820,1870,1914,1945,1970,2000,2025}, xticklabels={},
+  ytick={0,2,4,6,8},
+  y tick label style={font=\footnotesize},
+  ylabel={années de revenu national}, ylabel style={font=\footnotesize},
+  title={Patrimoine national / revenu national ($K/Y$)}, title style={font=\footnotesize\bfseries},
+  axis line style={texte2!60}, tick style={texte2!60},
+  ymajorgrids, grid style={gray!18}, unbounded coords=discard,
+  every axis plot/.append style={line width=1.1pt},
+]
+\begin{pgfonlayer}{axis background}
+  \fill[bande] ({axis cs:1914,0} |- {rel axis cs:0,0}) rectangle ({axis cs:1945,0} |- {rel axis cs:0,1});
+\end{pgfonlayer}
+\node[font=\footnotesize\bfseries, text=texte2] at (axis cs:1929.5,8.55) {1914--1945};
+\addplot[autres, line width=0.8pt] table[x=annee, y=k_sur_y, discard if not={pays}{Royaume_Uni}] {data/wid_capital_revenu.csv};
+\addplot[autres, line width=0.8pt] table[x=annee, y=k_sur_y, discard if not={pays}{Etats_Unis}] {data/wid_capital_revenu.csv};
+\addplot[autres, line width=0.8pt, densely dotted] table[x=annee, y=k_sur_y, discard if not={pays}{Allemagne}] {data/wid_capital_revenu.csv};
+\addplot[fr rec, line width=1.4pt] table[x=annee, y=ky_rec] {data/fig_france_qualite.csv};
+\addplot[fr off, line width=1.4pt] table[x=annee, y=ky_off] {data/fig_france_qualite.csv};
+% annotations
+\node[font=\footnotesize\bfseries, text=france, anchor=west] at (axis cs:1825,8.55) {France};
+\node[font=\scriptsize, text=texte2, anchor=west, align=left] at (axis cs:1825,1.3) {gris : Royaume-Uni, États-Unis,\\Allemagne (pointillés)};
+\draw[-{Stealth[length=4pt]}, texte2] (axis cs:1893,8.55) -- (axis cs:1912,7.1);
+\node[font=\scriptsize, anchor=east] at (axis cs:1893,8.55) {1913 : 6,9 années};
+\draw[-{Stealth[length=4pt]}, texte2] (axis cs:1960,0.9) -- (axis cs:1946,2.8);
+\node[font=\scriptsize, anchor=west, align=left] at (axis cs:1955,0.75) {1945 : 3,0 (creux de 2,2 en 1925)};
+\node[font=\scriptsize, anchor=east, align=right] at (axis cs:2019,7.7) {2020 : 6,9};
+\end{axis}
+\begin{axis}[
+  name=top10, at={(ky.south west)}, anchor=north west, yshift=-0.95cm,
+  set layers, clip mode=individual,
+  width=0.9\linewidth, height=4.4cm,
+  xmin=1820, xmax=2025, ymin=20, ymax=56,
+  xtick={1820,1870,1914,1945,1970,2000,2025},
+  x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
+  ytick={20,30,40,50},
+  y tick label style={font=\footnotesize},
+  ylabel={\% du revenu}, ylabel style={font=\footnotesize},
+  title={Part des 10\,\% les plus riches dans le revenu national}, title style={font=\footnotesize\bfseries},
+  axis line style={texte2!60}, tick style={texte2!60},
+  ymajorgrids, grid style={gray!18}, unbounded coords=discard,
+  every axis plot/.append style={line width=1.1pt},
+]
+\begin{pgfonlayer}{axis background}
+  \fill[bande] ({axis cs:1914,20} |- {rel axis cs:0,0}) rectangle ({axis cs:1945,20} |- {rel axis cs:0,1});
+\end{pgfonlayer}
+\addplot[autres, line width=0.8pt] table[x=annee, y=part_top10, discard if not={pays}{Royaume_Uni}] {data/wid_inegalites.csv};
+\addplot[autres, line width=0.8pt] table[x=annee, y=part_top10, discard if not={pays}{Etats_Unis}] {data/wid_inegalites.csv};
+\addplot[fr est] table[x=annee, y=top10_est] {data/fig_france_qualite.csv};
+\addplot[fr rec, line width=1.4pt] table[x=annee, y=top10_rec] {data/fig_france_qualite.csv};
+\addplot[fr off, line width=1.4pt] table[x=annee, y=top10_off] {data/fig_france_qualite.csv};
+\node[font=\scriptsize, anchor=west] at (axis cs:1952,52) {1929 : 45\,\%};
+\draw[-{Stealth[length=4pt]}, texte2] (axis cs:1952,52) -- (axis cs:1930,46.3);
+\node[font=\scriptsize, anchor=west] at (axis cs:1947,25) {1945 : 31\,\%};
+\draw[-{Stealth[length=4pt]}, texte2] (axis cs:1955,26.5) -- (axis cs:1946,30.5);
+\end{axis}
+\path ([yshift=-1.0cm]top10.south west); % les étiquettes de l'axe x dans la boîte englobante
+\end{tikzpicture}

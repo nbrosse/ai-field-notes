@@ -1,0 +1,15 @@
+% Infographie : les trois regards sur le PIB, posés sur le socle physique (chapitre « Comment lire ce livre »).
+\begin{tikzpicture}[font=\small,
+  boite/.style={draw=france, fill=france!8, thick, rounded corners=3pt, align=center, minimum width=3.9cm, minimum height=2.1cm, text width=3.7cm},
+  fleche/.style={-{Stealth[length=7pt]}, thick, texte2}]
+\node[boite] (P) at (0,0) {\textbf{Production}\\[2pt]\footnotesize avec quoi produit-on ?\\travail $L$, capital $K$,\\technologie $A$};
+\node[boite] (R) at (5.6,0) {\textbf{Revenu}\\[2pt]\footnotesize qui reçoit ce qui est produit ?\\salaires $wL$, profits $rK$,\\inégalités, impôts};
+\node[boite] (D) at (11.2,0) {\textbf{Dépense}\\[2pt]\footnotesize à quoi sert-il ?\\consommation $C$, investissement $I$,\\État $G$, échanges $X-M$};
+\draw[fleche] (P) -- node[above, font=\footnotesize, text=texte2]{payée} (R);
+\draw[fleche] (R) -- node[above, font=\footnotesize, text=texte2]{dépensé} (D);
+\draw[fleche] (D.north) to[out=150, in=30] node[above, font=\footnotesize, text=texte2]{la dépense crée la demande, qui fait produire} (P.north);
+\node[draw=agri, fill=agri!10, thick, rounded corners=3pt, minimum width=15.1cm, minimum height=1.1cm, align=center] (S) at (5.6,-2.1)
+  {\textbf{Le socle physique}\quad \footnotesize l'énergie et les ressources $E$ \quad · \quad la population $N$};
+\node[font=\footnotesize, text=texte2, align=center] at (5.6,-3.1) {Les \textbf{prix relatifs} (les services par rapport aux biens) déplacent la dépense, donc l'emploi.};
+\node[font=\footnotesize, text=texte2] at (5.6,-3.75) {Trois façons de calculer le même PIB : la production $Y$, les revenus $wL + rK$, la dépense $C + I + G + X - M$.};
+\end{tikzpicture}
