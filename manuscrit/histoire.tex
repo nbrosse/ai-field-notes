@@ -51,6 +51,9 @@
 \author{}
 \date{Version de travail, 29 novembre 2026}
 
+% Compiler un seul chapitre (pour travailler en parallèle) :
+%   latexmk -lualatex -outdir=build/<nom> -usepretex='\def\seul{histoire/05-chocs}' histoire.tex
+\ifdefined\seul\includeonly{\seul}\fi
 \begin{document}
 \maketitle
 \tableofcontents
