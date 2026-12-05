@@ -31,19 +31,7 @@
 \setlength{\parindent}{0pt}
 
 % --- La ligne éditoriale, en commandes (voir plan-histoire.md) ---------------
-% Le chapeau : trois ou quatre lignes qui donnent la thèse du chapitre.
-\newcommand{\chapeau}[1]{{\large\itshape #1\par}\bigskip}
-% Les encadrés : Comment le sait-on ?, Repères, Le débat.
-\newtcolorbox{encadre}[1]{enhanced, breakable, colback=bande, colframe=bande,
-  coltitle=black, fonttitle=\sffamily\bfseries, title={#1}, arc=0pt,
-  left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=1em, after skip=1em}
-\newenvironment{commentlesait}{\begin{encadre}{Comment le sait-on ?}\small}{\end{encadre}}
-\newenvironment{reperes}{\begin{encadre}{Repères}\small}{\end{encadre}}
-\newenvironment{debat}{\begin{encadre}{Le débat}\small}{\end{encadre}}
-% Pour aller plus loin, en fin de chapitre.
-\newcommand{\pourallerplusloin}[1]{\par\bigskip{\sffamily\bfseries Pour aller plus loin}\par{\small #1\par}}
-% Ce qui reste à faire, visible dans les versions de travail.
-\newcommand{\afaire}[1]{\textcolor{rapide}{\sffamily\small[À faire : #1]}}
+\input{editorial}
 
 \title{Comment on en est arrivé là\\[0.4ex]\large Énergie, travail, revenus : la longue histoire de la société d'aujourd'hui}
 \author{}

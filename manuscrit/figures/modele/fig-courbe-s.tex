@@ -1,0 +1,32 @@
+% La courbe en S de la diffusion, et la productivité qui en résulte (gain gamma = 3).
+% Tracé direct des formules du chapitre « Production » (pas de fichier de données).
+\begin{tikzpicture}[
+  declare function={
+    S(\t,\m,\d) = 1/(1+exp(-(\t-\m)*ln(81)/\d));
+    A(\t,\m,\d) = (S(\t,\m,\d)-S(2025,\m,\d))/(1-S(2025,\m,\d));
+    Q(\t,\m,\d,\g) = 1/((1-A(\t,\m,\d)) + A(\t,\m,\d)/\g);}]
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.6cm},
+  width=7.2cm, height=5.2cm, domain=2025:2050, samples=151,
+  xmin=2025, xmax=2050, xtick={2025,2030,2035,2040,2045,2050},
+  x tick label style={/pgf/number format/1000 sep={}, font=\scriptsize},
+  y tick label style={font=\scriptsize},
+  title style={font=\footnotesize\bfseries, align=center},
+  axis line style={texte2!60}, tick style={texte2!60},
+  ymajorgrids, grid style={gray!18},
+  every axis plot/.append style={line width=1.3pt},
+  legend style={font=\scriptsize, draw=none, fill=none, at={(0.98,0.04)}, anchor=south east},
+  legend cell align=left]
+\nextgroupplot[title={La diffusion $a(t)$\\[-0.3ex]{\normalfont\scriptsize part du travail écran faite par l'IA}},
+  ymin=0, ymax=1.05, ytick={0,0.1,0.5,0.9,1}, yticklabels={0,10\,\%,50\,\%,90\,\%,100\,\%}]
+\addplot[indus] {A(x,2032,15)}; \addlegendentry{milieu 2032, 15 ans}
+\addplot[serv]  {A(x,2032,8)};  \addlegendentry{milieu 2032, 8 ans}
+\addplot[rapide]{A(x,2028,3)};  \addlegendentry{milieu 2028, 3 ans}
+\draw[densely dotted, texte2] (axis cs:2032,0) -- (axis cs:2032,1.05);
+\nextgroupplot[title={La productivité $q_e(t)$, pour $\gamma = 3$\\[-0.3ex]{\normalfont\scriptsize secteur écran, 2025 = 1}},
+  ymin=1, ymax=3.1]
+\addplot[indus] {Q(x,2032,15,3)};
+\addplot[serv]  {Q(x,2032,8,3)};
+\addplot[rapide]{Q(x,2028,3,3)};
+\end{groupplot}
+\end{tikzpicture}
