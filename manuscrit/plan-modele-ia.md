@@ -14,6 +14,58 @@
 - **Y intégrer la note 04** (`notes/04-jeunes-superieur-et-recherche.md`) : les jeunes, le supérieur et la recherche.
 - **Puiser dans `plan-societe-et-fractures.md`**, parties II et III, pour les questions de société : l'entrée dans le métier, qui décide du travail, qui a droit à quelqu'un qui l'écoute, qui a les moyens de savoir.
 
+## Stabiliser le modèle avant d'écrire (proposition du 2026-11-29, à relire)
+
+*Décision : on stabilise le modèle avant d'écrire le manuscrit 2, en le gardant simple. Sinon, chaque changement du modèle obligerait à reprendre les chiffres du texte. Proposition en attente de relecture.*
+
+**État actuel** (`scripts/modele_ia.py`, environ 400 lignes, France 2025–2050, résolu année par année)
+- **Deux secteurs.**
+  - Le secteur écran représente 47 % des emplois. Sa productivité suit une courbe en S, réglée par le gain final, l'année où la moitié du gain est atteinte, et la durée de diffusion.
+  - Le secteur main n'est pas touché.
+- **Un mécanisme par maillon de la grille.**
+  - Les prix : une part des gains passe dans les prix, après un retard (la « pause »).
+  - L'emploi : la demande ne se déplace que peu vers ce qui devient moins cher (élasticité de 0,4).
+  - Le revenu et la dépense : la boucle de la consommation. Les salaires sont dépensés à 90 %, les profits à 60 %.
+- **Extensions** :
+  - le patrimoine suit les profits ;
+  - une part des profits part à l'étranger (la fuite) ;
+  - l'énergie et le coût de l'IA par heure de travail ;
+  - la reconversion, plafonnée au rythme de l'exode rural ;
+  - les embauches de débutants.
+- **14 scénarios**, avec des tableaux de sensibilité et deux figures produits par le script.
+- **Le sens des effets est robuste.** Le chômage vient du partage des gains, et l'IA ferme d'abord la porte d'entrée aux débutants. Les niveaux sont exagérés, et c'est voulu : il n'y a ni investissement, ni exportations, ni politique monétaire pour amortir le choc.
+
+**À faire : de la cohérence, sans nouveau mécanisme**
+1. **Moins de scénarios, et les mêmes noms partout.**
+   - 5 scénarios principaux, avec les noms de la figure :
+     - sans IA ;
+     - gain fort, les prix baissent tout de suite ;
+     - gain fort, les prix baissent après 10 ans ;
+     - gain fort, les prix ne baissent pas ;
+     - ×5 en 3 ans, les prix baissent tout de suite.
+   - Les autres deviennent des variantes, dans les tableaux de sensibilité : prudent, redistribution, fuite, partage du travail, demande élastique.
+   - Corriger une incohérence : le scénario « très rapide, pause d'Engels » utilise un gain ×10, alors que le texte parle de ×5.
+2. **Corriger la boucle pendant la reconversion.** Les personnes qui attendent au chômage gardent leur salaire dans la dépense. Le modèle sous-estime donc l'effet en chaîne du choc très rapide. Il suffit de refaire le calcul de la dépense une fois de plus.
+3. **Une seule définition du secteur écran.** Le modèle retient 47 %, le manuscrit 1 dit 58 % d'emplois de bureau (ISCO 1-4). Proposition : 47 % pour la part *exposée* à l'IA, avec une source, et une phrase qui explique l'écart.
+4. **Les tableaux « limites physiques » produits par le script** (`tab_*.tex`). Ils sont encore à l'ancien coût de 35 Md€ par GW (voir plus bas).
+5. **Sourcer ou retirer les chiffres marqués *(à vérifier)*** :
+   - le coût du travail, 40 €/h (`SALAIRE_CHARGE`) ;
+   - la durée de la pause d'Engels : la caler sur le manuscrit 1 (Allen : cœur de la pause 1800–1830, soit 30 à 40 ans, pas 50) ;
+   - le nombre de jeunes qui entrent chaque année sur le marché du travail ;
+   - les autres points marqués dans ce fichier.
+
+**On ne fait pas, pour rester simple**
+- **La robotique** dans le secteur main : elle est citée comme une limite.
+- **Le plafond de calcul**, et la séparation entre la capacité technique et la diffusion. La courbe en S représente la diffusion dans les organisations, et le modèle suppose que la capacité technique est déjà là. Ce qui freine (les puces, les raccordements, l'organisation) reste dans le texte.
+- **Les amortisseurs** (investissement, exportations, politique monétaire). Le modèle se présente comme « sans amortisseurs » : il montre le sens des effets, pas leur niveau.
+
+**Pour figer le modèle**
+- un seul fichier de sorties cité par le texte ;
+- un test : sans IA, le chômage reste à 7,7 % ;
+- la mise à jour de `modele-ia.tex` et de ce plan.
+
+Branche prévue : `modele-stabilisation`. Ensuite, on écrit le manuscrit 2 selon la méthode du manuscrit 1 : chapitre pilote, agents, relecture, PR. La forme visée est un texte magazine, avec le modèle en annexe technique.
+
 ## Le sommaire (provisoire)
 
 1. **Introduction** : une moitié des emplois devant un écran, et une technique qui rend ce travail bon marché.
