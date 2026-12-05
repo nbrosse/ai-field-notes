@@ -2,11 +2,56 @@
 \chapter{Ce qu'un modèle peut dire}
 \label{ch:m-intro}
 
-\afaire{chapitre à écrire}
+\chapeau{Près de la moitié des emplois français se font devant un écran, et l'IA sait faire une partie croissante de ce travail. Que devient alors l'emploi ? Ce document ne répond pas par une prévision. Il construit un modèle volontairement simple, qu'on peut refaire à la main, pour montrer quels paramètres décident de l'issue. Sa réponse principale tient en une phrase : le chômage dépend moins de la vitesse des machines que de la façon dont on partage leurs gains.}
+
+\section{Pourquoi un modèle simple}
+
+Personne ne sait ce que l'IA fera à l'économie française d'ici 2050. Les estimations de ses effets sur la croissance de la productivité vont d'environ 0,07 point par an à plus d'un point par an selon les auteurs, soit un rapport de plus de dix \parencite{acemoglu2025simple,aghion2024ai}. Dans ces conditions, un modèle détaillé, avec des centaines d'équations, donnerait une fausse impression de précision. Il cacherait aussi l'essentiel : on ne verrait plus quel rouage produit quel résultat.
+
+Le modèle de ce document fait le choix inverse. Il découpe l'économie en deux secteurs seulement, et il décrit chaque maillon par une seule formule. Toutes les formules tiennent sur une page (annexe~\ref{ch:m-equations}), et un programme d'environ 400 lignes les calcule année par année, de 2025 à 2050. Chaque formule est expliquée ici en mots, puis sur un exemple chiffré, avant d'être écrite.
+
+Un modèle, au sens où on l'entend ici, est une machine à raisonner : on fixe des hypothèses, et le calcul en tire les conséquences. Il ne dit pas ce qui va arriver, mais ce qui arriverait si les hypothèses étaient vraies, et surtout lesquelles comptent. On sait alors quoi surveiller, et sur quoi agir.
+
+\section{Le sens est robuste, le niveau est exagéré}
+
+Il faut lire les résultats avec une précaution, la plus importante de tout le document. Le modèle n'a pas d'amortisseurs. Dans une économie réelle, quand la consommation baisse, d'autres forces la soutiennent : les entreprises investissent, l'étranger achète nos produits, la banque centrale baisse ses taux. Le modèle n'en contient aucune. Il montre donc la force du choc à l'état brut, avant tout amortisseur.
+
+C'est voulu. Sans amortisseurs, on voit mieux le mécanisme. Mais les niveaux qui en sortent, par exemple un chômage de 28\,\% dans le cas central, sont exagérés, et ne doivent pas être lus comme des prévisions. Ce qui est robuste, c'est le sens des effets : ce qui fait monter le chômage, ce qui le fait baisser, et l'ordre d'importance des paramètres. L'histoire le rappelle : de 1982 à 1990, la part des salaires a baissé d'environ 9 points en France sans un tel effet sur le chômage.
+
+\section{La grille : production, revenu, dépense}
+
+Le modèle reprend la grille de lecture du manuscrit~1, \emph{Comment on en est arrivé là}. Ce qui est produit est payé en revenus, à ceux qui travaillent (les salaires) et à ceux qui possèdent les entreprises (les profits). Ces revenus sont dépensés, et cette dépense fait produire. Quand un maillon change, les autres suivent, souvent avec retard.
+
+Le modèle ajoute à cette grille un comportement par maillon. La production : à quelle vitesse l'IA se diffuse-t-elle, et combien fait-elle gagner ? Les prix : le gain va-t-il au client ou à l'entreprise ? L'emploi : vers quel secteur la dépense se déplace-t-elle ? Le revenu et la dépense : qui reçoit l'argent, et le dépense-t-il ? La figure~\ref{fig:m-carte} montre ces maillons et l'ordre dans lequel le document les parcourt.
 
 \begin{figure}[t]
 \centering
 \resizebox{\linewidth}{!}{\input{figures/modele/fig-carte}}
-\caption[La carte du modèle]{\textbf{La carte du modèle.} \afaire{légende}}
+\caption[La carte du modèle]{\textbf{La carte du modèle.} Chaque boîte est un maillon, décrit par une formule dans le chapitre indiqué, avec ses paramètres principaux. La ligne du haut se lit de gauche à droite : l'IA fait gagner du temps au secteur écran (production), ce gain change ou non les prix, et les prix décident de la part de la dépense qui va à chaque secteur et aux salaires. En orange, la boucle de la consommation : la dépense fait travailler, le travail paye des revenus, les revenus sont dépensés. Les boîtes en pointillés sont à côté de la boucle : la reconversion plafonne le nombre de personnes qui peuvent changer de secteur chaque année ; le patrimoine, l'énergie et le coût de l'IA sont calculés, mais ne modifient pas la boucle.}
 \label{fig:m-carte}
 \end{figure}
+
+\section{Un fil rouge : une économie de 100 actifs}
+
+Les millions et les milliards se lisent mal. Pour suivre les calculs à la main, on ramène la France de 2025 à une économie de 100 actifs, c'est-à-dire 100 personnes qui ont un emploi ou en cherchent un. Le chômage est de 7,7\,\% : on l'arrondit à 8 chômeurs, et il reste 92 personnes en emploi. Parmi elles, environ 43 travaillent devant un écran, et 49 « à la main ». Chaque chapitre revient à ces 100 actifs pour faire un calcul : combien d'entre eux l'IA rend-elle inutiles dans leur métier, qui reçoit le gain, où retrouvent-ils un emploi ?
+
+\section{Comment lire ce document}
+
+Chaque chapitre suit la même séquence. D'abord l'idée en mots : ce que l'on veut représenter, et pourquoi c'est important. Puis un exemple chiffré, souvent avec les 100 actifs. Puis la formule, dont chaque symbole est expliqué. Puis ce qu'elle implique, et ce qu'elle ne capte pas. Enfin, le nom qu'elle porte dans le programme, \code{scripts/modele\_ia.py}, pour qui veut le lire ou le modifier.
+
+Les encadrés « Pas à pas » dérivent une formule sur un exemple chiffré : ce sont le cœur du document. Les encadrés « Comment le sait-on ? » disent d'où vient un chiffre, les « Repères » donnent une définition, « Le débat » présente ce qui est discuté ; on peut sauter ces trois-là en première lecture. Les annexes rassemblent toutes les équations (annexe~\ref{ch:m-equations}), les paramètres avec leurs sources (annexe~\ref{ch:m-parametres}) et un guide du programme (annexe~\ref{ch:m-code}). Le glossaire (annexe~\ref{ch:m-glossaire}) donne le sens de chaque symbole : chacun n'en a qu'un dans tout le document.
+
+\section{Trois résultats}
+
+Trois résultats ressortent du modèle. Ils sont établis au chapitre~\ref{ch:m-scenarios}, mais il est utile de les avoir en tête dès maintenant.
+
+\begin{enumerate}
+\item \textbf{Le chômage vient du partage des gains, pas de la productivité.} Si les gains de l'IA passent dans les prix, l'emploi se déplace d'un secteur à l'autre sans chômage durable. S'ils restent dans les marges des entreprises, la dépense des ménages baisse, puis l'emploi. Quand une part de ces marges part à l'étranger, c'est pire.
+\item \textbf{L'IA ne licencie pas en masse : elle ferme la porte d'entrée aux débutants.} Dans un scénario raisonnable, les métiers de bureau perdent leurs emplois au rythme des départs à la retraite non remplacés. Ce sont les jeunes qui n'y entrent plus.
+\item \textbf{Ni l'argent ni l'électricité ne freinent.} L'IA coûte environ 0,15\,€ par heure de travail faite en 2025, contre environ 40\,€ pour une heure de salarié\afaire{sourcer le coût horaire moyen du travail, 40\,€ (\code{SALAIRE\_CHARGE})}. Ce qui freine, ce sont l'adoption par les organisations, la reconversion des personnes, et, en cas de choc très rapide, les puces et les raccordements électriques.
+\end{enumerate}
+
+\pourallerplusloin{%
+Le manuscrit~1, \emph{Comment on en est arrivé là}, et en particulier son chapitre sur la grille de lecture : c'est le cadre dont ce modèle est la version chiffrée.\\
+\textcite{acemoglu2025simple} : un modèle simple, lui aussi, qui conclut à des gains macroéconomiques modestes. Le comparer avec celui-ci montre combien le résultat dépend de la part des tâches touchées.\\
+\textcite{aghion2024ai} : la note qui a servi de base à la Commission de l'IA en France, avec une fourchette des gains de productivité attendus.}

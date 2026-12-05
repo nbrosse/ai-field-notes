@@ -14,9 +14,9 @@
 - **Y intégrer la note 04** (`notes/04-jeunes-superieur-et-recherche.md`) : les jeunes, le supérieur et la recherche.
 - **Puiser dans `plan-societe-et-fractures.md`**, parties II et III, pour les questions de société : l'entrée dans le métier, qui décide du travail, qui a droit à quelqu'un qui l'écoute, qui a les moyens de savoir.
 
-## Stabiliser le modèle avant d'écrire (proposition du 2026-11-29, à relire)
+## Stabiliser le modèle avant d'écrire (proposition du 2026-11-29, faite le 2026-12-05)
 
-*Décision : on stabilise le modèle avant d'écrire le manuscrit 2, en le gardant simple. Sinon, chaque changement du modèle obligerait à reprendre les chiffres du texte. Proposition en attente de relecture.*
+*Décision : on stabilise le modèle avant d'écrire le manuscrit 2, en le gardant simple. Sinon, chaque changement du modèle obligerait à reprendre les chiffres du texte. Fait le 2026-12-05 sur la branche `modele-stabilisation` (voir « État au 2026-12-05 » à la fin de cette section). Pas de tag Git.*
 
 **État actuel** (`scripts/modele_ia.py`, environ 400 lignes, France 2025–2050, résolu année par année)
 - **Deux secteurs.**
@@ -64,7 +64,26 @@
 - un test : sans IA, le chômage reste à 7,7 % ;
 - la mise à jour de `modele-ia.tex` et de ce plan.
 
-Branche prévue : `modele-stabilisation`. Ensuite, on écrit le manuscrit 2 selon la méthode du manuscrit 1 : chapitre pilote, agents, relecture, PR. La forme visée est un texte magazine, avec le modèle en annexe technique.
+**État au 2026-12-05** (branche `modele-stabilisation`)
+1. Fait. `PRINCIPAUX` (5 scénarios, noms de la figure) et `VARIANTES` dans le script ; le ×10 disparaît ; `tab_modele_resultats.tex` est en deux blocs.
+2. Fait. Les personnes en attente touchent l'allocation au lieu du salaire ; la dépense est recalculée par point fixe (fonction `resoudre`). Le pic du choc ×5 passe de 19 à 20,4 % ; les autres scénarios ne bougent pas.
+3. En partie. 47 % = part *exposée*, 58,3 % = ISCO 1-4 (Eurostat 2025) : l'écart est expliqué au chapitre « Le point de départ ». La source précise de 47 % reste à trouver (`\afaire`).
+4. Rien à faire : les tableaux sont déjà à 29 Md€ par GW (Epoch 2026).
+5. Les chiffres non sourcés sont marqués `\afaire` dans le texte.
+- Test ajouté : sans IA, le chômage reste à 7,7 % toutes les années (assertion dans `main()`).
+- Nouveau tableau `tab_modele_pas_a_pas.tex` : le cas central suivi en 2025, 2032 et 2040.
+
+## Le document pédagogique (`modele-ia.tex`, décembre 2026)
+
+*Décision du 2026-12-05 : `modele-ia.tex` devient une explication du modèle pour un public non averti, qui va jusque dans les formules, en style magazine (La Recherche) comme le manuscrit 1. Pas de chapitre pilote.*
+
+- **Forme** : un `report`, un fichier par chapitre dans `modele/`, avec les macros communes de `editorial.tex` (chapeau, encadrés, plus un encadré « Pas à pas » pour dériver une formule sur un exemple chiffré).
+- **Pour chaque mécanisme** : l'idée en mots, un exemple chiffré (le fil rouge : une économie de 100 actifs), la formule avec chaque symbole expliqué, ce qu'elle implique, et le lien vers le code.
+- **Chapitres** : introduction et carte du modèle ; le point de départ ; la production (courbe en S) ; les prix ; l'emploi (CES) ; la boucle de la consommation ; la reconversion et les jeunes ; le patrimoine, l'énergie et le coût ; les scénarios ; les limites. **Annexes** : toutes les équations, les paramètres et leurs sources, du texte au code, le glossaire des symboles.
+- **Notations sans doublon** (glossaire, `modele/glossaire.tex`) : $\gamma$ pour le gain maximal, $\Delta$ pour la durée de diffusion, $Z$ pour la dépense autonome, $\upsilon$ pour le taux d'utilisation.
+- **Figures pédagogiques** (`figures/modele/`) : la carte du modèle, les courbes en S, le partage de la dépense, la boucle de la consommation.
+
+Ce document reste la référence technique du manuscrit 2, qui reste à écrire (sommaire ci-dessous).
 
 ## Le sommaire (provisoire)
 

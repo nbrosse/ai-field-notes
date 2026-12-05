@@ -60,7 +60,7 @@ USD_PAR_EUR = 1.13     # dollars pour un euro, BCE août-novembre 2026 (moyenne 
 # Epoch AI (2026) : 37,9 Md$ d'investissement et 8,5 Md$/an de coût total par GW de serveurs.
 # Ramenés au GW de puissance du site (division par le PUE) et en euros.
 EUR_PAR_GW = 37.9 / PUE / USD_PAR_EUR          # ~29 Md€ par GW de site, puces comprises
-COUT_AN_PAR_GW = 8.5 / PUE / USD_PAR_EUR       # ~6,5 Md€ par GW de site et par an
+COUT_AN_PAR_GW = 8.5 / PUE / USD_PAR_EUR       # ~6,6 Md€ par GW de site et par an
 SALAIRE_CHARGE = 40.0  # coût horaire moyen du travail, euros (ordre de grandeur, à vérifier)
 DEPARTS = 1 / 42       # part des travailleurs qui partent à la retraite chaque année
 RECONV = 0.25          # millions de personnes qui peuvent changer de secteur par an
@@ -98,7 +98,7 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
     v0 = 1 / S_L0                      # valeur ajoutée par heure en 2025 (salaire = 1)
     sig0 = PART_ECRAN0                 # part de la dépense pour le secteur écran en 2025
 
-    # Dépense autonome G, calée pour retrouver le chômage de départ.
+    # Dépense autonome Z (g_aut), calée pour retrouver le chômage de départ.
     emploi0 = ACTIFS * (1 - CHOMAGE0)
     d0 = emploi0 * v0
     g_aut = d0 * (1 - c_w * S_L0 - c_k * (1 - S_L0)) - c_w * b * (ACTIFS - emploi0)
@@ -178,7 +178,8 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
             return d, emploi, tension, e_ecran, e_main_pourvu, embauches, e_main - e_main_pourvu
 
         # Point fixe sur l'attente : moins de salaires, moins de dépense, moins de
-        # postes à pourvoir, donc moins d'attente. Converge (c_w (1 - b) < 1).
+        # postes à pourvoir, donc moins d'attente. Converge : chaque tour multiplie
+        # l'écart par -(sigma_m / v_m) c_w (1 - b) / denom, environ -0,6 en valeur absolue < 1.
         attente = 0.0
         for _ in range(200):
             d, emploi, tension, e_ecran, e_main, embauches, nouv = resoudre(attente)

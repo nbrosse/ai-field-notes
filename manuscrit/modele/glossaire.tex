@@ -22,7 +22,7 @@ $v_0$ & Valeur ajoutée par heure en 2025, quand le salaire horaire vaut 1 : $v_
 $t$ & L'année & 2025 à 2050 & \code{annee} \\
 $\gamma$ & Gain maximal : combien de fois plus vite l'IA fait le travail écran qu'elle prend en charge & 3 (fort) & \code{gain} \\
 $t_m$ & Année du milieu de la diffusion & 2032 & \code{milieu} \\
-$\Delta$ & Durée de diffusion : années pour passer de 10\,\% à 90\,\% & 15 ans & \code{duree} \\
+$\Delta$ & Durée de diffusion : années pour que la courbe en S $S(t)$ passe de 10\,\% à 90\,\% (un peu moins pour $a(t)$, recalée) & 15 ans & \code{duree} \\
 $S(t)$ & Courbe en S (logistique), avant recalage & & \code{s} \\
 $a(t)$ & Part du travail écran faite par l'IA, recalée à 0 en 2025 & de 0 à 1 & \code{a} \\
 $q_e$, $q_m$ & Productivité horaire du secteur écran et du secteur main (2025 = 1) & $q_m = 1$ & \code{q\_e}, \code{q\_m} \\
@@ -40,6 +40,7 @@ $\omega$ & Part des salaires dans la dépense totale & 0,65 en 2025 & \code{omeg
 $\eta$ & Part des gains de productivité prise en temps libre & 0 ; 0,2 & \code{eta} \\
 $h$ & Heures par personne (2025 = 1) & 1 & \code{h} \\
 $E$, $E_e$, $E_m$ & Emploi total, écran, main, en millions de personnes & 29,4 ; 13,8 ; 15,6 & \code{emploi}, \code{e\_ecran}, \code{e\_main} \\
+$P$ & Indice des prix à la consommation (2025 = 1), qui sert à passer du nominal au réel & 1 en 2025 & \code{indice\_prix} \\
 $u$ & Taux de chômage : $u = 1 - E/N$ & & \code{chomage} \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{La boucle de la consommation (chapitre~\ref{ch:m-boucle})}} \\

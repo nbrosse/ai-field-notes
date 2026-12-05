@@ -2,4 +2,83 @@
 \chapter{Les scénarios}
 \label{ch:m-scenarios}
 
-\afaire{chapitre à écrire}
+\chapeau{Un scénario n'est pas une prévision : c'est un jeu de paramètres qu'on fait tourner pour voir ce qu'il donne. Avec le même gain de productivité, le chômage reste à 7,7\,\% ou monte à 35\,\%, selon que les gains passent ou non dans les prix. Ce n'est pas la productivité qui fait le chômage, c'est le partage de ses gains. Et quand le choc est très rapide, c'est la reconversion qui ne suit pas.}
+
+\section{Un scénario, c'est un jeu de paramètres}
+
+Le modèle ne dit pas ce qui va se passer. Il répond à des questions du type : \emph{si} l'IA triple la productivité du travail devant un écran, \emph{et si} les prix ne baissent qu'au bout de dix ans, que devient l'emploi ? Chaque « si » est un paramètre. Un scénario, c'est une valeur pour chacun d'eux ; le script fait tourner l'économie de 2025 à 2050, année par année, et en sort les chiffres de ce chapitre.
+
+Le \textbf{cas central} est le scénario de référence. L'IA y est forte : elle fait trois fois plus vite le travail écran qu'elle prend en charge ($\gamma = 3$). Elle se diffuse à moitié en 2032 ($t_m$) et passe de 10 à 90\,\% en 15 ans ($\Delta$). Les prix baissent du gain entier ($\theta = 1$), mais seulement au bout de 10 ans ($R$). Les autres paramètres sont ceux du glossaire : $\varepsilon = 0{,}4$, $c_w = 0{,}9$, $c_k = 0{,}6$, $b = 0{,}4$, pas de fuite, pas de redistribution, pas de partage du travail, et au plus 250\,000 changements de secteur par an. Chaque autre scénario ne change qu'un ou deux de ces chiffres : c'est ce qui permet d'attribuer chaque écart à une cause.
+
+\section{Cinq scénarios principaux}
+
+\paragraph{Sans IA.} On coupe l'IA : la productivité du secteur écran reste à 1. Il ne se passe rien, et c'est voulu : le chômage reste à 7,7\,\% toutes les années, la consommation réelle à son niveau de 2025. Ce scénario sert de test : il vérifie que le modèle, calé sur 2025, ne dérive pas tout seul (chapitre~\ref{ch:m-code}).
+
+\paragraph{Gain fort, les prix baissent tout de suite ($R = 0$).} Chaque gain de productivité passe aussitôt dans les prix : une heure de travail écran produit trois fois plus, et son produit coûte trois fois moins cher. La valeur ajoutée par heure ne bouge pas, la part des salaires reste à 65\,\%, et la dépense ne baisse pas. Les ménages achètent un peu plus de services écran, mais pas trois fois plus ($\varepsilon < 1$) : ils dépensent ce qu'ils économisent dans le secteur main. L'emploi se déplace donc, sans chômage : en 2045, 9,4 millions de personnes travaillent devant un écran au lieu de 13,8, et 19,9 millions à la main au lieu de 15,6. Le pouvoir d'achat monte de moitié (consommation réelle à 151 en 2045). Le choc se voit pourtant ailleurs : de 2032 à 2038, les métiers écran n'embauchent plus de débutants. Cette propriété vaut quelle que soit l'élasticité : avec $\theta = 1$ et $R = 0$, la part des salaires ne bouge jamais.
+
+\paragraph{Gain fort, les prix baissent après 10 ans : le cas central.} Pendant la pause, de 2026 à 2035, les prix restent fixes : le gain va aux marges. La part des salaires tombe de 65 à 50\,\% en 2038. Or les ménages dépensent 90\,\% de ce qu'ils gagnent, les propriétaires 60\,\% : chaque point de revenu qui passe des salaires aux profits retire de la dépense. Moins de dépense, c'est moins d'emplois, donc moins de salaires : la boucle de la consommation tourne à l'envers (chapitre~\ref{ch:m-boucle}). Le chômage culmine à 27,7\,\% en 2038, et la consommation réelle tombe à 89 en 2035. Quand les prix se mettent à baisser, la boucle repart : le chômage redescend à 13\,\% en 2050, et la consommation réelle remonte à 140. Pendant 14 ans, de 2026 à 2039, les métiers écran n'embauchent aucun débutant.
+
+\paragraph{Gain fort, les prix ne baissent pas ($\theta = 0$).} Tout le gain reste aux marges, pour toujours. La part des salaires tombe à 45\,\%, et le chômage monte encore en 2050, à 34,6\,\%. La consommation réelle tombe à 83 : l'économie produit trois fois plus par heure devant un écran, et les ménages consomment moins qu'en 2025. Le patrimoine, lui, monte à 9,7 années de revenu en 2045 (chapitre~\ref{ch:m-patrimoine}). C'est l'image la plus nette du mécanisme : plus de production, moins de dépense.
+
+\paragraph{×5 en 3 ans, les prix baissent tout de suite.} L'IA est plus forte ($\gamma = 5$) et surtout beaucoup plus rapide : l'essentiel du gain arrive entre 2027 et 2029 ($t_m = 2028$, $\Delta = 3$). Les prix suivent tout de suite, donc la part des salaires ne bouge pas, comme dans le deuxième scénario. Mais l'emploi écran passe de 13,1 à 7,1 millions entre 2027 et 2031, soit 1,5 million par an. Les départs à la retraite et les 250\,000 reconversions n'en absorbent qu'une petite partie. Jusqu'à 2,2 millions de personnes attendent une place dans le secteur main, et touchent l'allocation au lieu du salaire, ce qui fait encore baisser la dépense. Le chômage culmine à 20,4\,\% en 2031, puis redescend à 7,7\,\% en 2050. Ici, le chômage ne vient pas du partage : il vient de la vitesse (chapitre~\ref{ch:m-reconversion}).
+
+\section{Lire la figure principale}
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/fig-modele-ia}}
+\caption[Le modèle sur cinq scénarios]{\textbf{Le modèle sur cinq scénarios}, de 2025 à 2050 (pas des prévisions). Gain fort : l'IA fait trois fois plus vite le travail écran qu'elle prend en charge, avec une diffusion à moitié en 2032. ×5 en 3 ans : l'essentiel du gain entre 2027 et 2029. Le chômage tient compte de la limite à la reconversion. Le patrimoine suit les profits restés en France. L'électricité suppose 0,1\,kWh par heure de travail faite par l'IA en 2025, en baisse de 10\,\% par an. Seul le sens des effets est robuste.}
+\label{fig:m-principale}
+\end{figure}
+
+La figure~\ref{fig:m-principale} montre les cinq scénarios, avec la même couleur dans chaque panneau. On la lit dans l'ordre de la boucle.
+
+\begin{enumerate}
+\item \textbf{Emplois devant un écran.} Toutes les courbes avec IA baissent : à production égale, il faut moins de monde. Mais elles ne baissent pas autant. L'emploi écran baisse \emph{le plus} quand les prix ne baissent jamais (5 millions en 2045), et \emph{le moins} quand ils baissent tout de suite (9,4 millions) : avec des prix plus bas, les ménages achètent plus de services écran. Pour le choc rapide, la chute est presque verticale.
+\item \textbf{Chômage.} C'est le panneau qui sépare les scénarios. Les prix tout de suite : une ligne plate, confondue avec « sans IA ». Le cas central : une bosse de 2026 à 2050, au sommet en 2038. Les prix jamais : une montée qui ne s'arrête pas. Le choc rapide : un pic bref, vers 2031, qui se résorbe à mesure que les gens se reconvertissent.
+\item \textbf{Consommation réelle.} Les ménages vivent mieux quand les prix baissent tout de suite (151 en 2045), et encore mieux avec le choc rapide (177). Avec une pause, la consommation baisse d'abord, puis remonte quand les prix suivent. Sans baisse des prix, elle baisse pour de bon.
+\item \textbf{Patrimoine.} C'est le miroir de la part des salaires : il monte quand elle baisse. Le choc rapide fait du chômage, mais pas de profits en plus : son patrimoine ne bouge pas. Il reste à 6,2 années quand les prix suivent.
+\item \textbf{Électricité.} L'échelle va de 0 à 2,5\,TWh, quand la France en consomme 451 : toutes les courbes restent minuscules (chapitre~\ref{ch:m-patrimoine}). Elles montent, puis baissent, car les kWh par heure baissent plus vite que le travail fait par l'IA n'augmente.
+\end{enumerate}
+
+\section{Le tableau des résultats, et ce qu'apprennent les variantes}
+
+\begin{table}[H]\centering\footnotesize\resizebox{\linewidth}{!}{\input{data/tab_modele_resultats}}\caption[Résultats par scénario]{\textbf{Résultats par scénario.} En haut, les cinq scénarios principaux ; en bas, des variantes qui ne changent qu'un ou deux paramètres. Pic de chômage avec $\uparrow$ : le chômage monte encore en 2050. Part des salaires : son point le plus bas sur 2025--2050. Consommation réelle : indice 2025 = 100. Patrimoine en années de revenu national. Électricité avec une baisse de 10\,\% par an des kWh par heure.}\label{tab:m-resultats}\end{table}
+
+Le tableau~\ref{tab:m-resultats} donne, pour chaque scénario, six chiffres. Chaque variante répond à une question.
+
+\begin{itemize}
+\item \textbf{Et si le gain est modeste ?} Avec ×1,4, l'ordre de grandeur des estimations prudentes \parencite{aghion2024ai}, et des prix qui baissent tout de suite, rien ne se passe pour le chômage. Avec la pause de 10 ans, il monte quand même à 15,9\,\%. Un petit gain mal partagé fait plus de dégâts qu'un gros gain bien partagé.
+\item \textbf{Et si une part des profits part à l'étranger ?} Avec 25\,\% de fuite, le pic du cas central passe de 27,7 à 31,3\,\%, et celui des prix jamais de 34,6 à 39,0\,\%.
+\item \textbf{Et si on travaille moins ?} Si un cinquième des gains est pris en temps libre ($\eta = 0{,}2$), comme en France depuis 1950, le pic baisse de 2 points (25,7\,\%) : le travail restant se partage entre plus de personnes. Mais la consommation réelle de 2045 baisse aussi (110 au lieu de 118).
+\item \textbf{Et si la demande suit les prix ?} Avec une demande élastique ($\varepsilon = 1{,}2$), les ménages achètent plus que proportionnellement les services écran devenus moins chers. Cela ne sauve rien : le pic monte même un peu (28,9\,\%). Pendant la pause, les prix ne baissent pas, donc l'élasticité ne joue pas ; ensuite, elle envoie la dépense vers le secteur où les marges sont les plus fortes.
+\item \textbf{Et si l'État redistribue ?} Redistribuer aux ménages la moitié des profits en plus ($\tau = 0{,}5$) ramène le pic des prix jamais de 34,6 à 29,6\,\%. C'est mieux, mais on reste très loin des 7,7\,\% des prix qui baissent.
+\item \textbf{Et si le choc rapide s'accompagne d'une pause ?} Les deux effets s'ajoutent : le pic atteint 40,4\,\% en 2035, le pire du tableau.
+\end{itemize}
+
+\section{Les tableaux de sensibilité}
+
+Un \emph{tableau de sensibilité} fait varier un ou deux paramètres et garde tous les autres au cas central. Chaque case est une simulation complète, résumée par un seul chiffre, ici le pic du chômage. On le lit de deux façons. En suivant une ligne ou une colonne, on voit dans quel sens et à quelle vitesse le résultat bouge. En comparant les coins, on voit l'étendue des possibles. Si le chiffre varie beaucoup d'une case à l'autre, le niveau n'est pas fiable ; si le sens de la variation est le même partout, le mécanisme l'est.
+
+\begin{table}[H]\centering\footnotesize\input{data/tab_modele_fuite}\caption[Pic de chômage selon la fuite]{\textbf{Pic de chômage selon la fuite $f$}, gain fort. La fuite est la part des profits en plus qui revient à des propriétaires étrangers.}\label{tab:m-fuite}\end{table}
+
+Le tableau~\ref{tab:m-fuite} fait varier la fuite. Le sens est net : chaque dixième de fuite ajoute de 1,3 à 1,9 point au pic. Ces profits ne sont ni dépensés en France, ni redistribuables. La valeur de 0,25 est un jugement : 83\,\% des dépenses de cloud et de logiciels des entreprises françaises vont à des fournisseurs américains \parencite{asteres2025cloud}, mais la fuite porte sur les profits en plus, pas sur la dépense.
+
+\begin{table}[H]\centering\footnotesize\input{data/tab_modele_sensibilite}\caption[Sensibilité à $c_k$ et au retard]{\textbf{Sensibilité du cas central}, gain fort : pic de chômage selon la part des profits qui revient en dépense, $c_k$ (en lignes), et le retard des prix, $R$ (en colonnes). Sans retard, rien ne se passe ; au-delà, le niveau dépend beaucoup de $c_k$.}\label{tab:m-sensibilite}\end{table}
+
+Le tableau~\ref{tab:m-sensibilite} croise deux paramètres. La première colonne est une ligne de 7,7\,\% : sans retard, $c_k$ ne joue aucun rôle, puisque la part des profits ne bouge pas. Dès qu'il y a un retard, le pic monte avec lui : de 19,8\,\% pour 5 ans à 34,1\,\% pour 20 ans, avec $c_k = 0{,}6$. Et il baisse quand $c_k$ monte : si les propriétaires dépensent ou investissent 80\,\% de leurs profits au lieu de 60\,\%, le pic du cas central tombe de 27,7 à 20,7\,\%. Le paramètre $c_k$ est mal connu : seul l'écart entre $c_w$ et $c_k$, environ 0,3 pour la France, est mesuré \parencite{onaran2014income}. Le niveau du chômage est donc fragile ; son existence, dès qu'il y a une pause, ne l'est pas.
+
+\section{Quatre leçons}
+
+\begin{enumerate}
+\item \textbf{Le chômage vient du partage des gains, pas de la productivité.} Avec le même gain, le chômage reste à 7,7\,\% si les prix baissent tout de suite, culmine à 27,7\,\% avec une pause de 10 ans, et monte encore en 2050 (34,6\,\%) si les prix ne baissent jamais.
+\item \textbf{Les profits partis à l'étranger aggravent la boucle.} Avec 25\,\% de fuite, le pic passe de 27,7 à 31,3\,\% avec la pause, et de 34,6 à 39,0\,\% quand les prix ne baissent jamais. Le patrimoine national monte aussi moins (7,4 années en 2045 au lieu de 7,8) : capter la rente ne profite pas aux patrimoines français si la rente part ailleurs.
+\item \textbf{Redistribuer aide peu}, si on ne fait pas passer les gains aux ménages par les prix ou par les salaires : de 34,6 à 29,6\,\%.
+\item \textbf{La vitesse décide pour la reconversion.} Avec ×5 en 3 ans, même si les prix baissent tout de suite, le chômage monte à 20,4\,\% en 2031, faute de reconversion assez rapide.
+\end{enumerate}
+
+\pourallerplusloin{
+\textcite{acemoglu2025simple} estime les effets de l'IA sur la productivité à partir des tâches exposées ; il trouve des gains bien plus modestes encore que ceux du scénario prudent.\\
+\textcite{onaran2014income} mesure, pays par pays, l'écart entre ce que dépensent les salariés et ce que dépensent les propriétaires : c'est la pièce qui fait tourner la boucle.\\
+\textcite{allen2009engels} raconte la pause des salaires de la révolution industrielle, le modèle historique du paramètre $R$.
+}

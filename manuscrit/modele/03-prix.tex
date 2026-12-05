@@ -2,4 +2,107 @@
 \chapter{Les prix : qui reçoit le gain ?}
 \label{ch:m-prix}
 
-\afaire{chapitre à écrire}
+\chapeau{Quand on produit plus avec les mêmes heures, le gain doit aller à quelqu'un. Soit le prix baisse, et c'est le client qui en profite. Soit le prix reste le même, et c'est l'entreprise qui garde la différence. Le modèle laisse les deux possibles, avec un retard entre les deux : la « pause ». Ce retard est le paramètre le plus important du modèle, et le moins connu.}
+
+\section{Le client ou l'entreprise}
+
+Reprenons les 43 employés de bureau du fil rouge. En 2032, dans le cas central, ils font en 45\,580 heures le travail qui leur en demandait 64\,500 en 2025 (chapitre~\ref{ch:m-production}). Un dossier, un rapport, une réponse à un client demandent 29\,\% de temps de travail en moins. Que devient cette économie ?
+
+Il n'y a que deux destinations. Si l'entreprise baisse ses prix à proportion, le client paie le dossier 29\,\% moins cher : le gain va au client, qui peut acheter autre chose avec l'argent économisé. Si l'entreprise garde ses prix, elle encaisse la même somme pour moins d'heures payées : le gain va à sa \textbf{marge}, c'est-à-dire à ce qui reste du prix une fois les salaires payés. Dans la réalité, le gain se partage le plus souvent, et la concurrence finit par faire baisser les prix. Mais cela peut prendre longtemps.
+
+\section{La formule des prix}
+
+Le modèle résume ce partage par deux paramètres : la part $\theta$ du gain qui finit dans les prix, et le retard $R$ avant qu'elle y arrive. Le prix des services écran s'écrit
+\[
+  p_e(t) = q_e(t - R)^{-\theta}, \qquad p_m = 1 .
+\]
+\begin{itemize}
+\item $p_e(t)$ est le prix des services écran l'année $t$ (2025 = 1), et $p_m$ celui des services main, qui ne bouge pas ;
+\item $q_e(t-R)$ est la productivité du secteur écran $R$ années plus tôt : le prix d'aujourd'hui reflète les gains d'il y a $R$ ans ;
+\item $\theta$ est la part du gain qui passe dans les prix : 1 si tout y passe, 0 si rien n'y passe ;
+\item $R$ est le retard, ou la \textbf{pause} : 0, 10 ou 20 ans selon les scénarios.
+\end{itemize}
+
+Pourquoi un exposant négatif ? Avec $\theta = 1$, la formule donne $p_e = 1/q_e$. Si une heure produit 1,41 fois plus, le travail contenu dans une unité de service est divisé par 1,41, et son prix aussi : il passe à $1/1{,}41 \approx 0{,}71$. Le prix baisse exactement comme le coût en heures de travail. Avec $\theta = 0$, l'exposant est nul et $p_e = 1$ : le prix ne bouge jamais. Entre les deux, $\theta = 0{,}5$ donnerait $1{,}41^{-0{,}5} \approx 0{,}84$ : le prix baisse de 16\,\% au lieu de 29\,\%. Les scénarios du modèle n'utilisent que $\theta = 1$ (le gain finit dans les prix) ou $\theta = 0$ (« les prix ne baissent jamais »).
+
+\begin{pasapas}
+\textbf{Le prix dans le cas central.} Le cas central a $\theta = 1$ et $R = 10$ ans. Le prix d'une année est donc l'inverse de la productivité dix ans plus tôt.
+\begin{itemize}
+\item \textbf{En 2032}, il faut la productivité de 2022. Avant 2025, il n'y a pas d'IA dans le modèle : $q_e(2022) = 1$, donc $p_e(2032) = 1$. Le prix n'a pas encore bougé, alors que la productivité vaut déjà 1,41.
+\item \textbf{En 2040}, il faut la productivité de 2030 : $q_e(2030) \approx 1{,}22$. Donc $p_e(2040) = 1/1{,}22 \approx 0{,}82$. Le prix a baissé de 18\,\%, alors que la productivité vaut 2,50.
+\item \textbf{En 2045}, $p_e = 1/q_e(2035) = 1/1{,}80 \approx 0{,}55$.
+\end{itemize}
+Si les prix baissent tout de suite ($R = 0$), on a simplement $p_e = 1/q_e$ : 0,71 en 2032 et 0,40 en 2040. Si les prix ne baissent jamais ($\theta = 0$), $p_e$ reste à 1.
+\end{pasapas}
+
+La figure~\ref{fig:m-prix} montre ces trois chemins. Entre la courbe « tout de suite » et la courbe « après 10 ans », l'écart est le gain que gardent les entreprises pendant la pause.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  declare function={
+    S(\t) = 1/(1+exp(-(\t-2032)*ln(81)/15));
+    A(\t) = (S(\t)-S(2025))/(1-S(2025));
+    Q(\t) = (\t <= 2025) ? 1 : 1/((1-A(\t)) + A(\t)/3);}]
+\begin{axis}[width=10cm, height=5.2cm, domain=2025:2050, samples=101,
+  xmin=2025, xmax=2050, ymin=0, ymax=1.1, xtick={2025,2030,2035,2040,2045,2050},
+  x tick label style={/pgf/number format/1000 sep={}, font=\scriptsize},
+  y tick label style={font=\scriptsize, /pgf/number format/use comma},
+  axis line style={texte2!60}, tick style={texte2!60},
+  ymajorgrids, grid style={gray!18},
+  every axis plot/.append style={line width=1.3pt},
+  legend style={font=\scriptsize, draw=none, fill=none, at={(0.02,0.04)}, anchor=south west},
+  legend cell align=left]
+\addplot[autres] {1}; \addlegendentry{prix jamais ($\theta = 0$)}
+\addplot[indus] {1/Q(x-10)}; \addlegendentry{prix après 10 ans (cas central)}
+\addplot[serv] {1/Q(x)}; \addlegendentry{prix tout de suite ($R = 0$)}
+\end{axis}
+\end{tikzpicture}
+\caption[Le prix des services écran]{\textbf{Le prix des services écran selon le partage du gain.} Gain fort ($\gamma = 3$, milieu 2032, diffusion en 15 ans), 2025 = 1. Quand les prix baissent tout de suite, ils suivent l'inverse de la productivité. Avec une pause de 10 ans, ils suivent le même chemin, décalé de dix ans. Pendant ce temps, le gain va aux marges.}
+\label{fig:m-prix}
+\end{figure}
+
+\section{La valeur d'une heure de travail, et la marge}
+
+Une heure de travail produit $q_i$ unités, vendues au prix $p_i$. En 2025, elle produisait une valeur ajoutée $v_0 = 1{,}54$ (chapitre~\ref{ch:m-depart}). Sa valeur ajoutée l'année $t$ est donc
+\[
+  v_i = v_0 \, p_i \, q_i , \qquad i = e \text{ ou } m.
+\]
+\begin{itemize}
+\item $v_i$ est la valeur ajoutée par heure de travail dans le secteur $i$, en heures de salaire ;
+\item $v_0 = 1/s_L^0 \approx 1{,}54$ est sa valeur en 2025 ;
+\item $p_i \, q_i$ mesure ce qu'a changé l'heure : elle produit $q_i$ fois plus, vendu $p_i$ fois plus cher.
+\end{itemize}
+
+Le salaire horaire vaut toujours 1. Sur chaque heure, le salarié reçoit donc 1, et l'entreprise garde $v_i - 1$. La part des salaires dans la valeur ajoutée du secteur est $1/v_i$.
+
+Si les prix baissent tout de suite, $p_e \, q_e = 1$ : la valeur ajoutée par heure reste à 1,54, et le partage ne bouge pas. L'heure produit plus, mais chaque unité vaut moins : le gain est passé au client. Si les prix ne baissent pas, la valeur ajoutée par heure monte avec la productivité, et tout le surplus va à la marge.
+
+\begin{pasapas}
+\textbf{Une heure de bureau en 2032, dans le cas central.} Le prix n'a pas encore baissé ($p_e = 1$) et la productivité vaut 1,41. Une heure produit donc $v_e = 1{,}54 \times 1 \times 1{,}41 \approx 2{,}17$. Le salarié reçoit 1, l'entreprise garde 1,17, plus du double des 0,54 de 2025. La part des salaires dans ce secteur passe de 65\,\% à $1/2{,}17 \approx 46\,\%$. En 2040, $v_e = 1{,}54 \times 0{,}82 \times 2{,}50 \approx 3{,}15$ : la part des salaires tombe à 32\,\%.
+
+Pour les 43 employés du fil rouge, supposons que les clients achètent la même quantité de services écran qu'en 2025 (au même prix, ils dépensent la même somme). Il faut 45\,580 heures au lieu de 64\,500. Les clients paient toujours $64\,500 \times 1{,}54 \approx 99\,000$. Mais les salaires ne font plus que 45\,580, au lieu de 64\,500 : près de 19\,000 heures de salaire sont passées aux profits.
+\end{pasapas}
+
+Ce transfert des salaires vers les profits est le point de départ de la boucle de la consommation (chapitre~\ref{ch:m-boucle}) : les profits sont moins dépensés que les salaires, donc la dépense baisse, et l'emploi avec elle.
+
+\begin{debat}
+\textbf{La pause d'Engels.} L'histoire a connu une longue pause. Pendant la révolution industrielle anglaise, la production par travailleur augmente de 46\,\% entre 1780 et 1840, et le salaire réel de 12\,\% seulement. Le cœur de la pause se situe entre 1800 et 1830. Les gains vont aux profits, et la part du travail dans le revenu baisse. Puis la situation se retourne : de 1840 à 1900, le salaire réel augmente plus vite que la production. L'historien Robert Allen a donné à ce phénomène le nom de « pause d'Engels » \parencite{allen2009engels}. Comme le raconte le manuscrit~1, \emph{Comment on en est arrivé là}, l'attente a duré environ un demi-siècle, soit toute une vie de travail.
+
+Le mécanisme était différent. À l'époque, ce sont les salaires qui n'ont pas suivi la productivité. Dans le modèle, le salaire horaire est fixé, et le gain devrait arriver aux ménages par la baisse des prix. Mais l'effet est le même : si les prix ne baissent pas, une heure de travail n'achète pas plus qu'avant, et le gain reste aux profits.
+
+L'ampleur de la pause anglaise est discutée (voir le manuscrit~1). Le modèle ne prend pas parti : il retient des retards de 10 et 20 ans, plus courts que la pause d'Engels, et teste aussi l'absence de retard.
+\end{debat}
+
+\section{Le paramètre le plus important, et le moins connu}
+
+Le retard $R$ décide de presque tout. Dans le cas central, sans pause ($R = 0$), le chômage ne bouge pas : il reste à 7,7\,\%. Avec une pause de 5 ans, il monte jusqu'à 19,8\,\%. Avec 10 ans, jusqu'à 27,7\,\%. Avec 20 ans, jusqu'à 34,1\,\% (tableau~\ref{tab:m-sensibilite}). Le gain de l'IA, lui, compte moins : avec le gain prudent (×1,4), le chômage reste aussi à 7,7\,\% sans pause. La productivité donne l'ampleur du choc ; c'est la pause qui décide s'il y a du chômage.
+
+Or ce retard est très mal connu. Aucune donnée ne dit aujourd'hui si les prix des services de bureau baissent avec l'IA, ni à quelle vitesse. Il dépend de la concurrence entre les entreprises qui vendent ces services, de la part qui revient aux fournisseurs d'IA, souvent étrangers (chapitre~\ref{ch:m-boucle}), et des règles que fixe l'État. C'est donc aussi le paramètre qui mérite le plus d'être surveillé : les indices de prix des services aux entreprises sont l'un des premiers signaux à suivre (chapitre~\ref{ch:m-limites}).
+
+Dans le script, le prix se calcule dans la boucle annuelle de \code{scenario()}, par la ligne
+\begin{center}\code{p\_e = prod\_ecran(annee - retard) ** (-theta)}\end{center} Les paramètres s'appellent \code{theta} et \code{retard}. La valeur ajoutée par heure s'appelle \code{v\_e} et \code{v\_m}.
+
+\pourallerplusloin{%
+\textcite{allen2009engels} : l'article qui a donné son nom à la pause d'Engels, avec les séries de production et de salaires de la révolution industrielle.\\
+Le manuscrit~1, \emph{Comment on en est arrivé là}, chapitre « Le charbon et les machines » : la pause racontée, avec le débat sur son ampleur.}
