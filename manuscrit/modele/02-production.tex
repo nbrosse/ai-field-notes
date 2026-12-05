@@ -6,7 +6,7 @@
 
 \section{Ce qu'est une diffusion}
 
-Une \textbf{diffusion} est la façon dont une technique se répand dans une population : des ménages, des entreprises, ou ici des tâches. Les premiers à l'adopter sont peu nombreux. Puis chacun voit ses voisins s'en servir, les prix baissent, les usages se précisent, et l'adoption accélère. À la fin, il ne reste que quelques retardataires, et elle ralentit. Tracée dans le temps, la part des adoptants dessine un S.
+Une \textbf{diffusion} est la façon dont une technique se répand dans une population : des ménages, des entreprises, ou ici des tâches. Les premiers à l'adopter sont peu nombreux. Puis chacun voit ses voisins s'en servir, et l'adoption accélère. À la fin, il ne reste que quelques retardataires, et elle ralentit. Tracée dans le temps, la part des adoptants dessine un S.
 
 L'ordinateur personnel en est un bon exemple. Aux États-Unis, 8\,\% des ménages en avaient un en 1984, 15\,\% en 1989, 37\,\% en 1997, 51\,\% en 2000 et environ 77\,\% en 2010 (US Census Bureau, enquête CPS). Il a fallu environ 25 ans pour passer de 10\,\% à 75\,\%. L'IA va plus vite. En France, la part des entreprises d'au moins 10 salariés qui utilisent au moins une technologie d'IA est passée de 6\,\% en 2023 à 10\,\% en 2024, puis 18\,\% en 2025 (INSEE Première n°2061 et n°2120). \afaire{ajouter les entrées bibliographiques des séries du US Census Bureau et des deux INSEE Première.}
 
@@ -14,26 +14,30 @@ Mais utiliser l'IA n'est pas lui confier son travail. Au Danemark, les salariés
 
 \section{La courbe en S, pas à pas}
 
+\begin{reperes}
+\textbf{Exponentielle et logarithme.} L'exponentielle $e^x$ multiplie par $e \approx 2{,}72$ chaque fois que $x$ augmente de 1 : $e^0 = 1$, et $e^{-x}$ tend vers 0 quand $x$ grandit. Le logarithme $\ln$ fait l'inverse : $\ln(e^x) = x$, et $\ln(a \times b) = \ln a + \ln b$.
+\end{reperes}
+
 La courbe en S la plus simple s'appelle la \textbf{logistique}. Elle s'écrit
 \[
-  S(t) = \frac{1}{1 + e^{-k\,(t - t_m)}} ,
+  S(t) = \frac{1}{1 + e^{-\lambda\,(t - t_m)}} ,
 \]
-où $t$ est l'année, $t_m$ l'année du milieu de la diffusion, et $k$ la pente, qui dit à quelle vitesse on passe du bas au haut du S. En $t = t_m$, l'exponentielle vaut 1 et $S = 1/2$ : la moitié du chemin est faite. Bien avant $t_m$, l'exponentielle est très grande et $S$ est proche de 0. Bien après, elle est presque nulle, et $S$ est proche de 1.
+où $t$ est l'année, $t_m$ l'année du milieu de la diffusion, et $\lambda$ (« lambda ») la pente, qui dit à quelle vitesse on passe du bas au haut du S. En $t = t_m$, l'exponentielle vaut 1 et $S = 1/2$ : la moitié du chemin est faite. Bien avant $t_m$, l'exponentielle est très grande et $S$ est proche de 0. Bien après, elle est presque nulle, et $S$ est proche de 1.
 
-Plutôt que la pente $k$, qui parle peu, le modèle utilise la \textbf{durée de diffusion} $\Delta$ : le nombre d'années pour passer de 10\,\% à 90\,\%. Il faut donc relier $k$ à $\Delta$.
+Plutôt que la pente $\lambda$, qui parle peu, le modèle utilise la \textbf{durée de diffusion} $\Delta$ : le nombre d'années pour passer de 10\,\% à 90\,\%. Il faut donc relier $\lambda$ à $\Delta$.
 
 \begin{pasapas}
-\textbf{D'où vient $\ln 81$ ?} Retournons la formule. De $S = 1/(1+e^{-k(t-t_m)})$, on tire $1/S - 1 = e^{-k(t-t_m)}$, c'est-à-dire
+\textbf{D'où vient $\ln 81$ ?} Retournons la formule. De $S = 1/(1+e^{-\lambda(t-t_m)})$, on tire $1/S - 1 = e^{-\lambda(t-t_m)}$, c'est-à-dire
 \[
-  \ln\frac{S}{1-S} = k\,(t - t_m).
+  \ln\frac{S}{1-S} = \lambda\,(t - t_m).
 \]
-Le rapport $S/(1-S)$ compare ceux qui ont adopté à ceux qui ne l'ont pas encore fait. Son logarithme augmente exactement de $k$ chaque année : c'est ce qui rend la logistique simple.
+Le rapport $S/(1-S)$ compare ceux qui ont adopté à ceux qui ne l'ont pas encore fait. Son logarithme augmente exactement de $\lambda$ chaque année : c'est ce qui rend la logistique simple.
 
-Quand $S = 10\,\%$, ce logarithme vaut $\ln(0{,}1/0{,}9) = -\ln 9$. Quand $S = 90\,\%$, il vaut $\ln(0{,}9/0{,}1) = \ln 9$. Entre les deux, il augmente de $\ln 9 - (-\ln 9) = 2 \ln 9 = \ln 81 \approx 4{,}39$. Comme il augmente de $k$ par an, il faut $\ln 81 / k$ années. Pour que cette durée soit $\Delta$, il faut donc
+Quand $S = 10\,\%$, ce logarithme vaut $\ln(0{,}1/0{,}9) = -\ln 9$. Quand $S = 90\,\%$, il vaut $\ln(0{,}9/0{,}1) = \ln 9$. Entre les deux, il augmente de $\ln 9 - (-\ln 9) = 2 \ln 9 = \ln 81 \approx 4{,}39$. Comme il augmente de $\lambda$ par an, il faut $\ln 81 / \lambda$ années. Pour que cette durée soit $\Delta$, il faut donc
 \[
-  k = \frac{\ln 81}{\Delta}.
+  \lambda = \frac{\ln 81}{\Delta}.
 \]
-Avec $\Delta = 15$ ans, $k = 4{,}39/15 \approx 0{,}29$ : le rapport entre adoptants et non-adoptants est multiplié par $e^{0{,}29} \approx 1{,}34$ chaque année. Avec $\Delta = 3$ ans, il est multiplié par plus de 4 chaque année.
+Avec $\Delta = 15$ ans, $\lambda = 4{,}39/15 \approx 0{,}29$ : le rapport entre adoptants et non-adoptants est multiplié par $e^{0{,}29} \approx 1{,}34$ chaque année. Avec $\Delta = 3$ ans, il est multiplié par plus de 4 chaque année.
 \end{pasapas}
 
 La courbe en S du modèle s'écrit donc
@@ -93,6 +97,7 @@ En général, le temps nécessaire pour un travail qui prenait une heure en 2025
 \item $\gamma$ est le \textbf{gain maximal} : combien de fois moins de temps humain demande une tâche confiée à l'IA ;
 \item $q_m$ est la productivité du secteur main, que l'IA ne touche pas : elle reste à 1.
 \end{itemize}
+Il n'y a pas d'IA avant 2025, ni dans le scénario sans IA : $q_e(t) = 1$ si $t \le 2025$.
 
 \section{Pourquoi la productivité plafonne}
 
@@ -116,7 +121,7 @@ Le gain maximal $\gamma$ est le paramètre le plus incertain de ce chapitre. Le 
 
 \section{Dans le code}
 
-Dans le script, c'est la fonction \code{prod\_ecran}, définie dans \code{scenario()}. Elle calcule la logistique \code{s}, le recalage \code{a}, puis renvoie $q_e$. Elle renvoie 1 pour 2025 et avant, et pour le scénario sans IA. Les paramètres s'appellent \code{gain} ($\gamma$), \code{milieu} ($t_m$) et \code{duree} ($\Delta$).
+Dans le script, c'est la fonction \code{prod\_ecran}, définie dans \code{scenario()}. Elle calcule la logistique \code{s}, le recalage \code{a}, puis renvoie $q_e$. Les paramètres s'appellent \code{gain} ($\gamma$), \code{milieu} ($t_m$) et \code{duree} ($\Delta$).
 
 \pourallerplusloin{%
 \textcite{brynjolfsson2025generative} : l'étude de référence sur l'IA dans un centre d'appels, avec un résultat important pour la suite : ce sont les débutants qui gagnent le plus.\\

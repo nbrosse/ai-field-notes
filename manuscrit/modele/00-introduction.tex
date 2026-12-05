@@ -8,7 +8,7 @@
 
 Personne ne sait ce que l'IA fera à l'économie française d'ici 2050. Les estimations de ses effets sur la croissance de la productivité vont d'environ 0,07 point par an à plus d'un point par an selon les auteurs, soit un rapport de plus de dix \parencite{acemoglu2025simple,aghion2024ai}. Dans ces conditions, un modèle détaillé, avec des centaines d'équations, donnerait une fausse impression de précision. Il cacherait aussi l'essentiel : on ne verrait plus quel rouage produit quel résultat.
 
-Le modèle de ce document fait le choix inverse. Il découpe l'économie en deux secteurs seulement, et il décrit chaque maillon par une seule formule. Toutes les formules tiennent sur une page (annexe~\ref{ch:m-equations}), et un programme d'environ 400 lignes les calcule année par année, de 2025 à 2050. Chaque formule est expliquée ici en mots, puis sur un exemple chiffré, avant d'être écrite.
+Le modèle de ce document fait le choix inverse. Il découpe l'économie en deux secteurs seulement, et il décrit chaque maillon par une seule formule. Toutes les formules tiennent en deux pages (annexe~\ref{ch:m-equations}), et un programme d'environ 450 lignes les calcule année par année, de 2025 à 2050. Chaque formule est expliquée ici en mots, puis sur un exemple chiffré, avant d'être écrite.
 
 Un modèle, au sens où on l'entend ici, est une machine à raisonner : on fixe des hypothèses, et le calcul en tire les conséquences. Il ne dit pas ce qui va arriver, mais ce qui arriverait si les hypothèses étaient vraies, et surtout lesquelles comptent. On sait alors quoi surveiller, et sur quoi agir.
 
@@ -16,7 +16,7 @@ Un modèle, au sens où on l'entend ici, est une machine à raisonner : on fixe 
 
 Il faut lire les résultats avec une précaution, la plus importante de tout le document. Le modèle n'a pas d'amortisseurs. Dans une économie réelle, quand la consommation baisse, d'autres forces la soutiennent : les entreprises investissent, l'étranger achète nos produits, la banque centrale baisse ses taux. Le modèle n'en contient aucune. Il montre donc la force du choc à l'état brut, avant tout amortisseur.
 
-C'est voulu. Sans amortisseurs, on voit mieux le mécanisme. Mais les niveaux qui en sortent, par exemple un chômage de 28\,\% dans le cas central, sont exagérés, et ne doivent pas être lus comme des prévisions. Ce qui est robuste, c'est le sens des effets : ce qui fait monter le chômage, ce qui le fait baisser, et l'ordre d'importance des paramètres. L'histoire le rappelle : de 1982 à 1990, la part des salaires a baissé d'environ 9 points en France sans un tel effet sur le chômage.
+C'est voulu. Sans amortisseurs, on voit mieux le mécanisme. Mais les niveaux qui en sortent, par exemple un chômage de 28\,\% dans le cas central, sont exagérés, et ne doivent pas être lus comme des prévisions. Ce qui est robuste, c'est le sens des effets : ce qui fait monter le chômage, ce qui le fait baisser, et l'ordre d'importance des paramètres. L'histoire le rappelle : de 1982 à 1990, la part des salaires a baissé d'environ 7 points en France, de 70 à 62\,\%, sans un tel effet sur le chômage.
 
 \section{La grille : production, revenu, dépense}
 
@@ -46,8 +46,8 @@ Les encadrés « Pas à pas » dérivent une formule sur un exemple chiffré : c
 Trois résultats ressortent du modèle. Ils sont établis au chapitre~\ref{ch:m-scenarios}, mais il est utile de les avoir en tête dès maintenant.
 
 \begin{enumerate}
-\item \textbf{Le chômage vient du partage des gains, pas de la productivité.} Si les gains de l'IA passent dans les prix, l'emploi se déplace d'un secteur à l'autre sans chômage durable. S'ils restent dans les marges des entreprises, la dépense des ménages baisse, puis l'emploi. Quand une part de ces marges part à l'étranger, c'est pire.
-\item \textbf{L'IA ne licencie pas en masse : elle ferme la porte d'entrée aux débutants.} Dans un scénario raisonnable, les métiers de bureau perdent leurs emplois au rythme des départs à la retraite non remplacés. Ce sont les jeunes qui n'y entrent plus.
+\item \textbf{Le chômage vient du partage des gains, pas de la productivité.} Si les gains de l'IA passent dans les prix, l'emploi se déplace d'un secteur à l'autre sans chômage durable, si le choc n'est pas trop rapide. S'ils restent dans les marges des entreprises, la part des salaires baisse, donc l'emploi, puis la dépense des ménages. Quand une part de ces marges part à l'étranger, c'est pire.
+\item \textbf{L'IA ne licencie pas en masse : elle ferme la porte d'entrée aux débutants.} Dans un scénario raisonnable, les métiers de bureau perdent leurs emplois d'abord au rythme des départs à la retraite non remplacés. Ce sont les jeunes qui n'y entrent plus.
 \item \textbf{Ni l'argent ni l'électricité ne freinent.} L'IA coûte environ 0,15\,€ par heure de travail faite en 2025, contre environ 40\,€ pour une heure de salarié\afaire{sourcer le coût horaire moyen du travail, 40\,€ (\code{SALAIRE\_CHARGE})}. Ce qui freine, ce sont l'adoption par les organisations, la reconversion des personnes, et, en cas de choc très rapide, les puces et les raccordements électriques.
 \end{enumerate}
 

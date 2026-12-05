@@ -3,7 +3,7 @@
 \chapter{La boucle de la consommation}
 \label{ch:m-boucle}
 
-\chapeau{Ce que l'un dépense, l'autre le reçoit, et le redépense en partie. Cette boucle multiplie chaque euro de dépense. Mais elle ne tourne pas à la même vitesse selon qui reçoit l'argent : un salarié dépense presque tout, un propriétaire beaucoup moins. Quand l'IA fait passer une part du revenu des salaires vers les profits, la boucle ralentit, et l'emploi baisse. C'est le cœur du modèle.}
+\chapeau{Ce que l'un dépense, l'autre le reçoit, et le redépense en partie. Cette boucle multiplie chaque euro de dépense. Mais elle ne tourne pas à la même vitesse selon qui reçoit l'argent : un salarié dépense presque tout, un propriétaire beaucoup moins. Quand l'IA fait passer une part du revenu des salaires vers les profits, la dépense totale ne baisse presque pas, mais elle paie moins de salaires, et l'emploi baisse. C'est le cœur du modèle.}
 
 \section{Un euro dépensé fait plusieurs tours}
 
@@ -33,7 +33,7 @@ Ce qui décide du multiplicateur, c'est la \emph{fuite} à chaque tour : ce qui 
 \begin{figure}[t]
 \centering
 \resizebox{0.85\linewidth}{!}{\input{figures/modele/fig-boucle}}
-\caption[La boucle de la consommation]{\textbf{La boucle de la consommation : où va chaque euro dépensé.} La dépense totale $D$ est payée en salaires (une part $\omega$) et en profits (le reste). Les ménages dépensent 90\,\% de leur revenu, les propriétaires 60\,\% des profits. La dépense autonome $Z$ s'ajoute. Ce qui est épargné, et la part $f$ des profits en plus qui part à l'étranger, sortent de la boucle. Quand $\omega$ baisse, plus d'argent passe par la branche de droite, qui redépense moins : la boucle ralentit.}
+\caption[La boucle de la consommation]{\textbf{La boucle de la consommation : où va chaque euro dépensé.} La dépense totale $D$ est payée en salaires (une part $\omega$) et en profits (le reste). Les ménages dépensent 90\,\% de leur revenu, les propriétaires 60\,\% des profits. La dépense autonome $Z$ s'ajoute. Ce qui est épargné, et la part $f$ des profits en plus qui part à l'étranger, sortent de la boucle. Quand $\omega$ baisse, plus d'argent passe par la branche de droite, qui redépense moins. Sans allocations, la boucle ralentirait ; avec elles, la dépense tient, mais elle paie moins de salaires.}
 \label{fig:m-boucle}
 \end{figure}
 
@@ -42,11 +42,11 @@ Ce qui décide du multiplicateur, c'est la \emph{fuite} à chaque tour : ce qui 
 Tout le monde ne dépense pas la même part de ce qu'il reçoit. Un ménage qui vit de son salaire en dépense presque tout : il paie son loyer, ses courses, ses vacances. Un propriétaire qui touche des profits en dépense une part plus faible : il en réinvestit une partie, en place une autre, et ses besoins sont déjà couverts. Le modèle retient deux propensions : $c_w = 0{,}9$ pour le revenu des ménages, $c_k = 0{,}6$ pour les profits (les lettres $w$ et $k$ viennent de l'anglais \emph{wages}, les salaires, et du capital).
 
 \begin{commentlesait}
-\textbf{L'écart de 0,3 est mesuré, les niveaux le sont moins.} \textcite{onaran2014income} estiment, pour les pays du G20, l'effet d'une hausse de la part des profits sur la consommation. Pour la France, une hausse d'un point de la part des profits réduit la consommation d'environ 0,3 point de PIB : c'est l'écart $c_w - c_k$. Les niveaux eux-mêmes, 0,9 et 0,6, sont des valeurs habituelles dans ce type de modèle, mais moins bien établies. Le chapitre~\ref{ch:m-scenarios} montre que le niveau du chômage dépend beaucoup de $c_k$ (tableau~\ref{tab:m-sensibilite}).
+\textbf{L'écart de 0,3 est mesuré, les niveaux le sont moins.} \textcite{onaran2014income} estiment, pour les pays du G20, l'effet d'une hausse de la part des profits sur la consommation. Pour la France, une hausse d'un point de la part des profits réduit la consommation d'environ 0,3 point de PIB (le produit intérieur brut, la valeur produite dans l'année) : c'est l'écart $c_w - c_k$. Les niveaux eux-mêmes, 0,9 et 0,6, sont des valeurs habituelles dans ce type de modèle, mais moins bien établies. Le chapitre~\ref{ch:m-scenarios} montre que le niveau du chômage dépend beaucoup de $c_k$ (tableau~\ref{tab:m-sensibilite}).
 \end{commentlesait}
 
 \begin{pasapas}
-\textbf{Étape 2 : deux revenus, deux propensions.} La dépense $D$ est payée pour une part $\omega$ en salaires, et pour le reste, $1-\omega$, en profits (chapitre~\ref{ch:m-emploi}). Les salaires sont dépensés à 90\,\%, les profits à 60\,\% :
+\textbf{Étape 2 : deux revenus, deux propensions, sans allocations pour l'instant.} La dépense $D$ est payée pour une part $\omega$ en salaires, et pour le reste, $1-\omega$, en profits (chapitre~\ref{ch:m-emploi}). Les salaires sont dépensés à 90\,\%, les profits à 60\,\% :
 \[
 D = c_w\,\omega D + c_k\,(1-\omega)\,D + Z
 \qquad\Longrightarrow\qquad
@@ -57,10 +57,10 @@ Avec $Z = 10$ :
 \item si $\omega = 0{,}65$ (2025), la fuite par tour est $1 - 0{,}9 \times 0{,}65 - 0{,}6 \times 0{,}35 = 0{,}205$, et $D = 10/0{,}205 = 48{,}8$. Les salaires valent $0{,}65 \times 48{,}8 = 31{,}7$ ;
 \item si $\omega = 0{,}50$, la fuite est $1 - 0{,}45 - 0{,}30 = 0{,}25$, et $D = 10/0{,}25 = 40$. Les salaires valent $0{,}5 \times 40 = 20$.
 \end{itemize}
-Quand la part des salaires passe de 65\,\% à 50\,\%, la dépense baisse de 18\,\%, et les salaires, donc les heures payées, de 37\,\%.
+Quand la part des salaires passe de 65\,\% à 50\,\%, la dépense recule de 18\,\%, et les salaires, donc les heures payées, de 37\,\%.
 \end{pasapas}
 
-C'est le résultat clé du modèle. Quand l'IA fait gagner du temps sans que les prix baissent, la part des salaires $\omega$ baisse (chapitre~\ref{ch:m-emploi}). Une part plus grande de chaque euro va aux profits, qui sont moins dépensés que les salaires, puisque $c_w > c_k$. La fuite par tour augmente, la boucle ralentit, et la dépense baisse. L'emploi baisse alors deux fois : parce que chaque euro paie moins d'heures, et parce qu'il y a moins d'euros.
+Quand l'IA fait gagner du temps sans que les prix baissent, la part des salaires $\omega$ baisse (chapitre~\ref{ch:m-emploi}). Une part plus grande de chaque euro va aux profits, moins dépensés que les salaires ($c_w > c_k$). Sans allocations, la fuite par tour augmente et la boucle ralentit. L'emploi baisse alors deux fois : chaque euro paie moins d'heures, et il y a moins d'euros. On verra à l'étape 3 que les allocations annulent le second effet : seul le premier reste.
 
 \section{Les allocations amortissent la chute}
 
@@ -72,10 +72,10 @@ Celui qui perd son emploi ne cesse pas de dépenser. Il touche une allocation ch
 D = c_w\bigl[\omega D + b\,h\,N - b\,\omega D\bigr] + c_k\,(1-\omega)\,D + Z
 = c_w(1-b)\,\omega D + c_w\,b\,h\,N + c_k\,(1-\omega)\,D + Z .
 \]
-\textbf{Ce qui change.} Suivons un euro qui passe des salaires aux profits. Le salarié qui perd cet euro dépense 0,90\,€ de moins. Devenu chômeur, il reçoit 0,40\,€ d'allocation, qu'il dépense à 90\,\% : 0,36\,€. Le propriétaire qui reçoit l'euro en dépense 0,60\,€. Le solde est $-0{,}90 + 0{,}36 + 0{,}60 = +0{,}06$\,€. Avec ces valeurs, $c_w(1-b) = 0{,}54$ est un peu \emph{inférieur} à $c_k = 0{,}6$ : la dépense \emph{nominale} ne baisse plus quand $\omega$ baisse ; elle monte même légèrement.
+\textbf{Ce qui change.} Suivons un euro qui passe des salaires aux profits. Le salarié qui perd cet euro dépense 0,90\,€ de moins. Devenu chômeur, il reçoit 0,40\,€ d'allocation, qu'il dépense à 90\,\% : 0,36\,€. Le propriétaire qui reçoit l'euro en dépense 0,60\,€. Le solde est $-0{,}90 + 0{,}36 + 0{,}60 = +0{,}06$\,€. Avec ces valeurs, $c_w(1-b) = 0{,}54$ est un peu \emph{inférieur} à $c_k = 0{,}6$. La dépense \emph{nominale} ne recule donc plus quand $\omega$ baisse. Elle monte même légèrement.
 \end{pasapas}
 
-Faut-il en conclure que le résultat clé disparaît ? Non. Ce qui fait l'emploi, ce n'est pas la dépense $D$, c'est la masse des salaires $\omega D$ : $E = \omega D/h$. Or la dépense ne monte que d'un ou deux pour cent quand $\omega$ perd quinze points. La masse des salaires baisse donc presque autant que $\omega$. Les allocations empêchent la boucle de s'effondrer, mais elles ne recréent pas d'emplois. Elles ont aussi un coût que le modèle ne compte pas : elles ne sont financées ni par un impôt ni par une dette explicite (chapitre~\ref{ch:m-limites}).
+Faut-il en conclure que l'emploi ne baisse plus ? Non. Ce qui fait l'emploi, ce n'est pas la dépense $D$, c'est la masse des salaires $\omega D$ : $E = \omega D/h$. Or la dépense ne monte que d'un ou deux pour cent quand $\omega$ perd quinze points. La masse des salaires baisse donc presque autant que $\omega$. Les allocations empêchent la boucle de s'effondrer, mais elles ne recréent pas d'emplois. Elles ont aussi un coût que le modèle ne compte pas : elles ne sont financées ni par un impôt ni par une dette explicite (chapitre~\ref{ch:m-limites}).
 
 \section{Les profits en plus : la fuite et la redistribution}
 
@@ -98,7 +98,7 @@ On peut maintenant tout assembler (étape 4). Le revenu des ménages comprend le
 D = c_w\Bigl[\underbrace{\omega D}_{\text{salaires}} + \underbrace{b\,h\,(N-E)}_{\text{allocations}} + \underbrace{\tau (1-f)\, x\, D}_{\text{redistribution}}\Bigr]
     + c_k\Bigl[\underbrace{(1-\omega) - f\,x - \tau(1-f)\,x}_{\text{profits gardés en France}}\Bigr] D + Z .
 \]
-Avec $E = \omega D/h$, toutes les inconnues sont des multiples de $D$, sauf deux termes : les allocations que toucheraient les $N$ actifs, $c_w\,b\,h\,N$, et la dépense autonome $Z$. On regroupe les termes en $D$ à gauche (étape 5) :
+Avec $E = \omega D/h$, tous les termes sont des multiples de $D$, sauf deux : les allocations que toucheraient les $N$ actifs, $c_w\,b\,h\,N$, et la dépense autonome $Z$. On regroupe les termes en $D$ à gauche (étape 5) :
 \[
 D = \frac{c_w\, b\, h\, N + Z}{1 - c_w\,\omega(1-b) - c_w\,\tau(1-f)\,x - c_k\bigl[(1-\omega) - f\, x - \tau(1-f)\, x\bigr]} .
 \]
@@ -119,7 +119,7 @@ d'où
 Z = D_0\,\bigl[1 - c_w\, s_L^0 - c_k\,(1-s_L^0)\bigr] - c_w\, b\,(N - E_0)
   = 45{,}2 \times 0{,}205 - 0{,}9 \times 0{,}4 \times 2{,}45 = 8{,}4 .
 \]
-La dépense autonome vaut 18,5\,\% de la dépense totale. Le multiplicateur de 2025 est $1/0{,}439 = 2{,}3$ : chaque euro de dépense autonome ou d'allocation en fait 2,3.
+La dépense autonome vaut 18,5\,\% de la dépense totale. Le dénominateur de l'étape 5 vaut $1 - 0{,}9 \times 0{,}65 \times 0{,}6 - 0{,}6 \times 0{,}35 = 0{,}439$. Il ne faut pas le confondre avec la fuite de 0,205 de l'étape 2 : ici, le salaire ne compte que pour ce qu'il ajoute à l'allocation, d'où le facteur $1-b = 0{,}6$. Le multiplicateur de 2025 est $1/0{,}439 = 2{,}3$ : chaque euro de dépense autonome en fait 2,3 ; chaque euro d'allocation, dépensé à 90\,\%, en fait 2,1.
 \end{pasapas}
 
 Ce calage a une conséquence simple : sans IA, toutes les grandeurs restent à leur niveau de 2025, et le chômage reste à 7,7\,\% chaque année. Le script le vérifie par un test. Dans le code, $Z$ est la variable \code{g\_aut}.
@@ -128,7 +128,7 @@ $Z$ ne joue ici qu'un rôle : fermer la boucle au bon niveau. Il ne réagit à r
 
 \section{Ceux qui attendent une reconversion}
 
-Un dernier terme complète l'équation (étape 7). Le chapitre~\ref{ch:m-reconversion} montre que, quand l'emploi bouge trop vite, des postes du secteur main restent vacants : il n'y a pas assez de personnes formées pour les occuper. Leurs candidats attendent au chômage. Notons $M$ leur nombre, en millions. Ces personnes touchent l'allocation, $b\,h$, au lieu du salaire, $h$ : le revenu des ménages baisse de $(1-b)\,h\,M$, et la dépense avec lui :
+Un dernier terme complète l'équation (étape 7). Le chapitre~\ref{ch:m-reconversion} montre que, quand l'emploi bouge trop vite, des postes du secteur main restent vacants : il n'y a pas assez de personnes formées pour les occuper. Leurs candidats attendent au chômage, et le modèle les compte comme chômeurs : $E = E^d - M$, où $E^d$ est l'emploi demandé par la dépense. Notons $M$ leur nombre, en millions. Ces personnes touchent l'allocation, $b\,h$, au lieu du salaire, $h$ : le revenu des ménages baisse de $(1-b)\,h\,M$, et la dépense avec lui :
 \[
 D = \frac{c_w\, b\, h\, N - c_w\,(1-b)\,h\,M + Z}{\text{dénominateur ci-dessus}} .
 \]
@@ -137,7 +137,7 @@ Mais il y a une difficulté. Le nombre $M$ dépend lui-même de la dépense : mo
 \begin{pasapas}
 \textbf{Étape 7 : le point fixe, en 2030, dans le choc ×5 en 3 ans.} Le secteur main peut pourvoir 17,78 millions de postes cette année-là (chapitre~\ref{ch:m-reconversion}).
 \begin{itemize}
-\item Tour 1 : avec $M = 0$, $D = 45{,}2$. Le secteur main voudrait 21,3 millions de personnes : $M = 21{,}3 - 17{,}78 = 3{,}53$ millions attendent.
+\item Tour 1 : avec $M = 0$, $D = 45{,}2$. Le secteur main voudrait $E_m^d = 21{,}3$ millions de personnes : $M = 21{,}3 - 17{,}78 = 3{,}53$ millions attendent.
 \item Tour 2 : ces 3,53 millions touchent l'allocation au lieu du salaire. La dépense tombe à 40,8. Le secteur main ne veut plus que 19,3 millions de personnes : $M = 1{,}48$.
 \item Tour 3 : avec $M = 1{,}48$, $D = 43{,}3$, et $M = 2{,}67$.
 \item Puis $M = 1{,}98$ ; 2,38 ; 2,15 ; 2,28\ldots{} Les écarts se réduisent d'environ 40\,\% à chaque tour.
@@ -145,9 +145,9 @@ Mais il y a une difficulté. Le nombre $M$ dépend lui-même de la dépense : mo
 Le calcul converge vers $M = 2{,}23$ millions et $D = 42{,}4$, soit 6\,\% de moins qu'en 2025.
 \end{pasapas}
 
-Pourquoi le calcul converge-t-il ? Parce que chaque personne qui attend ne retire de la dépense qu'une part de son salaire : $c_w(1-b) = 0{,}54$, moins que 1. Cette baisse, multipliée par la boucle puis répartie entre les deux secteurs, supprime environ 0,6 poste du secteur main par personne en attente. Chaque tour corrige donc le précédent de moins que lui-même, et les tours s'amortissent, comme les tours de dépense de l'étape~1. Dans le script, c'est la boucle qui appelle \code{resoudre} jusqu'à ce que l'attente ne change plus.
+Pourquoi le calcul converge-t-il ? Suivons une personne de plus en attente. Elle retire 0,54 de dépense ($c_w(1-b)$), multiplié par la boucle (×2,3) : 1,23. Le secteur main tire de chaque euro 0,47 heure en 2030 ($\sigma_m/v_m$) : il perd environ 0,6 poste, donc 0,6 personne en attente. Chaque tour corrige le précédent dans l'autre sens, de 0,6 fois l'écart : la suite oscille, et les écarts s'amortissent. Dans le script, c'est la boucle qui appelle \code{resoudre} jusqu'à ce que l'attente ne change plus.
 
-Cet effet en retour compte. Dans le choc ×5 en 3 ans, il fait passer le pic de chômage de 18,9\,\% à 20,4\,\%. Paradoxalement, il réduit le nombre de personnes en attente : la dépense baisse, donc il y a moins de postes à pourvoir. Mais les postes qui disparaissent ainsi laissent leurs candidats au chômage tout de même.
+Cet effet en retour compte. Dans le choc ×5 en 3 ans, il fait passer le pic de chômage de 18,9\,\% à 20,4\,\%. Paradoxalement, il réduit le nombre de personnes en attente : la dépense recule, donc il y a moins de postes à pourvoir. Mais les postes qui disparaissent ainsi laissent leurs candidats au chômage tout de même.
 
 \section{Quand les prix baissent tout de suite, rien ne bouge}
 
@@ -178,7 +178,9 @@ Le tableau~\ref{tab:m-pas-a-pas} suit le cas central (gain fort, prix après 10 
 
 Un point du tableau est contre-intuitif. La dépense nominale $D$ \emph{ne baisse pas} : elle reste entre 101 et 102. Et pourtant le chômage passe de 7,7\,\% à 27\,\%. Comment est-ce possible ? Parce que $\omega$ baisse : chaque euro dépensé paie moins d'heures de travail. En 2040, un euro paie 0,504 heure, contre 0,65 en 2025, soit 22\,\% de moins. La dépense, elle, n'a monté que de 2\,\%. L'emploi vaut donc $1{,}02 \times 0{,}504/0{,}65 = 0{,}79$ fois celui de 2025 : $0{,}79 \times 29{,}35 = 23{,}2$ millions, et le chômage $1 - 23{,}2/31{,}8 = 27\,\%$. Avec les 100 actifs du fil rouge : 92 emplois en 2025, environ 73 en 2040.
 
-La dépense tient grâce aux allocations et aux profits (étape 3), mais elle n'achète plus autant de travail. Une économie peut donc dépenser autant qu'avant, produire plus qu'avant, et employer beaucoup moins de monde. C'est ce que montre la boucle, quand le gain reste dans les marges.
+La dépense tient grâce aux allocations et aux profits (étape 3), mais elle n'achète plus autant de travail : c'est la masse des salaires $\omega D$ qui baisse. Une économie peut donc dépenser autant qu'avant, produire plus, et employer beaucoup moins de monde.
+
+Les ménages, eux, consomment moins. La \emph{consommation réelle} $C$ est ce qu'ils dépensent, $c_w \times$ (salaires + allocations + redistribution), divisé par l'indice des prix $P$ : elle compte des quantités, pas des euros. C'est le pouvoir d'achat des ménages.
 
 \pourallerplusloin{%
 \textcite{onaran2014income} : la source de l'écart $c_w - c_k$ ; l'article montre aussi que la plupart des grandes économies ont une demande « tirée par les salaires ».\\

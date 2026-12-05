@@ -327,7 +327,7 @@ def ecrire_tableaux(toutes):
         fuites = (0, 0.1, 0.25, 0.5)
         f.write("\\begin{tabular}{@{}l" + "r" * len(fuites) + "@{}}\n\\toprule\n")
         f.write("Pic de chômage \\textbackslash{} fuite & " + " & ".join(fr(x, 2) for x in fuites) + " \\\\\n\\midrule\n")
-        for nom, p in (("Gain fort, prix après 10 ans", dict()), ("Gain fort, prix qui ne baissent pas", dict(theta=0.0))):
+        for nom, p in (("fort, prix après 10 ans (cas central)", dict()), ("fort, prix jamais", dict(theta=0.0))):
             pics = [max(l["chomage"] for l in scenario("s", fuite=x, **p)) for x in fuites]
             f.write(nom + " & " + " & ".join(f"{fr(100*x)}\\,\\%" for x in pics) + " \\\\\n")
         f.write("\\bottomrule\n\\end{tabular}\n")

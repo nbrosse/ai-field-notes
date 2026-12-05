@@ -103,22 +103,22 @@ En formule, la part des salaires dans la dépense totale est
 
 En 2025, tous les prix et toutes les productivités valent 1, donc $v_e = v_m = v_0$, et $\omega = (\sigma_e + \sigma_m)/v_0 = 1/v_0 = s_L^0 = 0{,}65$. Le modèle part bien de la part des salaires observée.
 
-Ce que la formule implique tient en une phrase : $\omega$ baisse quand la productivité monte \emph{sans que les prix baissent}. Si les prix baissent autant que la productivité monte ($p_e\,q_e = 1$), $v_e$ reste égal à $v_0$, et $\omega$ ne bouge pas. Le chapitre~\ref{ch:m-boucle} montre que c'est la clé de tout le modèle. Dans le script, c'est la variable \code{omega}, et $1-\omega$ est la part des profits.
+Ce que la formule implique tient en une phrase : $\omega$ baisse quand la productivité monte \emph{sans que les prix baissent}. Le chapitre~\ref{ch:m-boucle} montre pourquoi c'est la clé de tout le modèle. Dans le script, c'est la variable \code{omega}, et $1-\omega$ est la part des profits.
 
 \section{De la dépense aux emplois}
 
-Il reste à passer des heures aux personnes. Si $D$ est la dépense totale de l'année, elle paie $\omega D$ heures de travail. Si chaque personne en emploi travaille $h$ heures, le nombre de personnes en emploi est
+Il reste à passer des heures aux personnes. Si $D$ est la dépense totale de l'année, elle paie $\omega D$ heures de travail. Si chaque personne en emploi travaille $h$ heures, le nombre de personnes dont la dépense demande le travail est
 \[
-E = \frac{\omega\, D}{h} .
+E^d = \frac{\omega\, D}{h} .
 \]
 \begin{itemize}
-\item $E$ est l'emploi, en millions de personnes ;
+\item $E^d$ est l'\textbf{emploi demandé}, en millions de personnes. Les postes main ne sont pas tous pourvus tout de suite (chapitre~\ref{ch:m-reconversion}) : l'emploi effectif $E$ peut être plus bas ;
 \item $D$ est la dépense totale, comptée en salaires annuels de 2025 (un emploi à temps plein en 2025 vaut 1) ; elle est calculée au chapitre~\ref{ch:m-boucle} ;
 \item $h$ est la durée du travail par personne, égale à 1 en 2025 (environ 1\,500 heures par an).
 \end{itemize}
-L'emploi se répartit entre les secteurs de la même façon : $E_e = \sigma_e D/(v_e h)$ devant un écran, $E_m = \sigma_m D/(v_m h)$ à la main, et $E = E_e + E_m$.
+L'emploi se répartit entre les secteurs de la même façon : $E_e = \sigma_e D/(v_e h)$ devant un écran, $E_m^d = \sigma_m D/(v_m h)$ à la main, et $E^d = E_e + E_m^d$. On note $E_m$ les postes main effectivement pourvus.
 
-Avec les 100 actifs du fil rouge, en 2025 : 92 personnes en emploi, chacune payée 1, produisent $92 \times 1{,}54 = 142$ de valeur ajoutée. Cette valeur est dépensée : $D = 142$. On vérifie que $\omega D / h = 0{,}65 \times 142 / 1 = 92$. En 2032, si la dépense restait la même, $\omega$ passant à 0,561 ne paierait plus que $0{,}561 \times 142 = 80$ emplois : 12 personnes de plus au chômage.
+Avec les 100 actifs du fil rouge, en 2025 : 92 personnes en emploi, chacune payée 1, produisent $92 \times 1{,}54 = 142$ de valeur ajoutée. Cette valeur est dépensée : $D = 142$. On vérifie que $\omega D / h = 0{,}65 \times 142 = 92$. En 2032, si la dépense restait la même, $\omega$ passant à 0,561 ne paierait plus que $0{,}561 \times 142 = 80$ emplois : 12 personnes de plus au chômage.
 
 \paragraph{La durée du travail.} Depuis 1870, une partie des gains de productivité a été prise en temps libre : les heures annuelles par personne ont été divisées par plus de deux \parencite{huberman2007times}. Le modèle le permet avec un paramètre, $\eta$ : une part $\eta$ des gains de productivité moyens est prise en baisse des heures,
 \[
@@ -128,9 +128,9 @@ h = \bar q^{\,-\eta}, \qquad \bar q = \frac{1}{\omega}\left(\frac{\sigma_e}{v_e}
 \item $\bar q$ est la productivité moyenne de l'économie : la moyenne des productivités $q_e$ et $q_m$ des deux secteurs, pondérée par la part des heures qui y sont travaillées ($\sigma_i/v_i$ divisé par $\omega$) ;
 \item $\eta$ vaut 0 dans les scénarios principaux, et 0,2 dans la variante « partage du travail », un ordre de grandeur tiré de l'histoire française depuis 1950\afaire{sourcer $\eta \approx 0{,}2$ (rapport des baisses d'heures aux gains de productivité, France depuis 1950)}.
 \end{itemize}
-En 2040, dans le cas central, les heures écran représentent 28\,\% des heures, avec une productivité de 2,5, et les heures main 72\,\%, avec une productivité de 1 : $\bar q = 0{,}28 \times 2{,}5 + 0{,}72 \times 1 = 1{,}42$. Avec $\eta = 0{,}2$, on obtient $h = 1{,}42^{-0{,}2} = 0{,}93$ : chacun travaille 7\,\% de moins, et il faut 7\,\% de personnes en plus pour faire les mêmes heures. Dans le script, $\bar q$ est la variable \code{prod\_moy}, et $h$ la variable \code{h}.
+En 2040, dans le cas central, $\sigma_e = 0{,}44$, $v_e = 3{,}15$ et $\omega = 0{,}504$. Les heures écran sont $0{,}44/3{,}15 = 0{,}14$ heure par euro, sur 0,504 : 28\,\% des heures, avec une productivité de 2,5. Les heures main font les 72\,\% restants, avec une productivité de 1 : $\bar q = 0{,}28 \times 2{,}5 + 0{,}72 \times 1 = 1{,}42$. Avec $\eta = 0{,}2$, on obtient $h = 1{,}42^{-0{,}2} = 0{,}93$ : chacun travaille 7\,\% de moins, et il faut 7\,\% de personnes en plus pour faire les mêmes heures. Dans le script, $\bar q$ est la variable \code{prod\_moy}, et $h$ la variable \code{h}.
 
-\paragraph{Le plafond du plein emploi.} La formule $E = \omega D/h$ pourrait donner plus d'emplois qu'il n'y a d'actifs, si la dépense montait beaucoup. Le modèle l'interdit : si $\omega D/h$ dépasse $N = 31{,}8$ millions, l'emploi est plafonné à $N$, et la production avec lui. La dépense est alors ramenée à $D = N h/\omega$. Le script le signale par la variable \code{tension}. C'est un garde-fou : aucun des scénarios présentés n'atteint ce plafond. 
+\paragraph{Le plafond du plein emploi.} La formule $E^d = \omega D/h$ pourrait donner plus d'emplois qu'il n'y a d'actifs, si la dépense montait beaucoup. Le modèle l'interdit : si $E^d$ dépasse $N = 31{,}8$ millions, l'emploi est plafonné à $N$, et la production avec lui. La dépense est alors ramenée à $D = N h/\omega$. Le script le signale par la variable \code{tension}. C'est un garde-fou : aucun des scénarios présentés n'atteint ce plafond. 
 
 \pourallerplusloin{%
 \textcite{baumol1967unbalanced} : l'article fondateur de la « maladie des coûts », dix pages qui expliquent pourquoi le coiffeur et le concert deviennent relativement plus chers.\\

@@ -1,5 +1,5 @@
 % Annexes techniques : toutes les équations, les paramètres et leurs sources, du texte au code.
-\chapter{Toutes les équations sur une page}
+\chapter{Toutes les équations}
 \label{ch:m-equations}
 
 Voici le modèle complet, dans l'ordre où le script calcule une année $t$. Les symboles sont ceux du glossaire (annexe~\ref{ch:m-glossaire}). Le salaire horaire vaut 1, les prix de 2025 valent 1, et les emplois sont en millions de personnes.
@@ -16,6 +16,7 @@ Voici le modèle complet, dans l'ordre où le script calcule une année $t$. Les
   a(t) = \frac{S(t)-S(2025)}{1-S(2025)}, \qquad
   q_e(t) = \frac{1}{(1-a) + a/\gamma}, \qquad q_m = 1.
 \]
+Avant 2025 et sans IA, $q_e(t) = 1$ : on ne calcule $a$ qu'à partir de 2026.
 
 \paragraph{2. Prix et valeur ajoutée par heure.}
 \[
@@ -41,7 +42,7 @@ Le terme entre parenthèses de $h$ est la productivité moyenne, pondérée par 
   D = \frac{c_w\, b\, h\, N \;-\; c_w (1-b)\, h\, M \;+\; Z}
            {1 - c_w\,\omega(1-b) - c_w\,\tau(1-f)\,x - c_k\bigl[(1-\omega) - f x - \tau(1-f) x\bigr]}.
 \]
-Elle vient de $D = c_w[\text{salaires} + \text{allocations} + \text{redistribution}] + c_k[\text{profits gardés}] + Z$, avec des salaires $\omega D - hM$ et des allocations $b\,h\,(N - \omega D/h + M)$ : chaque personne en attente touche $b$ au lieu de 1.
+Elle vient de $D = c_w[\text{salaires} + \text{allocations} + \text{redistribution}] + c_k[\text{profits gardés}] + Z$, avec des salaires $\omega D - hM$ et des allocations $b\,h\,(N - \omega D/h + M)$ : chaque personne en attente touche $b\,h$ au lieu de $h$.
 
 \paragraph{6. Emplois demandés.}
 \[
@@ -54,10 +55,10 @@ Si $E^d > N$, l'emploi plafonne : $E^d = N$ et $D = N h/\omega$.
   J = \min\Bigl(\delta E_e(t-1),\; \max\bigl(0,\; \delta E_e(t-1) + E_e - E_e(t-1)\bigr)\Bigr),
 \]
 \[
-  E_m = \min\bigl(E_m^{d},\; E_m(t-1) + \delta E_e(t-1) - J + \bar R\bigr), \qquad
+  E_m = \min\bigl(E_m^{d},\; E_m(t-1) + \delta E_e(t-1) - J + \rho\bigr), \qquad
   M = E_m^{d} - E_m .
 \]
-$E_m(t-1)$ est l'emploi main \emph{pourvu} de l'année précédente. On répète les étapes 5 à 7 en partant de $M = 0$ jusqu'à ce que $M$ ne bouge plus (point fixe) ; la suite converge car $c_w(1-b) < 1$.
+$E_m(t-1)$ est l'emploi main \emph{pourvu} de l'année précédente. On répète les étapes 5 à 7 en partant de $M = 0$ jusqu'à ce que $M$ ne bouge plus (point fixe). Chaque tour multiplie l'écart par $-(\sigma_m/v_m)\,c_w(1-b)/\text{dénominateur}$, environ $-0{,}6$ en 2030 dans le choc ×5 : la suite oscille et converge.
 
 \paragraph{8. Emploi et chômage.}
 \[
@@ -96,17 +97,17 @@ Fiabilité : \note{A} source primaire lue ; \note{B} résumé secondaire ; \note
 \toprule
 Paramètre & Valeur & Source \\
 \midrule
-$\gamma$, gain maximal & ×1,4 ; ×3 ; ×5 & ×1,4 $\approx$ +0,7 point de productivité par an \parencite{aghion2024ai} \note{B} ; gains par tâche de +14 à +56\,\% \parencite{brynjolfsson2025generative,noy2023experimental} \note{A} ; ×3 et ×5 : hypothèses \\
-$t_m$, $\Delta$, diffusion & 2032 ; 15 ans (×5 : 2028 ; 3 ans) & Technologies passées : 25 à 40 ans de 10 à 90\,\% ; IA dans les entreprises françaises de 10 salariés ou plus : 6\,\% (2023), 18\,\% (2025), INSEE \note{A} \\
-$\varepsilon$, élasticité & 0,4 (1,2 en variante) & De 0,26 à 0,57 entre grands secteurs \parencite{comin2021structural,herrendorf2013two} \note{A} \\
-$\theta$, $R$, partage et retard & 1 ou 0 ; 0, 10 ou 20 ans & Hypothèses. Repère historique : la pause d'Engels, environ un demi-siècle de salaires en retard sur la productivité en Grande-Bretagne (1780--1840, le cœur entre 1800 et 1830 ; manuscrit~1, chapitre « Le charbon et les machines ») \parencite{allen2009engels} \note{C} \\
+$\gamma$, gain maximal & ×1,4 ; ×3 ; ×5 & ×1,4 $\approx$ +0,7 point de productivité par an \parencite{aghion2024ai} \note{B} ; gains par tâche de +14 à +67\,\% (40\,\% de temps en moins) \parencite{brynjolfsson2025generative,noy2023experimental} \note{A} ; ×3 et ×5 : hypothèses \\
+$t_m$, $\Delta$, diffusion & 2032 ; 15 ans (×5 : 2028 ; 3 ans) & L'ordinateur personnel : environ 25 ans de 10 à 75\,\% (États-Unis) ; IA dans les entreprises françaises de 10 salariés ou plus : 6\,\% (2023), 18\,\% (2025), INSEE \note{A} \\
+$\varepsilon$, élasticité & 0,4 (1,2 en variante) & De presque 0 à 0,85 selon la mesure (0,26 et 0,57 chez Comin et al.) \parencite{comin2021structural,herrendorf2013two} \note{A} \\
+$\theta$, $R$, partage et retard & 1 ou 0 ; 0 ou 10 ans dans les scénarios, 5 et 20 ans dans le tableau de sensibilité & Hypothèses. Repère historique : la pause d'Engels, environ un demi-siècle de salaires en retard sur la productivité en Grande-Bretagne (1780--1840, le cœur entre 1800 et 1830 ; manuscrit~1, chapitre « Le charbon et les machines ») \parencite{allen2009engels} \note{C} \\
 $c_w$, $c_k$ & 0,9 ; 0,6 & Écart de 0,3 pour la France \parencite{onaran2014income} \note{A} ; les niveaux sont moins sûrs \\
 $b$, allocation & 0,4 du salaire & Environ 70\,\% du salaire net, mais 40\,\% des chômeurs non indemnisés \note{B} \\
 $\tau$, redistribution & 0 ou 0,5 & Hypothèse \\
 $\eta$, temps libre & 0 ou 0,2 & France depuis 1950 : environ 0,2 \note{B} \\
 $f$, fuite & 0 ; 0,25 (de 0,1 à 0,5) & 83\,\% des dépenses de cloud et de logiciels des entreprises vont à des fournisseurs américains \parencite{asteres2025cloud} \note{A, méthode fragile} ; importations de services informatiques et de licences : 48\,Md€ en 2025 \parencite{bdf2026balance} \note{A}. La fuite porte sur les profits en plus, pas sur la dépense : 0,25 est un jugement \\
 $\delta$, départs & 1/42 par an & Une carrière d'environ 42 ans \note{C} \\
-$\bar R$, reconversion & 250\,000 par an & Record de l'exode rural : 0,8 point de l'emploi par an (1954--1964), INSEE \note{A} \\
+$\rho$, reconversion & 250\,000 par an & Record de l'exode rural : 0,8 point de l'emploi par an (1954--1964), INSEE \note{A} \\
 $k_0$, kWh par heure & 0,1 (de 0,005 à 1) & Construction à partir de 0,24 à 0,3\,Wh par requête \parencite{elsworth2025measuring} \note{B} et d'environ 41\,Wh par session d'agent \parencite{couch2026electricity} \note{C} ; l'équivalence entre une session et une heure de travail est le paramètre libre \\
 $g$, baisse des kWh & 10\,\% par an (de 0 à 30\,\%) & L'AIE observe une division par au moins 10 par an de l'énergie par tâche, mais les tâches s'alourdissent \parencite{iea2026keyquestions} \note{A} ; 10\,\% net : hypothèse \\
 $\upsilon$, utilisation & 0,5 & 71\,\% pour un site d'IA \parencite{epoch2026tco} \note{A} ; environ 20\,\% de la puissance raccordée en 2030 \parencite{rte2025bilan} \note{B} \\

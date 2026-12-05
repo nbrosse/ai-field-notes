@@ -20,10 +20,10 @@ Le modèle résume ce partage par deux paramètres : la part $\theta$ du gain qu
 \item $p_e(t)$ est le prix des services écran l'année $t$ (2025 = 1), et $p_m$ celui des services main, qui ne bouge pas ;
 \item $q_e(t-R)$ est la productivité du secteur écran $R$ années plus tôt : le prix d'aujourd'hui reflète les gains d'il y a $R$ ans ;
 \item $\theta$ est la part du gain qui passe dans les prix : 1 si tout y passe, 0 si rien n'y passe ;
-\item $R$ est le retard, ou la \textbf{pause} : 0, 10 ou 20 ans selon les scénarios.
+\item $R$ est le retard, ou la \textbf{pause} : 0 ou 10 ans dans les scénarios ; 5 et 20 ans dans le tableau de sensibilité.
 \end{itemize}
 
-Pourquoi un exposant négatif ? Avec $\theta = 1$, la formule donne $p_e = 1/q_e$. Si une heure produit 1,41 fois plus, le travail contenu dans une unité de service est divisé par 1,41, et son prix aussi : il passe à $1/1{,}41 \approx 0{,}71$. Le prix baisse exactement comme le coût en heures de travail. Avec $\theta = 0$, l'exposant est nul et $p_e = 1$ : le prix ne bouge jamais. Entre les deux, $\theta = 0{,}5$ donnerait $1{,}41^{-0{,}5} \approx 0{,}84$ : le prix baisse de 16\,\% au lieu de 29\,\%. Les scénarios du modèle n'utilisent que $\theta = 1$ (le gain finit dans les prix) ou $\theta = 0$ (« les prix ne baissent jamais »).
+Pourquoi un exposant négatif ? Avec $\theta = 1$, la formule donne $p_e = 1/q_e$. Si une heure produit 1,41 fois plus, le travail contenu dans une unité de service est divisé par 1,41, et son prix aussi : il passe à $1/1{,}41 \approx 0{,}71$. Le prix baisse exactement comme le coût en heures de travail. Avec $\theta = 0$, l'exposant est nul et $p_e = 1$ : le prix ne bouge jamais. Entre les deux, $\theta = 0{,}5$ donnerait $1{,}41^{-0{,}5} \approx 0{,}84$ : le prix baisse de 16\,\% au lieu de 29\,\%. Les scénarios du modèle n'utilisent que $\theta = 1$ (le gain finit dans les prix) ou $\theta = 0$ (« prix jamais »).
 
 \begin{pasapas}
 \textbf{Le prix dans le cas central.} Le cas central a $\theta = 1$ et $R = 10$ ans. Le prix d'une année est donc l'inverse de la productivité dix ans plus tôt.
@@ -84,19 +84,19 @@ Si les prix baissent tout de suite, $p_e \, q_e = 1$ : la valeur ajoutée par he
 Pour les 43 employés du fil rouge, supposons que les clients achètent la même quantité de services écran qu'en 2025 (au même prix, ils dépensent la même somme). Il faut 45\,580 heures au lieu de 64\,500. Les clients paient toujours $64\,500 \times 1{,}54 \approx 99\,000$. Mais les salaires ne font plus que 45\,580, au lieu de 64\,500 : près de 19\,000 heures de salaire sont passées aux profits.
 \end{pasapas}
 
-Ce transfert des salaires vers les profits est le point de départ de la boucle de la consommation (chapitre~\ref{ch:m-boucle}) : les profits sont moins dépensés que les salaires, donc la dépense baisse, et l'emploi avec elle.
+Ce transfert des salaires vers les profits est le point de départ de la boucle de la consommation (chapitre~\ref{ch:m-boucle}) : les profits sont moins dépensés que les salaires, et chaque euro dépensé paie moins d'heures : l'emploi baisse, même si la dépense totale, elle, ne baisse presque pas (chapitre~\ref{ch:m-boucle}).
 
 \begin{debat}
 \textbf{La pause d'Engels.} L'histoire a connu une longue pause. Pendant la révolution industrielle anglaise, la production par travailleur augmente de 46\,\% entre 1780 et 1840, et le salaire réel de 12\,\% seulement. Le cœur de la pause se situe entre 1800 et 1830. Les gains vont aux profits, et la part du travail dans le revenu baisse. Puis la situation se retourne : de 1840 à 1900, le salaire réel augmente plus vite que la production. L'historien Robert Allen a donné à ce phénomène le nom de « pause d'Engels » \parencite{allen2009engels}. Comme le raconte le manuscrit~1, \emph{Comment on en est arrivé là}, l'attente a duré environ un demi-siècle, soit toute une vie de travail.
 
 Le mécanisme était différent. À l'époque, ce sont les salaires qui n'ont pas suivi la productivité. Dans le modèle, le salaire horaire est fixé, et le gain devrait arriver aux ménages par la baisse des prix. Mais l'effet est le même : si les prix ne baissent pas, une heure de travail n'achète pas plus qu'avant, et le gain reste aux profits.
 
-L'ampleur de la pause anglaise est discutée (voir le manuscrit~1). Le modèle ne prend pas parti : il retient des retards de 10 et 20 ans, plus courts que la pause d'Engels, et teste aussi l'absence de retard.
+L'ampleur de la pause anglaise est discutée (voir le manuscrit~1). Le modèle ne prend pas parti : il retient 0 ou 10 ans dans les scénarios, et 5 et 20 ans dans le tableau de sensibilité, tous plus courts que la pause d'Engels.
 \end{debat}
 
 \section{Le paramètre le plus important, et le moins connu}
 
-Le retard $R$ décide de presque tout. Dans le cas central, sans pause ($R = 0$), le chômage ne bouge pas : il reste à 7,7\,\%. Avec une pause de 5 ans, il monte jusqu'à 19,8\,\%. Avec 10 ans, jusqu'à 27,7\,\%. Avec 20 ans, jusqu'à 34,1\,\% (tableau~\ref{tab:m-sensibilite}). Le gain de l'IA, lui, compte moins : avec le gain prudent (×1,4), le chômage reste aussi à 7,7\,\% sans pause. La productivité donne l'ampleur du choc ; c'est la pause qui décide s'il y a du chômage.
+Le retard $R$ décide de presque tout. Avec le gain fort, sans pause ($R = 0$), le chômage ne bouge pas : il reste à 7,7\,\%. Avec une pause de 5 ans, il monte jusqu'à 19,8\,\%. Avec 10 ans, jusqu'à 27,7\,\%. Avec 20 ans, jusqu'à 34,1\,\% (tableau~\ref{tab:m-sensibilite}). Le gain de l'IA, lui, compte moins : avec le gain prudent (×1,4), le chômage reste aussi à 7,7\,\% sans pause. La productivité donne l'ampleur du choc ; c'est la pause qui décide s'il y a du chômage.
 
 Or ce retard est très mal connu. Aucune donnée ne dit aujourd'hui si les prix des services de bureau baissent avec l'IA, ni à quelle vitesse. Il dépend de la concurrence entre les entreprises qui vendent ces services, de la part qui revient aux fournisseurs d'IA, souvent étrangers (chapitre~\ref{ch:m-boucle}), et des règles que fixe l'État. C'est donc aussi le paramètre qui mérite le plus d'être surveillé : les indices de prix des services aux entreprises sont l'un des premiers signaux à suivre (chapitre~\ref{ch:m-limites}).
 

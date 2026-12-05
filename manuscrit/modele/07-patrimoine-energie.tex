@@ -6,9 +6,9 @@
 
 \section{Un calcul à côté, sans retour}
 
-Les chapitres précédents forment une boucle : la production fixe les prix, les prix fixent la dépense, la dépense fixe l'emploi, et l'emploi revient dans la dépense. Le bloc de ce chapitre est hors de la boucle. On le calcule une fois l'année résolue, mais il ne renvoie rien à l'économie : ni la valeur du patrimoine, ni l'électricité, ni le coût de l'IA ne modifient la dépense ou l'emploi.
+Les chapitres précédents forment une boucle : la dépense fixe l'emploi, et l'emploi revient dans la dépense. Le bloc de ce chapitre est hors de la boucle. On le calcule une fois l'année résolue, et il ne modifie ni la dépense ni l'emploi.
 
-Pour le patrimoine, c'est un choix de simplicité : les propriétaires ne dépensent pas plus quand leurs actifs valent plus. Pour l'énergie et le coût, la raison est plus solide : ce coût est négligeable devant les salaires. L'IA fait une heure de travail pour quelques centimes, quand une heure de salarié en coûte des dizaines d'euros ; même faux d'un facteur 10, ce coût ne pèse pas sur l'économie.
+Pour le patrimoine, c'est un choix de simplicité : les propriétaires ne dépensent pas plus quand leurs actifs valent plus. Pour l'énergie et le coût, la raison est plus solide : l'IA fait une heure de travail pour environ 15 centimes aujourd'hui, 2 en 2045, contre environ 40\,€ pour un salarié. Même faux d'un facteur 10, ce coût ne pèse pas.
 
 \section{Le patrimoine vaut ce qu'il rapporte}
 
@@ -35,7 +35,7 @@ On mesure le patrimoine national en \emph{années de revenu national} : un patri
 \end{itemize}
 On retire $f\,x$ parce qu'un profit versé à l'étranger rapporte à un patrimoine étranger : il n'entre pas dans le patrimoine des Français.
 
-\paragraph{Ce qu'elle implique.} Le patrimoine suit exactement la part des profits (tableau~\ref{tab:m-resultats}). Si les prix baissent tout de suite, la part des salaires reste à 65\,\% et le patrimoine reste à 6,2 années. Dans le cas central, il atteint 7,8 années en 2045 ; si les prix ne baissent jamais, 9,7 années. Avec 25\,\% de fuite, le cas central monte à 7,4 années seulement, et le cas « prix jamais » à 8,8. Capter la rente ne profite pas aux patrimoines français si la rente part ailleurs.
+\paragraph{Ce qu'elle implique.} Le patrimoine suit exactement la part des profits (tableau~\ref{tab:m-resultats}). Dans le scénario « fort, prix tout de suite », la part des salaires reste à 65\,\% et le patrimoine reste à 6,2 années. Dans le cas central, il atteint 7,8 années en 2045 ; si les prix ne baissent jamais, 9,7 années. Avec 25\,\% de fuite, le cas central monte à 7,4 années seulement, et le scénario « fort, prix jamais » à 8,8. Les profits en plus sont une \emph{rente} : un revenu tiré d'une position, ici posséder l'IA, et non d'un travail en plus. Capter cette rente ne profite pas aux patrimoines français si elle part ailleurs.
 
 La formule ne capte pas ce qui fait bouger le rendement lui-même : les taux d'intérêt, les anticipations, les bulles. Elle dit seulement qu'à rendement donné, plus de profits, c'est plus de patrimoine, et des écarts de fortune qui se creusent.
 
@@ -44,7 +44,7 @@ Dans le script, ce sont les variables \code{r0} et \code{beta} de la fonction \c
 \begin{figure}[tbp]
 \centering
 \resizebox{\linewidth}{!}{\input{figures/fig-modele-ia-extensions}}
-\caption[Jeunes, fuite, coût et électricité]{\textbf{Quatre calculs autour du cas principal.} \emph{En haut à gauche} : les embauches de débutants dans les métiers écran, en milliers par an. Elles sont égales aux départs à la retraite (environ 330\,000 par an sans IA) moins les postes perdus ; quand les postes perdus dépassent les départs, elles tombent à zéro (chapitre~\ref{ch:m-reconversion}). \emph{En haut à droite} : le chômage, gain fort, quand 25\,\% des profits en plus partent à l'étranger (tirets) ou restent en France (trait plein). \emph{En bas à gauche} : le coût de l'IA par heure de travail faite (usure des puces et des bâtiments, énergie, exploitation), en échelle logarithmique : chaque graduation multiplie par 10. Le pointillé est le coût d'un salarié. \emph{En bas à droite} : l'électricité de l'IA selon la baisse annuelle des kWh par heure, gain fort, prix tout de suite. La France consomme 451\,TWh par an. Scénarios illustratifs, pas des prévisions.}
+\caption[Jeunes, fuite, coût et électricité]{\textbf{Quatre calculs autour du cas central.} \emph{En haut à gauche} : les embauches de débutants dans les métiers écran, en milliers par an. Elles sont égales aux départs à la retraite (environ 330\,000 par an sans IA) moins les postes perdus ; quand les postes perdus dépassent les départs, elles tombent à zéro (chapitre~\ref{ch:m-reconversion}). \emph{En haut à droite} : le chômage, gain fort, quand 25\,\% des profits en plus partent à l'étranger (tirets) ou restent en France (trait plein). \emph{En bas à gauche} : le coût de l'IA par heure de travail faite (usure des puces et des bâtiments, énergie, exploitation), en échelle logarithmique : chaque graduation multiplie par 10. Le pointillé est le coût d'un salarié. \emph{En bas à droite} : l'électricité de l'IA selon la baisse annuelle des kWh par heure, scénario « fort, prix tout de suite ». La France consomme 451\,TWh par an. Scénarios illustratifs, pas des prévisions.}
 \label{fig:m-extensions}
 \end{figure}
 
@@ -60,7 +60,7 @@ Dans le script, ce sont les variables \code{r0} et \code{beta} de la fonction \c
 \[
   H_{IA} = (q_e - 1)\, E_e\, h \times 1\,500 .
 \]
-En 2045, si les prix baissent tout de suite, $q_e \approx 2{,}86$ et $E_e \approx 9{,}4$ millions : l'IA fait $1{,}86 \times 9{,}4$ millions $\times\,1\,500 \approx 26$ milliards d'heures, presque deux fois les heures des humains du secteur.
+En 2045, dans le scénario « fort, prix tout de suite », $q_e \approx 2{,}86$ et $E_e \approx 9{,}4$ millions : l'IA fait $1{,}86 \times 9{,}4$ millions $\times\,1\,500 \approx 26$ milliards d'heures, presque deux fois les heures des humains du secteur.
 
 \paragraph{Les TWh, les GW, les milliards.} Chaque heure faite par l'IA consomme $k_0 = 0{,}1$\,kWh en 2025, refroidissement compris, et ce chiffre baisse de $g = 10\,\%$ par an : $k(t) = k_0 (1-g)^{t-2025}$. Alors
 \[
@@ -77,7 +77,7 @@ En 2045, si les prix baissent tout de suite, $q_e \approx 2{,}86$ et $E_e \appro
 \end{itemize}
 Ces deux coûts viennent d'Epoch AI \parencite{epoch2026tco}, ramenés au GW de site et convertis en euros (annexe~\ref{ch:m-parametres}).
 
-Suite de l'exemple de 2045 : $k = 0{,}1 \times 0{,}9^{20} \approx 0{,}012$\,kWh, d'où 0,3\,TWh, soit environ 0,07\,GW. Cela représente environ 2\,Md€ de puces et de bâtiments, et un demi-milliard d'euros de coût par an.
+Suite de l'exemple de 2045 : $k(2045) = 0{,}1 \times 0{,}9^{20} \approx 0{,}012$\,kWh, d'où 0,3\,TWh, soit environ 0,07\,GW. Cela représente environ 2\,Md€ de puces et de bâtiments, et un demi-milliard d'euros de coût par an.
 
 \paragraph{Le coût par heure.} Si on divise le coût annuel par les heures faites, le volume disparaît :
 \[
@@ -94,7 +94,7 @@ Suite de l'exemple de 2045 : $k = 0{,}1 \times 0{,}9^{20} \approx 0{,}012$\,kWh,
 Un salarié coûte environ 40\,€ de l'heure, charges comprises \afaire{sourcer le coût horaire moyen du travail de 40\,€ (INSEE ou Eurostat, coût de la main-d'œuvre)}. L'IA est plus de 250 fois moins chère. Avec la baisse de 10\,\% par an, elle ne coûte plus que 2 centimes en 2045.
 \end{pasapas}
 
-\paragraph{Ce qu'elle implique.} Le coût par heure ne dépend que de deux choses : les kWh par heure et le coût d'un GW. Les deux sont incertains. L'hypothèse haute (1\,kWh par heure, sans baisse) donne 1,5\,€ ; l'hypothèse basse (0,005\,kWh), moins d'un centime. Même dans l'hypothèse haute, l'écart avec le salaire reste de l'ordre de 25. Ni l'argent ni l'électricité ne freinent donc la diffusion de l'IA dans le modèle. Le prix facturé par les fournisseurs est plus élevé : leurs marges sont une partie de la fuite.
+\paragraph{Ce qu'elle implique.} Le coût par heure ne dépend que de deux choses : les kWh par heure et le coût d'un GW. Les deux sont incertains. L'hypothèse haute (1\,kWh par heure, sans baisse) donne 1,5\,€ ; l'hypothèse basse (0,005\,kWh), moins d'un centime. Même dans l'hypothèse haute, l'écart avec le salaire reste de l'ordre de 25. Le coût ne freine donc pas la diffusion de l'IA dans le modèle. Le prix facturé par les fournisseurs est plus élevé : leurs marges sont une partie de la fuite.
 
 Dans le script, ce sont les variables \code{h\_ia}, \code{twh\_ia}, \code{gw}, \code{capital\_ia} et \code{cout\_h}.
 
@@ -104,22 +104,19 @@ Dans le script, ce sont les variables \code{h\_ia}, \code{twh\_ia}, \code{gw}, \
 
 \section{Les ordres de grandeur électriques}
 
-
-Dans la figure~\ref{fig:m-extensions}, le panneau du coût montre l'écart d'échelle : même la courbe haute reste à plus d'un facteur 10 sous le salaire. Le panneau de l'électricité montre que tout dépend de la baisse des kWh : sans baisse, l'IA consomme jusqu'à 2,7\,TWh en 2050 ; avec 10\,\% de baisse par an, au plus 0,5\,TWh ; avec 30\,\%, presque rien. En haut, le panneau des jeunes est traité au chapitre~\ref{ch:m-reconversion} (l'IA ne licencie pas en masse, elle ferme la porte d'entrée aux débutants) ; celui de la fuite, au chapitre~\ref{ch:m-scenarios} (25\,\% de fuite ajoutent 4 points environ au pic de chômage).
-
-Ces TWh, il faut les comparer à ce que consomme la France :
+Dans la figure~\ref{fig:m-extensions}, le panneau de l'électricité montre que tout dépend de la baisse des kWh : sans baisse, l'IA consomme jusqu'à 2,7\,TWh en 2050 ; avec 10\,\% de baisse par an, au plus 0,5\,TWh ; avec 30\,\%, presque rien. Il faut comparer ces TWh à ce que consomme la France :
 \begin{itemize}
-\item \textbf{La France consomme 451\,TWh d'électricité par an} \parencite{rte2026bilan}. Ses centres de données en consomment de 5 à 10\,TWh ; RTE en prévoit de 21 à 32 en 2035 \parencite{rte2025bilan} \note{B}. Dans le modèle, l'IA consomme au plus 2 à 3\,TWh par an sans baisse des kWh, et au plus 0,5\,TWh avec 10\,\% de baisse par an, sauf dans le choc très rapide (environ 2\,TWh en 2031). L'hypothèse haute (1\,kWh par heure, sans baisse) donnerait environ 27\,TWh en 2050 : l'ordre de grandeur des projections de RTE.
-\item \textbf{Usages français, sites étrangers.} Selon l'ADEME, sur environ 105\,TWh consommés pour des usages français en 2035, environ 37\,TWh le seraient en France \note{B} \afaire{ajouter la référence de la prospective ADEME 2024--2060 (janvier 2026)}. Les TWh du modèle sont des usages, pas forcément des consommations, français.
+\item \textbf{La France consomme 451\,TWh d'électricité par an} \parencite{rte2026bilan}. Ses centres de données en consomment de 5 à 10\,TWh ; RTE en prévoit de 21 à 32 en 2035 \parencite{rte2025bilan} \note{B}. Dans le modèle, l'IA en consomme au plus 0,5 par an avec 10\,\% de baisse des kWh, sauf dans le choc très rapide (environ 2\,TWh en 2031). L'hypothèse haute (1\,kWh par heure, sans baisse) donnerait environ 27\,TWh en 2050 : l'ordre de grandeur des projections de RTE.
+\item \textbf{Usages français, sites étrangers.} Selon l'ADEME, sur environ 105\,TWh consommés pour des usages français en 2035, environ 37\,TWh le seraient en France \note{B} \afaire{ajouter la référence de la prospective ADEME 2024--2060 (janvier 2026)}. Les TWh du modèle sont des usages français, pas forcément consommés en France.
 \item \textbf{L'énergie pèse peu dans le coût.} Pour un site d'IA, l'énergie fait environ 7\,\% du coût total annuel (0,59 sur 8,5\,Md\$ par GW) ; les puces, environ 60\,\% \parencite{epoch2026tco}. La contrainte est le capital et les raccordements au réseau (5,8\,GW sécurisés sur 28,6\,GW demandés en France début 2026 \note{B}), pas le prix du kWh.
-\item \textbf{Les annonces sont des flux, pas des stocks.} Les 109\,Md€ annoncés en février 2025 (puis 93\,Md€ en 2026) sont des investissements bruts, étalés sur plusieurs années, dans des puces qui s'usent en 5 ans environ. Rapportés au patrimoine national (20\,196\,Md€ fin 2025) ou aux machines et équipements (831\,Md€), ils en feraient au plus 0,5 et 13\,\% \parencite{insee2026patrimoine}. Et ce capital appartient en grande partie à des investisseurs étrangers.
+\item \textbf{Les annonces sont des flux, pas des stocks.} Les 109\,Md€ annoncés en février 2025 (puis 93\,Md€ en 2026) sont des investissements bruts, étalés sur plusieurs années, dans des puces qui s'usent en 5 ans. Rapportés au patrimoine national (20\,196\,Md€ fin 2025) ou aux machines et équipements (831\,Md€), ils en feraient au plus 0,5 et 13\,\% \parencite{insee2026patrimoine}, et ce capital est en grande partie étranger.
 \end{itemize}
 
 \section{Ce qu'on en retient}
 
 \textbf{L'IA n'est pas une révolution énergétique : elle consomme un peu d'énergie, elle n'en apporte pas.} Le charbon puis le pétrole avaient levé une limite physique de la production (manuscrit~1) ; l'IA remplace du travail par un peu d'électricité et beaucoup de puces.
 
-\textbf{La valeur du capital de l'IA vient des profits qu'il capte, pas des machines.} Le capital physique du modèle reste de quelques milliards d'euros, au plus une vingtaine sans baisse des kWh. L'effet des marges sur le patrimoine se compte, lui, en années de revenu national, soit 1,6 année de plus dans le cas central en 2045. Ce qui compte n'est pas ce que coûtent les centres de données, mais à qui reviennent les gains.
+\textbf{La valeur du capital de l'IA vient des profits qu'il capte, pas des machines.} Le capital physique du modèle reste de quelques milliards d'euros, au plus une vingtaine sans baisse des kWh. L'effet des marges sur le patrimoine se compte, lui, en années de revenu national, soit 1,6 année de plus dans le cas central en 2045.
 
 \pourallerplusloin{
 \textcite{epoch2026tco} détaille le coût d'un centre de données d'IA d'un gigawatt, poste par poste : c'est la source de $c_K$ et $c_A$.\\
