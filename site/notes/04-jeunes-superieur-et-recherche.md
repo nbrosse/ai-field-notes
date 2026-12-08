@@ -1,4 +1,10 @@
-# 04 — Les jeunes, l'enseignement supérieur et la recherche face à l'IA
+---
+title: "Les jeunes, l'enseignement supérieur et la recherche face à l'IA"
+date: 2026-11-25
+description: "Ce que le modèle dit des débutants, et ce qu'il en découle pour l'enseignement supérieur et la recherche."
+categories: [jeunes, recherche]
+draft: true
+---
 
 *Discussion du 2026-11-25. Elle prolonge le modèle du manuscrit (`manuscrit/plan-modele-ia.md`, sections « Qui porte l'ajustement ? » et « Les jeunes dans un scénario raisonnable »). Les chiffres marqués (à vérifier) sont de mémoire. Le reste vient des données du dépôt, avec leur source.*
 
@@ -18,7 +24,7 @@ Deux réserves :
 
 ## 2. Le supérieur et la recherche : les ordres de grandeur
 
-**Dans le dépôt** (`articles/economie-des-sciences/data/`, consulté le 2026-11-11) :
+**Dans le dépôt** (ancien article sur l'économie des sciences, consulté le 2026-11-11 ; voir l'historique Git) :
 
 | Indicateur | Chiffre | Source |
 |---|---|---|
@@ -62,7 +68,7 @@ On aurait donc un changement de composition plus qu'une chute du total, hors dé
 
 ## 4. Pourquoi l'État continuerait-il à payer ?
 
-**Les raisons historiques** (`articles/economie-des-sciences`) :
+**Les raisons historiques** (ancien article sur l'économie des sciences) :
 - former les cadres de l'État et de l'industrie : Polytechnique (1794) et les corps techniques ;
 - le bien public (Nelson 1959, Arrow 1962) : une entreprise ne capte qu'une partie des retombées de la recherche fondamentale ;
 - la guerre et la puissance : après 1940, les États deviennent les premiers financeurs de la recherche ;
@@ -123,4 +129,4 @@ Transmettre des connaissances, l'IA le fera de mieux en mieux et pour presque ri
 - La part du privé dans le supérieur.
 - Les précédents des études refuges (années 1990, après 2008).
 - Les précédents de coupes budgétaires dans le supérieur (par exemple le Royaume-Uni en 2012).
-- Une place dans le manuscrit 2 : à la suite de « Réformer l'éducation vite » dans `plan-modele-ia.md`, ou dans la conclusion de `articles/economie-des-sciences/sections/11-perspectives.tex` (« qui finance le reste ? »).
+- Une place dans le manuscrit 2 : à la suite de « Réformer l'éducation vite » dans `plan-modele-ia.md`, ou dans le chapitre 8 du manuscrit 1, « Le savoir devient une industrie » (« qui finance le reste ? »).
