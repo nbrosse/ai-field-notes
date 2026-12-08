@@ -1,0 +1,59 @@
+---
+title: "Un modèle simple du choc de l'IA"
+subtitle: "France, 2025–2050 : comment il marche, équation par équation"
+---
+
+::: {.chapeau}
+Près de la moitié des emplois français se font devant un écran, et l'IA sait faire une partie croissante de ce travail. Que devient alors l'emploi ? Ce livre ne répond pas par une prévision. Il construit un modèle volontairement simple, qu'on peut refaire à la main, pour montrer quels paramètres décident de l'issue.
+:::
+
+[Télécharger le PDF](../pdf/modele-ia.pdf){.btn .btn-primary} [Essayer le modèle](../modele/index.qmd){.btn .btn-outline-secondary}
+
+## Trois résultats
+
+1. **Le chômage vient du partage des gains, pas de la productivité.** Si les gains de l'IA passent dans les prix, l'emploi se déplace d'un secteur à l'autre sans chômage durable, si le choc n'est pas trop rapide. S'ils restent dans les marges des entreprises, la part des salaires baisse, donc l'emploi, puis la dépense des ménages. Quand une part de ces marges part à l'étranger, c'est pire.
+2. **L'IA ne licencie pas en masse : elle ferme la porte d'entrée aux débutants.** Dans un scénario raisonnable, les métiers de bureau perdent leurs emplois d'abord au rythme des départs à la retraite non remplacés. Ce sont les jeunes qui n'y entrent plus.
+3. **Ni l'argent ni l'électricité ne freinent.** L'IA coûte une quinzaine de centimes par heure de travail faite en 2025, contre des dizaines d'euros pour une heure de salarié. Ce qui freine, ce sont l'adoption par les organisations, la reconversion des personnes, et, en cas de choc très rapide, les puces et les raccordements électriques.
+
+## Les cinq scénarios principaux
+
+```{ojs}
+//| echo: false
+import {scenario, PRINCIPAUX} from "../modele/modele.js"
+
+chomage = PRINCIPAUX.flatMap(([nom, p]) =>
+  scenario(nom, p).map(l => ({scenario: nom, annee: l.annee, chomage: 100 * l.chomage})))
+
+Plot.plot({
+  width: 760, height: 380, marginLeft: 45,
+  x: {label: null, tickFormat: d => String(d)},
+  y: {label: "Chômage (%)", grid: true, zero: true},
+  color: {legend: true, domain: PRINCIPAUX.map(([n]) => n),
+          range: ["#9aa5b1", "#2f6db5", "#4e8a3a", "#c0392b", "#e0a800"]},
+  marks: [
+    Plot.line(chomage, {x: "annee", y: "chomage", stroke: "scenario", strokeWidth: 2}),
+    Plot.tip(chomage, Plot.pointer({x: "annee", y: "chomage",
+      title: d => `${d.scenario}\n${d.annee} : ${d.chomage.toFixed(1).replace(".", ",")} %`}))
+  ]
+})
+```
+
+*Taux de chômage dans les cinq scénarios principaux. « Fort » : la productivité du travail sur écran est multipliée par 3, la moitié du gain étant atteinte en 2032. Les scénarios diffèrent par le moment où les gains passent dans les prix. Scénarios illustratifs, pas des prévisions : le sens des effets est robuste, leur niveau est exagéré par la simplicité du modèle.*
+
+## Les chapitres
+
+| | Chapitre |
+|---|---|
+| 1 | Ce qu'un modèle peut dire |
+| 2 | Le point de départ : la France de 2025 |
+| 3 | La production : une courbe en S |
+| 4 | Les prix : qui reçoit le gain ? |
+| 5 | L'emploi : où va la dépense ? |
+| 6 | La boucle de la consommation |
+| 7 | La reconversion et les jeunes |
+| 8 | À côté : le patrimoine, l'énergie, le coût |
+| 9 | Les scénarios |
+| 10 | Ce que le modèle ne fait pas |
+| A–D | Toutes les équations ; les paramètres et leurs sources ; du texte au code ; les symboles |
+
+Chaque chapitre suit la même séquence : l'idée en mots, un exemple chiffré, la formule, ce qu'elle implique et ce qu'elle ne capte pas, et enfin son nom dans le programme. Le programme est en Python ([`manuscrit/scripts/modele_ia.py`](https://github.com/nbrosse/ai-field-notes/blob/main/manuscrit/scripts/modele_ia.py)) ; le [modèle interactif](../modele/index.qmd) en est la traduction exacte en JavaScript.

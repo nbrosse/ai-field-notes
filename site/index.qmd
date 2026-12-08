@@ -1,0 +1,62 @@
+---
+title: "AI Field Notes"
+subtitle: "Ce que l'IA change dans la société, à partir des données et d'un modèle simple"
+toc: false
+listing:
+  id: dernieres-notes
+  contents: notes/*.md
+  type: table
+  sort: "date desc"
+  fields: [date, title, description]
+  field-display-names:
+    date: Date
+    title: Note
+    description: Question
+  date-format: "D MMMM YYYY"
+  max-items: 5
+  sort-ui: false
+  filter-ui: false
+---
+
+L'intelligence artificielle rend bon marché un travail de l'esprit : écrire, résumer, traduire, programmer, analyser. C'est ce travail qui occupe aujourd'hui près de la moitié des emplois en France. Ce site rassemble des réflexions sur ce que cela peut changer, en partant des chiffres plutôt que des prédictions.
+
+Il y a trois sortes de textes :
+
+- **deux livres courts**, illustrés et sourcés, à lire en PDF ;
+- **des notes**, plus brèves, sur une question précise ;
+- **un modèle interactif**, pour faire varier soi-même les hypothèses du second livre.
+
+## Les livres
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+::: {.carte-livre}
+### [Comment on en est arrivé là](livres/histoire.qmd)
+*Énergie, travail, revenus : la longue histoire de la société d'aujourd'hui.*
+
+Il y a deux siècles, six Français sur dix travaillaient la terre. Aujourd'hui, huit sur dix travaillent dans les services. Comment cette société, récente et rare, s'est-elle formée, et sur quoi repose-t-elle ?
+
+[Présentation](livres/histoire.qmd) · [PDF](pdf/histoire.pdf)
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.carte-livre}
+### [Un modèle simple du choc de l'IA](livres/modele-ia.qmd)
+*France, 2025–2050 : comment il marche, équation par équation.*
+
+Un modèle à deux secteurs, qu'on peut refaire à la main. Sa réponse principale : le chômage dépend moins de la vitesse des machines que de la façon dont on partage leurs gains.
+
+[Présentation](livres/modele-ia.qmd) · [PDF](pdf/modele-ia.pdf) · [Modèle interactif](modele/index.qmd)
+:::
+:::
+
+:::
+
+## Les dernières notes
+
+::: {#dernieres-notes}
+:::
+
+[Toutes les notes](notes/index.qmd)

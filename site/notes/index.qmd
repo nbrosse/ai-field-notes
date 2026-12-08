@@ -1,0 +1,14 @@
+---
+title: "Notes"
+description: "Des réflexions courtes, chacune sur une question précise."
+toc: false
+listing:
+  contents: "*.md"
+  type: default
+  sort: "date desc"
+  categories: true
+  date-format: "D MMMM YYYY"
+  fields: [date, title, description, categories]
+---
+
+Chaque note part d'une question, propose une réponse provisoire, et finit par des questions ouvertes. Ce sont des pistes de réflexion, pas des textes définitifs.
