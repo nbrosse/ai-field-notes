@@ -23,14 +23,12 @@ INGEST := uvx gitingest
 
 digest: | build
 	rm -rf $(STAGE) && mkdir -p $(STAGE)/tout
-	$(RSYNC_TEXTE) README.md manuscrit articles notes $(STAGE)/tout/
+	$(RSYNC_TEXTE) README.md manuscrit notes $(STAGE)/tout/
 	$(INGEST) $(STAGE)/tout -o $(DIGEST)/tout.txt
 	$(INGEST) $(STAGE)/tout/manuscrit -o $(DIGEST)/manuscrit.txt
 	$(INGEST) $(STAGE)/tout/notes -o $(DIGEST)/notes.txt
 	mkdir -p $(STAGE)/manuscrit-notes && cp -r $(STAGE)/tout/manuscrit $(STAGE)/tout/notes $(STAGE)/manuscrit-notes/
 	$(INGEST) $(STAGE)/manuscrit-notes -o $(DIGEST)/manuscrit-notes.txt
-	for a in $(STAGE)/tout/articles/*/; do \
-	  $(INGEST) $$a -o $(DIGEST)/article-$$(basename $$a).txt; done
 	rm -rf $(STAGE)
 	@wc -c $(DIGEST)/*.txt
 

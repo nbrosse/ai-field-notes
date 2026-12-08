@@ -43,7 +43,7 @@ DATA = os.path.join(ICI, "..", "data")
 # ---- Point de départ : France, ordres de grandeur ---------------------------
 ACTIFS = 31.8          # millions de personnes actives, 2025 (INSEE)
 CHOMAGE0 = 0.077       # taux de chômage 2025 (INSEE)
-PART_ECRAN0 = 0.47     # part des emplois devant un écran (articles/societe-de-services)
+PART_ECRAN0 = 0.47     # part des emplois devant un écran (ancien article société de services, historique Git)
 S_L0 = 0.65            # part des salaires dans la valeur ajoutée
 BETA0 = 6.2            # patrimoine national / revenu national, 2025 (WID)
 HEURES_AN = 1500       # heures travaillées par personne et par an (2025)

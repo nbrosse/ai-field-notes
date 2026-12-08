@@ -2,7 +2,7 @@
 
 Écrit data/fig_h_emploi.csv (format large, une colonne par série et par niveau de fiabilité), à partir de :
 - data/A_france_emploi_secteurs.csv (France : Allen 2000 via Broadberry et Gardner 2013 ; HRV 2014 d'après Mitchell ; INSEE) ;
-- articles/societe-de-services/data/A_pays_emploi_secteurs.csv (Angleterre puis Grande-Bretagne : Broadberry, Campbell et
+- data/A_pays_emploi_secteurs.csv (Angleterre puis Grande-Bretagne : Broadberry, Campbell et
   van Leeuwen 2013, tableau 7B, 1381-1851 ; Royaume-Uni : HRV 2014, 1861-2010).
 Aucun calcul : sélection et mise en colonnes. Les recensements HRV de 1954-1968 ne sont pas repris pour la France
 (ils recouvrent la série INSEE, avec une autre définition : voir l'en-tête du CSV source).
@@ -12,7 +12,7 @@ from pathlib import Path
 
 racine = Path(__file__).resolve().parent.parent
 d = racine / "data"
-src_pays = racine.parent / "articles" / "societe-de-services" / "data" / "A_pays_emploi_secteurs.csv"
+src_pays = d / "A_pays_emploi_secteurs.csv"
 
 
 def lire(p):
