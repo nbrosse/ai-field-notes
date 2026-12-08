@@ -1,0 +1,50 @@
+% Les limites, et pourquoi le niveau est exagéré.
+\chapter{Ce que le modèle ne fait pas}
+\label{ch:m-limites}
+
+\chapeau{Un modèle simple se juge à ce qu'il laisse de côté. Celui-ci n'a pas d'amortisseurs, ses salaires ne bougent pas, et son État ne s'endette pas : ses chiffres de chômage sont des chiffres d'économie sans défense. Ils disent le sens des effets, pas leur niveau.}
+
+\section{Il manque les amortisseurs}
+
+Dans une vraie économie, quand la consommation des ménages recule, d'autres forces la relaient. Les entreprises peuvent investir, par exemple dans les centres de données ou dans les métiers nouveaux. Les exportations peuvent compenser : si les services français deviennent moins chers, l'étranger en achète plus. La banque centrale peut baisser ses taux, ce qui pousse à emprunter et à dépenser. Le modèle n'a rien de tout cela : sa dépense autonome $Z$ reste figée à son niveau de 2025.
+
+C'est la principale raison pour laquelle ses niveaux de chômage sont trop hauts. L'histoire le montre : de 1982 à 1990, la part des salaires dans la valeur ajoutée a baissé d'environ 7 points en France, de 70 à 62\,\% (manuscrit~1, chapitre « La société de services ») \parencite{insee2026cna}. Le chômage a monté, mais rien de comparable aux 27,7\,\% du cas central. Le modèle se présente donc comme un modèle « sans amortisseurs » : il montre dans quel sens la boucle tourne, pas jusqu'où elle va.
+
+\section{Ce que le modèle simplifie}
+
+\paragraph{Les salaires sont fixes.} Le salaire horaire vaut 1 en 2025 et le reste. Dans le modèle, le choc passe donc tout entier par l'emploi : on a un emploi au salaire normal, ou on est au chômage. En réalité, une partie du choc passerait par les salaires : les salaires des métiers écran baisseraient, ceux des métiers rares monteraient, et les embauches s'ajusteraient. Les salaires sont aussi les mêmes dans les deux secteurs : le modèle ne dit rien des inégalités entre métiers, seulement du partage entre salaires et profits.
+
+\paragraph{L'État ne s'endette pas.} Quand le chômage monte, le modèle verse des allocations ($b = 0{,}4$ du salaire), mais personne ne les finance : ni impôt en plus, ni dette. Les dépenses publiques restent dans $Z$, constantes. Un État qui s'endette pour soutenir la demande, comme en 2009 ou en 2020, serait un amortisseur de plus. Un État qui augmente les impôts pour payer les allocations enfoncerait au contraire la dépense. Le modèle ne tranche pas.
+
+\section{Ce que le modèle laisse de côté}
+
+\paragraph{Le secteur main n'est pas touché.} Le refuge de tous les scénarios, c'est le secteur main : le soin, le bâtiment, le commerce, la production. Le modèle suppose que l'IA ne le touche pas. Si la robotique le touche aussi, le refuge disparaît : les emplois perdus devant un écran n'auraient plus nulle part où aller, et le scénario « fort, prix tout de suite » lui-même ferait du chômage pendant la transition.
+
+\paragraph{Le secteur écran est un bloc.} Le secteur écran est traité comme un seul métier, dont l'IA fait une part croissante. Les nouveaux métiers que l'IA crée n'y apparaissent pas : ceux qui la pilotent, la vérifient, la corrigent ou en assument la responsabilité. Ils pourraient absorber une partie des emplois perdus. Le modèle ne distingue pas non plus le juriste du comptable ou du développeur, qui ne seront pas touchés au même rythme.
+
+\paragraph{Les postes vacants ne retirent pas leurs achats.} Dans les chocs rapides, une partie des postes du secteur main n'est pas pourvue : il faut du temps pour se reconvertir (chapitre~\ref{ch:m-reconversion}). Les personnes qui attendent, $M$, touchent l'allocation au lieu du salaire. Le modèle en tient compte : la dépense est recalculée avec ces revenus plus faibles, jusqu'à ce que l'attente et la dépense soient cohérentes. Mais il ne va pas plus loin. Il compte les achats au secteur main comme s'ils étaient servis, même quand les postes qui devraient les produire sont vides. Ces achats non servis restent dans la dépense, et leurs profits aussi. En réalité, une partie de cette demande serait reportée, épargnée, ou ferait monter les prix. Dans les chocs très rapides, cela surestime un peu la demande, donc sous-estime un peu le chômage.
+
+\paragraph{Le bloc énergie ne rétroagit pas.} L'électricité, le capital physique et le coût de l'IA sont calculés à côté, sans effet sur le reste (chapitre~\ref{ch:m-patrimoine}). C'est raisonnable tant que le coût reste de quelques centimes par heure. Mais l'investissement dans les centres de données est une dépense, qui soutiendrait l'emploi pendant qu'on les construit ; et s'il est fait par des étrangers, ses profits partent avec lui.
+
+\paragraph{La fuite est un paramètre unique.} La part des profits qui part à l'étranger est un chiffre fixe, choisi au jugement : 0, 0,25, ou de 0,1 à 0,5 dans les tableaux. Elle ne dépend ni de la concurrence entre fournisseurs, ni de l'apparition d'acteurs européens, ni du prix que les fournisseurs facturent. Or c'est précisément ce qui se discute : un marché concurrentiel ferait baisser les prix de l'IA et réduirait la fuite ; un oligopole, un marché tenu par quelques fournisseurs, la ferait monter.
+
+\paragraph{Pas de plafond de calcul.} La courbe en S représente l'adoption de l'IA dans les organisations ; le modèle suppose que la capacité technique est déjà là. Il ne vérifie pas que les puces, les centres de données et les raccordements au réseau suivent. Dans les hypothèses centrales, ce n'est pas un problème : même le choc ×5 en 3 ans ne demande qu'environ 0,5\,GW de centres de données en France. Dans l'hypothèse haute (1\,kWh par heure, sans baisse), le gain fort en demanderait environ 6\,GW en 2050, l'ordre de grandeur des 5,8\,GW sécurisés début 2026. Ce qui freinerait alors un choc très rapide, ce sont les puces et les raccordements, plus que l'argent ou l'électricité.
+
+\section{Ce qu'il faut surveiller}
+
+Le modèle désigne quatre signaux, qui disent dans quel scénario on entre.
+\begin{itemize}
+\item \textbf{Les prix des services écran}, en particulier des services aux entreprises. S'ils baissent avec les gains, on est près de « fort, prix tout de suite » ; s'ils restent fixes, la pause a commencé.
+\item \textbf{La part des salaires} dans la valeur ajoutée. C'est $\omega$ : si elle baisse, les gains restent dans les marges.
+\item \textbf{Les embauches de débutants} dans les métiers écran. Ce sont elles qui baissent en premier (chapitre~\ref{ch:m-reconversion}).
+\item \textbf{La durée des reconversions} : combien de temps passent au chômage ceux qui changent de secteur.
+\end{itemize}
+
+\section{Le sens est robuste, le niveau ne l'est pas}
+
+Ces limites ne jouent pas toutes dans le même sens. Les amortisseurs absents, les métiers nouveaux et un État qui s'endette réduiraient le chômage. La robotique et une fuite qui grandit l'augmenteraient. Aucun chiffre de chômage de ce document n'est donc une prévision. Ce qui résiste à toutes ces limites, c'est le mécanisme. Si les gains de l'IA passent dans les prix ou dans les salaires, l'emploi se déplace sans chômage. S'ils restent dans les marges, la part des salaires baisse, donc l'emploi, puis la consommation des ménages. Et si le choc va plus vite que la reconversion, il fait du chômage même bien partagé. \textbf{Le sens est robuste ; le niveau ne l'est pas.}
+
+\pourallerplusloin{
+\textcite{humlum2025large} mesure, sur des données danoises, les premiers effets des assistants d'IA sur les salaires et les heures : ils sont faibles pour l'instant, ce qui rappelle que la diffusion prend du temps.\\
+\textcite{comin2021structural} estime l'élasticité de substitution entre grands secteurs, et montre comment revenus et prix déplacent l'emploi d'un secteur à l'autre : le cadre dont le modèle ne garde qu'un morceau.
+}

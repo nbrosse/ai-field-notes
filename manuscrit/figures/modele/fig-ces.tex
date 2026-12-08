@@ -1,0 +1,21 @@
+% Part de la dépense consacrée au secteur écran selon son prix, pour trois élasticités.
+% sigma_e = sigma0 p^(1-eps) / (sigma0 p^(1-eps) + 1 - sigma0), sigma0 = 0,47.
+\begin{tikzpicture}[declare function={sig(\p,\e) = 0.47*\p^(1-\e)/(0.47*\p^(1-\e)+0.53);}]
+\begin{axis}[
+  width=9cm, height=6cm, domain=0.1:1, samples=101,
+  xmin=0.1, xmax=1, ymin=0, ymax=0.75, x dir=reverse,
+  xlabel={\footnotesize prix des services écran $p_e$ (2025 = 1)},
+  ylabel={\footnotesize part de la dépense $\sigma_e$},
+  ytick={0,0.2,0.47,0.6}, yticklabels={0,20\,\%,47\,\%,60\,\%},
+  xtick={0.1,0.25,0.5,0.75,1}, xticklabels={{0,1},{0,25},{0,5},{0,75},1},
+  x tick label style={font=\scriptsize}, y tick label style={font=\scriptsize},
+  axis line style={texte2!60}, tick style={texte2!60},
+  ymajorgrids, grid style={gray!18},
+  every axis plot/.append style={line width=1.3pt},
+  legend style={font=\scriptsize, draw=none, fill=none, at={(0.02,0.98)}, anchor=north west},
+  legend cell align=left]
+\addplot[indus] {sig(x,0.4)}; \addlegendentry{$\varepsilon = 0{,}4$ : la part baisse (le modèle)}
+\addplot[autres]{sig(x,1)};   \addlegendentry{$\varepsilon = 1$ : la part ne bouge pas}
+\addplot[serv]  {sig(x,1.2)}; \addlegendentry{$\varepsilon = 1{,}2$ : la part monte}
+\end{axis}
+\end{tikzpicture}

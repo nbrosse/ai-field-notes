@@ -1,15 +1,16 @@
-% Un modèle simple du choc de l'IA : équations, paramètres, scénarios, figures.
-% Compiler depuis manuscrit/ :  latexmk -lualatex -outdir=build modele-ia.tex
+% Manuscrit 2 — Un modèle simple du choc de l'IA, expliqué pas à pas.
+% Plan et décisions : plan-modele-ia.md. Un fichier par chapitre dans modele/.
 % Les chiffres des tableaux viennent de scripts/modele_ia.py (data/tab_*.tex) :
 % relancer  python3 -I scripts/modele_ia.py  avant de compiler.
-\documentclass[11pt]{article}
+% Compiler depuis manuscrit/ :  latexmk -lualatex -outdir=build modele-ia.tex
+\documentclass[11pt]{report}
 \usepackage{fontspec}
 \usepackage{polyglossia}
 \setmainlanguage{french}
-\usepackage[a4paper,margin=1.9cm]{geometry}
+\usepackage[a4paper,margin=2.2cm]{geometry}
 \usepackage{amsmath}
 \usepackage{xcolor}
-\usepackage{booktabs, makecell, tabularx, array, float}
+\usepackage{booktabs, makecell, tabularx, xltabular, array, float}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage{pgfplots}
@@ -17,230 +18,53 @@
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{groupplots}
 \input{figures/_styles}
+\usepackage[most]{tcolorbox}
+\usepackage[backend=biber,style=authoryear,maxcitenames=2,maxbibnames=6,uniquelist=false,giveninits=true,doi=false,isbn=false,url=true]{biblatex}
+% Références communes avec le manuscrit 1, puis celles propres au modèle.
+\addbibresource{histoire/references.bib}
+\addbibresource{histoire/bib/donnees.bib}
+\addbibresource{histoire/bib/03-paysans.bib}
+\addbibresource{histoire/bib/04-charbon-et-machines.bib}
+\addbibresource{histoire/bib/05-chocs.bib}
+\addbibresource{histoire/bib/06-trente-glorieuses.bib}
+\addbibresource{histoire/bib/07-services.bib}
+\addbibresource{modele/references.bib}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parskip}{0.45em}
 \setlength{\parindent}{0pt}
-\newcommand{\note}[1]{\textsf{\footnotesize[#1]}}   % fiabilité A/B/C
 
-\title{Un modèle simple du choc de l'IA\\[0.3ex]\large France, 2025--2050 : équations, paramètres, scénarios}
+% --- La ligne éditoriale, en commandes (voir plan-histoire.md) ---------------
+\input{editorial}
+% Fiabilité d'une source : A (source primaire lue), B (résumé secondaire), C (faible).
+\newcommand{\note}[1]{\textsf{\footnotesize[#1]}}
+% Renvoi au code : \code{nom} (variable ou fonction de scripts/modele_ia.py).
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{Un modèle simple du choc de l'IA\\[0.4ex]\large France, 2025--2050 : comment il marche, équation par équation}
 \author{}
-\date{Version de travail, 25 novembre 2026}
+\date{Version de travail, 5 décembre 2026}
 
+% Compiler un seul chapitre (pour travailler en parallèle) :
+%   latexmk -lualatex -outdir=build/<nom> -usepretex='\def\seul{modele/05-boucle}' modele-ia.tex
+\ifdefined\seul\includeonly{\seul}\fi
 \begin{document}
 \maketitle
-
-\begin{abstract}
-\noindent Ce modèle ne prévoit rien. Il reprend la grille du manuscrit~1, \emph{Comment on en est arrivé là} (production $\to$ revenu $\to$ dépense) et ajoute un comportement par maillon, pour montrer \emph{quels paramètres décident de l'issue}. Trois résultats ressortent. (1)~Le chômage vient du partage des gains, pas de la productivité : si les gains passent dans les prix, l'emploi se déplace sans chômage ; s'ils restent dans les marges, la dépense baisse, puis l'emploi. Quand une part de ces marges part à l'étranger, c'est pire. (2)~Dans un scénario raisonnable, l'IA ne licencie pas en masse : elle ferme la porte d'entrée aux débutants. (3)~L'IA coûte environ 0,15\,€ par heure de travail faite, contre environ 40\,€ pour un salarié : ni l'argent ni l'électricité ne freinent. Ce qui freine, ce sont l'adoption, la reconversion, et en cas de choc très rapide, les puces et les raccordements.
-\end{abstract}
-
 \tableofcontents
-\clearpage
 
-%==============================================================================
-\section{Deux secteurs}
+\include{modele/00-introduction}
+\include{modele/01-point-de-depart}
+\include{modele/02-production}
+\include{modele/03-prix}
+\include{modele/04-emploi}
+\include{modele/05-boucle}
+\include{modele/06-reconversion}
+\include{modele/07-patrimoine-energie}
+\include{modele/08-scenarios}
+\include{modele/09-limites}
 
-\begin{itemize}
-\item \textbf{Le secteur écran} ($e$) : le travail devant un écran, exposé à l'IA, environ 47\,\% des emplois (13,8 millions en 2025).
-\item \textbf{Le secteur main} ($m$) : le soin, le bâtiment, le commerce, la production (15,6 millions). L'IA ne le touche pas ici.
-\end{itemize}
+\printbibliography[heading=bibintoc,title={Références}]
 
-Point de départ (France, 2025) : $N = 31{,}8$ millions d'actifs, 7,7\,\% de chômage, part des salaires dans la valeur ajoutée $s_L^0 = 0{,}65$, patrimoine national égal à $\beta^0 = 6{,}2$ années de revenu, 1\,500 heures par personne et par an. Le salaire horaire nominal vaut 1 et les prix de 2025 valent 1. Le modèle est annuel et résolu année par année (\texttt{scripts/modele\_ia.py}).
-
-%==============================================================================
-\section{Les équations, maillon par maillon}
-
-\subsection{Production : une courbe en S}
-La diffusion suit une logistique d'année médiane $t_m$, qui passe de 10\,\% à 90\,\% en $D$ années, recalée pour valoir 0 en 2025 :
-\[
-  S(t) = \frac{1}{1+e^{-(t-t_m)\ln 81 / D}}, \qquad
-  a(t) = \frac{S(t)-S(2025)}{1-S(2025)} .
-\]
-Une part $a$ du travail écran est faite $G$ fois plus vite ; la productivité horaire du secteur écran est
-\[
-  q_e(t) = \frac{1}{(1-a) + a/G}, \qquad q_m = 1 .
-\]
-
-\subsection{Prix : une part des gains, avec un retard}
-Une part $\theta$ du gain passe dans le prix, mais seulement après $R$ années (la «\,pause\,») ; pendant ce temps, le gain va aux marges :
-\[
-  p_e(t) = q_e(t-R)^{-\theta}, \qquad p_m = 1 .
-\]
-La valeur ajoutée par heure est $v_i = v_0\, p_i\, q_i$, avec $v_0 = 1/s_L^0$ (salaire égal à 1).
-
-\subsection{Emploi : la demande se répartit entre secteurs}
-La dépense se partage entre les deux secteurs selon une CES d'élasticité $\varepsilon$ ($\sigma_0 = 0{,}47$) :
-\[
-  \sigma_e = \frac{\sigma_0\, p_e^{1-\varepsilon}}{\sigma_0\, p_e^{1-\varepsilon} + (1-\sigma_0)}, \qquad \sigma_m = 1-\sigma_e .
-\]
-Avec $\varepsilon<1$, quand les services écran deviennent moins chers, leur part dans la dépense baisse : la dépense, puis l'emploi, se déplacent vers le secteur main. La part des salaires dans la dépense est
-\[
-  \omega = \frac{\sigma_e}{v_e} + \frac{\sigma_m}{v_m}.
-\]
-Les heures par personne baissent d'une part $\eta$ des gains moyens de productivité : $h = \bar q^{\,-\eta}$.
-
-\subsection{Revenu et dépense : la boucle de la consommation}
-Les profits « en plus » sont ceux qui dépassent la part de 2025 : $x = \max\bigl(0,\,(1-\omega)-(1-s_L^0)\bigr)$. Une part $f$ (la \emph{fuite}) va à des propriétaires étrangers ; une part $\tau$ de ce qui reste en France est redistribuée aux ménages. La dépense totale $D$ vérifie
-\[
-  D = c_w\Bigl[\underbrace{\omega D}_{\text{salaires}} + \underbrace{b\,h\,(N-E)}_{\text{allocations}} + \underbrace{\tau (1-f)\, x\, D}_{\text{redistribution}}\Bigr]
-    + c_k\Bigl[(1-\omega) - f\,x - \tau(1-f)\,x\Bigr] D + G ,
-\]
-avec $E = \omega D / h$ l'emploi (plafonné à $N$). On la résout en une ligne :
-\[
-  D = \frac{c_w\, b\, h\, N + G}{1 - c_w\,\omega(1-b) - c_w\,\tau(1-f)\,x - c_k\bigl[(1-\omega) - f x - \tau(1-f) x\bigr]} .
-\]
-La dépense autonome $G$ (État, exportations, investissement autonome) est constante, calée pour retrouver le chômage de 2025.
-
-\subsection{Reconversion}
-Les nouveaux postes du secteur main ne se remplissent qu'au rythme des départs à la retraite non remplacés du secteur écran ($\delta = 1/42$ par an) et d'au plus $\bar R = 250\,000$ changements de secteur par an :
-Les postes non pourvus restent vacants et leurs candidats attendent au chômage (on néglige l'effet en retour sur la dépense). Les embauches de débutants dans les métiers écran sont les départs moins les postes perdus, bornées par les départs (si l'emploi écran remonte, le surplus est réembauché parmi les chômeurs) :
-\[
-  J(t) = \min\Bigl(\delta E_e(t-1),\; \max\bigl(0,\; \delta E_e(t-1) + E_e(t) - E_e(t-1)\bigr)\Bigr),
-\]
-et la capacité de reconversion vers le secteur main compte les débutants qui n'entrent plus dans les métiers écran :
-\[
-  E_m^{\text{pourvu}}(t) = \min\bigl(E_m(t),\; E_m(t-1) + \delta E_e(t-1) - J(t) + \bar R\bigr).
-\]
-
-\subsection{Capital}
-Le rendement du patrimoine reste à son niveau de 2025, $r_0 = (1-s_L^0)/\beta^0 \approx 5{,}6\,\%$. Le patrimoine national suit les profits restés en France :
-\[
-  \beta = \frac{(1-\omega) - f\,x}{r_0}.
-\]
-
-\subsection{Énergie, capital physique et coût par heure}
-L'IA fait $H_{IA} = (q_e-1)\,E_e\, h \times 1\,500$ heures (équivalentes de 2025). Avec $k(t) = k_0 (1-g)^{t-2025}$ kWh par heure, au compteur, et un taux d'utilisation $u$ des centres de données :
-\[
-  \text{TWh} = H_{IA}\, k(t), \qquad
-  \text{GW} = \frac{\text{TWh}}{8{,}76\, u}, \qquad
-  K_{IA} = \text{GW} \times c_K, \qquad
-  \text{coût}/h = \frac{k(t)\, c_A}{8{,}76\, u},
-\]
-où $c_K \approx 29$\,Md€ est l'investissement et $c_A \approx 6{,}6$\,Md€ le coût total annuel (amortissement des puces et des bâtiments, énergie, exploitation) par GW de puissance de site. Ce bloc est un calcul de vérification : il ne rétroagit pas sur l'économie, car son coût est négligeable devant les salaires (section~\ref{sec:energie}).
-
-%==============================================================================
-\section{Les paramètres}
-
-Fiabilité : \note{A} source primaire lue ; \note{B} résumé secondaire ; \note{C} faible ou construction. Détails et liens : \texttt{modele-ia-sources.md} et \texttt{modele-ia-sources-energie-capital.md}.
-
-\begin{center}\small
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-Paramètre & Valeur & Source \\
-\midrule
-$G$, gain maximal & ×1,4 ; ×3 ; ×5 ; ×10 & ×1,4 $\approx$ +0,7 pt de productivité par an (Aghion et Bunel 2024) \note{B} ; gains par tâche de +14 à +56\,\% (Brynjolfsson et al. 2025 ; Noy et Zhang 2023) \note{A} ; ×3 à ×10 : hypothèses \\
-$t_m$, $D$, diffusion & 2032 ; 15 ans & PC : 25--40 ans de 10 à 90\,\% ; IA en entreprise (France) : 6\,\% (2023) $\to$ 18\,\% (2025), INSEE \note{A} \\
-$\varepsilon$, élasticité & 0,4 & De 0,26 à 0,57 entre grands secteurs (Comin, Lashkari, Mestieri 2021 ; Herrendorf et al. 2013) \note{A} \\
-$\theta$, $R$, partage et retard & 1 ; 0, 10 ou 20 ans & Hypothèse ; pause d'Engels historique d'environ 50 ans (Allen) \note{C} \\
-$c_w$, $c_k$ & 0,9 ; 0,6 & Écart de 0,3 pour la France (Onaran et Galanis 2014) \note{A} ; niveaux moins sûrs \\
-$b$, allocation & 0,4 du salaire & Environ 70\,\% du salaire net, mais 40\,\% des chômeurs non indemnisés \note{B} \\
-$\tau$, redistribution & 0 ou 0,5 & Hypothèse \\
-$\eta$, temps libre & 0 ou 0,2 & France depuis 1950 : environ 0,2 \note{B} \\
-$f$, fuite & 0 ; 0,25 (0,1--0,5) & 83\,\% des dépenses de cloud et logiciels des entreprises vont à des fournisseurs américains (Asterès/Cigref 2025) \note{A, méthode fragile} ; importations de services informatiques et de licences : 48\,Md€ en 2025 (Banque de France) \note{A}. Mais la fuite porte sur les profits en plus, pas sur la dépense : 0,25 est un jugement \\
-$\bar R$, reconversion & 250\,000/an & Record de l'exode rural : 0,8 pt de l'emploi par an (1954--1964), INSEE \note{A} \\
-$k_0$, kWh/heure & 0,1 (0,005--1) & Construction à partir de 0,24--0,3\,Wh par requête (Google 2025, Epoch 2025) \note{B} et d'environ 41\,Wh par session d'agent (Couch 2026) \note{C} ; l'équivalence « session $\leftrightarrow$ heure » est le paramètre libre \\
-$g$, baisse des kWh & 10\,\%/an (0--30\,\%) & L'AIE (2026) observe une baisse d'au moins 10× par an de l'énergie par tâche, mais les tâches s'alourdissent \note{A} ; 10\,\% net : hypothèse \\
-$u$, utilisation & 0,5 & 71\,\% pour un site IA (Epoch 2026) \note{A} ; environ 20\,\% de la puissance raccordée en 2030 (RTE) \note{B} \\
-$c_K$, $c_A$ & 29 et 6,6\,Md€/GW & 37,9\,Md\$ et 8,5\,Md\$/an par GW de serveurs (Epoch 2026) \note{A}, divisés par le PUE (1,14) et par 1,13\,\$/€ (BCE 2026) \note{A} ; Bernstein 35\,Md\$, Nvidia 50--60\,Md\$ \note{B} \\
-\bottomrule
-\end{tabularx}
-\end{center}
-
-%==============================================================================
-\section{Les scénarios et les résultats}
-
-Sauf mention contraire : gain ×3, milieu 2032, diffusion en 15 ans, $\varepsilon = 0{,}4$, retard de 10 ans, $\theta=1$, $f=0$. « Prix tout de suite » : $R=0$ ; « prix jamais » (gains captés) : $\theta=0$ ; « à l'étranger » : $f = 0{,}25$ ; « très rapide » : ×5 (ou ×10), l'essentiel en 3 ans (ou 8).
-
-\begin{table}[H]
-\centering\footnotesize
-\input{data/tab_modele_resultats}
-\caption{Résultats par scénario. Pic de chômage avec $\uparrow$ : le chômage monte encore en 2050. Consommation réelle : indice 2025 = 100. Électricité avec $g = 10\,\%$ par an.}
-\end{table}
-
-\begin{figure}[p]
-\centering
-\makebox[\linewidth]{\input{figures/fig-modele-ia}}
-\caption{\textbf{Le modèle sur cinq scénarios} (pas des prévisions). Gain fort : la productivité du travail devant un écran triple d'ici 2050. ×5 en 3 ans : l'essentiel du gain entre 2027 et 2029. Le chômage tient compte de la limite à la reconversion. Le patrimoine suit les profits restés en France. L'électricité suppose 0,1\,kWh par heure de travail faite par l'IA en 2025, en baisse de 10\,\% par an. Seul le sens des effets est robuste.}
-\label{fig:principale}
-\end{figure}
-
-\paragraph{Ce qu'on en retient.}
-\begin{enumerate}
-\item \textbf{Le chômage vient du partage des gains, pas de la productivité.} Si les prix baissent tout de suite, le secteur main absorbe les emplois perdus : le chômage ne bouge pas et la consommation réelle augmente d'environ la moitié d'ici 2045. Avec une pause de 10 ans, le pic atteint environ 28\,\% ; si les prix ne baissent jamais, il monte encore en 2050.
-\item \textbf{Les profits partis à l'étranger aggravent la boucle} (tableau~\ref{tab:fuite}). Ils ne sont ni dépensés en France ni redistribuables. Avec 25\,\% de fuite, le pic passe d'environ 28 à 31\,\% avec la pause, et d'environ 35 à 39\,\% quand les prix ne baissent jamais. Le patrimoine national monte aussi moins : capter la rente ne profite pas aux patrimoines français si la rente est ailleurs.
-\item \textbf{Redistribuer aide peu}, si on ne fait pas passer les gains aux ménages par les prix ou les salaires.
-\item \textbf{La vitesse décide pour la reconversion.} Avec ×5 en 3 ans, même si les prix baissent tout de suite, le chômage monte vers 19\,\% vers 2030, faute de reconversion assez rapide.
-\end{enumerate}
-
-\begin{table}[H]
-\centering\footnotesize
-\input{data/tab_modele_fuite}
-\caption{Pic de chômage selon la fuite $f$, gain fort.}
-\label{tab:fuite}
-\end{table}
-
-\begin{table}[H]
-\centering\footnotesize
-\input{data/tab_modele_sensibilite}
-\caption{Sensibilité : pic de chômage du cas central (gain fort, pause) selon la part des profits dépensée $c_k$ et le retard des prix. Sans pause, rien ne se passe ; au-delà, le niveau dépend beaucoup de $c_k$.}
-\end{table}
-
-%==============================================================================
-\section{Extensions : les jeunes, la fuite, le coût, l'énergie}
-
-\begin{figure}[p]
-\centering
-\makebox[\linewidth]{\input{figures/fig-modele-ia-extensions}}
-\caption{\textbf{Extensions.} En haut à gauche : embauches de débutants dans les métiers écran, égales aux départs à la retraite moins les postes perdus. En haut à droite : chômage quand 25\,\% des profits en plus partent à l'étranger. En bas à gauche : coût de l'IA par heure de travail faite (investissement amorti, énergie, exploitation), comparé au coût horaire d'un salarié. En bas à droite : électricité de l'IA selon la baisse annuelle des kWh par heure.}
-\label{fig:extensions}
-\end{figure}
-
-\paragraph{Les jeunes.} Dans le scénario fort où les prix baissent tout de suite, la baisse de l'emploi écran dépasse les départs à la retraite pendant plusieurs années : les métiers de bureau n'embauchent alors plus de débutants. Avec une pause, l'arrêt commence dès 2026. \textbf{L'IA ne licencie pas en masse, elle ferme la porte d'entrée} : l'ajustement passe par les générations, comme pendant l'exode rural, donc d'abord par l'école et l'orientation.
-
-\paragraph{Le coût.} Environ 0,15\,€ par heure de travail faite par l'IA en 2025 dans l'hypothèse centrale, 1,5\,€ dans l'hypothèse haute, contre environ 40\,€ pour un salarié. Ce coût ne dépend pas du volume, seulement des kWh par heure et du coût d'un GW. Le prix facturé aujourd'hui est plus élevé (marges des fournisseurs), ce qui est une partie de la fuite.
-
-%==============================================================================
-\section{Ordres de grandeur : énergie et capital}
-\label{sec:energie}
-
-\begin{itemize}
-\item \textbf{L'électricité.} La France consomme 451\,TWh (RTE 2025) ; les centres de données de 5 à 10\,TWh ; RTE prévoit de 21 à 32\,TWh en 2035. Dans le modèle, l'IA consomme au plus 2 à 3\,TWh par an sans baisse des kWh, et moins de 0,5\,TWh avec 10\,\% de baisse par an (sauf choc très rapide : environ 2\,TWh). L'hypothèse haute (1\,kWh par heure, sans baisse) donnerait environ 25\,TWh, l'ordre de grandeur des projections de RTE. \textbf{L'IA n'est pas une révolution énergétique : elle consomme un peu d'énergie, elle n'en apporte pas.}
-\item \textbf{Usages français, sites étrangers.} Le calcul peut se faire ailleurs : selon l'ADEME, sur environ 105\,TWh consommés pour des usages français en 2035, environ 37\,TWh le seraient en France. Les TWh du modèle sont des usages français, pas forcément des consommations françaises.
-\item \textbf{L'énergie pèse peu dans le coût.} Pour un site IA, l'énergie fait environ 7\,\% du coût total annuel (0,59 sur 8,5\,Md\$ par GW, Epoch 2026) ; les puces, environ 60\,\%. La contrainte est le capital et les raccordements (5,8\,GW sécurisés sur 28,6\,GW demandés), pas le prix du kWh.
-\item \textbf{Flux annoncés et stock.} Les 109\,Md€ annoncés en février 2025 (puis 93\,Md€ en 2026) sont des investissements bruts sur plusieurs années, dont les puces durent environ 5 ans. Le stock net ne montera jamais à ce niveau : le comparer au patrimoine national (20\,196\,Md€ fin 2025, INSEE) ou aux machines et équipements (831\,Md€) donne une borne haute. Et ce capital appartient en grande partie à des investisseurs étrangers.
-\item \textbf{La valeur du capital de l'IA viendrait des profits qu'il capte, pas des machines.} Le capital physique du modèle reste de quelques milliards d'euros ; l'effet des marges sur le patrimoine se compte en années de revenu.
-\end{itemize}
-
-%==============================================================================
-\section{Ce que le modèle ne fait pas}
-
-\begin{itemize}
-\item \textbf{Le niveau du chômage n'est pas fiable ; le sens de l'effet l'est.} Le modèle ignore trois amortisseurs : l'investissement, les exportations et la politique monétaire. De 1982 à 1990, la part des salaires a baissé de 9 points sans un tel effet sur le chômage.
-\item \textbf{Les salaires horaires sont fixes} : le choc passe par l'emploi, pas par les salaires. Les salaires ne diffèrent pas entre secteurs.
-\item \textbf{Pas d'État qui s'endette} : la dépense autonome est constante et les allocations ne sont pas financées.
-\item \textbf{Le secteur main n'est pas touché.} Si la robotique le touche aussi, le refuge disparaît.
-\item \textbf{Le secteur écran est un bloc} : les nouveaux métiers de pilotage et de vérification de l'IA n'y apparaissent pas.
-\item \textbf{Les postes vacants ne rétroagissent pas sur la dépense} : la dépense compte les achats au secteur main même quand ses postes ne sont pas pourvus. Dans les chocs très rapides, cela surestime un peu la demande.
-\item \textbf{Une propriété à garder en tête} : si les prix baissent tout de suite ($\theta=1$, $R=0$), la part des salaires et la dépense restent constantes, quelle que soit l'élasticité $\varepsilon$. Le chômage ne vient alors que de la reconversion.
-\item \textbf{Le bloc énergie et capital ne rétroagit pas} et la fuite est un paramètre unique, sans dynamique de concurrence.
-\end{itemize}
-
-%==============================================================================
-\begin{thebibliography}{99}\small
-\bibitem{acemoglu} Acemoglu, D. (2025). The Simple Macroeconomics of AI. \emph{Economic Policy} 40(121).
-\bibitem{aghion} Aghion, P. et Bunel, S. (2024). AI and Growth: Where Do We Stand? Note de travail.
-\bibitem{asteres} Asterès pour le Cigref (2025). \emph{La dépendance technologique aux services de cloud et logiciels américains}.
-\bibitem{bdf} Banque de France (2026). \emph{La balance des paiements et la position extérieure de la France 2025}.
-\bibitem{brynjolfsson} Brynjolfsson, E., Li, D. et Raymond, L. (2025). Generative AI at Work. \emph{QJE} 140(2).
-\bibitem{comin} Comin, D., Lashkari, D. et Mestieri, M. (2021). Structural Change with Long-Run Income and Price Effects. \emph{Econometrica} 89(1).
-\bibitem{couch} Couch, S. (2026). Electricity use of AI coding agents. Billet de blog.
-\bibitem{epochcost} Michael, B. et Cottier, B. (2026). Servers account for 60\,\% of the TCO of a 1\,GW AI data center. Epoch AI.
-\bibitem{elsworth} Elsworth, C. et al. (2025). Measuring the environmental impact of AI inference. arXiv 2508.15734.
-\bibitem{herrendorf} Herrendorf, B., Rogerson, R. et Valentinyi, Á. (2013). Two Perspectives on Preferences and Structural Transformation. \emph{AER} 103(7).
-\bibitem{humlum} Humlum, A. et Vestergaard, E. (2025). Large Language Models, Small Labor Market Effects. NBER WP 33777.
-\bibitem{iea} AIE (2025, 2026). \emph{Energy and AI} ; \emph{Key Questions on Energy and AI}.
-\bibitem{insee} INSEE (2026). Le patrimoine économique national en 2025. \emph{INSEE Première} n°2135.
-\bibitem{onaran} Onaran, Ö. et Galanis, G. (2014). Income distribution and growth: a global model. \emph{Environment and Planning A} 46(10).
-\bibitem{rte} RTE (2025, 2026). \emph{Bilan prévisionnel 2025} ; \emph{Bilan électrique 2025}.
-\end{thebibliography}
-
+\appendix
+\include{modele/annexes}
+\include{modele/glossaire}
 \end{document}

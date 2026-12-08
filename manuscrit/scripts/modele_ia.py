@@ -60,7 +60,7 @@ USD_PAR_EUR = 1.13     # dollars pour un euro, BCE août-novembre 2026 (moyenne 
 # Epoch AI (2026) : 37,9 Md$ d'investissement et 8,5 Md$/an de coût total par GW de serveurs.
 # Ramenés au GW de puissance du site (division par le PUE) et en euros.
 EUR_PAR_GW = 37.9 / PUE / USD_PAR_EUR          # ~29 Md€ par GW de site, puces comprises
-COUT_AN_PAR_GW = 8.5 / PUE / USD_PAR_EUR       # ~6,5 Md€ par GW de site et par an
+COUT_AN_PAR_GW = 8.5 / PUE / USD_PAR_EUR       # ~6,6 Md€ par GW de site et par an
 SALAIRE_CHARGE = 40.0  # coût horaire moyen du travail, euros (ordre de grandeur, à vérifier)
 DEPARTS = 1 / 42       # part des travailleurs qui partent à la retraite chaque année
 RECONV = 0.25          # millions de personnes qui peuvent changer de secteur par an
@@ -98,7 +98,7 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
     v0 = 1 / S_L0                      # valeur ajoutée par heure en 2025 (salaire = 1)
     sig0 = PART_ECRAN0                 # part de la dépense pour le secteur écran en 2025
 
-    # Dépense autonome G, calée pour retrouver le chômage de départ.
+    # Dépense autonome Z (g_aut), calée pour retrouver le chômage de départ.
     emploi0 = ACTIFS * (1 - CHOMAGE0)
     d0 = emploi0 * v0
     g_aut = d0 * (1 - c_w * S_L0 - c_k * (1 - S_L0)) - c_w * b * (ACTIFS - emploi0)
@@ -141,42 +141,53 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
 
         # Dépense totale D (point fixe, résolu en une ligne).
         #   ménages = salaires + allocations + profits redistribués
-        #   D = c_w x ménages + c_k x profits non redistribués + G
+        #   D = c_w x ménages + c_k x profits non redistribués + Z
         ext = max(0.0, (1 - omega) - (1 - S_L0))  # profits en plus de la part de 2025
         ext_fr = (1 - fuite) * ext                # ... dont la part restée en France
         denom = (1 - c_w * omega * (1 - b) - c_w * tau * ext_fr
                  - c_k * ((1 - omega) - fuite * ext - tau * ext_fr))
-        d = (c_w * b * h * ACTIFS + g_aut) / denom
 
-        heures = omega * d
-        emploi = heures / h
-        tension = emploi > ACTIFS
-        if tension:                             # plein emploi : la production plafonne
-            emploi = ACTIFS
-            heures = emploi * h
-            d = heures / omega
-        e_ecran = sig_e * d / v_e / h
-        e_main = sig_m * d / v_m / h
-        # Reconversion : les nouveaux postes du secteur main ne se remplissent
-        # qu'au rythme des départs non remplacés du secteur écran (les jeunes vont
-        # ailleurs) et d'au plus `reconv` changements de secteur par an. Les postes
-        # non pourvus restent vacants ; on néglige l'effet en retour sur la dépense.
-        # Embauches de débutants dans les métiers écran : départs moins postes perdus,
-        # bornées par les départs (si l'emploi écran remonte, le surplus est réembauché
-        # parmi les chômeurs, sans limite).
-        if prec is None:
-            embauches = DEPARTS * e_ecran
-        else:
+        def resoudre(attente):
+            """Dépense et emplois quand `attente` personnes attendent une reconversion.
+
+            Ces personnes touchent l'allocation au lieu du salaire : le revenu des
+            ménages baisse de (1 - b) x h x attente, et la dépense avec lui.
+            Reconversion : les nouveaux postes du secteur main ne se remplissent
+            qu'au rythme des départs non remplacés du secteur écran (les jeunes vont
+            ailleurs) et d'au plus `reconv` changements de secteur par an.
+            Embauches de débutants dans les métiers écran : départs moins postes
+            perdus, bornées par les départs (si l'emploi écran remonte, le surplus
+            est réembauché parmi les chômeurs, sans limite).
+            """
+            d = (c_w * b * h * ACTIFS - c_w * (1 - b) * h * attente + g_aut) / denom
+            emploi = omega * d / h
+            tension = emploi > ACTIFS
+            if tension:                         # plein emploi : la production plafonne
+                emploi = ACTIFS
+                d = emploi * h / omega
+            e_ecran = sig_e * d / v_e / h
+            e_main = sig_m * d / v_m / h
+            if prec is None:
+                return d, emploi, tension, e_ecran, e_main, DEPARTS * e_ecran, 0.0
             dep = DEPARTS * prec["emploi_ecran"]
             embauches = min(dep, max(0.0, dep + e_ecran - prec["emploi_ecran"]))
-        if prec is not None:
-            # Les débutants qui n'entrent plus dans les métiers écran (départs non
-            # remplacés), plus les changements de secteur.
-            capacite = DEPARTS * prec["emploi_ecran"] - embauches + reconv
+            # Capacité : les débutants qui n'entrent plus dans les métiers écran
+            # (départs non remplacés), plus les changements de secteur.
+            capacite = dep - embauches + reconv
             e_main_pourvu = min(e_main, prec["emploi_main"] + capacite)
-            attente = e_main - e_main_pourvu
-            e_main = e_main_pourvu
-            emploi -= attente
+            return d, emploi, tension, e_ecran, e_main_pourvu, embauches, e_main - e_main_pourvu
+
+        # Point fixe sur l'attente : moins de salaires, moins de dépense, moins de
+        # postes à pourvoir, donc moins d'attente. Converge : chaque tour multiplie
+        # l'écart par -(sigma_m / v_m) c_w (1 - b) / denom, environ -0,6 en valeur absolue < 1.
+        attente = 0.0
+        for _ in range(200):
+            d, emploi, tension, e_ecran, e_main, embauches, nouv = resoudre(attente)
+            if abs(nouv - attente) < 1e-10:
+                break
+            attente = nouv
+        attente = nouv
+        emploi -= attente
         heures = emploi * h
         chomage = 1 - emploi / ACTIFS
 
@@ -207,7 +218,9 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
                      capital_revenu=beta, heures_ia_mds=h_ia, twh_ia=twh_ia,
                      capital_ia_mds=capital_ia, cout_ia_mds_an=cout_ia,
                      cout_par_heure=cout_h, embauches_jeunes=embauches,
-                     part_fuite=fuite * ext, attente=attente)
+                     part_fuite=fuite * ext, attente=attente,
+                     part_ia=0.0 if q_e == 1 else (1 - 1 / q_e) / (1 - 1 / gain),
+                     va_ecran=v_e, part_dep_ecran=sig_e, depense=d)
         # Rythme de réallocation : baisse de l'emploi écran, en points de l'emploi total.
         ligne["realloc_pts"] = 0.0 if prec is None else \
             100 * (prec["emploi_ecran"] - e_ecran) / emploi
@@ -218,6 +231,7 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
     for l in lignes:                            # indices 2025 = 100
         l["pib_reel_i"] = 100 * l["pib_reel"] / base["pib_reel"]
         l["conso_reelle_i"] = 100 * l["conso_reelle"] / base["conso_reelle"]
+        l["depense_i"] = 100 * l["depense"] / base["depense"]
     return lignes
 
 
@@ -227,22 +241,29 @@ def scenario(nom, gain=3.0, milieu=2032, duree=15, eps=0.4, theta=1.0, retard=10
 #   b 0,4 : environ 70 % du salaire net, mais 40 % des chômeurs non indemnisés
 #   gain 1,4 : ordre de grandeur des estimations macro (Aghion et Bunel 2024,
 #              environ +0,7 point de productivité par an) ; gain 3 et 10 : hypothèses
-SCENARIOS = [
+#   Rapide : x5, l'essentiel entre 2027 et 2029 (milieu 2028, 10 % -> 90 % en 3 ans).
+RAPIDE = dict(gain=5, milieu=2028, duree=3)
+
+# Cinq scénarios principaux (les noms de la figure), puis des variantes.
+# Gain fort = x3, milieu 2032, diffusion en 15 ans ; « après 10 ans » est le cas central.
+PRINCIPAUX = [
     ("sans IA", dict(sans_ia=True)),
-    ("prudent, gains dans les prix", dict(gain=1.4, retard=0)),
-    ("prudent, pause d'Engels", dict(gain=1.4)),
-    ("fort, gains dans les prix", dict(retard=0)),
-    ("fort, pause d'Engels", dict()),
-    ("fort, gains captés", dict(theta=0.0)),
-    ("fort, captés + redistribution", dict(theta=0.0, tau=0.5)),
-    ("fort, captés à l'étranger", dict(theta=0.0, fuite=0.25)),
-    ("fort, pause, à l'étranger", dict(fuite=0.25)),
-    ("fort, pause + partage du travail", dict(eta=0.2)),
-    ("fort, pause, demande élastique", dict(eps=1.2)),
-    ("très rapide, pause d'Engels", dict(gain=10, milieu=2030, duree=8)),
-    ("très rapide, gains dans les prix", dict(gain=5, milieu=2028, duree=3, retard=0)),
-    ("très rapide, pause d'Engels (x5)", dict(gain=5, milieu=2028, duree=3)),
+    ("fort, prix tout de suite", dict(retard=0)),
+    ("fort, prix après 10 ans", dict()),
+    ("fort, prix jamais", dict(theta=0.0)),
+    ("x5 en 3 ans, prix tout de suite", dict(RAPIDE, retard=0)),
 ]
+VARIANTES = [
+    ("prudent (x1,4), prix tout de suite", dict(gain=1.4, retard=0)),
+    ("prudent (x1,4), prix après 10 ans", dict(gain=1.4)),
+    ("fort, prix après 10 ans, fuite 25 %", dict(fuite=0.25)),
+    ("fort, prix après 10 ans, partage du travail", dict(eta=0.2)),
+    ("fort, prix après 10 ans, demande élastique", dict(eps=1.2)),
+    ("fort, prix jamais, redistribution", dict(theta=0.0, tau=0.5)),
+    ("fort, prix jamais, fuite 25 %", dict(theta=0.0, fuite=0.25)),
+    ("x5 en 3 ans, prix après 10 ans", dict(RAPIDE)),
+]
+SCENARIOS = PRINCIPAUX + VARIANTES
 
 
 def rythme_historique():
@@ -265,6 +286,11 @@ def fr(x, dec=1):
     return f"{x:.{dec}f}".replace(".", "{,}")
 
 
+def tex(nom):
+    """Nom de scénario lisible en LaTeX."""
+    return nom.replace(" %", "\\,\\%").replace("x5", "$\\times$5").replace("x1,4", "$\\times$1,4")
+
+
 def ecrire_tableaux(toutes):
     """Tableaux LaTeX générés, pour que le document suive le code."""
     with open(os.path.join(DATA, "tab_modele_resultats.tex"), "w") as f:
@@ -274,12 +300,14 @@ def ecrire_tableaux(toutes):
                 "& \\makecell[r]{Part des sal.\\\\(minimum)} & \\makecell[r]{Conso. réelle\\\\2045} "
                 "& \\makecell[r]{Patrimoine /\\\\revenu 2045} & \\makecell[r]{Électricité\\\\2045 (TWh)} \\\\\n\\midrule\n")
         for nom, _ in SCENARIOS:
+            if nom == VARIANTES[0][0]:
+                f.write("\\midrule\n\\multicolumn{7}{@{}l}{\\emph{Variantes}} \\\\\n")
             ls = [l for l in toutes if l["scenario"] == nom]
             l45 = next(l for l in ls if l["annee"] == 2045)
             pic = max(l["chomage"] for l in ls)
             monte = ls[-1]["chomage"] >= pic - 1e-9 and pic > CHOMAGE0 + 0.01
             smin = min(l["part_salaires"] for l in ls)
-            f.write(f"{nom} & {fr(l45['emploi_ecran'])} & {fr(100*pic, 0)}\\,\\%{'$^\\uparrow$' if monte else ''} "
+            f.write(f"{tex(nom)} & {fr(l45['emploi_ecran'])} & {fr(100*pic)}\\,\\%{'$^\\uparrow$' if monte else ''} "
                     f"& {fr(100*smin, 0)}\\,\\% & {fr(l45['conso_reelle_i'], 0)} "
                     f"& {fr(l45['capital_revenu'])} & {fr(l45['twh_ia'])} \\\\\n")
         f.write("\\bottomrule\n\\end{tabular}\n")
@@ -299,16 +327,44 @@ def ecrire_tableaux(toutes):
         fuites = (0, 0.1, 0.25, 0.5)
         f.write("\\begin{tabular}{@{}l" + "r" * len(fuites) + "@{}}\n\\toprule\n")
         f.write("Pic de chômage \\textbackslash{} fuite & " + " & ".join(fr(x, 2) for x in fuites) + " \\\\\n\\midrule\n")
-        for nom, p in (("Gain fort, prix après 10 ans", dict()), ("Gain fort, prix qui ne baissent pas", dict(theta=0.0))):
+        for nom, p in (("fort, prix après 10 ans (cas central)", dict()), ("fort, prix jamais", dict(theta=0.0))):
             pics = [max(l["chomage"] for l in scenario("s", fuite=x, **p)) for x in fuites]
             f.write(nom + " & " + " & ".join(f"{fr(100*x)}\\,\\%" for x in pics) + " \\\\\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+
+
+def ecrire_pas_a_pas():
+    """Une année suivie de bout en bout : les variables intermédiaires du cas central."""
+    ls = {l["annee"]: l for l in scenario("central")}
+    annees = (2025, 2032, 2040)
+    lignes = [
+        ("Part du travail écran faite par l'IA", "$a$", "part_ia", 100, 0, "\\,\\%"),
+        ("Productivité horaire, secteur écran", "$q_e$", "prod_ecran", 1, 2, ""),
+        ("Prix des services écran", "$p_e$", "prix_ecran", 1, 2, ""),
+        ("Valeur ajoutée par heure, secteur écran", "$v_e$", "va_ecran", 1, 2, ""),
+        ("Part de la dépense pour le secteur écran", "$\\sigma_e$", "part_dep_ecran", 100, 1, "\\,\\%"),
+        ("Part des salaires", "$\\omega$", "part_salaires", 100, 1, "\\,\\%"),
+        ("Dépense totale (indice 2025 = 100)", "$D$", "depense_i", 1, 0, ""),
+        ("Emplois devant un écran (millions)", "$E_e$", "emploi_ecran", 1, 1, ""),
+        ("Emplois à la main, pourvus (millions)", "$E_m$", "emploi_main", 1, 1, ""),
+        ("En attente de reconversion (millions)", "", "attente", 1, 2, ""),
+        ("Chômage", "", "chomage", 100, 1, "\\,\\%"),
+    ]
+    with open(os.path.join(DATA, "tab_modele_pas_a_pas.tex"), "w") as f:
+        f.write("% Généré par scripts/modele_ia.py : ne pas modifier à la main.\n")
+        f.write("% Scénario central : gain x3, milieu 2032, diffusion en 15 ans, prix après 10 ans.\n")
+        f.write("\\begin{tabular}{@{}llrrr@{}}\n\\toprule\n")
+        f.write("Variable & & " + " & ".join(map(str, annees)) + " \\\\\n\\midrule\n")
+        for lib, sym, cle, m, dec, suf in lignes:
+            f.write(f"{lib} & {sym} & " + " & ".join(f"{fr(m * ls[a][cle], dec)}{suf}" for a in annees)
+                    + " \\\\\n")
         f.write("\\bottomrule\n\\end{tabular}\n")
 
 
 def ecrire_extensions():
     """Données de figures/fig-modele-ia-extensions.tex."""
     jeunes = {"sansia": dict(sans_ia=True), "prix": dict(retard=0), "pause": dict(),
-              "captes": dict(theta=0.0), "rapide": dict(gain=5, milieu=2028, duree=3, retard=0)}
+              "captes": dict(theta=0.0), "rapide": dict(RAPIDE, retard=0)}
     chom = {"pause": dict(), "pausefr": dict(fuite=0.25),
             "captes": dict(theta=0.0), "captesfr": dict(theta=0.0, fuite=0.25)}
     cout = {"haut": dict(kwh=1.0, baisse=0.0), "central": dict(), "bas": dict(kwh=0.005)}
@@ -336,6 +392,8 @@ def main():
     toutes = []
     for nom, p in SCENARIOS:
         toutes += scenario(nom, **p)
+    # Test : sans IA, le chômage reste à son niveau de 2025 toutes les années.
+    assert all(abs(l["chomage"] - CHOMAGE0) < 1e-9 for l in toutes if l["scenario"] == "sans IA")
 
     cols = ["scenario", "annee", "prod_ecran", "prix_ecran",
             "emploi_ecran", "emploi_main", "part_emploi_ecran", "chomage",
@@ -354,9 +412,7 @@ def main():
             w.writerow([l[c] if isinstance(l[c], (str, int)) else f"{l[c]:.4f}" for c in cols])
 
     # Extrait large pour la figure (pgfplots ne lit pas les noms entre guillemets).
-    fig = {"sansia": "sans IA", "prix": "fort, gains dans les prix",
-           "pause": "fort, pause d'Engels", "captes": "fort, gains captés",
-           "rapide": "très rapide, gains dans les prix"}
+    fig = dict(zip(("sansia", "prix", "pause", "captes", "rapide"), (n for n, _ in PRINCIPAUX)))
     with open(os.path.join(DATA, "fig_modele_ia.csv"), "w", newline="") as f:
         f.write("# Extrait de modele_ia_scenarios.csv pour figures/fig-modele-ia.tex.\n")
         f.write("# Variables : emploi écran (M), chômage (%), consommation réelle (2025 = 100),\n")
@@ -374,6 +430,7 @@ def main():
             w.writerow(ligne)
 
     ecrire_tableaux(toutes)
+    ecrire_pas_a_pas()
     ecrire_extensions()
 
     print(f"{'scénario':34s} {'an':>4s} {'prod':>5s} {'écran':>6s} {'main':>6s} "
