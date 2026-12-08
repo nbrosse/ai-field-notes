@@ -8,7 +8,7 @@
 - Tous les chapitres sont écrits selon le gabarit du chapitre pilote (`histoire/06-trente-glorieuses.tex`) : chapeau, accroche, encadrés, une figure forte (`figures/histoire/`), les quatre questions, Pour aller plus loin.
 - Chapitres de période : de 10 000 à 13 500 signes environ.
 - Chiffres : CSV de `data/`, ou vérifiés en ligne (DOI sur OpenAlex). Aucun *(à vérifier)* dans le texte.
-- Bibliographie : `histoire/references.bib` (fusion des articles, `scripts/merge_bib_histoire.py`) et les ajouts par chapitre dans `histoire/bib/`.
+- Bibliographie : `histoire/references.bib` (reprise des anciens articles, historique Git) et les ajouts par chapitre dans `histoire/bib/`.
 - Une relecture indépendante a été faite et ses corrections appliquées (cohérence des chiffres entre chapitres, redites, définitions de base).
 
 Points encore fragiles, à revoir à la prochaine passe :
@@ -446,7 +446,7 @@ Un court chapitre, avant le récit, pour que le lecteur sache ce que valent les 
 
 *Panneaux : PIB par habitant, population, énergie, emploi par secteur. Les autres panneaux sont vides : on ne sait presque rien du capital, des salaires ou de la dépense.*
 *Fiabilité : estimations indirectes seulement.*
-*Source : `articles/societe-de-services`, section « L'économie organique ».*
+*Source : ancien article `societe-de-services` (historique Git), section « L'économie organique ».*
 
 ### 2. Le charbon et les machines (1780–1914)
 
@@ -463,7 +463,7 @@ Un court chapitre, avant le récit, pour que le lecteur sache ce que valent les 
 
 *Panneaux : énergie, PIB par habitant, emploi par secteur, capital / revenu, inégalités, heures.*
 *Fiabilité : reconstructions ; trois années repères seulement pour les inégalités avant 1900.*
-*Source : `articles/societe-de-services`, section « La rupture fossile ». À écrire et à sourcer : les salaires, les tisserands, les trusts.*
+*Source : ancien article `societe-de-services` (historique Git), section « La rupture fossile ». À écrire et à sourcer : les salaires, les tisserands, les trusts.*
 
 ### 3. Les chocs (1914–1945)
 
@@ -512,7 +512,7 @@ Un court chapitre, avant le récit, pour que le lecteur sache ce que valent les 
 
 *Panneaux : toute la grille ; à compléter par l'emploi par secteur dans d'autres pays.*
 *Fiabilité : statistiques officielles, mais fondées sur des conventions (prix des actifs pour le capital, services publics comptés à leur coût).*
-*Source : `articles/societe-de-services`, sections « La tertiarisation », « La main et l'écran », « Modèles » (Baumol seulement), « Dématérialisation ».*
+*Source : ancien article `societe-de-services` (historique Git), sections « La tertiarisation », « La main et l'écran », « Modèles » (Baumol seulement), « Dématérialisation ».*
 
 ### 6. Le savoir devient une industrie
 
@@ -523,7 +523,7 @@ Un court chapitre, avant le récit, pour que le lecteur sache ce que valent les 
 - **Les mathématiques sont un cas à part** : une discipline peu coûteuse, et une force de la France.
 
 *Figures : la croissance des publications ; la part des entreprises dans les modèles d'IA notables.*
-*Source : `articles/economie-des-sciences`, sections 03 à 08, très condensées. On laisse de côté le crédit d'impôt recherche, le manuel de Frascati, les comparaisons pays par pays et les brevets.*
+*Source : ancien article `economie-des-sciences` (historique Git), sections 03 à 08, très condensées. On laisse de côté le crédit d'impôt recherche, le manuel de Frascati, les comparaisons pays par pays et les brevets.*
 
 ### Conclusion : sur quoi repose la société d'aujourd'hui
 
