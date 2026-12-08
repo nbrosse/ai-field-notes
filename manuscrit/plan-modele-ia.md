@@ -11,7 +11,7 @@
   - les heures divisées par deux depuis 1870, pour le partage du travail.
 - **Rappeler la grille en une page** : production → revenu → dépense, et la précaution volume / valeur (ci-dessous).
 - **Y intégrer l'ancienne partie III** (« Que peut faire l'État ? ») : ce sont les leviers que le modèle teste.
-- **Y intégrer la note 04** (`notes/04-jeunes-superieur-et-recherche.md`) : les jeunes, le supérieur et la recherche.
+- **Y intégrer la note 04** (`site/notes/04-jeunes-superieur-et-recherche.md`, brouillon non publié) : les jeunes, le supérieur et la recherche.
 - **Puiser dans `plan-societe-et-fractures.md`**, parties II et III, pour les questions de société : l'entrée dans le métier, qui décide du travail, qui a droit à quelqu'un qui l'écoute, qui a les moyens de savoir.
 
 ## Stabiliser le modèle avant d'écrire (proposition du 2026-11-29, faite le 2026-12-05)

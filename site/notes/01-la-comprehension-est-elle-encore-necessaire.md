@@ -1,4 +1,9 @@
-# 01 — La compréhension est-elle encore nécessaire ?
+---
+title: "La compréhension est-elle encore nécessaire ?"
+date: 2026-11-16
+description: "Le progrès scientifique exige-t-il encore que des humains comprennent ce qu'ils découvrent ? Produire, vérifier et comprendre ne vont plus forcément ensemble."
+categories: [science, mathématiques]
+---
 
 ## La question
 

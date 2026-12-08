@@ -1,0 +1,78 @@
+# Compile les PDF publics, vérifie le modèle, rend le site et le publie sur GitHub Pages.
+# Sur une pull request : tout sauf la publication.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pdf:
+    name: PDF publics
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: make
+        run: apt-get update -qq && apt-get install -y -qq make > /dev/null
+      - name: Compiler les deux manuscrits (sans les « À faire »)
+        run: make manuscrits-publics
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf
+          path: site/pdf/*.pdf
+          if-no-files-found: error
+
+  site:
+    name: Modèle et site
+    needs: pdf
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Les sorties versionnées du modèle sont à jour
+        run: |
+          make modele > /dev/null
+          git diff --exit-code manuscrit/data
+      - name: Le modèle JavaScript reproduit le modèle Python
+        run: make test-modele
+      - uses: actions/download-artifact@v4
+        with:
+          name: pdf
+          path: site/pdf
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Rendu du site
+        run: quarto render site
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: site/_site
+
+  publier:
+    name: Publication
+    if: github.event_name != 'pull_request'
+    needs: site
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,35 @@
+/* Ligne éditoriale du site : sobre, lisible, proche des manuscrits. */
+.chapeau {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: #444;
+  margin-bottom: 1.5rem;
+}
+
+.carte-livre {
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  height: 100%;
+}
+.carte-livre h3 { margin-top: 0; font-size: 1.2rem; }
+
+.avertissement {
+  border-left: 4px solid #e0a800;
+  background: #fff8e1;
+  padding: 0.6rem 1rem;
+  margin: 1rem 0;
+}
+
+.chiffres-cles { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.chiffre {
+  flex: 1 1 10rem;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+}
+.chiffre .valeur { font-size: 1.6rem; font-weight: 600; }
+.chiffre .libelle { font-size: 0.85rem; color: #555; }
+
+/* Curseurs du modèle : deux colonnes sur grand écran. */
+.reglages form { margin-bottom: 0.3rem; }

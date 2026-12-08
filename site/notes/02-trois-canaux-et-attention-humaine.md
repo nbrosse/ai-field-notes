@@ -1,4 +1,9 @@
-# 02 — Trois canaux, et la valeur de l'attention humaine
+---
+title: "Trois canaux, et la valeur de l'attention humaine"
+date: 2026-11-16
+description: "Quand la plupart des textes, des demandes et des décisions peuvent être produits par des machines, où va l'attention humaine, et comment la protéger là où elle compte encore ?"
+categories: [société, attention]
+---
 
 ## La question
 

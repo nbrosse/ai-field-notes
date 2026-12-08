@@ -13,5 +13,8 @@
 \newcommand{\pourallerplusloin}[1]{\par\bigskip{\sffamily\bfseries Pour aller plus loin}\par{\small #1\par}}
 % Ce qui reste à faire, visible dans les versions de travail.
 \newcommand{\afaire}[1]{\textcolor{rapide}{\sffamily\small[À faire : #1]}}
+% Version publique (PDF du site) : compiler avec \def\versionpublique{} avant \input (make manuscrits-publics).
+% Les « À faire » disparaissent.
+\ifdefined\versionpublique\renewcommand{\afaire}[1]{\ignorespaces}\fi
 % Pas à pas : une formule dérivée sur un exemple chiffré (manuscrit 2).
 \newenvironment{pasapas}{\begin{encadre}{Pas à pas}\small}{\end{encadre}}
