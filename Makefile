@@ -1,42 +1,61 @@
-# Génère build/notes.pdf à partir des notes, avec pandoc et LuaLaTeX.
-NOTES := $(sort $(wildcard notes/[0-9][0-9]-*.md))
+# AI Field Notes : les deux manuscrits (LaTeX) et le site (Quarto).
+#
+#   make manuscrits          les deux PDF de travail, avec les « À faire » (manuscrit/build/)
+#   make manuscrits-publics  les deux PDF du site, sans les « À faire » (site/pdf/)
+#   make modele              relance le modèle : CSV et tableaux de manuscrit/data/
+#   make test-modele         vérifie que le modèle du site (JS) redonne les chiffres du livre
+#   make site                PDF publics, test, puis rendu du site (site/_site/)
+#   make apercu              aperçu du site en local, rechargé à chaque modification
+#   make digest              digests texte du dépôt (gitingest) dans build/digest/
 
-build/notes.pdf: $(NOTES) | build
-	pandoc $(NOTES) -o $@ \
-	  --pdf-engine=lualatex \
-	  --metadata title="AI Field Notes" \
-	  --metadata subtitle="Ce que l'IA change dans la société, avec la science, et les mathématiques en particulier" \
-	  -V lang=fr -V geometry:margin=2.5cm -V fontsize=11pt -V colorlinks=true \
-	  --toc --toc-depth=1
+MANUSCRITS := histoire modele-ia
 
 build:
 	mkdir -p build
 
-# Digests gitingest (texte seul : .md, .tex, .py) dans build/digest/.
+manuscrits:
+	mkdir -p $(addprefix manuscrit/build/,histoire modele)
+	cd manuscrit && latexmk -lualatex -outdir=build $(addsuffix .tex,$(MANUSCRITS))
+
+# Même compilation, avec \def\versionpublique{} avant le document (voir manuscrit/editorial.tex).
+manuscrits-publics:
+	mkdir -p site/pdf $(addprefix manuscrit/build/public/,histoire modele)
+	cd manuscrit && latexmk -lualatex -outdir=build/public \
+	  -usepretex='\def\versionpublique{}' $(addsuffix .tex,$(MANUSCRITS))
+	cp $(foreach m,$(MANUSCRITS),manuscrit/build/public/$(m).pdf) site/pdf/
+
+modele:
+	cd manuscrit && python3 -I scripts/modele_ia.py
+
+test-modele:
+	node site/modele/test_modele.mjs
+
+site: manuscrits-publics test-modele
+	quarto render site
+
+apercu:
+	quarto preview site
+
+# Digests gitingest (texte seul : .md, .qmd, .tex, .py, .js) dans build/digest/.
 # Les CSV, .bib et dossiers build/ sont exclus. On copie d'abord les sources
 # dans un dossier temporaire, car les filtres -e de gitingest ne sont pas fiables.
 DIGEST := build/digest
 STAGE  := $(DIGEST)/.stage
-RSYNC_TEXTE := rsync -a --prune-empty-dirs --exclude='build/' --exclude='__pycache__/' \
-  --include='*/' --include='*.md' --include='*.tex' --include='*.py' --include='latexmkrc' --exclude='*'
+RSYNC_TEXTE := rsync -a --prune-empty-dirs --exclude='build/' --exclude='_site/' --exclude='.quarto/' \
+  --exclude='__pycache__/' --include='*/' --include='*.md' --include='*.qmd' --include='*.tex' \
+  --include='*.py' --include='*.js' --include='*.mjs' --include='latexmkrc' --exclude='*'
 INGEST := uvx gitingest
 
 digest: | build
 	rm -rf $(STAGE) && mkdir -p $(STAGE)/tout
-	$(RSYNC_TEXTE) README.md manuscrit notes $(STAGE)/tout/
+	$(RSYNC_TEXTE) README.md manuscrit site $(STAGE)/tout/
 	$(INGEST) $(STAGE)/tout -o $(DIGEST)/tout.txt
 	$(INGEST) $(STAGE)/tout/manuscrit -o $(DIGEST)/manuscrit.txt
-	$(INGEST) $(STAGE)/tout/notes -o $(DIGEST)/notes.txt
-	mkdir -p $(STAGE)/manuscrit-notes && cp -r $(STAGE)/tout/manuscrit $(STAGE)/tout/notes $(STAGE)/manuscrit-notes/
-	$(INGEST) $(STAGE)/manuscrit-notes -o $(DIGEST)/manuscrit-notes.txt
+	$(INGEST) $(STAGE)/tout/site -o $(DIGEST)/site.txt
 	rm -rf $(STAGE)
 	@wc -c $(DIGEST)/*.txt
 
-# Les deux manuscrits (PDF dans manuscrit/build/).
-manuscrits:
-	cd manuscrit && latexmk -lualatex -outdir=build histoire.tex modele-ia.tex
-
 clean:
-	rm -rf build
+	rm -rf build site/_site site/pdf
 
-.PHONY: clean digest manuscrits
+.PHONY: clean digest manuscrits manuscrits-publics modele test-modele site apercu
