@@ -40,9 +40,7 @@ pdf-public:
 	$(foreach p,$(PUBLIC_NAMES),cp manuscripts/build/public/$(notdir $(word 1,$(subst :, ,$(p)))).pdf site/pdf/$(word 2,$(subst :, ,$(p))).pdf &&) true
 
 data:
-	cd manuscripts && python3 -I scripts/derive_figures.py
-	cd manuscripts && python3 -I scripts/derive_history_figures.py
-	cd manuscripts && python3 -I scripts/derive_employment_figure.py
+	cd manuscripts && python3 -I scripts/derive_figure_data.py
 	cd manuscripts && python3 -I scripts/ai_model.py
 
 site: pdf-public

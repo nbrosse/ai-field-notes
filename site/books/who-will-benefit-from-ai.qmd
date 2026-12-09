@@ -1,0 +1,57 @@
+---
+title: "Who Will Benefit from AI?"
+subtitle: "A Simple Model of the French Economy, 2025–2050"
+author: "Nicolas Brosse"
+date: "2026-12-08"
+date-format: "D MMMM YYYY"
+---
+
+::: {.standfirst}
+Nearly six French jobs in ten are done in front of a screen, and close to half of all jobs are exposed to AI, which can do a growing part of this work. What happens to employment? This book does not answer with a forecast. It builds a deliberately simple model, one that can be redone by hand, to show which parameters decide the outcome.
+:::
+
+::: {.downloads}
+[PDF in English](../pdf/ai-model-en.pdf){.btn .btn-primary} [PDF in French](../pdf/ai-model-fr.pdf){.btn .btn-outline-primary} [Before: *Who Benefits from Progress?*](who-benefits-from-progress.qmd){.btn .btn-outline-secondary}
+:::
+
+## Three results
+
+1. **Unemployment comes from how the gains are shared, not from productivity.** If the gains from AI pass into prices, employment moves from one sector to another without lasting unemployment, provided the shock is not too fast. If they stay in firms' margins, the wage share falls, and with it employment, then household spending. When part of these margins goes abroad, it is worse.
+2. **AI does not cause mass layoffs: it closes the entry door to young people.** In a reasonable scenario, office jobs are lost first at the pace of retirements that are not replaced. It is the young who no longer get in.
+3. **Neither money nor electricity is the brake.** In 2025, AI costs about fifteen cents per hour of work it does, against tens of euros for an hour of an employee. What slows it down is adoption by organizations, the retraining of people and, in a very fast shock, chips and grid connections.
+
+## Four possible scenarios
+
+```{ojs}
+//| echo: false
+scenarios = [
+  ["noai", "no AI"], ["slowsh", "slow, shared"], ["slowcap", "slow, captured"],
+  ["fastsh", "fast, shared"], ["fastcap", "fast, captured"]
+]
+
+unemployment = {
+  const text = await FileAttachment("../data/model_figure_scenarios.csv").text();
+  const rows = d3.csvParse(text.split("\n").filter(l => !l.startsWith("#")).join("\n"), d3.autoType);
+  return scenarios.flatMap(([key, name]) =>
+    rows.map(r => ({scenario: name, year: r.year, unemployment: r[`unemp_${key}`]})));
+}
+
+Plot.plot({
+  width: 760, height: 380, marginLeft: 45,
+  x: {label: null, tickFormat: d => String(d)},
+  y: {label: "Unemployment (%)", grid: true, zero: true},
+  color: {legend: true, domain: scenarios.map(([, n]) => n),
+          range: ["#9aa5b1", "#2f6db5", "#4e8a3a", "#c0392b", "#e0a800"]},
+  marks: [
+    Plot.line(unemployment, {x: "year", y: "unemployment", stroke: "scenario", strokeWidth: 2}),
+    Plot.tip(unemployment, Plot.pointer({x: "year", y: "unemployment",
+      title: d => `${d.scenario}\n${d.year}: ${d.unemployment.toFixed(1)}%`}))
+  ]
+})
+```
+
+*Unemployment rate in the four scenarios, and without AI. In all of them, the productivity of screen work is multiplied by 3. They cross two questions. Are the gains **shared** (they pass into prices after 2 years, in full) or **captured** (after 10 years, only half of them, and a quarter of the extra profits goes abroad)? Is the shock **slow** (half of the gain reached in 2035, diffusion over 20 years) or **fast** (2029, 5 years)? Illustrative scenarios, not forecasts: the direction of the effects is robust, their size is exaggerated by the simplicity of the model.*
+
+## How the book works
+
+Each chapter follows the same sequence: the idea in words, a worked example with numbers, the formula, what it implies and what it misses, and finally its name in the program. The program is in Python ([`manuscripts/scripts/ai_model.py`](https://github.com/nbrosse/ai-field-notes/blob/main/manuscripts/scripts/ai_model.py)) and produces every number and table in the book.

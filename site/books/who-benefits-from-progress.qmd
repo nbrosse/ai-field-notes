@@ -1,0 +1,73 @@
+---
+title: "Who Benefits from Progress?"
+subtitle: "Energy, Work and Income in France, 1780–2025"
+author: "Nicolas Brosse"
+date: "2026-12-08"
+date-format: "D MMMM YYYY"
+---
+
+::: {.standfirst}
+Two centuries ago, six in ten French people worked the land. Today, eight in ten work in services, and nearly six jobs in ten are done in front of a screen. This society feels natural to us. Yet it is very recent, rare on a world scale, and it rests on precise conditions.
+:::
+
+::: {.downloads}
+[PDF in English](../pdf/history-en.pdf){.btn .btn-primary} [PDF in French](../pdf/history-fr.pdf){.btn .btn-outline-primary} [Next: *Who Will Benefit from AI?*](who-will-benefit-from-ai.qmd){.btn .btn-outline-secondary}
+:::
+
+## The question
+
+Artificial intelligence could be the next technology that makes one kind of work cheap. For the first time, it is not work done by hand but work done by the mind. Before asking what it could shake, this book looks at what the society it touches rests on, and how that society was formed.
+
+## What the book shows
+
+The book reads two centuries of history through a single grid: **production**, **income** and **spending**, set on a physical base of energy and population. Four ideas stand out.
+
+1. **Today's society rests on five pillars:** abundant energy; work paid well enough for wage earners to consume; nearly six jobs in ten in front of a screen; a state that redistributes; and science turned into an industry.
+2. **Change starts with production.** A new energy source, machine or organization raises what the same work can produce: coal and the loom, the tractor, the assembly line, the computer.
+3. **Income adjusts decades later, and not by itself.** The gains first go to those who own the new technology. Sharing changes only afterwards, through social conflict, laws, taxes and sometimes crises. Spending and employment then follow income.
+4. **The human cost is hidden by averages.** New jobs rarely go to those who lost the old ones. The least painful transitions happened between generations: parents finished their careers in the old trade while their children entered the new one.
+
+The lesson the book hands on to the next one: it is not the technology that decides a society's fate, but how it shares the gains, and how much time it gives those who must change their lives.
+
+## One chart: the end of the peasant society
+
+```{ojs}
+//| echo: false
+employment = {
+  const text = await FileAttachment("../data/history_employment.csv").text();
+  const rows = d3.csvParse(text.split("\n").filter(l => !l.startsWith("#")).join("\n"), d3.autoType);
+  const series = [
+    ["France, agriculture", ["fr_agri_est", "fr_agri_rec", "fr_agri_off"]],
+    ["France, industry", ["fr_ind_rec", "fr_ind_off"]],
+    ["France, services", ["fr_serv_rec", "fr_serv_off"]],
+    ["Great Britain, agriculture", ["gb_agri"]]
+  ];
+  const out = [];
+  for (const [name, cols] of series)
+    for (const r of rows)
+      for (const c of cols)
+        if (r[c] !== null && r[c] !== undefined && r[c] !== "")
+          out.push({year: r.year, share: r[c], series: name,
+                    reliability: c.endsWith("_est") ? "indirect estimate" : "series"});
+  return out;
+}
+
+Plot.plot({
+  width: 760, height: 380,
+  marginLeft: 45,
+  x: {label: null, tickFormat: d => String(d)},
+  y: {label: "Share of employment (%)", domain: [0, 100], grid: true},
+  color: {legend: true, domain: ["France, agriculture", "France, industry", "France, services", "Great Britain, agriculture"],
+          range: ["#4e8a3a", "#8a5a2b", "#2f6db5", "#9aa5b1"]},
+  marks: [
+    Plot.line(employment.filter(d => d.reliability === "series"), {x: "year", y: "share", stroke: "series", strokeWidth: 2}),
+    Plot.dot(employment.filter(d => d.reliability !== "series"), {x: "year", y: "share", stroke: "series", r: 2.5}),
+    Plot.tip(employment, Plot.pointer({x: "year", y: "share",
+      title: d => `${d.series}\n${d.year}: ${d.share}%\n(${d.reliability})`}))
+  ]
+})
+```
+
+*Share of employment by sector, France 1400–2025, and British agriculture. Dots: indirect estimates. Sources: Allen (2000) via Broadberry and Gardner (2013); Herrendorf, Rogerson and Valentinyi (2014) after Mitchell; INSEE, national accounts; Broadberry, Campbell and van Leeuwen (2013). Break in the French source in 1946 (labor force, then domestic employment).*
+
+The book is written for curious readers without training in economics: every number is sourced, and the “How do we know?” boxes say where it comes from and how uncertain it is.

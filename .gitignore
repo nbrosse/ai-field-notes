@@ -1,11 +1,10 @@
-essai/_book/
-essai/.quarto/
-.quarto/
-*_files/
-
 # LaTeX
 build/
-*.blg
 
 # Python
 __pycache__/
+
+# Quarto
+.quarto/
+*_files/
+**/*.quarto_ipynb

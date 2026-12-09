@@ -1,5 +1,5 @@
-# Compile les PDF publics, vérifie le modèle, rend le site et le publie sur GitHub Pages.
-# Sur une pull request : tout sauf la publication.
+# Compile the public PDFs, check the generated data, render the website and publish it on GitHub Pages.
+# On a pull request: everything except publication.
 name: Site
 
 on:
@@ -17,15 +17,15 @@ concurrency:
 
 jobs:
   pdf:
-    name: PDF publics
+    name: Public PDFs
     runs-on: ubuntu-latest
     container: texlive/texlive:latest
     steps:
       - uses: actions/checkout@v4
-      - name: make
+      - name: Install make
         run: apt-get update -qq && apt-get install -y -qq make > /dev/null
-      - name: Compiler les deux manuscrits (sans les « À faire »)
-        run: make manuscrits-publics
+      - name: Compile the four books (without the to-do notes)
+        run: make pdf-public
       - uses: actions/upload-artifact@v4
         with:
           name: pdf
@@ -33,7 +33,7 @@ jobs:
           if-no-files-found: error
 
   site:
-    name: Modèle et site
+    name: Data and website
     needs: pdf
     runs-on: ubuntu-latest
     steps:
@@ -41,29 +41,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: Les sorties versionnées du modèle sont à jour
+      - name: The versioned data and tables match the scripts
         run: |
-          make modele > /dev/null
-          git diff --exit-code manuscrit/data
-      - name: Le modèle JavaScript reproduit le modèle Python
-        run: make test-modele
+          make data > /dev/null
+          git diff --exit-code manuscripts/data
       - uses: actions/download-artifact@v4
         with:
           name: pdf
           path: site/pdf
       - uses: quarto-dev/quarto-actions/setup@v2
-      - name: Rendu du site
+      - name: Render the website
         run: quarto render site
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
           path: site/_site
 
-  publier:
-    name: Publication
+  publish:
+    name: Publish
     if: github.event_name != 'pull_request'
     needs: site
     runs-on: ubuntu-latest
@@ -72,7 +67,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deploiement.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deploiement
+      - id: deployment
         uses: actions/deploy-pages@v4

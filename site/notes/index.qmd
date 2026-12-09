@@ -1,6 +1,6 @@
 ---
 title: "Notes"
-description: "Des réflexions courtes, chacune sur une question précise."
+description: "Short pieces, each on one question."
 toc: false
 listing:
   contents: "*.md"
@@ -11,4 +11,4 @@ listing:
   fields: [date, title, description, categories]
 ---
 
-Chaque note part d'une question, propose une réponse provisoire, et finit par des questions ouvertes. Ce sont des pistes de réflexion, pas des textes définitifs.
+Each note starts from a question, offers a provisional answer, and ends with open questions. They are lines of thought, not final texts.
