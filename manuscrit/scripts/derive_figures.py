@@ -18,7 +18,7 @@ def ecrire(nom, entete, colonnes, lignes):
     with open(DATA / nom, "w", encoding="utf-8", newline="") as f:
         for l in entete:
             f.write(f"# {l}\n")
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(colonnes)
         w.writerows(lignes)
 
@@ -117,7 +117,7 @@ ecrire(
     "fig_france_qualite.csv",
     ["France : séries découpées selon la fiabilité de la source. Dérivé de fig_maddison (sources : voir",
      "maddison_pib_hab_population.csv), fig_energie_longue.csv, productivite_annuelle.csv, wid_capital_revenu.csv,",
-     "wid_inegalites.csv, E_heures_longue.csv. Mêmes unités que fig-variables-longues.tex.",
+     "wid_inegalites.csv, E_heures_longue.csv. Mêmes unités que fig-grille-production.tex et fig-grille-revenu.tex.",
      "Suffixes : est = estimation indirecte ; rec = reconstruction ; off = statistique officielle.",
      "Coupures : PIB/hab 1820 et 1950 ; population 1820 ; énergie et productivité 1950 ; K/Y 1970 ;",
      "top 10 % : repères avant 1900, données fiscales 1900-1979, comptes distributifs depuis 1980 ; heures 1950."],

@@ -1,57 +1,46 @@
-% Modèle simple du choc de l'IA : extensions (jeunes, fuite, coût, énergie).
-% Données : data/fig_modele_ia_ext.csv (scripts/modele_ia.py). Scénarios illustratifs, pas des prévisions.
+% L'électricité et le coût de l'IA (chapitre « Le patrimoine, l'énergie et le coût »).
+% Données : data/fig_modele_ia.csv (scénarios) et data/fig_modele_ia_ext.csv (hypothèses sur le
+% fil rouge « lent, captés ») ; scripts/modele_ia.py. Les hypothèses de coût et de kWh, qui ne sont
+% pas des scénarios, sont en noir et gris. Taille réelle (pas de \resizebox).
+\def\dm{data/fig_modele_ia.csv}
 \def\dx{data/fig_modele_ia_ext.csv}
 \begin{tikzpicture}
-\begin{groupplot}[
-  group style={group size=2 by 2, horizontal sep=1.3cm, vertical sep=2.4cm},
-  set layers, width=6.9cm, height=5cm,
-  xmin=2025, xmax=2050, xtick={2025,2035,2045},
-  x tick label style={/pgf/number format/1000 sep={}, font=\scriptsize},
-  y tick label style={font=\scriptsize},
-  title style={font=\footnotesize\bfseries, align=center},
-  axis line style={texte2!60}, tick style={texte2!60},
-  ymajorgrids, grid style={gray!18},
-  every axis plot/.append style={line width=1.3pt},
-  legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.85, text opacity=1,
-                row sep=0.1ex, cells={anchor=west}},
-]
+\begin{groupplot}[modele panneau,
+  group style={group size=2 by 2, horizontal sep=1.5cm, vertical sep=2.3cm},
+  width=7.9cm, height=5.6cm]
 
-% ===== Embauches de débutants ===============================================
-\nextgroupplot[title={Embauches de débutants\\dans les métiers écran\\[-0.3ex]{\normalfont\scriptsize milliers par an}},
-  ymin=0, ymax=480, legend pos=north east]
-\addplot[autres] table[x=annee, y=jeunes_sansia] {\dx};
-\addplot[agri] table[x=annee, y=jeunes_prix] {\dx};
-\addplot[indus] table[x=annee, y=jeunes_pause] {\dx};
-\addplot[serv] table[x=annee, y=jeunes_captes] {\dx};
-\addplot[rapide] table[x=annee, y=jeunes_rapide] {\dx};
-\legend{sans IA, prix tout de suite, prix après 10 ans, prix jamais, ×5 en 3 ans}
-
-% ===== Chômage et fuite =====================================================
-\nextgroupplot[title={Chômage quand une part\\des profits part à l'étranger\\[-0.3ex]{\normalfont\scriptsize \% des actifs ; gain fort}},
-  ymin=0, ymax=45, legend pos=south east]
-\addplot[indus] table[x=annee, y=chom_pause] {\dx};
-\addplot[indus, densely dashed] table[x=annee, y=chom_pausefr] {\dx};
-\addplot[serv] table[x=annee, y=chom_captes] {\dx};
-\addplot[serv, densely dashed] table[x=annee, y=chom_captesfr] {\dx};
-\legend{prix après 10 ans, {\quad 25\,\% à l'étranger}, prix jamais, {\quad 25\,\% à l'étranger}}
-
-% ===== Coût par heure =======================================================
-\nextgroupplot[title={Coût de l'IA\\par heure de travail faite\\[-0.3ex]{\normalfont\scriptsize euros, échelle logarithmique}},
-  ymode=log, ymin=1e-4, ymax=100, ytick={1e-4,1e-3,1e-2,1e-1,1,10,100},
-  yticklabels={0{,}0001,0{,}001,0{,}01,0{,}1,1,10,100}, legend pos=south west]
-\addplot[texte2, densely dotted, line width=1pt, forget plot] coordinates {(2025,40) (2050,40)};
-\node[font=\scriptsize, text=texte2, anchor=north east] at (axis cs:2050,40) {salaire chargé ≈ 40\,€};
-\addplot[indus] table[x=annee, y=cout_haut] {\dx};
-\addplot[france] table[x=annee, y=cout_central] {\dx};
-\addplot[agri] table[x=annee, y=cout_bas] {\dx};
-\legend{{haut : 1 kWh/h, sans baisse}, {central : 0{,}1 kWh/h, $-$10\,\%/an}, {bas : 0{,}005 kWh/h, $-$10\,\%/an}}
+% ===== Électricité selon le scénario ===========================================
+\nextgroupplot[title={Électricité de l'IA\\selon le scénario\\[-0.3ex]{\normalfont\footnotesize TWh par an (France : 451 TWh)}},
+  ymin=0, ymax=1.2, ytick={0,0.25,0.5,0.75,1},
+  legend to name=legext, legend columns=1, legend style={fill=none, row sep=0.5ex}]
+\addplot[sc prix] table[x=annee, y=twh_lentpart] {\dm};
+\addplot[sc prix, sc vite] table[x=annee, y=twh_rappart] {\dm};
+\addplot[sc central] table[x=annee, y=twh_lentcapt] {\dm};
+\addplot[sc central, sc vite] table[x=annee, y=twh_rapcapt] {\dm};
+\addlegendentry{lent, partagés}
+\addlegendentry{rapide, partagés}
+\addlegendentry{lent, captés}
+\addlegendentry{rapide, captés}
 
 % ===== Électricité selon la baisse ==========================================
-\nextgroupplot[title={Électricité de l'IA\\selon la baisse des kWh par heure\\[-0.3ex]{\normalfont\scriptsize TWh par an ; gain fort, prix tout de suite}},
-  ymin=0, ymax=3.2, legend pos=north west]
-\addplot[indus] table[x=annee, y=twh_b0] {\dx};
-\addplot[france] table[x=annee, y=twh_b10] {\dx};
-\addplot[agri] table[x=annee, y=twh_b30] {\dx};
-\legend{aucune baisse, $-$10\,\% par an, $-$30\,\% par an}
+\nextgroupplot[title={Électricité de l'IA\\selon la baisse des kWh par heure\\[-0.3ex]{\normalfont\footnotesize TWh par an ; lent, captés}},
+  ymin=0, ymax=2, legend pos=north west, legend style={font=\scriptsize}]
+\addplot[hyp haut] table[x=annee, y=twh_b0] {\dx};
+\addplot[hyp central] table[x=annee, y=twh_b10] {\dx};
+\addplot[hyp bas] table[x=annee, y=twh_b30] {\dx};
+\legend{aucune baisse, $-$10\,\% par an (central), $-$30\,\% par an}
+
+% ===== Coût par heure =======================================================
+\nextgroupplot[title={Coût de l'IA\\par heure de travail faite\\[-0.3ex]{\normalfont\footnotesize euros, échelle logarithmique ; lent, captés}},
+  ymode=log, ymin=1e-6, ymax=100, ytick={1e-4,1e-2,1,100},
+  yticklabels={0{,}0001,0{,}01,1,100}, legend pos=south west,
+  legend style={font=\scriptsize}]
+\addplot[texte2, densely dotted, line width=1pt, forget plot] coordinates {(2025,44) (2050,44)};
+\node[font=\scriptsize, text=texte2, anchor=north east] at (axis cs:2050,44) {salaire chargé $\approx$ 44\,€};
+\addplot[hyp haut] table[x=annee, y=cout_haut] {\dx};
+\addplot[hyp central] table[x=annee, y=cout_central] {\dx};
+\addplot[hyp bas] table[x=annee, y=cout_bas] {\dx};
+\legend{{haut : 1 kWh/h, sans baisse}, {central : 0{,}1 kWh/h, $-$10\,\%/an}, {bas : 0{,}005 kWh/h, $-$10\,\%/an}}
 \end{groupplot}
+\node[anchor=center] at ($(group c1r2.center)+(8.9cm,0)$) {\pgfplotslegendfromname{legext}};
 \end{tikzpicture}

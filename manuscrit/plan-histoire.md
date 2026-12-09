@@ -1,8 +1,23 @@
-# Manuscrit 1 — Comment on en est arrivé là
+# Manuscrit 1 — Qui profite du progrès ?
+
+*Titre depuis le 2026-12-09 (avant : « Comment on en est arrivé là »). Sous-titre : Énergie, travail et revenus en France, 1780–2025.*
 
 *Plan de travail. Décisions du 2026-11-29 : le projet devient deux manuscrits indépendants (voir l'index `plan.md`). Celui-ci raconte le chemin qui mène à la société d'aujourd'hui ; le second (`plan-modele-ia.md`) présente le modèle simple du choc de l'IA. Ossature LaTeX : `histoire.tex` et `histoire/`.*
 
-## État au 2026-11-29
+## Restructuration du 2026-12-09
+
+- La grille complète (12 panneaux) passe du chapitre 1 à la **conclusion** (« Cinq siècles en une figure ») : en ouverture, elle arrivait brute, avant que le lecteur sache ce que dit chaque courbe. Le chapitre 1 gardait le schéma des trois regards, la frise, les égalités comptables, les quatre questions et la convention des traits ; il a été dissous le même jour (voir plus bas).
+- La conclusion gagne un **tableau de synthèse** : les cinq périodes en lignes, les quatre questions en colonnes, et une ligne « L'IA, demain ? ».
+- « Comment le sait-on ? » devient l'**annexe A** (`histoire/annexe-mesure.tex`, label `ch:mesure` inchangé). L'introduction en garde l'essentiel en deux phrases.
+- Deux figures secondaires montrent des panneaux de la grille qui ne l'étaient nulle part : la part des salaires (`fig-h-part-salaires`, chapitre Trente Glorieuses) et la dépense publique (`fig-h-depense-publique`, chapitre Services). La part des 10 % est déjà dans `fig-h-capital`.
+- L'introduction présente elle-même, brièvement, les cinq périodes, la grille et les quatre questions, et renvoie à l'annexe B pour le détail (le chapitre 1 a été dissous, voir ci-dessous).
+- Trois angles morts comblés, chiffres vérifiés en ligne : les femmes entrent dans le salariat (chapitre Services), l'allongement des études (Trente Glorieuses, section État-providence), les deux mondialisations et le choc chinois (Services, « pas une société dématérialisée »). Le ratio $J/N$ (41 % en 1973, 44 % en 2025) combine deux sources de population (Maddison, INSEE) : à raccorder sur les séries longues INSEE.
+
+- **Le chapitre « Comment lire ce livre : la grille » est dissous** (même jour) : ses outils servaient peu dans la suite. L'introduction reprend les cinq périodes comme régimes énergétiques (avec la frise), la liste des variables, les quatre questions et la convention des traits. Les égalités vont là où elles servent : le salaire au chapitre Charbon, le revenu par habitant aux Trente Glorieuses, la part du capital aux Services ; les « quatre mots de base » (PIB, valeur ajoutée, revenu national, PPA) au chapitre Paysans. Les trois regards, leur schéma et les deux identités forment l'**annexe B, « La grille et ses notations »** (`histoire/annexe-grille.tex`), fusionnée avec les notations.
+
+## État au 2026-11-29 (historique)
+
+*État antérieur à la restructuration du 2026-12-09 : le nombre de pages et l'ordre des chapitres ont changé depuis.*
 
 **Première version complète rédigée** (branche `manuscrit-histoire`), PDF : `build/histoire.pdf` (52 pages ; `make manuscrits`).
 - Tous les chapitres sont écrits selon le gabarit du chapitre pilote (`histoire/06-trente-glorieuses.tex`) : chapeau, accroche, encadrés, une figure forte (`figures/histoire/`), les quatre questions, Pour aller plus loin.
@@ -37,8 +52,8 @@ Un texte **robuste, bien illustré et pédagogique**, dans l'esprit d'un magazin
 - Une courte bibliographie **« Pour aller plus loin »** à la fin de chaque chapitre, plutôt que des notes de bas de page.
 
 **Les figures**
-- **La grille complète (12 panneaux) apparaît une seule fois**, en ouverture : c'est la carte d'ensemble.
-- **Une figure forte par chapitre**, extraite de la grille et agrandie : un titre qui énonce le message, l'essentiel annoté sur la courbe, la source en pied.
+- **La grille complète (12 panneaux) apparaît une seule fois**, en conclusion : c'est la synthèse, que le lecteur relit en reconnaissant chaque panneau.
+- **Une figure forte par chapitre** (parfois une seconde, plus petite), extraite de la grille et agrandie : un titre qui énonce le message, l'essentiel annoté sur la courbe, la source en pied.
 - Quelques infographies : une frise des cinq périodes, le schéma des trois regards sur le PIB.
 
 **La précision**
@@ -52,19 +67,17 @@ Un texte **robuste, bien illustré et pédagogique**, dans l'esprit d'un magazin
 
 ## Le sommaire
 
-1. **Introduction** : une société récente, rare, qui repose sur des conditions précises.
-2. **Comment lire ce livre : la grille** — les trois regards sur le PIB, le socle physique, les cinq périodes, les quatre questions. *Figure : la grille complète.*
-3. **Comment le sait-on ? Les chiffres et leur incertitude**
-4. **Une société de paysans (avant 1780)** — *figure forte : l'emploi par secteur, 1400–2025, fil rouge du livre.*
-5. **Le charbon et les machines (1780–1914)** — *figure forte : l'énergie par habitant.*
-6. **Les chocs (1914–1945)** — *figure forte : le capital rapporté au revenu, la courbe en U.*
-7. **Les Trente Glorieuses (1945–1973)** — *figure forte : la productivité et les heures.* **Chapitre pilote** pour caler le style.
-8. **La société de services (depuis 1973)** — *figure forte : les prix relatifs des services et des biens.*
-9. **Le savoir devient une industrie** — un chapitre court, à travers les périodes : il fonde le cinquième pilier.
-10. **Conclusion : sur quoi repose la société d'aujourd'hui** — les cinq piliers, les leçons, et l'ouverture vers l'IA.
-11. **Annexes** : les sources des séries, les notations.
+1. **Introduction** : une société récente, rare, qui repose sur des conditions précises ; puis comment lire le livre : les cinq périodes et la frise, la grille, les quatre questions, la convention des traits.
+2. **Une société de paysans (avant 1780)** — *figure forte : l'emploi par secteur, 1400–2025, fil rouge du livre.*
+3. **Le charbon et les machines (1780–1914)** — *figure forte : l'énergie par habitant.*
+4. **Les chocs (1914–1945)** — *figure forte : le capital rapporté au revenu, la courbe en U.*
+5. **Les Trente Glorieuses (1945–1973)** — *figure forte : la productivité et les heures ; seconde figure : la part des salaires.* **Chapitre pilote** pour caler le style.
+6. **La société de services (depuis 1973)** — *figure forte : les prix relatifs des services et des biens ; seconde figure : la dépense publique depuis 1870.*
+7. **Le savoir devient une industrie** — un chapitre court, à travers les périodes : il fonde le cinquième pilier.
+8. **Conclusion : sur quoi repose la société d'aujourd'hui** — la grille complète, les cinq piliers, le tableau des quatre questions, les leçons, et l'ouverture vers l'IA.
+9. **Annexes** : A. Comment le sait-on ? Les chiffres et leur incertitude ; B. la grille et ses notations ; C. les sources des séries.
 
-Les chapitres 4 à 8 suivent les cinq périodes de la grille, et chacun se lit avec les panneaux de la même figure (voir « Ce que montrent les graphiques, période par période »).
+Les chapitres 2 à 6 suivent les cinq périodes de la grille, et chacun se lit avec les panneaux de la même figure (voir « Ce que montrent les graphiques, période par période »).
 
 ## La grille de lecture : les grandes variables économiques
 
@@ -186,7 +199,7 @@ Pour la partie I : une figure en grille, un petit graphique par variable, sur la
 | **C/Y, I/Y** : consommation, investissement | 1870–2020 | À ajouter : base Jordà–Schularick–Taylor, INSEE depuis 1949 |
 | **Part des 10 % les plus riches** | 1900–2022 | À ajouter : World Inequality Database |
 
-**État au 2026-11-25** : toutes ces séries sont dans `manuscrit/data/` (Maddison 2023, WID, Bergeaud–Cette–Lecat v2.7, INSEE base 2020, Jordà–Schularick–Taylor R6). Une première grille de 12 panneaux est dans `figures/fig-variables-longues.tex`, avec un aperçu dans `figures/apercu.tex`. Trois limites : la part des salaires n'est fiable qu'à partir de 1949, la dépense publique totale qu'à partir de 1959, et l'investissement de Jordà–Schularick–Taylor ne se raccorde pas à l'INSEE vers 1950.
+**État au 2026-11-25** : toutes ces séries sont dans `manuscrit/data/` (Maddison 2023, WID, Bergeaud–Cette–Lecat v2.7, INSEE base 2020, Jordà–Schularick–Taylor R6). Une première grille de 12 panneaux est dans `figures/fig-grille-production.tex` et `figures/fig-grille-revenu.tex`, avec un aperçu dans `figures/apercu.tex`. Trois limites : la part des salaires n'est fiable qu'à partir de 1949, la dépense publique totale qu'à partir de 1959, et l'investissement de Jordà–Schularick–Taylor ne se raccorde pas à l'INSEE vers 1950.
 
 Les nouvelles séries vont dans `manuscrit/data/`, au même format que les CSV des articles : un en-tête `#` avec la source, l'URL, la date de consultation, les unités et les ruptures.
 
@@ -285,7 +298,7 @@ C'est cette séquence qui servira pour l'IA : un choc sur la production d'abord,
 
 ## Ce que montrent les graphiques, période par période
 
-Lecture commentée de la figure `fig-variables-longues`. Les chiffres concernent la France et viennent des fichiers de `data/`. Le PIB est en milliers de dollars 2011 (PPA, Maddison), et la productivité en dollars 2020 par heure (Bergeaud, Cette et Lecat).
+Lecture commentée de la figure `fig-grille-production` et `fig-grille-revenu`. Les chiffres concernent la France et viennent des fichiers de `data/`. Le PIB est en milliers de dollars 2011 (PPA, Maddison), et la productivité en dollars 2020 par heure (Bergeaud, Cette et Lecat).
 
 ### Deux sortes de coupures
 
@@ -412,19 +425,19 @@ Les deux sortes de coupures ne coïncident vraiment qu'une fois, vers 1945–195
   - **Elle repose sur des conditions précises** : l'énergie abondante, des salaires qui permettent de consommer, le travail devant un écran, un État qui redistribue, une science devenue une industrie.
 - Le plan du livre.
 
-### Comment lire ce livre : la grille
+### Comment lire ce livre : la grille (dissous le 2026-12-09, voir en tête)
 
-Un chapitre court, très illustré, qui présente l'outil du livre (voir « La grille de lecture » ci-dessus) :
+Ancien chapitre court qui présentait l'outil du livre (voir « La grille de lecture » ci-dessus) :
 - le socle physique, puis les trois regards sur le PIB et les prix relatifs ;
 - les deux identités comptables et les trois égalités qui relient les panneaux, chacune avec un exemple chiffré ;
 - les cinq périodes, sous forme de frise ;
 - les quatre questions.
 
-*Figure : la grille complète (`figures/fig-variables-longues.tex`), seule apparition en entier. Infographie : les trois regards sur le PIB.*
+*Infographies : les trois regards sur le PIB, la frise. La grille complète (`figures/fig-grille-production.tex` et `figures/fig-grille-revenu.tex`) est en conclusion.*
 
-### Comment le sait-on ? Les chiffres et leur incertitude
+### Annexe A. Comment le sait-on ? Les chiffres et leur incertitude
 
-Un court chapitre, avant le récit, pour que le lecteur sache ce que valent les courbes. Il peut aussi se répartir en encadrés *Comment le sait-on ?* dans les chapitres.
+Une annexe (d'abord un chapitre avant le récit, déplacé le 2026-12-09 pour entrer plus vite dans l'histoire). Les encadrés *Comment le sait-on ?* des chapitres y renvoient.
 
 - Les grandeurs macroéconomiques sont construites, pas mesurées : sources, conventions, révisions.
 - La fiabilité dépend de l'époque : comptes officiels depuis 1950, reconstructions de 1820 à 1950, estimations indirectes avant.

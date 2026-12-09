@@ -8,9 +8,9 @@
 
 Une \textbf{diffusion} est la façon dont une technique se répand dans une population : des ménages, des entreprises, ou ici des tâches. Les premiers à l'adopter sont peu nombreux. Puis chacun voit ses voisins s'en servir, et l'adoption accélère. À la fin, il ne reste que quelques retardataires, et elle ralentit. Tracée dans le temps, la part des adoptants dessine un S.
 
-L'ordinateur personnel en est un bon exemple. Aux États-Unis, 8\,\% des ménages en avaient un en 1984, 15\,\% en 1989, 37\,\% en 1997, 51\,\% en 2000 et environ 77\,\% en 2010 (US Census Bureau, enquête CPS). Il a fallu environ 25 ans pour passer de 10\,\% à 75\,\%. L'IA va plus vite. En France, la part des entreprises d'au moins 10 salariés qui utilisent au moins une technologie d'IA est passée de 6\,\% en 2023 à 10\,\% en 2024, puis 18\,\% en 2025 (INSEE Première n°2061 et n°2120). \afaire{ajouter les entrées bibliographiques des séries du US Census Bureau et des deux INSEE Première.}
+L'ordinateur personnel en est un bon exemple. Aux États-Unis, 8\,\% des ménages en avaient un en 1984, 15\,\% en 1989, 37\,\% en 1997, 51\,\% en 2000 et environ 77\,\% en 2010 \parencite{file2013computer}. Il a fallu environ 25 ans pour passer de 10\,\% à 75\,\%. L'IA va plus vite. En France, la part des entreprises d'au moins 10 salariés qui utilisent au moins une technologie d'IA est passée de 6\,\% en 2023 à 10\,\% en 2024, puis 18\,\% en 2025 \parencite{lefebvre2025tic,lefebvre2026tic}.
 
-Mais utiliser l'IA n'est pas lui confier son travail. Au Danemark, les salariés qui s'en servent déclarent qu'elle leur fait gagner environ 3\,\% de leur temps \parencite{humlum2025large}. Ce que le modèle veut suivre, c'est la part du travail effectivement faite avec l'IA. Elle monte beaucoup plus lentement que la part des entreprises qui l'ont essayée.
+Mais utiliser l'IA n'est pas lui confier son travail. Au Danemark, en 2023 et 2024, les salariés qui s'en servaient déclaraient qu'elle leur faisait gagner environ 3\,\% de leur temps \parencite{humlum2025large}. Aux États-Unis, au printemps 2026, l'IA assiste environ 6\,\% de toutes les heures de travail et en fait gagner 2,2\,\%, d'après les salariés eux-mêmes \parencite{bick2026timesavings}. Ces chiffres montent vite, aussi parce que l'IA elle-même progresse vite (section~\ref{sec:m-fin2026}). Ce que le modèle veut suivre, c'est la part du travail effectivement faite avec l'IA. Elle monte beaucoup plus lentement que la part des entreprises qui l'ont essayée.
 
 \section{La courbe en S, pas à pas}
 
@@ -20,16 +20,16 @@ Mais utiliser l'IA n'est pas lui confier son travail. Au Danemark, les salariés
 
 La courbe en S la plus simple s'appelle la \textbf{logistique}. Elle s'écrit
 \[
-  S(t) = \frac{1}{1 + e^{-\lambda\,(t - t_m)}} ,
+  S(t) = \frac{1}{1 + e^{-\lambda\,(t - t_{1/2})}} ,
 \]
-où $t$ est l'année, $t_m$ l'année du milieu de la diffusion, et $\lambda$ (« lambda ») la pente, qui dit à quelle vitesse on passe du bas au haut du S. En $t = t_m$, l'exponentielle vaut 1 et $S = 1/2$ : la moitié du chemin est faite. Bien avant $t_m$, l'exponentielle est très grande et $S$ est proche de 0. Bien après, elle est presque nulle, et $S$ est proche de 1.
+où $t$ est l'année, $t_{1/2}$ l'année du milieu de la diffusion, et $\lambda$ (« lambda ») la pente, qui dit à quelle vitesse on passe du bas au haut du S. En $t = t_{1/2}$, l'exponentielle vaut 1 et $S = 1/2$ : la moitié du chemin est faite. Bien avant $t_{1/2}$, l'exponentielle est très grande et $S$ est proche de 0. Bien après, elle est presque nulle, et $S$ est proche de 1.
 
 Plutôt que la pente $\lambda$, qui parle peu, le modèle utilise la \textbf{durée de diffusion} $\Delta$ : le nombre d'années pour passer de 10\,\% à 90\,\%. Il faut donc relier $\lambda$ à $\Delta$.
 
 \begin{pasapas}
-\textbf{D'où vient $\ln 81$ ?} Retournons la formule. De $S = 1/(1+e^{-\lambda(t-t_m)})$, on tire $1/S - 1 = e^{-\lambda(t-t_m)}$, c'est-à-dire
+\textbf{D'où vient $\ln 81$ ?} Retournons la formule. De $S = 1/(1+e^{-\lambda(t-t_{1/2})})$, on tire $1/S - 1 = e^{-\lambda(t-t_{1/2})}$, c'est-à-dire
 \[
-  \ln\frac{S}{1-S} = \lambda\,(t - t_m).
+  \ln\frac{S}{1-S} = \lambda\,(t - t_{1/2}).
 \]
 Le rapport $S/(1-S)$ compare ceux qui ont adopté à ceux qui ne l'ont pas encore fait. Son logarithme augmente exactement de $\lambda$ chaque année : c'est ce qui rend la logistique simple.
 
@@ -37,18 +37,20 @@ Quand $S = 10\,\%$, ce logarithme vaut $\ln(0{,}1/0{,}9) = -\ln 9$. Quand $S = 9
 \[
   \lambda = \frac{\ln 81}{\Delta}.
 \]
-Avec $\Delta = 15$ ans, $\lambda = 4{,}39/15 \approx 0{,}29$ : le rapport entre adoptants et non-adoptants est multiplié par $e^{0{,}29} \approx 1{,}34$ chaque année. Avec $\Delta = 3$ ans, il est multiplié par plus de 4 chaque année.
+Avec $\Delta = 20$ ans, $\lambda = 4{,}39/20 \approx 0{,}22$ : le rapport entre adoptants et non-adoptants est multiplié par $e^{0{,}22} \approx 1{,}25$ chaque année. Avec $\Delta = 5$ ans, $\lambda = 4{,}39/5 \approx 0{,}88$ : il est multiplié par $e^{0{,}88} \approx 2{,}4$ chaque année.
 \end{pasapas}
 
 La courbe en S du modèle s'écrit donc
 \[
-  S(t) = \frac{1}{1 + e^{-(t - t_m)\,\ln 81 / \Delta}} ,
+  S(t) = \frac{1}{1 + e^{-(t - t_{1/2})\,\ln 81 / \Delta}} ,
 \]
-avec, dans le cas central, $t_m = 2032$ et $\Delta = 15$ ans.
+avec deux réglages, les deux vitesses des scénarios (chapitre~\ref{ch:m-scenarios}) : une \textbf{diffusion lente}, avec $t_{1/2} = 2035$ et $\Delta = 20$ ans, et une \textbf{diffusion rapide}, avec $t_{1/2} = 2029$ et $\Delta = 5$ ans. Le scénario « lent, captés », qui sert aux exemples chiffrés, a la diffusion lente.
+
+Elle se calcule à la main. Comme $\lambda = \ln 81/20$, on a $e^{\lambda \times 5} = 81^{1/4} = 3$ et $e^{\lambda \times 10} = 81^{1/2} = 9$. En 2030, cinq ans avant le milieu, $S = 1/(1+3) = 0{,}25$ ; en 2040, cinq ans après, $S = 1/(1+1/3) = 0{,}75$. En 2045, $S = 1/(1+1/9) = 0{,}9$.
 
 \section{Partir de zéro en 2025}
 
-Un problème se pose. Avec ces valeurs, la logistique ne vaut pas 0 en 2025 : elle vaut déjà $S(2025) \approx 0{,}11$. Or le modèle part d'une économie sans IA, calée sur les chiffres de 2025. On recale donc la courbe pour qu'elle parte de 0 en 2025 et arrive à 1 à la fin :
+Un problème se pose. Avec la diffusion lente, la logistique ne vaut pas 0 en 2025 : 2025 est dix ans avant le milieu, et $S(2025) = 1/(1+9) = 0{,}1$ exactement. C'est normal : dix ans, c'est la moitié de $\Delta$, et la courbe passe 10\,\% une demi-durée avant son milieu. Or le modèle part d'une économie sans IA, calée sur les chiffres de 2025. On recale donc la courbe pour qu'elle parte de 0 en 2025 et arrive à 1 à la fin :
 \[
   a(t) = \frac{S(t) - S(2025)}{1 - S(2025)} .
 \]
@@ -58,14 +60,14 @@ Un problème se pose. Avec ces valeurs, la logistique ne vaut pas 0 en 2025 : el
 \item le dénominateur étire le reste, pour que $a$ tende toujours vers 1.
 \end{itemize}
 
-Dans le cas central, $a$ vaut 28\,\% en 2030, 44\,\% en 2032, 67\,\% en 2035 et 90\,\% en 2040. Le recalage a un petit effet secondaire : $a$ atteint la moitié vers 2033 plutôt qu'en 2032, et va de 10\,\% à 90\,\% en 13 ans plutôt qu'en 15. Pour une diffusion rapide ($\Delta = 3$ ans, milieu en 2028), $S(2025)$ est presque nul et le recalage ne change rien.
+Avec la diffusion lente, $a = (S - 0{,}1)/0{,}9$. Il vaut donc $(0{,}25 - 0{,}1)/0{,}9 \approx 17\,\%$ en 2030, $(0{,}5 - 0{,}1)/0{,}9 \approx 44\,\%$ en 2035, 72\,\% en 2040 et 89\,\% en 2045. Le recalage a un petit effet secondaire : $a$ atteint la moitié vers 2036 plutôt qu'en 2035, et va de 10\,\% à 90\,\% en 17 ans environ plutôt qu'en 20. Pour la diffusion rapide ($\Delta = 5$ ans, milieu en 2029), $S(2025) \approx 0{,}03$ et le recalage ne change presque rien.
 
-La partie gauche de la figure~\ref{fig:m-courbe-s} montre trois diffusions. Pourquoi 15 ans ? Si l'on lisait la part des entreprises qui utilisent l'IA (de 6\,\% à 18\,\% en deux ans) comme une logistique, le logarithme de $S/(1-S)$ passerait de $-2{,}75$ à $-1{,}52$ : une pente d'environ 0,6 par an, soit $\Delta \approx 7$ ans. Le modèle retient le double, parce qu'une entreprise qui utilise l'IA ne lui confie encore qu'une petite part de son travail.
+La partie gauche de la figure~\ref{fig:m-courbe-s} montre les deux diffusions du document. Pourquoi 20 ans et 5 ans ? Si l'on lisait la part des entreprises qui utilisent l'IA (de 6\,\% à 18\,\% en deux ans) comme une logistique, le logarithme de $S/(1-S)$ passerait de $-2{,}75$ à $-1{,}52$ : une pente d'environ 0,6 par an, soit $\Delta \approx 7$ ans. La diffusion lente retient à peu près le triple, 20 ans, parce qu'une entreprise qui utilise l'IA ne lui confie encore qu'une petite part de son travail : le travail confié à l'IA suit l'adoption avec retard, comme pour l'ordinateur. La diffusion rapide retient 5 ans, un peu moins que ces 7 ans : elle suppose que les entreprises qui adoptent l'IA lui confient très vite des tâches entières, par exemple avec des agents capables de travailler seuls.
 
 \begin{figure}[t]
 \centering
 \input{figures/modele/fig-courbe-s}
-\caption[La courbe en S et la productivité]{\textbf{La diffusion de l'IA et la productivité du secteur écran.} À gauche, la part du travail écran faite par l'IA, $a(t)$, recalée à 0 en 2025, pour trois réglages : milieu en 2032 et diffusion en 15 ans (le cas central), en 8 ans, ou milieu en 2028 et diffusion en 3 ans (le choc très rapide). Le pointillé marque l'année 2032. À droite, la productivité horaire du secteur écran qui en résulte, pour un gain maximal $\gamma = 3$. Elle monte plus lentement que la diffusion au début, et ne dépasse jamais $\gamma$.}
+\caption[La courbe en S et la productivité]{\textbf{La diffusion de l'IA et la productivité du secteur écran.} À gauche, la part du travail écran faite par l'IA, $a(t)$, recalée à 0 en 2025, pour les deux vitesses des scénarios du chapitre~\ref{ch:m-scenarios} : la diffusion lente (courbe en S de milieu 2035, de 10 à 90\,\% en 20 ans ; après recalage, $a$ atteint la moitié vers 2036 et met environ 17 ans) et la diffusion rapide (milieu en 2029, en 5 ans). À droite, la productivité horaire du secteur écran qui en résulte, pour un gain maximal $\gamma = 3$. Elle monte plus lentement que la diffusion au début, et ne dépasse jamais $\gamma$.}
 \label{fig:m-courbe-s}
 \end{figure}
 
@@ -76,13 +78,13 @@ Il reste à passer de la diffusion à la productivité. La \textbf{productivité
 L'idée est la suivante. L'IA prend en charge une part $a$ des tâches du secteur écran. Pour ces tâches, il faut $\gamma$ fois moins de temps humain qu'avant : il reste à poser la question, à vérifier, à corriger, à signer. Pour les autres tâches, rien ne change.
 
 \begin{pasapas}
-\textbf{La productivité des 43 employés de bureau en 2032.} En 2025, les 43 personnes du fil rouge qui travaillent devant un écran font $43 \times 1\,500 = 64\,500$ heures par an. Comptons le temps qu'il leur faut en 2032 pour faire le même travail, dans le cas central : l'IA prend en charge $a = 44\,\%$ des tâches, et les fait $\gamma = 3$ fois plus vite.
+\textbf{La productivité des 43 travailleurs de l'écran en 2035.} En 2025, les 43 personnes du fil rouge qui travaillent devant un écran font $43 \times 1\,500 = 64\,500$ heures par an. Comptons le temps qu'il leur faut en 2035 pour faire le même travail, dans le scénario « lent, captés » : l'IA prend en charge $a = 44\,\%$ des tâches, et les fait $\gamma = 3$ fois plus vite.
 \begin{itemize}
 \item Les tâches confiées à l'IA prenaient $0{,}44 \times 64\,500 = 28\,380$ heures. Elles en prennent trois fois moins : $9\,460$ heures.
 \item Les autres prenaient $0{,}56 \times 64\,500 = 36\,120$ heures. Elles en prennent autant.
 \item Au total, le même travail demande $9\,460 + 36\,120 = 45\,580$ heures.
 \end{itemize}
-Une heure de 2032 produit donc ce que produisaient $64\,500/45\,580 \approx 1{,}41$ heures de 2025 : $q_e = 1{,}41$. Rapporté à une heure, le temps nécessaire est $(1-a) + a/\gamma = 0{,}56 + 0{,}44/3 \approx 0{,}71$, et la productivité est son inverse.
+Une heure de 2035 produit donc ce que produisaient $64\,500/45\,580 \approx 1{,}42$ heures de 2025 : $q_e = 1{,}42$. Rapporté à une heure, le temps nécessaire est $(1-a) + a/\gamma = 0{,}56 + 0{,}44/3 \approx 0{,}71$, et la productivité est son inverse.
 
 Le même travail pourrait être fait par $45\,580 / 1\,500 \approx 30$ personnes au lieu de 43. Que deviennent les 13 autres ? Cela dépend des prix et de la dépense : c'est l'objet des chapitres suivants.
 \end{pasapas}
@@ -97,33 +99,29 @@ En général, le temps nécessaire pour un travail qui prenait une heure en 2025
 \item $\gamma$ est le \textbf{gain maximal} : combien de fois moins de temps humain demande une tâche confiée à l'IA ;
 \item $q_m$ est la productivité du secteur main, que l'IA ne touche pas : elle reste à 1.
 \end{itemize}
-Il n'y a pas d'IA avant 2025, ni dans le scénario sans IA : $q_e(t) = 1$ si $t \le 2025$.
+Il n'y a pas d'IA avant 2025 : $q_e(t) = 1$ si $t \le 2025$, et pour toutes les années dans l'économie « sans IA ».
 
 \section{Pourquoi la productivité plafonne}
 
-Quand toute la diffusion est faite ($a = 1$), la formule donne $q_e = \gamma$. La productivité plafonne donc au gain maximal, et non à l'infini. C'est le sens de $\gamma$ : même quand l'IA fait toutes les tâches, il faut encore du temps humain pour les demander, les vérifier et en répondre. Dans le cas central, $q_e$ vaut 2,5 en 2040 et approche 3 en 2050.
+Quand toute la diffusion est faite ($a = 1$), la formule donne $q_e = \gamma$. La productivité plafonne donc au gain maximal, et non à l'infini. C'est le sens de $\gamma$ : même quand l'IA fait toutes les tâches, il faut encore du temps humain pour les demander, les vérifier et en répondre. Avec la diffusion lente, $q_e$ vaut 1,42 en 2035, 1,93 en 2040, 2,45 en 2045 et 2,78 en 2050 : il approche 3 sans l'atteindre. Avec la diffusion rapide, il vaut déjà 2,97 en 2035.
 
-La formule a une autre propriété, plus surprenante. Tant que la diffusion est incomplète, ce sont les tâches que l'IA ne fait pas qui limitent le gain. Même si l'IA faisait sa part instantanément ($\gamma$ infini), la productivité de 2032 ne serait que $1/(1-0{,}44) \approx 1{,}79$, car il resterait 56\,\% du travail à faire comme avant. Les informaticiens connaissent ce résultat sous le nom de loi d'Amdahl : accélérer une partie d'un travail ne sert qu'à proportion de la place qu'elle occupe. C'est pourquoi la courbe de droite de la figure~\ref{fig:m-courbe-s} monte plus lentement que celle de gauche au début.
+La formule a une autre propriété, plus surprenante. Tant que la diffusion est incomplète, ce sont les tâches que l'IA ne fait pas qui limitent le gain. Même si l'IA faisait sa part instantanément ($\gamma$ infini), la productivité de 2035 ne serait que $1/(1-0{,}44) \approx 1{,}79$, car il resterait 56\,\% du travail à faire comme avant. Les informaticiens connaissent ce résultat sous le nom de loi d'Amdahl : accélérer une partie d'un travail ne sert qu'à proportion de la place qu'elle occupe. C'est pourquoi la courbe de droite de la figure~\ref{fig:m-courbe-s} monte plus lentement que celle de gauche au début.
 
 Ce que la formule ne capte pas : les tâches nouvelles que l'IA fait naître, les erreurs qu'elle introduit et qu'il faut corriger, et les métiers dont toutes les tâches ne sont pas touchées de la même façon. Le secteur écran est traité comme un bloc.
 
 \section{Combien l'IA fait-elle gagner ?}
 
-Le gain maximal $\gamma$ est le paramètre le plus incertain de ce chapitre. Le modèle teste trois valeurs : ×1,4 (prudent), ×3 (fort) et ×5 (très rapide).
+Le gain maximal $\gamma$ est le paramètre le plus incertain de ce chapitre. Les quatre scénarios prennent tous la même valeur, $\gamma = 3$ (un gain fort), pour que leurs écarts ne viennent que du partage et de la vitesse. Le tableau de sensibilité (tableau~\ref{tab:m-sensibilite}, chapitre~\ref{ch:m-scenarios}) essaie aussi $\times 1{,}4$ (prudent) et $\times 5$ (très fort).
 
 \begin{commentlesait}
-\textbf{Les gains mesurés tâche par tâche.} Les études les plus solides comparent des travailleurs avec et sans IA, sur les mêmes tâches. Dans un centre d'appels de plus de 5\,000 agents, l'IA augmente de 14\,\% le nombre de problèmes résolus par heure, et de 34\,\% pour les débutants \parencite{brynjolfsson2025generative}. Dans une expérience sur la rédaction de textes professionnels, elle réduit le temps de 40\,\% \parencite{noy2023experimental}, ce qui correspond à $\gamma = 1/0{,}6 \approx 1{,}7$ pour ces tâches. Ces chiffres mesurent des gains sur des tâches choisies, avec les IA disponibles au moment des études.
+\textbf{Les gains mesurés tâche par tâche.} Les études les plus solides comparent des travailleurs avec et sans IA, sur les mêmes tâches. Dans un centre d'appels de plus de 5\,000 agents, l'IA augmente de 15\,\% le nombre de problèmes résolus par heure, et de 34\,\% pour les débutants \parencite{brynjolfsson2025generative}. Dans une expérience sur la rédaction de textes professionnels, elle réduit le temps de 40\,\% \parencite{noy2023experimental}, ce qui correspond à $\gamma = 1/0{,}6 \approx 1{,}7$ pour ces tâches. Ces chiffres mesurent des gains sur des tâches choisies, avec les IA disponibles au moment des études.
 
-\textbf{Les estimations pour toute l'économie.} Elles sont bien plus basses. Pour Daron Acemoglu, l'IA n'ajouterait qu'environ 0,07 point par an à la croissance de la productivité \parencite{acemoglu2025simple}. Philippe Aghion et Simon Bunel retiennent une médiane de 0,68 point par an \parencite{aghion2024ai}. Le scénario prudent, ×1,4, se cale sur cet ordre de grandeur : un gain de 40\,\% sur 47\,\% des emplois augmente la productivité de toute l'économie d'environ 19\,\%, ce qui, étalé sur 25 ans, fait environ 0,7 point par an.
+\textbf{Les estimations pour toute l'économie.} Elles sont bien plus basses. Pour Daron Acemoglu, l'IA n'ajouterait qu'environ 0,07 point par an à la croissance de la productivité \parencite{acemoglu2025simple}. Philippe Aghion et Simon Bunel retiennent une médiane de 0,68 point par an \parencite{aghion2024ai}. La valeur prudente, $\times 1{,}4$, se cale sur cet ordre de grandeur : un gain de 40\,\% sur 47\,\% des emplois augmente la productivité de toute l'économie d'environ 15\,\% (par la loi d'Amdahl : $1/(0{,}53 + 0{,}47/1{,}4) \approx 1{,}15$), ce qui, étalé sur 25 ans, fait environ 0,6 point par an.
 
-\textbf{Les valeurs ×3 et ×5 sont des hypothèses.} Elles supposent des IA plus capables que celles des études, qui prennent en charge des tâches entières plutôt que de les assister. Rien ne permet aujourd'hui de les confirmer ou de les exclure. Le modèle les utilise pour voir ce qui se passe si le gain est fort, pas parce qu'il est probable.
+\textbf{Les valeurs $\times 3$ et $\times 5$ sont des hypothèses.} Elles supposent des IA plus capables que celles des études, qui prennent en charge des tâches entières plutôt que de les assister. Rien ne permet aujourd'hui de les confirmer ou de les exclure. Le modèle les utilise pour voir ce qui se passe si le gain est fort, pas parce qu'il est probable.
 \end{commentlesait}
-
-\section{Dans le code}
-
-Dans le script, c'est la fonction \code{prod\_ecran}, définie dans \code{scenario()}. Elle calcule la logistique \code{s}, le recalage \code{a}, puis renvoie $q_e$. Les paramètres s'appellent \code{gain} ($\gamma$), \code{milieu} ($t_m$) et \code{duree} ($\Delta$).
 
 \pourallerplusloin{%
 \textcite{brynjolfsson2025generative} : l'étude de référence sur l'IA dans un centre d'appels, avec un résultat important pour la suite : ce sont les débutants qui gagnent le plus.\\
-\textcite{humlum2025large} : au Danemark, l'IA est très utilisée, mais ses effets mesurés sur le temps de travail et les salaires restent petits. Un contrepoint utile aux gains mesurés en laboratoire.\\
+\textcite{humlum2025large} : au Danemark, l'IA est très utilisée, mais ses effets mesurés sur le temps de travail et les salaires sont restés petits, pour les outils de 2023 et 2024. Un contrepoint utile aux gains mesurés en laboratoire.\\
 \textcite{acemoglu2025simple} : pourquoi le gain pour toute l'économie est bien plus petit que le gain par tâche.}

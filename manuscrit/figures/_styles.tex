@@ -28,7 +28,7 @@
 
 % Noms des périodes, au-dessus d'un panneau.
 \newcommand{\nomsperiodes}{%
-  \begin{scope}[font=\tiny, text=texte2, anchor=south]
+  \begin{scope}[font=\scriptsize, text=texte2, anchor=south]
     \node at ({axis cs:1740,0} |- {rel axis cs:0,1}) {organique};
     \node at ({axis cs:1847,0} |- {rel axis cs:0,1}) {industrielle};
     \node[rotate=90, anchor=west] at ({axis cs:1930,0} |- {rel axis cs:0,1}) {chocs};
@@ -36,25 +36,77 @@
     \node at ({axis cs:2000,0} |- {rel axis cs:0,1}) {services};
   \end{scope}}
 
-% Style d'un panneau de la grille des variables.
+% Style d'un panneau de la grille des variables (deux figures de 2 x 3 panneaux,
+% à la taille réelle de la page : pas de \resizebox, pour garder des textes lisibles).
 \pgfplotsset{
   panneau/.style={
     set layers, clip mode=individual,
-    width=6.3cm, height=4.6cm,
+    width=8.2cm, height=5.7cm,
     xmin=1700, xmax=2030,
     xtick={1700,1800,1900,2000},
-    x tick label style={/pgf/number format/1000 sep={}, font=\scriptsize},
-    y tick label style={/pgf/number format/1000 sep={\,}, font=\scriptsize},
-    title style={font=\footnotesize\bfseries, align=center, yshift=0.6ex},
+    x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
+    y tick label style={/pgf/number format/1000 sep={\,}, font=\footnotesize},
+    title style={font=\small\bfseries, align=center, yshift=0.4ex},
     axis line style={texte2!60}, tick style={texte2!60},
     ymajorgrids, grid style={gray!18},
     unbounded coords=discard,
-    every axis plot/.append style={line width=1.1pt},
+    every axis plot/.append style={line width=1.3pt},
   },
-  haut/.style={title style={yshift=5.5ex}},
+  haut/.style={title style={yshift=6.5ex}},
   % Fiabilité de la source (France) : estimation indirecte, reconstruction, statistique officielle.
-  fr est/.style={france, only marks, mark=*, mark size=1.1pt},   % années repères isolées
+  fr est/.style={france, only marks, mark=*, mark size=1.5pt},   % années repères isolées
   fr estl/.style={france, densely dotted},                        % estimations annuelles
   fr rec/.style={france, dash pattern=on 2.5pt off 1.5pt},
   fr off/.style={france},
+}
+
+% Légende commune aux deux figures de la grille, sur deux lignes :
+% fiabilité de la source (France), puis comparaisons et périodes.
+\newcommand{\legendegrille}{%
+\begin{tikzpicture}[font=\footnotesize, baseline]
+  \node[anchor=west, text=france, font=\footnotesize\bfseries] at (0,0) {France :};
+  \foreach \x in {1.65,1.9,2.15} \fill[france] (\x,0) circle (1.6pt);
+  \node[anchor=west] at (2.3,0) {ou};
+  \draw[france, densely dotted, line width=1.3pt] (2.85,0) -- ++(0.75,0);
+  \node[anchor=west] at (3.65,0) {estimation indirecte};
+  \draw[france, dash pattern=on 2.5pt off 1.5pt, line width=1.3pt] (7.0,0) -- ++(0.75,0);
+  \node[anchor=west] at (7.8,0) {reconstruction d'historiens};
+  \draw[france, line width=1.3pt] (12.25,0) -- ++(0.75,0);
+  \node[anchor=west] at (13.05,0) {statistique officielle};
+  \draw[autres, line width=1.3pt] (1.65,-0.45) -- ++(0.75,0);
+  \node[anchor=west] at (2.45,-0.45) {autres pays (gris)};
+  \fill[bande, draw=texte2!40] (7.0,-0.57) rectangle ++(0.75,0.24);
+  \node[anchor=west] at (7.8,-0.45) {les cinq périodes de la grille, une sur deux grisée};
+\end{tikzpicture}}
+
+% ---- Livre 2 (modèle de l'IA) : une couleur par scénario, la même dans toutes les figures.
+% Vert : les gains passent vite dans les prix ; orange : pause de 10 ans (cas central, futurs
+% captés) ; bleu : les prix ne baissent jamais ; magenta : choc x5 en 3 ans ; gris : sans IA.
+% Futurs : le trait dit la vitesse (plein : lent ; tireté : rapide).
+% Hypothèses qui ne sont pas des scénarios (coût, kWh) : gris foncé, trait plein / tireté / pointillé.
+\tikzset{
+  sc sansia/.style={draw=autres, color=autres, line width=1.4pt},
+  sc prix/.style={draw=agri, color=agri, line width=1.4pt},
+  sc central/.style={draw=indus, color=indus, line width=1.4pt},
+  sc jamais/.style={draw=serv, color=serv, line width=1.4pt},
+  sc rapide/.style={draw=rapide, color=rapide, line width=1.4pt},
+  sc vite/.style={dash pattern=on 5pt off 2.5pt},
+  hyp haut/.style={draw=texte2!90!black, color=texte2!90!black, line width=1.4pt, dash pattern=on 5pt off 2.5pt},
+  hyp central/.style={draw=black, color=black, line width=1.4pt},
+  hyp bas/.style={draw=texte2!90!black, color=texte2!90!black, line width=1.4pt, densely dotted},
+}
+\pgfplotsset{
+  modele panneau/.style={
+    set layers, xmin=2025, xmax=2050, xtick={2025,2030,2035,2040,2045,2050},
+    xticklabels={2025,,2035,,2045,},
+    x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
+    y tick label style={/pgf/number format/use comma, /pgf/number format/1000 sep={\,}, font=\footnotesize},
+    title style={font=\small\bfseries, align=center},
+    axis line style={texte2!60}, tick style={texte2!60},
+    ymajorgrids, grid style={gray!18},
+    every axis plot/.append style={line width=1.4pt},
+    legend style={font=\footnotesize, draw=none, fill=white, fill opacity=0.85, text opacity=1,
+                  row sep=0.2ex, cells={anchor=west}},
+    legend cell align=left,
+  },
 }

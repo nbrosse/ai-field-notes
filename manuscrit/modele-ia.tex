@@ -1,4 +1,4 @@
-% Manuscrit 2 — Un modèle simple du choc de l'IA, expliqué pas à pas.
+% Manuscrit 2 — Qui profitera de l'IA ? Un modèle simple, expliqué pas à pas.
 % Plan et décisions : plan-modele-ia.md. Un fichier par chapitre dans modele/.
 % Les chiffres des tableaux viennent de scripts/modele_ia.py (data/tab_*.tex) :
 % relancer  python3 -I scripts/modele_ia.py  avant de compiler.
@@ -16,7 +16,7 @@
 \usepackage{pgfplots}
 \usepackage{pgfplotstable}
 \pgfplotsset{compat=1.18}
-\usepgfplotslibrary{groupplots}
+\usepgfplotslibrary{groupplots,fillbetween}
 \input{figures/_styles}
 \usepackage[most]{tcolorbox}
 \usepackage[backend=biber,style=authoryear,maxcitenames=2,maxbibnames=6,uniquelist=false,giveninits=true,doi=false,isbn=false,url=true]{biblatex}
@@ -29,6 +29,13 @@
 \addbibresource{histoire/bib/06-trente-glorieuses.bib}
 \addbibresource{histoire/bib/07-services.bib}
 \addbibresource{modele/references.bib}
+% Couper les longues URL de la bibliographie.
+\setcounter{biburlnumpenalty}{9000}\setcounter{biburllcpenalty}{9000}\setcounter{biburlucpenalty}{9000}
+% Renvois vers le livre 1 (numéros lus dans <dossier>/histoire.aux, voir editorial.tex).
+% Dossier : build, ou build/public pour les PDF du site (défini par le Makefile).
+\usepackage{xr-hyper}
+\providecommand{\dossieraux}{build}
+\externaldocument[H-]{\dossieraux/histoire}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parskip}{0.45em}
 \setlength{\parindent}{0pt}
@@ -37,12 +44,13 @@
 \input{editorial}
 % Fiabilité d'une source : A (source primaire lue), B (résumé secondaire), C (faible).
 \newcommand{\note}[1]{\textsf{\footnotesize[#1]}}
-% Renvoi au code : \code{nom} (variable ou fonction de scripts/modele_ia.py).
-\newcommand{\code}[1]{\texttt{\small #1}}
 
-\title{Un modèle simple du choc de l'IA\\[0.4ex]\large France, 2025--2050 : comment il marche, équation par équation}
-\author{}
-\date{Version de travail, 5 décembre 2026}
+\title{\titredeux\\[0.4ex]\large Un modèle simple de l'économie française, 2025--2050}
+% Auteur et date : sur la page de titre seulement (pied de page : editorial.tex).
+\newcommand{\auteur}{Nicolas Brosse}
+\newcommand{\dateversion}{8 décembre 2026}
+\author{\auteur}
+\date{\dateversion}
 
 % Compiler un seul chapitre (pour travailler en parallèle) :
 %   latexmk -lualatex -outdir=build/<nom> -usepretex='\def\seul{modele/05-boucle}' modele-ia.tex

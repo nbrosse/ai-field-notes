@@ -13,15 +13,24 @@ MANUSCRITS := histoire modele-ia
 build:
 	mkdir -p build
 
+# Les renvois d'un livre à l'autre (xr-hyper) lisent le .aux de l'autre livre, dans le même
+# dossier de sortie (\dossieraux, voir les préambules). D'où trois passes : histoire, puis
+# modele-ia (qui lit le .aux complet d'histoire), puis histoire encore, forcée par -g : latexmk
+# ne voit pas que le .aux de l'autre livre est apparu ou a changé.
+#   $(call compiler,<dossier de sortie>,<code TeX avant le document>)
+compiler = cd manuscrit && \
+	latexmk -lualatex -outdir=$(1) -usepretex='$(2)\def\dossieraux{$(1)}' histoire.tex && \
+	latexmk -lualatex -outdir=$(1) -usepretex='$(2)\def\dossieraux{$(1)}' modele-ia.tex && \
+	latexmk -g -lualatex -outdir=$(1) -usepretex='$(2)\def\dossieraux{$(1)}' histoire.tex
+
 manuscrits:
 	mkdir -p $(addprefix manuscrit/build/,histoire modele)
-	cd manuscrit && latexmk -lualatex -outdir=build $(addsuffix .tex,$(MANUSCRITS))
+	$(call compiler,build,)
 
 # Même compilation, avec \def\versionpublique{} avant le document (voir manuscrit/editorial.tex).
 manuscrits-publics:
 	mkdir -p site/pdf $(addprefix manuscrit/build/public/,histoire modele)
-	cd manuscrit && latexmk -lualatex -outdir=build/public \
-	  -usepretex='\def\versionpublique{}' $(addsuffix .tex,$(MANUSCRITS))
+	$(call compiler,build/public,\def\versionpublique{})
 	cp $(foreach m,$(MANUSCRITS),manuscrit/build/public/$(m).pdf) site/pdf/
 
 modele:

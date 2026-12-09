@@ -1,0 +1,28 @@
+% Le prix des services écran selon le partage du gain, sur la diffusion lente (2035, 20 ans).
+% Couleurs (_styles.tex) : scénarios en orange et vert ; le levier et le cas « tout de suite », qui ne
+% sont pas des scénarios, en gris foncé tireté et en noir.
+% Données : data/fig_modele_ia_prix.csv (scripts/modele_ia.py).
+\def\dpx{data/fig_modele_ia_prix.csv}
+\begin{tikzpicture}
+\begin{axis}[modele panneau, width=12cm, height=6.8cm,
+  ymin=0, ymax=1.1, ytick={0,0.25,0.5,0.75,1},
+  ylabel={\footnotesize prix, 2025 = 1},
+  legend style={at={(0.5,-0.16)}, anchor=north, fill=none,
+    /tikz/every even column/.append style={column sep=1.2em}}, legend columns=2,
+  transpose legend]
+% La marge gardée : entre « tout de suite, en entier » et le fil rouge.
+\addplot[name path=tds, draw=none, forget plot] table[x=annee, y=p_inverse] {\dpx};
+\addplot[name path=fil, draw=none, forget plot] table[x=annee, y=p_captes] {\dpx};
+\addplot[indus!14, forget plot] fill between[of=tds and fil];
+\node[font=\footnotesize, text=indus!70!black, align=center] at (axis cs:2045,0.62)
+  {gain gardé\\en marge};
+\addplot[sc central] table[x=annee, y=p_captes] {\dpx};
+\addlegendentry{captés : la moitié, après 10 ans}
+\addplot[hyp haut] table[x=annee, y=p_concurrence] {\dpx};
+\addlegendentry{concurrence : en entier, après 5 ans}
+\addplot[sc prix] table[x=annee, y=p_partages] {\dpx};
+\addlegendentry{partagés : en entier, après 2 ans}
+\addplot[hyp central] table[x=annee, y=p_inverse] {\dpx};
+\addlegendentry{en entier, tout de suite ($R = 0$)}
+\end{axis}
+\end{tikzpicture}

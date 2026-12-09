@@ -1,10 +1,8 @@
 % Le rythme de changement de secteur, les embauches de débutants.
-% Code : scripts/modele_ia.py, constantes DEPARTS et RECONV, fonction interne resoudre (embauches, capacite),
-% fonction rythme_historique.
 \chapter{La reconversion et les jeunes}
 \label{ch:m-reconversion}
 
-\chapeau{Quand la dépense quitte le secteur écran pour le secteur main, les emplois doivent suivre. Mais on ne devient pas aide-soignant ou couvreur du jour au lendemain. Le modèle laisse l'emploi écran baisser d'abord par les départs à la retraite non remplacés, puis par un nombre limité de changements de secteur, au rythme record de l'exode rural. Dans un scénario raisonnable, cela suffit, et ce sont les jeunes qui paient : l'IA ferme la porte d'entrée. Dans un choc très rapide, cela ne suffit plus.}
+\chapeau{Quand la dépense quitte le secteur écran pour le secteur main, les emplois doivent suivre. Mais on ne devient pas aide-soignant ou couvreur du jour au lendemain. Le modèle laisse l'emploi écran baisser d'abord par les départs à la retraite non remplacés, puis par un nombre limité de changements de secteur, au rythme record de l'exode rural. Quand l'IA se diffuse lentement, cela suffit, et ce sont les jeunes qui paient : l'IA ferme la porte d'entrée. Quand elle se diffuse vite, cela ne suffit plus.}
 
 \section{Une carrière dure environ 42 ans}
 
@@ -12,17 +10,17 @@ Reprenons les 100 actifs du fil rouge. Parmi eux, 43 travaillent devant un écra
 
 Le modèle retient cette règle : chaque année, une part $\delta = 1/42$ des travailleurs du secteur écran part à la retraite. En 2025, le secteur écran compte 13,8 millions d'emplois : environ 330\,000 personnes le quittent chaque année. C'est le chiffre qui décide de tout ce chapitre. Si l'emploi écran baisse moins vite que 330\,000 par an, l'ajustement se fait sans licenciement. S'il baisse plus vite, il faut que des personnes en milieu de carrière changent de secteur.
 
-La pyramide des âges régulière est une simplification, et 42 ans un ordre de grandeur\afaire{sourcer $\delta = 1/42$ : départs annuels à la retraite dans les métiers de bureau (DARES, enquête Emploi), et durée moyenne des carrières}. Dans le script, $\delta$ est la constante \code{DEPARTS}.
+La pyramide des âges régulière est une simplification, et 42 ans un ordre de grandeur. Il est cohérent avec la durée d'assurance demandée pour une retraite à taux plein, 43 ans pour les générations nées à partir de 1966 \parencite{cor2026rapport}, et avec le flux observé : 718\,000 personnes ont pris leur retraite en 2024, environ 2,3\,\% des actifs, soit une sur 44 \parencite{drees2026effectifs}.
 
 \section{Un plafond tiré de l'exode rural}
 
 Combien de personnes peuvent changer de secteur en un an ? Personne ne le sait pour l'IA. Le modèle prend donc le record historique français : celui de l'exode rural. Entre 1954 et 1964, la part de l'agriculture dans l'emploi a baissé de 0,8 point par an. Aucun autre changement de secteur n'a été aussi rapide en France : la part de l'industrie, au plus fort de la désindustrialisation, a baissé de 0,6 point par an (de 1977 à 1987). Rapportés aux 29,35 millions d'emplois de 2025 du modèle, 0,8 point font environ 240\,000 personnes par an ; le modèle arrondit à 250\,000.
 
 \begin{commentlesait}
-\textbf{Le record recalculé.} Le script ne recopie pas ce chiffre : il le recalcule à partir des comptes nationaux de l'INSEE, qui donnent l'emploi par branche depuis 1949 \parencite{insee2026emploi}. La fonction \code{rythme\_historique} cherche, pour l'agriculture puis pour l'industrie, la période de 10 ans où la part dans l'emploi a baissé le plus vite. Elle trouve 0,82 point par an pour l'agriculture, de 1954 à 1964 (de 26,2\,\% à 18,0\,\% de l'emploi), et 0,62 point par an pour l'industrie, de 1977 à 1987.
+\textbf{Le record recalculé.} Ce chiffre n'est pas recopié : il est recalculé à partir des comptes nationaux de l'INSEE, qui donnent l'emploi par branche depuis 1949 \parencite{insee2026emploi}. On cherche, pour l'agriculture puis pour l'industrie, la période de 10 ans où la part dans l'emploi a baissé le plus vite. On trouve 0,82 point par an pour l'agriculture, de 1954 à 1964 (de 26,2\,\% à 18,0\,\% de l'emploi), et 0,62 point par an pour l'industrie, de 1977 à 1987.
 \end{commentlesait}
 
-Le modèle fixe donc un plafond : au plus $\rho = 0{,}25$ million de changements de secteur par an, en plus des départs à la retraite. Ce plafond a deux défauts. L'exode rural s'est fait surtout entre les générations : les parents restaient, les enfants partaient \parencite{mendras1967fin}. Le plafond compte donc des jeunes qui n'entraient pas dans l'agriculture, plus que des adultes qui en sortaient. Et le record d'hier n'est pas une loi : un pays qui s'y prépare pourrait faire mieux. Dans le script, c'est la constante \code{RECONV}, et le paramètre \code{reconv} pour les variantes.
+Le modèle fixe donc un plafond : au plus $\rho = 0{,}25$ million de changements de secteur par an, en plus des départs à la retraite. Ce plafond a deux défauts. L'exode rural s'est fait surtout entre les générations : les parents restaient, les enfants partaient \parencite{mendras1967fin}. Le plafond compte donc des jeunes qui n'entraient pas dans l'agriculture, plus que des adultes qui en sortaient. Or le modèle compte déjà ces jeunes à part, avec les départs à la retraite non remplacés, et ajoute $\rho$ par-dessus : le plafond est donc généreux, puisqu'il compte deux fois le passage par les générations. Et le record d'hier n'est pas une loi : un pays qui s'y prépare pourrait faire mieux.
 
 \section{Ne pas remplacer ceux qui partent}
 
@@ -40,14 +38,12 @@ Le terme du milieu dit : on remplace les partants, moins les postes perdus. Le $
 \begin{pasapas}
 \textbf{Trois années, trois cas.}
 
-\emph{Une baisse lente.} Scénario « fort, prix tout de suite », en 2027. L'emploi écran passe de 13,68 à 13,54 millions : il perd 0,14 million de postes. Les départs sont $13{,}68/42 = 0{,}326$ million. On remplace les partants moins les postes perdus : $J = 0{,}326 - 0{,}14 = 0{,}186$ million, soit 186\,000 débutants au lieu de 330\,000. Personne n'est licencié.
+\emph{Une baisse lente.} Scénario « lent, captés », en 2027. L'emploi écran passe de 13,561 à 13,285 millions : il perd 0,276 million de postes. Les départs sont $13{,}561/42 = 0{,}323$ million. On remplace les partants moins les postes perdus : $J = 0{,}323 - 0{,}276 = 0{,}047$ million, soit 47\,000 débutants au lieu de 330\,000. Personne n'est licencié.
 
-\emph{Une baisse rapide.} Cas central, en 2033. L'emploi écran passe de 9,91 à 9,17 millions : il perd 0,74 million de postes. Les départs ne sont que de $9{,}91/42 = 0{,}236$ million. Le calcul donne $0{,}236 - 0{,}74 < 0$ : le $\max$ ramène les embauches à zéro. Aucun débutant n'entre, et 0,50 million de personnes en poste doivent partir.
+\emph{Une baisse rapide.} Même scénario, en 2033. L'emploi écran passe de 11,21 à 10,67 millions : il perd 0,54 million de postes. Les départs ne sont que de $11{,}21/42 = 0{,}267$ million. Le calcul donne $0{,}267 - 0{,}54 < 0$ : le $\max$ ramène les embauches à zéro. Aucun débutant n'entre, et $0{,}54 - 0{,}267 \approx 0{,}27$ million de personnes en poste doivent partir.
 
-\emph{Une remontée.} Cas central, en 2041. Les prix ont baissé, et l'emploi écran remonte légèrement, de 6,44 à 6,46 millions. Les départs sont de 0,153 million. Le terme du milieu vaudrait 0,173, mais le $\min$ le ramène à 0,153 : on remplace les partants, et le surplus de postes est pourvu parmi les chômeurs, sans limite.
+\emph{Une remontée.} Scénario « rapide, partagés », en 2033. Les prix ont baissé, et l'emploi écran remonte, de 7,80 à 8,15 millions. Les départs sont de $7{,}80/42 = 0{,}186$ million. Le terme du milieu vaudrait $0{,}186 + 0{,}35 \approx 0{,}54$, mais le $\min$ le ramène à 0,186 : on remplace les partants, et le surplus de postes est pourvu parmi les chômeurs, sans limite.
 \end{pasapas}
-
-Dans le script, $J$ est la variable \code{embauches}, et la colonne \code{embauches\_jeunes} des résultats.
 
 \section{Combien de postes le secteur main peut-il pourvoir ?}
 
@@ -61,51 +57,56 @@ E_m(t) = \min\Bigl(E_m^d(t),\; E_m(t-1) + \underbrace{\delta E_e(t-1) - J(t) + \
 \item la différence, $M = E_m^d - E_m$, est le nombre de postes vacants. Leurs candidats attendent une reconversion, et le modèle les compte comme chômeurs.
 \end{itemize}
 
-En 2029, dans le scénario « ×5 en 3 ans, prix tout de suite », l'emploi écran tombe de 11,43 à 9,00 millions. Les départs sont de 0,27 million, et aucun débutant n'est embauché. La capacité est $0{,}27 + 0{,}25 = 0{,}52$ million. Le secteur main passe donc de 16,79 à 17,31 millions de postes pourvus, alors que la dépense lui en demanderait 19,0 : 1,7 million de personnes attendent. Ces personnes touchent l'allocation au lieu du salaire, ce qui réduit la dépense : c'est l'étape~7 du chapitre~\ref{ch:m-boucle}, résolue par point fixe. Dans le script, la capacité est la variable \code{capacite}, et $M$ la variable \code{attente}.
+En 2031, dans le scénario « rapide, partagés », l'emploi écran tombe de 8,55 à 7,81 millions. Les départs sont de $8{,}55/42 = 0{,}20$ million, et aucun débutant n'est embauché. La capacité est $0{,}20 + 0{,}25 = 0{,}45$ million. Le secteur main passe donc de 16,59 à 17,04 millions de postes pourvus, alors que la dépense lui en demanderait 17,34 : 0,30 million de personnes attendent. L'attente grossit ensuite. Dès 2033, l'emploi écran remonte et les métiers écran embauchent de nouveau tous les débutants qui remplacent les partants : la capacité tombe à $\rho = 0{,}25$ million par an. En 2034, 1,22 million de personnes attendent. Ces personnes touchent l'allocation au lieu du salaire, ce qui réduit la dépense : c'est l'étape~7 du chapitre~\ref{ch:m-boucle}, résolue par point fixe.
 
-Le modèle distingue ainsi deux chômages. Le premier vient de la demande : la dépense ne paie plus assez d'heures, parce que le gain reste dans les marges. C'est celui du cas central : en 2032, personne n'attend de reconversion ($M = 0$), mais le chômage atteint 19\,\%, parce que le secteur main ne demande presque pas de monde en plus. Le second vient de la reconversion : les postes existent, mais personne n'est prêt à les prendre. C'est celui du choc très rapide.
+Le modèle distingue ainsi deux chômages. Le premier vient de la demande : la dépense ne paie plus assez d'heures, parce que le gain reste dans les marges. C'est celui du scénario « lent, captés » : personne n'y attend jamais de reconversion ($M = 0$), mais le chômage atteint 22\,\% en 2035, puis 30,9\,\% en 2045, parce que le secteur main ne demande presque pas de monde en plus. Le second vient de la reconversion : les postes existent, mais personne n'est prêt à les prendre. C'est celui des scénarios rapides.
 
 \section{L'IA ferme la porte d'entrée}
 
-Le résultat le plus net de ce chapitre ne concerne pas ceux qui ont un emploi, mais ceux qui n'en ont pas encore. Dans tous les scénarios où l'IA est forte, l'ajustement passe d'abord par les embauches de débutants. La figure~\ref{fig:m-extensions} le montre, dans son panneau en haut à gauche (chapitre~\ref{ch:m-patrimoine}).
+Le résultat le plus net de ce chapitre ne concerne pas ceux qui ont un emploi, mais ceux qui n'en ont pas encore. Dans les quatre scénarios, l'ajustement passe d'abord par les embauches de débutants. La figure~\ref{fig:m-principale} le montre, dans son panneau en bas à droite (chapitre~\ref{ch:m-scenarios}).
 
 \begin{itemize}
 \item \textbf{Sans IA}, les métiers écran embauchent environ 330\,000 débutants par an, autant qu'il en part.
-\item \textbf{Fort, prix tout de suite.} Les embauches baissent dès 2026 (218\,000), puis s'arrêtent complètement pendant 7 ans, de 2032 à 2038. Elles reprennent ensuite, mais plus bas : environ 207\,000 par an en 2050. Personne n'est licencié en masse : le chômage reste à 7,7\,\%.
-\item \textbf{Fort, prix après 10 ans} (le cas central). Les embauches s'arrêtent dès 2026, et pendant 14 ans, jusqu'en 2039. Elles remontent à 195\,000 par an en 2050.
-\item \textbf{Fort, prix jamais.} Les embauches s'arrêtent pendant 18 ans, de 2026 à 2043, et ne dépassent pas 100\,000 par an en 2050.
-\item \textbf{×5 en 3 ans, prix tout de suite.} L'arrêt est plus court, 5 ans (2027--2031), mais il s'accompagne d'une vague de chômage, décrite plus bas.
+\item \textbf{Lent, partagés.} Les embauches tombent dès 2026 (117\,000) et 2027 (73\,000), remontent à 160\,000 en 2028, puis s'arrêtent complètement pendant 3 ans, de 2035 à 2037. Elles reprennent ensuite, mais plus bas : environ 197\,000 par an en 2050.
+\item \textbf{Lent, captés.} Les embauches tombent à 94\,000 en 2026, puis s'arrêtent pendant 17 ans, de 2028 à 2044. Elles remontent à 143\,000 par an en 2050.
+\item \textbf{Rapide, partagés.} Les embauches s'arrêtent dès 2026, pendant 6 ans, jusqu'en 2031. Elles reprennent vite quand les prix baissent : environ 220\,000 par an en 2050. Mais l'arrêt s'accompagne d'une vague de chômage, décrite plus bas.
+\item \textbf{Rapide, captés.} Les embauches s'arrêtent pendant 9 ans, de 2026 à 2034, et ne remontent qu'à 154\,000 par an en 2050.
 \end{itemize}
 
-Au total, de 2026 à 2050, il manque environ 5,8 millions de premières embauches dans les métiers écran si les prix baissent tout de suite, 6,4 millions dans le cas central, et 7,7 millions si les prix ne baissent jamais, par rapport à une économie sans IA. Un arrêt de 7 ans, c'est une génération entière de diplômés qui ne commence pas sa carrière là où elle s'y attendait.
+Au total, de 2026 à 2050, par rapport à une économie sans IA, il manque environ 6,0 millions de premières embauches dans les métiers écran dans le scénario « lent, partagés », 7,5 millions dans « lent, captés », 4,2 millions dans « rapide, partagés » et 6,1 millions dans « rapide, captés ». Un arrêt de 17 ans, ce sont des générations entières de diplômés qui ne commencent pas leur carrière là où elles s'y attendaient.
 
 La question devient donc moins « comment reformer les licenciés ? » que « comment réorienter une génération, et vite ? » : elle concerne l'école et l'orientation. Et les postes de débutant servaient à apprendre le métier : sans eux, il manquera plus tard des professionnels expérimentés, ceux qui savent juger le travail de l'IA. Le modèle, qui traite le secteur écran comme un bloc, ne voit pas les nouveaux métiers qui pourraient y apparaître.
 
 \begin{debat}
-\textbf{Comme l'exode rural ?} L'ajustement par les générations rappelle celui des campagnes : les fermes ont disparu au rythme des départs à la retraite, faute de repreneurs \parencite{mendras1967fin}. Mais les fils de paysans partaient vers mieux : un meilleur salaire, la ville, un statut. Ici, des diplômés iraient vers le soin, le bâtiment ou le commerce, souvent moins payés et moins considérés. Passer de comptable à aide-soignant change le métier, le statut et souvent le salaire, pas seulement les compétences. Le risque est le déclassement, et le sentiment d'une promesse trahie par les études. Ce que l'IA fait aujourd'hui aux embauches de débutants reste à mesurer : sur les registres administratifs danois, \textcite{humlum2025large} ne trouvent encore, dans les professions exposées, aucun effet mesurable sur les revenus ni sur les heures.
+\textbf{Comme l'exode rural ?} L'ajustement par les générations rappelle celui des campagnes : les fermes ont disparu au rythme des départs à la retraite, faute de repreneurs \parencite{mendras1967fin}. Mais les fils de paysans partaient vers mieux : un meilleur salaire, la ville, un statut. Ici, des diplômés iraient vers le soin, le bâtiment ou le commerce, souvent moins payés et moins considérés. Passer de comptable à aide-soignant change le métier, le statut et souvent le salaire, pas seulement les compétences. Le risque est le déclassement, et le sentiment d'une promesse trahie par les études. Ce que l'IA fait aux embauches de débutants commence à se voir. Sur les registres administratifs danois de 2023 et 2024, \textcite{humlum2025large} ne trouvaient encore, dans les professions exposées, aucun effet mesurable sur les revenus ni sur les heures. Fin 2025, l'emploi des 15--29 ans recule pourtant de 7,4\,\% en un an dans les activités informatiques en France, par des recrutements de débutants en moins plutôt que par des licenciements \parencite{insee2026ndcmars} ; aux États-Unis, celui des 22--25 ans dans les métiers les plus exposés est environ 19\,\% sous celui de leurs pairs \parencite{brynjolfsson2026canaries}. C'est exactement l'ajustement par les générations, même si personne ne l'attribue encore tout entier à l'IA (chapitre~\ref{ch:m-scenarios}).
 \end{debat}
 
-\section{Le choc ×5 en 3 ans : la reconversion devient la contrainte}
+\section{Un scénario rapide : la reconversion devient la contrainte}
 
-Dans le scénario « ×5 en 3 ans, prix tout de suite », la productivité du travail écran est multipliée par cinq, et l'essentiel se passe entre 2027 et 2029. Les prix baissent tout de suite. D'après le chapitre~\ref{ch:m-boucle}, la part des salaires reste donc à 65\,\%, et le partage des gains ne crée aucun chômage. Pourtant, le chômage monte à 20,4\,\% en 2031.
+Dans le scénario « rapide, partagés », la productivité du travail écran est multipliée par trois, et l'essentiel se passe entre 2027 et 2031. Les prix baissent après une courte pause de 2 ans, puis en entier. D'après le chapitre~\ref{ch:m-boucle}, la part des salaires revient donc à 65\,\%, et le partage des gains ne crée, à la fin, aucun chômage. Pourtant, le chômage monte à 21,9\,\% en 2031.
 
-La raison est la vitesse. En 2029, l'emploi écran baisse de 2,4 millions en un an, soit 9 points de l'emploi total : onze fois le record de l'exode rural. Les départs et le plafond de reconversion permettent d'en absorber environ 0,5 million. Les autres attendent. En 2031, au pic, 2,24 millions de postes du secteur main sont vacants, et autant de personnes attendent au chômage une reconversion.
+La raison est la vitesse. En 2029, l'emploi écran baisse de 1,6 million en un an, soit 6 points de l'emploi total : plus de sept fois le record de l'exode rural. D'abord, ces personnes sont au chômage parce que la dépense ne les demande pas : avec le retard des prix, les gains des deux dernières années restent dans les marges. Puis les prix baissent, la dépense revient vers le secteur main, et les postes s'ouvrent plus vite qu'on ne peut les pourvoir. En 2034 et 2035, 1,22 million de postes du secteur main sont vacants, et autant de personnes attendent au chômage une reconversion.
 
-Le pic de 20,4\,\% se décompose ainsi :
+Pour séparer les deux chômages, on peut faire tourner le modèle en retirant l'un ou l'autre :
 \begin{itemize}
-\item 7,7 points de chômage de départ ;
-\item 7,0 points pour les 2,24 millions de personnes qui attendent, comptées comme chômeurs ;
-\item 5,6 points pour la dépense perdue : ces personnes touchent l'allocation au lieu du salaire, et la dépense recule de 6\,\%, ce qui supprime environ 1,8 million d'emplois de plus.
+\item \textbf{Avec une reconversion illimitée}, seul reste le chômage de demande, dû à la pause. Le pic serait de 20,7\,\% (en 2030), et le chômage reviendrait à 7,7\,\% dès 2039.
+\item \textbf{Avec des prix qui baissent tout de suite} ($R = 0$), seul reste le chômage de reconversion. Le pic ne serait que de 11,8\,\% (en 2032), et le chômage reviendrait à 7,7\,\% en 2037.
+\item \textbf{Avec les deux}, le pic est de 21,9\,\% en 2031, et le chômage ne revient à 7,7\,\% qu'en 2044.
 \end{itemize}
-Sans cet effet en retour, la dépense ne reculerait pas, mais le secteur main demanderait plus de monde : 3,55 millions de personnes attendraient (11,2 points), et le pic serait de 18,9\,\%. L'effet en retour ajoute donc 1,5 point net : il retire 5,6 points d'emploi par la dépense, mais réduit l'attente de 1,3 million. Le chômage redescend ensuite lentement, au rythme de 250\,000 reconversions par an en plus des départs, et revient à 7,7\,\% dès 2046. Quinze ans de chômage élevé, dans un scénario où les gains vont pourtant entièrement aux consommateurs : \textbf{avec un choc très rapide, c'est la reconversion, et non plus seulement le partage des gains, qui fixe le chômage.}
+La reconversion ajoute donc peu au pic, à peine plus d'un point. Mais elle ajoute beaucoup à la durée : en 2035, le chômage est encore de 15,8\,\%, au lieu de 9,0\,\% avec une reconversion illimitée. Il redescend lentement, au rythme de 250\,000 reconversions par an : les départs sont de nouveau remplacés dans les métiers écran, et ne libèrent plus de débutants pour le secteur main.
+
+L'effet en retour joue aussi. Les personnes qui attendent touchent l'allocation au lieu du salaire, et la dépense recule d'environ 3\,\% en 2034 et 2035. Sans cet effet, la dépense ne reculerait pas, mais le secteur main demanderait plus de monde : 1,89 million de personnes attendraient, et le chômage serait de 16,4\,\% en 2034 au lieu de 17,3\,\%. L'effet en retour ajoute donc environ un point net : il retire des emplois par la dépense, mais réduit l'attente.
+
+Près de vingt ans de chômage au-dessus de son niveau de départ, de 2026 à 2043, dans un scénario où les gains vont pourtant aux consommateurs : \textbf{avec une diffusion rapide, c'est la reconversion, et non plus seulement le partage des gains, qui fixe la durée du chômage.}
 
 \section{Ce que l'histoire dit de la reconversion des adultes}
 
-Le plafond de 250\,000 par an suppose que les adultes peuvent changer de secteur aussi vite que les enfants de paysans changeaient de vie. L'histoire invite à la prudence. Après la désindustrialisation, en Lorraine et dans le Nord, de 1975 à 1990, beaucoup d'ouvriers âgés sont passés par les préretraites ou le chômage de longue durée plutôt que par une reconversion\afaire{sourcer : trajectoires des ouvriers licenciés de la sidérurgie et du textile (Lorraine, Nord), 1975--1990}. Les études sur les licenciements économiques trouvent des pertes de salaire durables, de l'ordre de 15 à 25\,\%\afaire{sourcer les pertes de salaire durables après un licenciement économique (15 à 25\,\%) : études de « travailleurs déplacés », France ou États-Unis}.
+Le plafond de 250\,000 par an suppose que les adultes peuvent changer de secteur aussi vite que les enfants de paysans changeaient de vie. L'histoire invite à la prudence. Dans la sidérurgie lorraine, les plans des années 1980 ont d'abord fait partir les plus âgés en préretraite, dès 50 ans avec 75\,\% du salaire, et la reconversion des autres a peu marché : en 1983, sur les 280 emplois créés dans le bassin de Longwy, sept seulement étaient occupés par d'anciens sidérurgistes \parencite{raggi2018plan}. Ceux qui retrouvent un emploi y perdent durablement. Aux États-Unis, des salariés ayant de l'ancienneté, licenciés par des entreprises en difficulté, gagnent encore environ 25\,\% de moins par an plusieurs années après \parencite{jacobson1993earnings}. En France, les licenciés économiques qui retrouvent un emploi ont un salaire mensuel inférieur de 15 à 20\,\% à ce qu'il aurait été, et ils ont neuf fois plus de risques de perdre à nouveau leur emploi \parencite{nafilyan2016lost}.
 
-La reconversion semble mieux marcher quand elle est liée à de vrais besoins d'employeurs : des formations courtes, faites avec des entreprises qui recrutent\afaire{sourcer l'efficacité des formations liées à des employeurs qui recrutent, par rapport aux formations générales}. C'est une bonne nouvelle pour le scénario du modèle : le secteur main, le soin, le bâtiment, le commerce, manque déjà de bras. Mais c'est aussi la limite du modèle. Il traite le passage de l'écran à la main comme un simple déplacement, alors que c'est sans doute là que se trouve le vrai blocage : le métier, le statut et le salaire changent en même temps.
+La reconversion semble mieux marcher quand elle est liée à de vrais besoins d'employeurs : des formations construites avec les entreprises d'un secteur qui recrute. Aux États-Unis, des expériences contrôlées sur ces programmes, destinés à des travailleurs peu payés, trouvent des gains de salaire de 12 à 34\,\% après la formation, et durables. Ils viennent surtout de l'accès à des emplois mieux payés, plus que d'un taux d'emploi plus élevé \parencite{katz2022sectoral}. C'est une bonne nouvelle pour le modèle : le secteur main, le soin, le bâtiment, le commerce, manque déjà de bras. Mais c'est aussi la limite du modèle. Il traite le passage de l'écran à la main comme un simple déplacement, alors que c'est sans doute là que se trouve le vrai blocage : le métier, le statut et le salaire changent en même temps.
 
 \pourallerplusloin{%
-Henri Mendras, \emph{La Fin des paysans}, SEDEIS, 1967 \parencite{mendras1967fin} : l'exode rural vu de l'intérieur, et l'ajustement entre les générations.\\
-\textcite{humlum2025large} : une grande étude des effets de l'IA générative sur l'emploi et les salaires, sur des données administratives danoises ; des effets encore petits.\\
-Le manuscrit~1, chapitre sur les Trente Glorieuses : les paysans quittent la terre, au rythme record qui sert ici de plafond.}
+\textcite{mendras1967fin}, \emph{La Fin des paysans} : l'exode rural vu de l'intérieur, et l'ajustement entre les générations.\\
+\textcite{humlum2025large} : une grande étude des effets de l'IA générative sur l'emploi et les salaires, sur des données administratives danoises ; des effets petits, pour les outils de 2023 et 2024.\\
+\textcite{brynjolfsson2026canaries} : le suivi, mois après mois, de l'emploi des jeunes dans les métiers exposés à l'IA aux États-Unis ; l'écart se creuse, chez les débutants seulement.\\
+« Les Trente Glorieuses », \chapun{ch:trente-glorieuses} : les paysans quittent la terre, au rythme record qui sert ici de plafond.}

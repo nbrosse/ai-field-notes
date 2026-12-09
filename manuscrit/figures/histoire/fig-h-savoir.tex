@@ -21,9 +21,9 @@
 \end{pgfonlayer}
 \node[font=\footnotesize\bfseries, text=texte2] at (axis cs:1970,2.95) {guerre froide};
 \addplot[autres] table[x=annee, y=fin_federal_pct_pib] {data/fig_h_savoir.csv};
-\addplot[france] table[x=annee, y=fin_entreprises_pct_pib] {data/fig_h_savoir.csv};
+\addplot[indus] table[x=annee, y=fin_entreprises_pct_pib] {data/fig_h_savoir.csv};
 \node[font=\footnotesize\bfseries, text=texte2, anchor=west] at (axis cs:2003,0.42) {État fédéral};
-\node[font=\footnotesize\bfseries, text=france, anchor=west] at (axis cs:1999,2.12) {entreprises};
+\node[font=\footnotesize\bfseries, text=indus, anchor=west] at (axis cs:1999,2.12) {entreprises};
 \node[circle, fill=black, inner sep=1.3pt] at (axis cs:1964,1.86) {};
 \node[font=\footnotesize, anchor=south west, align=left] at (axis cs:1965,1.9) {1964 : l'État fédéral finance\\les deux tiers de la R\&D};
 \node[circle, fill=black, inner sep=1.3pt] (x80) at (axis cs:1980,1.065) {};

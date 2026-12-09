@@ -1,4 +1,4 @@
-% Manuscrit 1 — Comment on en est arrivé là.
+% Manuscrit 1 — Qui profite du progrès ? Énergie, travail et revenus en France, 1780--2025.
 % Plan et décisions : plan-histoire.md. Un fichier par chapitre dans histoire/.
 % Compiler depuis manuscrit/ :  latexmk -lualatex -outdir=build histoire.tex
 \documentclass[11pt]{report}
@@ -26,6 +26,11 @@
 \addbibresource{histoire/bib/05-chocs.bib}
 \addbibresource{histoire/bib/06-trente-glorieuses.bib}
 \addbibresource{histoire/bib/07-services.bib}
+% Renvois vers le livre 2 (numéros lus dans <dossier>/modele-ia.aux, voir editorial.tex).
+% Dossier : build, ou build/public pour les PDF du site (défini par le Makefile).
+\usepackage{xr-hyper}
+\providecommand{\dossieraux}{build}
+\externaldocument[M-]{\dossieraux/modele-ia}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parskip}{0.45em}
 \setlength{\parindent}{0pt}
@@ -33,9 +38,12 @@
 % --- La ligne éditoriale, en commandes (voir plan-histoire.md) ---------------
 \input{editorial}
 
-\title{Comment on en est arrivé là\\[0.4ex]\large Énergie, travail, revenus : la longue histoire de la société d'aujourd'hui}
-\author{}
-\date{Version de travail, 29 novembre 2026}
+\title{\titreun\\[0.4ex]\large Énergie, travail et revenus en France, 1780--2025}
+% Auteur et date : sur la page de titre seulement. Pied de page : le numéro seul.
+\newcommand{\auteur}{Nicolas Brosse}
+\newcommand{\dateversion}{8 décembre 2026}
+\author{\auteur}
+\date{\dateversion}
 
 % Compiler un seul chapitre (pour travailler en parallèle) :
 %   latexmk -lualatex -outdir=build/<nom> -usepretex='\def\seul{histoire/05-chocs}' histoire.tex
@@ -45,8 +53,6 @@
 \tableofcontents
 
 \include{histoire/00-introduction}
-\include{histoire/01-grille}
-\include{histoire/02-comment-le-sait-on}
 \include{histoire/03-paysans}
 \include{histoire/04-charbon-et-machines}
 \include{histoire/05-chocs}
@@ -58,5 +64,7 @@
 \printbibliography[heading=bibintoc,title={Références}]
 
 \appendix
+\include{histoire/annexe-mesure}
+\include{histoire/annexe-grille}
 \include{histoire/annexes}
 \end{document}

@@ -1,20 +1,69 @@
 % Conclusion. Plan : plan-histoire.md, « Conclusion : sur quoi repose la société d'aujourd'hui ».
 \chapter*{Conclusion : sur quoi repose la société d'aujourd'hui}
 \addcontentsline{toc}{chapter}{Conclusion}
+% Chapitre non numéroté : figures et tableau numérotés C.1, C.2… (numérotation rétablie en fin de fichier).
+\setcounter{figure}{0}\setcounter{table}{0}
+\renewcommand{\thefigure}{C.\arabic{figure}}\renewcommand{\thetable}{C.\arabic{table}}
 
 \chapeau{La société d'aujourd'hui n'est ni naturelle ni éternelle. Elle repose sur cinq piliers, apparus à des dates précises, au terme de transformations souvent brutales. L'histoire montre aussi comment ces transformations se déroulent : la production change d'abord, le revenu s'ajuste ensuite, avec retard, et l'emploi suit.}
 
+\section*{Cinq siècles en deux figures}
+
+Chaque chapitre a montré, en grand, une ou deux des variables de la grille. Les figures~\ref{fig:h-grille} et~\ref{fig:h-grille-revenu} les rassemblent toutes, sur la plus longue période possible : la production d'abord, puis le travail, le revenu et la dépense. Les conventions sont celles de tout le livre : la France en bleu, le Royaume-Uni, les États-Unis et l'Allemagne en gris, et le style du trait qui dit la fiabilité de la source. Les bandes de fond, une sur deux grisée, marquent les cinq périodes.
+
+Les grandes lignes du livre s'y lisent d'un coup d'œil. Le revenu par habitant n'a décollé qu'avec l'énergie. Le capital et les inégalités dessinent un U : hauts avant 1914, effondrés entre 1914 et 1945, en remontée depuis les années 1980 pour les inégalités, depuis 2000 pour le capital. Les heures de travail ont été divisées par plus de deux depuis 1870, d'environ 3\,200 à 1\,500 heures par an. La part des salaires, stable pendant les Trente Glorieuses, a laissé les salaires suivre la productivité ; elle a baissé dans les années 1980. Et l'emploi est passé de la terre à l'usine, puis au bureau, pendant que l'État grossissait.
+
+\begin{figure}[p]
+\centering
+\input{figures/fig-grille-production}
+\caption[La grille (1/2) : la production]{\textbf{La grille, 1/2 : la production.} Ce qu'on produit par habitant, avec combien de bras, d'énergie et de capital. Chaque panneau a été raconté dans un chapitre. France en bleu, autres pays en gris ; le style du trait dit la fiabilité de la source. Bandes de fond : les cinq périodes. Avant 1950, les séries sont des reconstructions : lire des ordres de grandeur. Sources : voir la figure~\ref{fig:h-grille-revenu}.}
+\label{fig:h-grille}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\input{figures/fig-grille-revenu}
+\caption[La grille (2/2) : travail, revenu, dépense]{\textbf{La grille, 2/2 : le travail, le revenu, la dépense.} Combien on travaille, qui reçoit ce qui est produit, à quoi cela sert. Mêmes conventions que la figure~\ref{fig:h-grille}. Un trou marque une rupture de méthode (inégalités, 1980). Sources : PIB par habitant et population, Maddison Project Database 2023 \parencite{bolt2024maddison} ; énergie, \textcite{warde2007energy}, \textcite{kander2013power} ; productivité, \textcite{bergeaud2016productivity} ; capital et inégalités, World Inequality Database \parencite{wid2026} ; emploi, \textcite{allen2000economic}, recensements via \textcite{herrendorf2014growth}, INSEE ; heures, \textcite{huberman2007times} puis Penn World Table ; part des salaires, emplois du PIB et dépense publique, INSEE, comptes nationaux base 2020 ; prix, Eurostat.}
+\label{fig:h-grille-revenu}
+\end{figure}
 \section*{Cinq piliers}
 
 \textbf{Une énergie abondante.} Pendant des millénaires, l'énergie d'une société venait de ses champs et de ses forêts, et la terre limitait tout (chapitre~\ref{ch:paysans}). Le charbon, puis le pétrole, ont levé cette limite (chapitres~\ref{ch:charbon} et~\ref{ch:trente-glorieuses}). Depuis 1973, l'énergie par habitant ne progresse plus dans les pays riches, et la croissance a ralenti (chapitre~\ref{ch:services}). La société de services, qui paraît immatérielle, reste une société de l'énergie fossile.
 
-\textbf{Un travail assez bien payé pour que les salariés consomment.} Pendant la révolution industrielle, les gains de productivité sont d'abord allés aux profits, et les salaires ont stagné pendant des décennies (chapitre~\ref{ch:charbon}). Il a fallu les chocs de 1914--1945 et des institutions nouvelles, le salaire minimum, les conventions collectives, l'impôt progressif, pour que les salaires suivent la productivité (chapitres~\ref{ch:chocs} et~\ref{ch:trente-glorieuses}). C'est ce partage qui a fait tourner la boucle de la consommation de masse : les ouvriers achètent ce qu'ils produisent.
+\textbf{Un travail assez bien payé pour que les salariés consomment.} Pendant la révolution industrielle, les gains de productivité sont d'abord allés aux profits, et les salaires ont stagné pendant des décennies (chapitre~\ref{ch:charbon}). Il a fallu les chocs de 1914--1945 et des institutions nouvelles, le salaire minimum, les conventions collectives, l'impôt progressif, pour que les salaires suivent la productivité dès le début, sans pause d'un demi-siècle (chapitres~\ref{ch:chocs} et~\ref{ch:trente-glorieuses}). C'est ce partage qui a fait tourner la boucle de la consommation de masse : les ouvriers achètent ce qu'ils produisent.
 
 \textbf{Près de six emplois sur dix devant un écran.} La terre s'est vidée, puis l'usine. Aujourd'hui, huit actifs sur dix travaillent dans les services, et près de six emplois sur dix sont des emplois de bureau, qui consistent à traiter de l'information : lire, écrire, compter, décider, conseiller (chapitre~\ref{ch:services}). C'est là que l'emploi s'est réfugié à chaque vague d'automatisation précédente.
 
 \textbf{Un État qui redistribue.} L'État de 1900 dépensait environ un dixième du PIB, surtout pour l'armée, la justice et l'école \parencite{jorda2017macrofinancial}. Celui d'aujourd'hui éduque, soigne, verse les retraites et les allocations : la dépense publique dépasse la moitié du PIB. Cet État s'est construit par étapes, dans les guerres, la crise et la reconstruction (chapitres~\ref{ch:chocs} et~\ref{ch:trente-glorieuses}).
 
 \textbf{Une science devenue une industrie.} Le savant vivait d'un mécène. La recherche emploie aujourd'hui des centaines de milliers de personnes, et elle se fait de plus en plus dans les entreprises (chapitre~\ref{ch:savoir}).
+
+\section*{Quatre questions, cinq périodes}
+
+Chaque chapitre de période s'est terminé par les quatre mêmes questions. Le tableau~\ref{tab:h-quatre-questions} met leurs réponses côte à côte. Il fait apparaître ce qui change d'une période à l'autre, et ce qui se répète.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+& \textbf{Quelle limite physique ?} & \textbf{Quel travail devient bon marché ?} & \textbf{Qui perd, qui gagne ?} & \textbf{Combien de temps ?} \\
+\midrule
+\textbf{Avant 1780} & La terre tient : toute l'énergie vient des surfaces & Aucun, ou presque : la population absorbe les gains & Les propriétaires de la terre touchent la rente ; les paysans vivent près de la subsistance & Des siècles \\
+\textbf{1780--1914} & La limite de la terre se lève : le charbon & Le travail manuel qualifié : filer, tisser & Les artisans perdent ; les profits gagnent d'abord, les salaires plus tard & Un demi-siècle pour les salaires anglais \\
+\textbf{1914--1945} & Aucune ne se lève : destructions et demande effondrée & L'ouvrier qualifié, remplacé par la chaîne de montage & Les rentiers et les grandes fortunes perdent ; les ouvriers gagnent des droits, subissent le chômage & Trente ans, par la violence \\
+\textbf{1945--1973} & L'énergie chère se lève : le pétrole & Le travail agricole, puis industriel répétitif & Les paysans perdent leur monde ; leurs enfants et les salariés gagnent & Une génération, entre parents et enfants \\
+\textbf{Depuis 1973} & L'énergie tient : elle plafonne par habitant & Le travail de bureau routinier, remplacé par l'ordinateur & Les emplois du milieu perdent ; les diplômés et les patrimoines gagnent & Plus d'une génération, et moins bien \\
+\midrule
+\textit{L'IA, demain ?} & \textit{Aucune ne se lève : elle consomme de l'énergie sans en apporter} & \textit{Le travail intellectuel, au bureau, refuge des vagues précédentes} & \textit{Selon le partage des gains : prix et salaires, ou profits} & \textit{Peut-être plus vite qu'une génération} \\
+\bottomrule
+\end{tabularx}
+\caption[Les quatre questions, période par période]{\textbf{Les quatre questions, période par période.} Les réponses des chapitres~\ref{ch:paysans} à~\ref{ch:services}, résumées. La dernière ligne reprend les questions posées à l'IA à la fin de cette conclusion.}
+\label{tab:h-quatre-questions}
+\end{table}
+
+Lu colonne par colonne, le tableau montre que les grandes vagues de croissance ont toutes commencé par une limite physique levée, et que les périodes où aucune ne se lève sont celles où la croissance ralentit. Lu ligne par ligne, il montre un enchaînement qui se répète : une technique change la production, puis vient la question du partage, qui prend du temps. Trois leçons le résument.
 
 \section*{Trois leçons de l'histoire}
 
@@ -32,4 +81,6 @@ Revenons à la question posée en introduction. Une technique nouvelle, l'intell
 
 L'histoire de ce livre suggère quelques questions à lui poser. Les quatre questions de la grille, d'abord. Quelle limite physique se lève ? Aucune : contrairement au charbon et au pétrole, l'IA consomme de l'énergie mais n'en apporte pas. Quel travail devient bon marché ? Celui du bureau, le refuge des vagues précédentes. Qui perd, et qui gagne ? Cela dépendra, comme toujours, du partage des gains : passeront-ils dans les prix et les salaires, ou resteront-ils dans les profits ? Combien de temps prendra l'ajustement ? Si la diffusion est rapide, plus rapide que le renouvellement des générations, l'histoire offre peu de précédents rassurants.
 
-Ces questions sont l'objet d'un second travail : un modèle simple, qui suit la même grille, et qui montre quels paramètres décident de l'issue. Mais la leçon principale est déjà là. Ce n'est pas la technique qui décide du sort d'une société : c'est la manière dont elle en partage les gains, et le temps qu'elle laisse à ceux qui doivent changer de vie.
+Ces questions sont l'objet du livre qui suit, \livredeux{} Un modèle simple, qui reprend la même grille, y montre quels paramètres décident de l'issue, et en tire quatre scénarios possibles, selon que les gains sont partagés ou captés, et que le choc est lent ou rapide (\chapdeux{ch:m-scenarios}). Mais la leçon principale est déjà là. Ce n'est pas la technique qui décide du sort d'une société : c'est la manière dont elle en partage les gains, et le temps qu'elle laisse à ceux qui doivent changer de vie.
+
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}\renewcommand{\thetable}{\thechapter.\arabic{table}}

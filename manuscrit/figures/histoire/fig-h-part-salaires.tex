@@ -1,0 +1,30 @@
+% Chapitre « Les Trente Glorieuses » : part des salaires dans la valeur ajoutée, France 1949-2025.
+% Données : data/part_salaires.csv (INSEE, comptes nationaux base 2020, colonne eco_d1_va_hors_rm :
+%   rémunérations des salariés / valeur ajoutée, hors revenu mixte des indépendants).
+% Valeurs : 70,7 (1949), 65,9 (1960), 66,3 (1973), 69,5 (1982), 62,2 (1990), 60,9 (2025).
+\begin{tikzpicture}
+\begin{axis}[
+  set layers, clip mode=individual,
+  width=0.86\linewidth, height=5.6cm,
+  xmin=1945, xmax=2028, ymin=50, ymax=80,
+  xtick={1950,1960,1973,1982,1990,2000,2010,2025},
+  x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
+  ytick={50,60,70,80},
+  y tick label style={font=\footnotesize},
+  ylabel={\% de la valeur ajoutée}, ylabel style={font=\footnotesize},
+  axis line style={texte2!60}, tick style={texte2!60},
+  ymajorgrids, grid style={gray!18}, unbounded coords=discard,
+  every axis plot/.append style={line width=1.4pt},
+]
+\begin{pgfonlayer}{axis background}
+  \fill[bande] ({axis cs:1945,50} |- {rel axis cs:0,0}) rectangle ({axis cs:1973,50} |- {rel axis cs:0,1});
+\end{pgfonlayer}
+\node[font=\footnotesize\bfseries, text=texte2] at (axis cs:1959,78) {1945--1973};
+\addplot[fr off] table[x=annee, y=eco_d1_va_hors_rm] {data/part_salaires.csv};
+\node[font=\scriptsize, anchor=north] at (axis cs:1962,62.5) {entre 66 et 71\,\%};
+\node[font=\scriptsize, anchor=south] at (axis cs:1982,72) {1982 : 69,5\,\%};
+\draw[-{Stealth[length=4pt]}, texte2] (axis cs:1990,56) -- (axis cs:1990,61.3);
+\node[font=\scriptsize, anchor=north] at (axis cs:1990,56) {1990 : 62\,\%};
+\node[font=\scriptsize, anchor=south east] at (axis cs:2025,62) {2025 : 61\,\%};
+\end{axis}
+\end{tikzpicture}

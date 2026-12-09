@@ -1,0 +1,34 @@
+% Chapitre « La société de services » : la dépense publique en France, 1870-2025.
+% Données : data/emplois_pib.csv, France (pays = FRA).
+%   insee_depense_publique_totale_y : dépense de toutes les administrations publiques, % du PIB, INSEE base 2020 (depuis 1959).
+%   jst_depense_publique_y : dépense de l'administration centrale seulement, % du PIB, Jordà-Schularick-Taylor R6 (1870-2020).
+% Valeurs : central 10,2 (1913), 63,0 (1918), 51,5 (1945) ; total 36,5 (1959), 40,9 (1973), 52,0 (1982), 61,7 (2020), 57,3 (2025).
+\begin{tikzpicture}
+\begin{axis}[
+  set layers, clip mode=individual,
+  width=0.86\linewidth, height=6cm,
+  xmin=1870, xmax=2028, ymin=0, ymax=70,
+  xtick={1870,1914,1945,1973,2000,2025},
+  x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
+  ytick={0,20,40,60},
+  y tick label style={font=\footnotesize},
+  ylabel={\% du PIB}, ylabel style={font=\footnotesize},
+  axis line style={texte2!60}, tick style={texte2!60},
+  ymajorgrids, grid style={gray!18}, unbounded coords=discard,
+  every axis plot/.append style={line width=1.3pt},
+]
+\begin{pgfonlayer}{axis background}
+  \fill[bande] ({axis cs:1914,0} |- {rel axis cs:0,0}) rectangle ({axis cs:1945,0} |- {rel axis cs:0,1});
+  \fill[bande] ({axis cs:1973,0} |- {rel axis cs:0,0}) rectangle ({axis cs:2028,0} |- {rel axis cs:0,1});
+\end{pgfonlayer}
+\addplot[texte2, line width=0.9pt, dash pattern=on 2.5pt off 1.5pt] table[x=annee, y=jst_depense_publique_y, discard if not={pays}{FRA}] {data/emplois_pib.csv};
+\addplot[fr off] table[x=annee, y=insee_depense_publique_totale_y, discard if not={pays}{FRA}] {data/emplois_pib.csv};
+\node[font=\scriptsize, text=texte2, anchor=west, align=left] at (axis cs:1873,27) {État central seulement\\(Jordà, Schularick, Taylor)};
+\node[font=\scriptsize\bfseries, text=france, align=center] at (axis cs:2002,38) {toutes administrations\\(INSEE, depuis 1959)};
+\node[font=\scriptsize, anchor=west] at (axis cs:1920,66) {guerres};
+\node[font=\scriptsize, anchor=south] at (axis cs:1962,50) {1973 : 41\,\%};
+\draw[-{Stealth[length=4pt]}, texte2] (axis cs:1964,50) -- (axis cs:1972.5,42);
+\node[font=\scriptsize, anchor=south] at (axis cs:1982,53.5) {1982 : 52\,\%};
+\node[font=\scriptsize, anchor=south east] at (axis cs:2025,63) {2025 : 57\,\%};
+\end{axis}
+\end{tikzpicture}

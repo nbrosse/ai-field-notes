@@ -1,10 +1,13 @@
 ---
-title: "Un modèle simple du choc de l'IA"
-subtitle: "France, 2025–2050 : comment il marche, équation par équation"
+title: "Qui profitera de l'IA ?"
+subtitle: "Un modèle simple de l'économie française, 2025–2050"
+author: "Nicolas Brosse"
+date: "2026-12-08"
+date-format: "D MMMM YYYY"
 ---
 
 ::: {.chapeau}
-Près de la moitié des emplois français se font devant un écran, et l'IA sait faire une partie croissante de ce travail. Que devient alors l'emploi ? Ce livre ne répond pas par une prévision. Il construit un modèle volontairement simple, qu'on peut refaire à la main, pour montrer quels paramètres décident de l'issue.
+Près de six emplois français sur dix se font devant un écran, et près de la moitié sont exposés à l'IA, qui sait faire une partie croissante de ce travail. Que devient alors l'emploi ? Ce livre ne répond pas par une prévision. Il construit un modèle volontairement simple, qu'on peut refaire à la main, pour montrer quels paramètres décident de l'issue.
 :::
 
 [Télécharger le PDF](../pdf/modele-ia.pdf){.btn .btn-primary} [Essayer le modèle](../modele/index.qmd){.btn .btn-outline-secondary}
@@ -15,20 +18,20 @@ Près de la moitié des emplois français se font devant un écran, et l'IA sait
 2. **L'IA ne licencie pas en masse : elle ferme la porte d'entrée aux débutants.** Dans un scénario raisonnable, les métiers de bureau perdent leurs emplois d'abord au rythme des départs à la retraite non remplacés. Ce sont les jeunes qui n'y entrent plus.
 3. **Ni l'argent ni l'électricité ne freinent.** L'IA coûte une quinzaine de centimes par heure de travail faite en 2025, contre des dizaines d'euros pour une heure de salarié. Ce qui freine, ce sont l'adoption par les organisations, la reconversion des personnes, et, en cas de choc très rapide, les puces et les raccordements électriques.
 
-## Les cinq scénarios principaux
+## Quatre scénarios possibles
 
 ```{ojs}
 //| echo: false
-import {scenario, PRINCIPAUX} from "../modele/modele.js"
+import {scenario, FUTURS} from "../modele/modele.js"
 
-chomage = PRINCIPAUX.flatMap(([nom, p]) =>
+chomage = FUTURS.flatMap(([nom, p]) =>
   scenario(nom, p).map(l => ({scenario: nom, annee: l.annee, chomage: 100 * l.chomage})))
 
 Plot.plot({
   width: 760, height: 380, marginLeft: 45,
   x: {label: null, tickFormat: d => String(d)},
   y: {label: "Chômage (%)", grid: true, zero: true},
-  color: {legend: true, domain: PRINCIPAUX.map(([n]) => n),
+  color: {legend: true, domain: FUTURS.map(([n]) => n),
           range: ["#9aa5b1", "#2f6db5", "#4e8a3a", "#c0392b", "#e0a800"]},
   marks: [
     Plot.line(chomage, {x: "annee", y: "chomage", stroke: "scenario", strokeWidth: 2}),
@@ -38,7 +41,7 @@ Plot.plot({
 })
 ```
 
-*Taux de chômage dans les cinq scénarios principaux. « Fort » : la productivité du travail sur écran est multipliée par 3, la moitié du gain étant atteinte en 2032. Les scénarios diffèrent par le moment où les gains passent dans les prix. Scénarios illustratifs, pas des prévisions : le sens des effets est robuste, leur niveau est exagéré par la simplicité du modèle.*
+*Taux de chômage dans les quatre scénarios, et sans IA. Dans tous, la productivité du travail sur écran est multipliée par 3. Ils croisent deux questions : les gains sont-ils **partagés** (ils passent dans les prix après 2 ans, en entier) ou **captés** (après 10 ans, pour moitié seulement, et un quart des profits en plus part à l'étranger) ? Le choc est-il **lent** (la moitié du gain atteinte en 2035, diffusion en 20 ans) ou **rapide** (2029, 5 ans) ? Scénarios illustratifs, pas des prévisions : le sens des effets est robuste, leur niveau est exagéré par la simplicité du modèle.*
 
 ## Les chapitres
 
@@ -52,8 +55,8 @@ Plot.plot({
 | 6 | La boucle de la consommation |
 | 7 | La reconversion et les jeunes |
 | 8 | À côté : le patrimoine, l'énergie, le coût |
-| 9 | Les scénarios |
+| 9 | Quatre scénarios possibles |
 | 10 | Ce que le modèle ne fait pas |
-| A–D | Toutes les équations ; les paramètres et leurs sources ; du texte au code ; les symboles |
+| A–C | Toutes les équations ; les paramètres et leurs sources ; les symboles |
 
 Chaque chapitre suit la même séquence : l'idée en mots, un exemple chiffré, la formule, ce qu'elle implique et ce qu'elle ne capte pas, et enfin son nom dans le programme. Le programme est en Python ([`manuscrit/scripts/modele_ia.py`](https://github.com/nbrosse/ai-field-notes/blob/main/manuscrit/scripts/modele_ia.py)) ; le [modèle interactif](../modele/index.qmd) en est la traduction exacte en JavaScript.

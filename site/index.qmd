@@ -32,8 +32,8 @@ Il y a trois sortes de textes :
 
 ::: {.g-col-12 .g-col-md-6}
 ::: {.carte-livre}
-### [Comment on en est arrivé là](livres/histoire.qmd)
-*Énergie, travail, revenus : la longue histoire de la société d'aujourd'hui.*
+### [Qui profite du progrès ?](livres/histoire.qmd)
+*Énergie, travail et revenus en France, 1780–2025.*
 
 Il y a deux siècles, six Français sur dix travaillaient la terre. Aujourd'hui, huit sur dix travaillent dans les services. Comment cette société, récente et rare, s'est-elle formée, et sur quoi repose-t-elle ?
 
@@ -43,8 +43,8 @@ Il y a deux siècles, six Français sur dix travaillaient la terre. Aujourd'hui,
 
 ::: {.g-col-12 .g-col-md-6}
 ::: {.carte-livre}
-### [Un modèle simple du choc de l'IA](livres/modele-ia.qmd)
-*France, 2025–2050 : comment il marche, équation par équation.*
+### [Qui profitera de l'IA ?](livres/modele-ia.qmd)
+*Un modèle simple de l'économie française, 2025–2050.*
 
 Un modèle à deux secteurs, qu'on peut refaire à la main. Sa réponse principale : le chômage dépend moins de la vitesse des machines que de la façon dont on partage leurs gains.
 

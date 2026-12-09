@@ -1,55 +1,51 @@
-% Modèle simple du choc de l'IA : quatre scénarios avec IA et la référence sans IA.
-% Données : data/fig_modele_ia.csv (scripts/modele_ia.py). Scénarios illustratifs, pas des prévisions.
+% Les quatre scénarios possibles et la référence sans IA (chapitre « Quatre scénarios possibles »).
+% Données : data/fig_modele_ia.csv (scripts/modele_ia.py). Scénarios possibles, pas des prévisions.
+% Couleur = partage des gains (vert : partagés ; orange : captés) ; trait = vitesse (plein : lent ;
+% tireté : rapide). Taille réelle (pas de \resizebox), légende sous les panneaux.
 \def\dm{data/fig_modele_ia.csv}
-% Cinq courbes par panneau : #1 = préfixe de colonne (ecran, chom, conso, ky, twh).
-\newcommand{\cinqcourbes}[1]{%
-  \addplot[autres] table[x=annee, y=#1_sansia] {\dm};
-  \addplot[agri] table[x=annee, y=#1_prix] {\dm};
-  \addplot[indus] table[x=annee, y=#1_pause] {\dm};
-  \addplot[serv] table[x=annee, y=#1_captes] {\dm};
-  \addplot[rapide] table[x=annee, y=#1_rapide] {\dm};}
+% Cinq courbes par panneau : #1 = préfixe de colonne. Ordre = ordre de la légende (2 colonnes).
+\newcommand{\cinqfuturs}[1]{%
+  \addplot[sc prix] table[x=annee, y=#1_lentpart] {\dm};
+  \addplot[sc prix, sc vite] table[x=annee, y=#1_rappart] {\dm};
+  \addplot[sc central] table[x=annee, y=#1_lentcapt] {\dm};
+  \addplot[sc central, sc vite] table[x=annee, y=#1_rapcapt] {\dm};
+  \addplot[sc sansia] table[x=annee, y=#1_sansia] {\dm};}
 \begin{tikzpicture}
-\begin{groupplot}[
-  group style={group size=3 by 2, horizontal sep=1.25cm, vertical sep=1.9cm},
-  set layers, width=6.3cm, height=4.8cm,
-  xmin=2025, xmax=2050, xtick={2025,2035,2045},
-  x tick label style={/pgf/number format/1000 sep={}, font=\scriptsize},
-  y tick label style={font=\scriptsize},
-  title style={font=\footnotesize\bfseries, align=center},
-  axis line style={texte2!60}, tick style={texte2!60},
-  ymajorgrids, grid style={gray!18},
-  every axis plot/.append style={line width=1.3pt},
-]
+\begin{groupplot}[modele panneau,
+  group style={group size=2 by 3, horizontal sep=1.5cm, vertical sep=1.9cm},
+  width=7.9cm, height=5.3cm]
 
-% ===== Emploi, chômage, consommation =======================================
-\nextgroupplot[title={Emplois devant un écran\\[-0.3ex]{\normalfont\scriptsize millions}},
-  ymin=0, ymax=16]
-\cinqcourbes{ecran}
+\nextgroupplot[title={Emplois devant un écran\\[-0.3ex]{\normalfont\footnotesize millions}},
+  ymin=0, ymax=15]
+\cinqfuturs{ecran}
 
-\nextgroupplot[title={Chômage\\[-0.3ex]{\normalfont\scriptsize \% des actifs}},
-  ymin=0, ymax=50]
-\cinqcourbes{chom}
+\nextgroupplot[title={Chômage\\[-0.3ex]{\normalfont\footnotesize \% des actifs}},
+  ymin=0, ymax=40]
+\cinqfuturs{chom}
 
-\nextgroupplot[title={Consommation réelle des ménages\\[-0.3ex]{\normalfont\scriptsize indice 2025 = 100}},
-  ymin=50, ymax=220]
-\cinqcourbes{conso}
+\nextgroupplot[title={Part des salaires\\[-0.3ex]{\normalfont\footnotesize \% de la valeur ajoutée}},
+  ymin=40, ymax=70]
+\cinqfuturs{sal}
 
-% ===== Capital et énergie ===================================================
-\nextgroupplot[title={Patrimoine / revenu national\\[-0.3ex]{\normalfont\scriptsize années de revenu}},
-  ymin=0, ymax=12]
-\cinqcourbes{ky}
+\nextgroupplot[title={Consommation réelle des ménages\\[-0.3ex]{\normalfont\footnotesize indice 2025 = 100}},
+  ymin=60, ymax=180]
+\cinqfuturs{conso}
 
-\nextgroupplot[title={Électricité consommée par l'IA\\[-0.3ex]{\normalfont\scriptsize TWh par an (France : 451 TWh)}},
-  ymin=0, ymax=2.5,
-  legend to name=legmodele, legend columns=1, legend cell align=left,
-  legend style={font=\scriptsize, draw=none, row sep=0.3ex}]
-\cinqcourbes{twh}
+\nextgroupplot[title={Patrimoine / revenu national\\[-0.3ex]{\normalfont\footnotesize années de revenu}},
+  ymin=4, ymax=10]
+\cinqfuturs{ky}
+
+\nextgroupplot[title={Embauches de débutants\\dans les métiers écran\\[-0.3ex]{\normalfont\footnotesize milliers par an}},
+  ymin=0, ymax=360, ytick={0,100,200,300},
+  legend to name=legfuturs, legend columns=2,
+  legend style={fill=none, /tikz/every even column/.append style={column sep=1.2em}}]
+\cinqfuturs{jeunes}
+\addlegendentry{lent, partagés}
+\addlegendentry{rapide, partagés}
+\addlegendentry{lent, captés}
+\addlegendentry{rapide, captés}
 \addlegendentry{sans IA}
-\addlegendentry{fort, prix tout de suite}
-\addlegendentry{fort, prix après 10 ans (cas central)}
-\addlegendentry{fort, prix jamais}
-\addlegendentry{×5 en 3 ans, prix tout de suite}
 
 \end{groupplot}
-\node[anchor=west] at ($(group c2r2.east)+(1.3cm,0)$) {\pgfplotslegendfromname{legmodele}};
+\node[anchor=north] at ($(group c1r3.south)!0.5!(group c2r3.south)+(0,-0.9cm)$) {\pgfplotslegendfromname{legfuturs}};
 \end{tikzpicture}

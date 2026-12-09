@@ -1,13 +1,16 @@
 ---
-title: "Comment on en est arrivé là"
-subtitle: "Énergie, travail, revenus : la longue histoire de la société d'aujourd'hui"
+title: "Qui profite du progrès ?"
+subtitle: "Énergie, travail et revenus en France, 1780–2025"
+author: "Nicolas Brosse"
+date: "2026-12-08"
+date-format: "D MMMM YYYY"
 ---
 
 ::: {.chapeau}
 Il y a deux siècles, six Français sur dix travaillaient la terre. Aujourd'hui, huit sur dix travaillent dans les services, et près de six emplois sur dix se font devant un écran. Cette société nous semble aller de soi. Elle est pourtant très récente, rare à l'échelle du monde, et elle repose sur des conditions précises.
 :::
 
-[Télécharger le PDF](../pdf/histoire.pdf){.btn .btn-primary} [Lire le modèle de l'IA, la suite](modele-ia.qmd){.btn .btn-outline-secondary}
+[Télécharger le PDF](../pdf/histoire.pdf){.btn .btn-primary} [La suite : *Qui profitera de l'IA ?*](modele-ia.qmd){.btn .btn-outline-secondary}
 
 ## De quoi parle ce livre
 
@@ -69,15 +72,13 @@ Plot.plot({
 | | Chapitre |
 |---|---|
 | | Introduction |
-| 1 | Comment lire ce livre : la grille |
-| 2 | Comment le sait-on ? Les chiffres et leur incertitude |
-| 3 | Une société de paysans (avant 1780) |
-| 4 | Le charbon et les machines (1780–1914) |
-| 5 | Les chocs (1914–1945) |
-| 6 | Les Trente Glorieuses (1945–1973) |
-| 7 | La société de services (depuis 1973) |
-| 8 | Le savoir devient une industrie |
+| 1 | Une société de paysans (avant 1780) |
+| 2 | Le charbon et les machines (1780–1914) |
+| 3 | Les chocs (1914–1945) |
+| 4 | Les Trente Glorieuses (1945–1973) |
+| 5 | La société de services (depuis 1973) |
+| 6 | Le savoir devient une industrie |
 | | Conclusion : sur quoi repose la société d'aujourd'hui |
-| A–B | Les sources des séries ; les notations |
+| A–C | Comment le sait-on ? ; la grille et ses notations ; les sources des séries |
 
 Le livre est écrit pour un lecteur curieux, sans formation d'économiste : chaque chiffre est sourcé, et les encadrés « Comment le sait-on ? » disent d'où il vient et avec quelle incertitude.

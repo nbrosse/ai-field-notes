@@ -1,4 +1,6 @@
-# Manuscrit 2 — Un modèle simple du choc de l'IA
+# Manuscrit 2 — Qui profitera de l'IA ?
+
+*Titre depuis le 2026-12-09 (avant : « Un modèle simple du choc de l'IA »). Sous-titre : Un modèle simple de l'économie française, 2025–2050.*
 
 *Plan de travail. Décisions du 2026-11-29 : le projet devient deux manuscrits indépendants (voir l'index `plan.md`). Celui-ci présente le modèle ; le document de référence, avec équations, paramètres, figures et limites, est `modele-ia.tex` (PDF : `build/modele-ia.pdf`). Le récit historique est dans le manuscrit 1 (`plan-histoire.md`).*
 
@@ -79,13 +81,28 @@
 
 - **Forme** : un `report`, un fichier par chapitre dans `modele/`, avec les macros communes de `editorial.tex` (chapeau, encadrés, plus un encadré « Pas à pas » pour dériver une formule sur un exemple chiffré).
 - **Pour chaque mécanisme** : l'idée en mots, un exemple chiffré (le fil rouge : une économie de 100 actifs), la formule avec chaque symbole expliqué, ce qu'elle implique, et le lien vers le code.
-- **Chapitres** : introduction et carte du modèle ; le point de départ ; la production (courbe en S) ; les prix ; l'emploi (CES) ; la boucle de la consommation ; la reconversion et les jeunes ; le patrimoine, l'énergie et le coût ; les scénarios ; les limites. **Annexes** : toutes les équations, les paramètres et leurs sources, du texte au code, le glossaire des symboles.
-- **Notations sans doublon** (glossaire, `modele/glossaire.tex`) : $\gamma$ pour le gain maximal, $\Delta$ pour la durée de diffusion, $Z$ pour la dépense autonome, $\upsilon$ pour le taux d'utilisation.
+- **Chapitres** : introduction et carte du modèle ; le point de départ ; la production (courbe en S) ; les prix ; l'emploi (CES) ; la boucle de la consommation ; la reconversion et les jeunes ; le patrimoine, l'énergie et le coût ; quatre scénarios possibles (`modele/08-scenarios.tex`) ; ce que le modèle ne fait pas (`modele/09-limites.tex`). **Annexes** : toutes les équations, les paramètres et leurs sources, les symboles (l'annexe « du texte au code » prévue n'a pas été écrite).
+- **Notations sans doublon** (glossaire, `modele/glossaire.tex`) : $\gamma$ pour le gain maximal, $\Delta$ pour la durée de diffusion, $Z$ pour la dépense autonome, $\mu$ pour le taux d'utilisation (et non $\upsilon$, trop proche de $v$), $I_{\mathrm{GW}}$ et $A_{\mathrm{GW}}$ pour l'investissement et le coût annuel par GW (et non $c_K$, $c_A$, trop proches de $c_k$).
 - **Figures pédagogiques** (`figures/modele/`) : la carte du modèle, les courbes en S, le partage de la dépense, la boucle de la consommation.
 
-Ce document reste la référence technique du manuscrit 2, qui reste à écrire (sommaire ci-dessous).
+Le manuscrit est rédigé : 10 chapitres et 3 annexes (`modele-ia.tex`). Le sommaire provisoire plus bas et les sections « Un modèle simple pour anticiper le choc » et suivantes sont **historiques** : ils décrivent le premier essai du modèle (scénarios « fort », ×5 en 3 ans, cas central « prix après 10 ans »), dont les chiffres ne sont plus ceux du livre.
 
-## Le sommaire (provisoire)
+## Quatre futurs possibles (décision du 2026-12-09)
+
+*Discussion : `propositions-scenarios.md`, section « Décisions du 9 décembre 2026 ».*
+
+*Réalisé autrement que prévu (état au 2026-12-09) :*
+
+- **Pas de nouveau chapitre** : `modele/08-scenarios.tex` a été réécrit en « Quatre scénarios possibles ». Il croise le partage (partagés ou captés) et la vitesse (lent ou rapide), avec un gain ×3 partout, teste les leviers de l'État sur « lent, captés », donne la sensibilité et le test des amortisseurs. Les limites restent `modele/09-limites.tex`. Il n'y a pas de chapitre « tests de mécanisme ».
+- **Dans le script** : les anciennes listes `PRINCIPAUX` et `VARIANTES` ont disparu ; `FUTURS`, `LEVIERS`, `SENSIBILITE` et le paramètre de test `kappa` (0 partout, `KAPPA_AMORTI = 5` pour le test des amortisseurs). Le fil rouge « lent, captés » donne les valeurs par défaut de `scenario()`. `ecrire_futurs` écrit `tab_modele_futurs.tex` et `tab_modele_politique.tex` ; les figures lisent `fig_modele_ia.csv`, `fig_modele_ia_ext.csv` et `fig_modele_ia_prix.csv`.
+- **Fait** : `site/modele/modele.js` reprend `FUTURS`, `LEVIERS`, `kappa` et les nouvelles valeurs par défaut ; `test_modele.mjs` passe.
+- **À faire** :
+  - caler $\kappa$ ;
+  - comparer la fuite des futurs captés (environ 4 points de valeur ajoutée) aux dépenses de logiciels et de cloud.
+
+## Le sommaire (provisoire, historique)
+
+*Sommaire d'avant la rédaction. Le sommaire réel est celui de `modele-ia.tex` (voir « Le document pédagogique » ci-dessus).*
 
 1. **Introduction** : une moitié des emplois devant un écran, et une technique qui rend ce travail bon marché.
 2. **Ce que l'histoire apprend aux paramètres** : un rappel de la grille, et les précédents (Engels, l'exode rural, Baumol). Renvoi au manuscrit 1.
@@ -109,6 +126,8 @@ Si l'IA rend un service dix fois moins cher, on peut en consommer beaucoup plus 
 - Un modèle simple : combien d'emplois, qui les occupe, et qui consomme si les revenus du travail baissent (voir ci-dessous).
 
 ### Un modèle simple pour anticiper le choc
+
+*Section historique : le premier essai du modèle (novembre et début décembre 2026). Les scénarios, les paramètres par défaut et les chiffres ci-dessous ne sont plus ceux du livre : voir `modele-ia.tex` et les tableaux `data/tab_modele_*.tex` produits par le script.*
 
 *Document complet, avec équations, paramètres, figures et limites : `modele-ia.tex` (PDF : `build/modele-ia.pdf`). Premier essai. Script : `scripts/modele_ia.py` ; sorties : `data/modele_ia_scenarios.csv` (et l'extrait `data/fig_modele_ia.csv`) ; sources des paramètres : `modele-ia-sources.md`.*
 

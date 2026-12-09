@@ -5,7 +5,7 @@ toc: false
 page-layout: full
 ---
 
-Ce modèle est celui du livre [*Un modèle simple du choc de l'IA*](../livres/modele-ia.qmd), traduit à l'identique en JavaScript : avec les mêmes réglages, il donne les mêmes chiffres. Choisissez un scénario de départ, puis déplacez les curseurs. Chaque graphique montre votre réglage (trait épais), le scénario de départ (pointillés) et l'économie sans IA (gris).
+Ce modèle est celui du livre [*Qui profitera de l'IA ?*](../livres/modele-ia.qmd), traduit à l'identique en JavaScript : avec les mêmes réglages, il donne les mêmes chiffres. Choisissez un scénario de départ, puis déplacez les curseurs. Chaque graphique montre votre réglage (trait épais), le scénario de départ (pointillés) et l'économie sans IA (gris).
 
 ::: {.avertissement}
 Ce sont des scénarios illustratifs, pas des prévisions. Le modèle est volontairement simple : le **sens** des effets est robuste, leur **niveau** est exagéré. Le livre explique chaque mécanisme et ce qu'il ne capte pas.
@@ -13,10 +13,10 @@ Ce sont des scénarios illustratifs, pas des prévisions. Le modèle est volonta
 
 ```{ojs}
 //| echo: false
-import {scenario, PRINCIPAUX, VARIANTES, DEFAUTS} from "./modele.js"
+import {scenario, FUTURS, LEVIERS, DEFAUTS} from "./modele.js"
 
 // Les scénarios du livre, sauf « sans IA », toujours affiché comme référence.
-prereglages = new Map([...PRINCIPAUX, ...VARIANTES].filter(([n]) => n !== "sans IA"))
+prereglages = new Map([...FUTURS, ...LEVIERS.slice(1)].filter(([n]) => n !== "sans IA"))
 ```
 
 :::: {.columns}
@@ -25,7 +25,7 @@ prereglages = new Map([...PRINCIPAUX, ...VARIANTES].filter(([n]) => n !== "sans 
 
 ```{ojs}
 //| echo: false
-viewof depart = Inputs.select(prereglages, {label: "Scénario de départ", value: prereglages.get("fort, prix après 10 ans")})
+viewof depart = Inputs.select(prereglages, {label: "Scénario de départ", value: prereglages.get("lent, captés")})
 ```
 
 ```{ojs}
@@ -47,7 +47,8 @@ viewof reglage = {
     tau:    r(0, 1, 0.05, v.tau, "Redistribution des profits en plus (τ)"),
     eta:    r(0, 0.5, 0.05, v.eta, "Gains pris en temps libre (η)"),
     fuite:  r(0, 1, 0.05, v.fuite, "Part des profits en plus partie à l'étranger"),
-    reconv: r(0, 1, 0.05, v.reconv, "Reconversions possibles (millions/an)")
+    reconv: r(0, 1, 0.05, v.reconv, "Reconversions possibles (millions/an)"),
+    kappa:  r(0, 10, 0.5, v.kappa, "Soutien de l'État à la dépense (κ)")
   }, {template: (inputs) => htl.html`<div class="reglages">${Object.values(inputs)}</div>`});
 }
 ```
@@ -61,6 +62,7 @@ viewof reglage = {
 - **Parts dépensées, allocation** : la boucle de la consommation ; ce qui n'est pas dépensé ne crée pas d'emploi (chapitre 6).
 - **Reconversions** : le rythme maximal des changements de secteur, au niveau record de l'exode rural par défaut (chapitre 7).
 - **τ, η, fuite** : redistribuer les profits en plus, partager le travail, ou laisser partir les profits à l'étranger (chapitres 6 et 9).
+- **κ** : l'État soutient la dépense à mesure que le chômage monte ; 0 dans les scénarios du livre, 5 dans le test des amortisseurs (chapitre 9).
 
 </details>
 

@@ -22,9 +22,9 @@ website:
       - text: Livres
         menu:
           - href: livres/histoire.qmd
-            text: "Comment on en est arrivé là"
+            text: "Qui profite du progrès ?"
           - href: livres/modele-ia.qmd
-            text: "Un modèle simple du choc de l'IA"
+            text: "Qui profitera de l'IA ?"
       - href: notes/index.qmd
         text: Notes
       - href: modele/index.qmd

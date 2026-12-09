@@ -1,0 +1,68 @@
+% Grille des grandes variables (2/2 : travail, revenu, dépense), observations seulement. France en bleu, autres pays en gris.
+% Deux figures de six panneaux (production ; travail, revenu et dépense), lisibles sans réduction.
+% Style des panneaux, légende et bandes des périodes : figures/_styles.tex. Données : en-têtes des CSV de data/.
+\def\ds{data/fig_maddison.csv}
+\legendegrille\par\smallskip
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 3, horizontal sep=1.5cm, vertical sep=2.1cm},
+  panneau,
+]
+% --- Heures par travailleur -----------------------------------------------
+\nextgroupplot[title={Heures par travailleur\\[-0.3ex]{\normalfont\footnotesize heures par an}},
+  haut, ymin=0, ymax=3600]
+\bandesperiodes \nomsperiodes
+\addplot[autres] table[x=annee, y=Royaume_Uni] {data/E_heures_longue.csv};
+\addplot[autres] table[x=annee, y=Allemagne] {data/E_heures_longue.csv};
+\addplot[autres] table[x=annee, y=Etats_Unis] {data/E_heures_longue.csv};
+\addplot[fr est] table[x=annee, y=h_est] {data/fig_france_qualite.csv};
+\addplot[fr off] table[x=annee, y=h_off] {data/fig_france_qualite.csv};
+\node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1860,3170) {France};
+\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,800) {pas de données};
+
+% --- Part des salaires (INSEE) --------------------------------------------
+\nextgroupplot[title={Part des salaires ($wL/Y$), France\\[-0.3ex]{\normalfont\footnotesize \% de la valeur ajoutée hors indépendants}},
+  haut, ymin=50, ymax=80]
+\bandesperiodes \nomsperiodes
+\addplot[france] table[x=annee, y=eco_d1_va_hors_rm] {data/part_salaires.csv};
+\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,56) {pas de données};
+\node[font=\footnotesize\bfseries, anchor=south] at (axis cs:1982,72) {1982};
+
+% --- Part des 10 % les plus riches (WID) ----------------------------------
+\nextgroupplot[title={Part des 10 \% les plus riches\\[-0.3ex]{\normalfont\footnotesize \% du revenu national avant impôt}},
+  ymin=0, ymax=60]
+\bandesperiodes
+\addplot[autres] table[x=annee, y=us_annuel] {data/fig_top10.csv};
+\addplot[fr est] table[x=annee, y=top10_est] {data/fig_france_qualite.csv};
+\addplot[fr rec] table[x=annee, y=top10_rec] {data/fig_france_qualite.csv};
+\addplot[fr off] table[x=annee, y=top10_off] {data/fig_france_qualite.csv};
+\node[font=\footnotesize\bfseries, anchor=north] at (axis cs:1960,27) {France};
+\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1958,55) {États-Unis};
+
+% --- C, I, G en part du PIB (INSEE) ---------------------------------------
+\nextgroupplot[title={Emplois du PIB, France\\[-0.3ex]{\normalfont\footnotesize \% du PIB}},
+  ymin=0, ymax=70]
+\bandesperiodes
+\addplot[serv] table[x=annee, y=insee_c_menages_y, discard if not={pays}{FRA}] {data/emplois_pib.csv};
+\addplot[indus] table[x=annee, y=insee_fbcf_y, discard if not={pays}{FRA}] {data/emplois_pib.csv};
+\addplot[agri] table[x=annee, y=insee_g_conso_apu_y, discard if not={pays}{FRA}] {data/emplois_pib.csv};
+\node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1940,57) {$C$ ménages};
+\node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1940,24) {$I$};
+\node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1940,12) {$G$ (conso.)};
+
+% --- Dépense publique totale (INSEE) --------------------------------------
+\nextgroupplot[title={Dépense publique totale, France\\[-0.3ex]{\normalfont\footnotesize \% du PIB, transferts compris}},
+  ymin=0, ymax=70]
+\bandesperiodes
+\addplot[france] table[x=annee, y=insee_depense_publique_totale_y, discard if not={pays}{FRA}] {data/emplois_pib.csv};
+\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,20) {pas de données};
+
+% --- Prix relatifs --------------------------------------------------------
+\nextgroupplot[title={Prix services publics / biens\\[-0.3ex]{\normalfont\footnotesize France, 2015 = 1}},
+  ymin=0, ymax=1.2, y tick label style={/pgf/number format/.cd, fixed, precision=1, use comma}]
+\bandesperiodes
+\addplot[france] table[x=annee, y=ratio_OQ_sur_C, discard if not={pays}{FR}] {data/D_prix_relatifs.csv};
+\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,0.6) {pas de données};
+
+\end{groupplot}
+\end{tikzpicture}
