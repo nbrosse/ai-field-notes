@@ -1,0 +1,119 @@
+% Calculs de vérification, sans retour sur l'économie.
+\chapter{À côté : le patrimoine, l'énergie, le coût}
+\label{ch:m-patrimoine}
+
+\chapeau{Le modèle calcule encore trois choses, qui ne changent rien au reste : la valeur du patrimoine, l'électricité de l'IA et ce qu'elle coûte. Le patrimoine grimpe quand les profits grimpent, parce qu'un actif vaut ce qu'il rapporte. L'électricité et le coût restent minuscules : une heure de travail faite par l'IA coûte environ 15 centimes, contre environ 44 euros pour un salarié. L'IA n'est pas une révolution énergétique.}
+
+\section{Un calcul à côté, sans retour}
+
+Les chapitres précédents forment une boucle : la dépense fixe l'emploi, et l'emploi revient dans la dépense. Le bloc de ce chapitre est hors de la boucle. On le calcule une fois l'année résolue, et il ne modifie ni la dépense ni l'emploi.
+
+Pour le patrimoine, c'est un choix de simplicité : les propriétaires ne dépensent pas plus quand leurs actifs valent plus. Pour l'énergie et le coût, la raison est plus solide : l'IA fait une heure de travail pour environ 15 centimes en 2025, 2 en 2045, contre environ 44\,€ pour un salarié. Même faux d'un facteur 10, ce coût ne pèse pas.
+
+\section{Le patrimoine vaut ce qu'il rapporte}
+
+\paragraph{L'idée.} Combien vaut un appartement loué 10\,000\,€ par an ? Si les placements rapportent 5\,\% par an, il vaut environ 200\,000\,€ : c'est la somme qui, placée à 5\,\%, rapporterait le même loyer. La valeur d'un actif, c'est ce qu'il rapporte, divisé par le \emph{rendement}, c'est-à-dire ce que rapporte chaque année un euro placé. Le modèle applique la même règle au patrimoine de tout le pays : ce qui rapporte, ce sont les profits.
+
+On mesure le patrimoine national en \emph{années de revenu national} : un patrimoine de 6,2 vaut six fois et un cinquième ce que le pays gagne en un an. En 2025, les profits font 35\,\% du revenu ($1-s_L^0$) et le patrimoine 6,2 années ($\beta^0$). On en déduit le rendement de départ :
+\[
+  r_0 = \frac{1-s_L^0}{\beta^0} = \frac{0{,}35}{6{,}2} \approx 5{,}6\,\%.
+\]
+
+\begin{pasapas}
+\textbf{Si les profits passent de 35 à 50\,\% du revenu.} Au rendement de 2025, le patrimoine vaut $0{,}35/0{,}056 = 6{,}2$ années de revenu. Si les profits montent à 50\,\% du revenu, le patrimoine vaut $0{,}50/0{,}056 \approx 8{,}9$ années. Les mêmes actifs valent plus parce qu'ils rapportent plus. C'est à peu près ce qui arrive dans le scénario « lent, captés » vers 2045, quand la part des salaires touche son minimum, à peine plus de 50\,\% : si aucun profit ne partait à l'étranger, le patrimoine y vaudrait 8,8 années.
+\end{pasapas}
+
+\paragraph{La formule.}
+\[
+  \beta = \frac{(1-\omega) - f\,x}{r_0}.
+\]
+\begin{itemize}
+\item $\beta$ est le patrimoine national, en années de revenu ;
+\item $1-\omega$ est la part des profits dans la dépense, qui est aussi le revenu (chapitre~\ref{ch:m-boucle}) ;
+\item $x$ est la part des profits « en plus », au-delà de la part de 2025, et $f$ la \emph{fuite}, la part de ces profits en plus qui revient à des propriétaires étrangers ;
+\item $r_0$ est le rendement, gardé à son niveau de 2025.
+\end{itemize}
+On retire $f\,x$ parce qu'un profit versé à l'étranger rapporte à un patrimoine étranger : il n'entre pas dans le patrimoine des Français.
+
+\paragraph{Ce qu'elle implique.} Le patrimoine suit la part des profits restés en France (figure~\ref{fig:m-principale}, chapitre~\ref{ch:m-scenarios}). Sans IA, il reste à 6,2 années. En 2045, il vaut 6,5 années dans le scénario « lent, partagés », 8,2 dans « lent, captés », 7,6 dans « rapide, captés », et 6,2 dans « rapide, partagés », où la part des salaires est revenue à 65\,\%. Les scénarios rapides passent par un pic plus tôt : 8,0 années en 2030 dans « rapide, partagés », pendant la pause des prix, et 8,9 en 2035 dans « rapide, captés ». La fuite compte : dans les scénarios captés, un quart des profits en plus part à l'étranger. Sans elle, « lent, captés » monterait à 8,8 années en 2045 au lieu de 8,2. Les profits en plus sont une \emph{rente} : un revenu tiré d'une position, ici utiliser l'IA sans baisser ses prix, et non d'un travail en plus. Capter cette rente ne profite pas aux patrimoines français si elle part ailleurs.
+
+La formule ne capte pas ce qui fait bouger le rendement lui-même : les taux d'intérêt, les anticipations, les bulles. Elle dit seulement qu'à rendement donné, plus de profits, c'est plus de patrimoine, et des écarts de fortune qui se creusent.
+
+\begin{figure}[tbp]
+\centering
+\input{common/figures/model/extensions}
+\caption[Électricité et coût de l'IA]{\textbf{L'électricité et le coût de l'IA.} Les scénarios gardent les mêmes couleurs que dans la figure~\ref{fig:m-principale} ; leur légende est en bas à droite. \emph{En haut à gauche} : l'électricité de l'IA dans chaque scénario, en TWh par an, avec une baisse des kWh par heure de 10\,\% par an. La France consomme 451\,TWh par an. \emph{En haut à droite} : l'électricité de l'IA dans le scénario « lent, captés », selon la baisse annuelle des kWh par heure. \emph{En bas à gauche} : le coût de l'IA par heure de travail faite (usure des puces et des bâtiments, énergie, exploitation), en échelle logarithmique : chaque graduation multiplie par 100. Le pointillé horizontal est le coût d'un salarié. Les hypothèses sur les kWh par heure ne sont pas des scénarios : elles sont en noir (central) et en gris (haute et basse). Scénarios possibles, pas des prévisions.}
+\label{fig:m-extensions}
+\end{figure}
+
+\section{De l'heure de travail au gigawatt}
+
+\paragraph{L'idée.} Pour savoir ce que l'IA consomme, on compte le travail qu'elle fait, puis l'électricité de chaque heure de ce travail, puis la puissance des centres de données qu'il faut pour la fournir, et enfin ce que coûtent ces centres. C'est une chaîne de quatre maillons : heures, TWh, GW, milliards d'euros.
+
+\begin{reperes}
+\textbf{Le kilowattheure} (kWh) est l'énergie que consomme un appareil de 1\,000 watts pendant une heure. Un térawattheure (TWh) vaut un milliard de kWh. \textbf{Le gigawatt} (GW) est une puissance : un milliard de watts. Un site d'un GW qui tournerait toute l'année, 8\,760 heures, consommerait 8,76\,TWh. \textbf{Le taux d'utilisation} $\mu$ dit quelle part de cette puissance sert vraiment en moyenne.
+\end{reperes}
+
+\paragraph{Les heures faites par l'IA.} Dans le secteur écran, $E_e$ personnes travaillent $h$ fois 1\,500 heures par an, avec une productivité $q_e$. Elles produisent autant que $q_e E_e h \times 1\,500$ heures de 2025. Les humains en font $E_e h \times 1\,500$ ; le reste est fait par l'IA :
+\[
+  H_{\text{IA}} = (q_e - 1)\, E_e\, h \times 1\,500 .
+\]
+En 2045, dans le scénario « lent, captés », $q_e \approx 2{,}45$, $E_e \approx 6{,}14$ millions et $h \approx 1$ : l'IA fait $1{,}46 \times 6{,}14$ millions $\times\,1\,500 \approx 13$ milliards d'heures, environ une fois et demie les heures des humains du secteur (9 milliards).
+
+\paragraph{Les TWh, les GW, les milliards.} Chaque heure faite par l'IA consomme $k_0 = 0{,}1$\,kWh en 2025, refroidissement compris, et ce chiffre baisse de $g = 10\,\%$ par an : $k(t) = k_0 (1-g)^{t-2025}$. Alors
+\[
+  \text{TWh} = H_{\text{IA}}\,k(t), \qquad
+  \text{GW} = \frac{\text{TWh}}{8{,}76\,\mu}, \qquad
+  K_{\text{IA}} = \text{GW}\times I_{\mathrm{GW}}, \qquad
+  \text{coût annuel} = \text{GW}\times A_{\mathrm{GW}} .
+\]
+\begin{itemize}
+\item $k(t)$ : les kWh par heure de travail faite par l'IA, l'année $t$ ;
+\item $\mu = 0{,}5$ : le taux d'utilisation des centres de données ;
+\item $I_{\mathrm{GW}} \approx 29$\,Md€ : ce qu'il faut investir (puces, bâtiment, réseau) pour un GW de site ;
+\item $A_{\mathrm{GW}} \approx 6{,}6$\,Md€ : ce que coûte un GW de site chaque année, en comptant l'usure des puces et des bâtiments, l'énergie et l'exploitation.
+\end{itemize}
+Ces deux coûts viennent d'Epoch AI \parencite{epoch2026tco}, ramenés au GW de site et convertis en euros (annexe~\ref{ch:m-parametres}).
+
+Suite de l'exemple de 2045 : $k(2045) = 0{,}1 \times 0{,}9^{20} \approx 0{,}012$\,kWh, d'où $13 \times 0{,}012 \approx 0{,}16$\,TWh, soit environ 0,04\,GW. Cela représente environ 1\,Md€ de puces et de bâtiments, et un quart de milliard d'euros de coût par an.
+
+\paragraph{Le coût par heure.} Si on divise le coût annuel par les heures faites, le volume disparaît :
+\[
+  \text{coût par heure} = \frac{k(t)\, A_{\mathrm{GW}}}{8{,}76\,\mu}.
+\]
+
+\begin{pasapas}
+\textbf{Une heure de travail faite par l'IA en 2025.}
+\begin{enumerate}
+\item Un GW de site tournant toute l'année fournirait 8,76\,TWh. Utilisé à moitié ($\mu = 0{,}5$), il en fournit $8{,}76 \times 0{,}5 = 4{,}38$\,TWh, soit 4,38 milliards de kWh.
+\item Il coûte $A_{\mathrm{GW}} = 6{,}6$\,Md€ par an. Un kWh fourni coûte donc $6{,}6 / 4{,}38 \approx 1{,}5$\,€. Ce n'est pas le prix de l'électricité : c'est le prix de tout le site (puces comprises), rapporté à chaque kWh qu'il consomme.
+\item Une heure de travail faite par l'IA consomme $k_0 = 0{,}1$\,kWh. Elle coûte donc $0{,}1 \times 1{,}5 \approx 0{,}15$\,€.
+\end{enumerate}
+Un salarié coûte environ 44\,€ de l'heure en 2025, charges comprises \parencite{eurostat_lc_lci_lev}. L'IA est près de 300 fois moins chère. Avec la baisse de 10\,\% par an, elle ne coûte plus que 2 centimes en 2045.
+\end{pasapas}
+
+\paragraph{Ce qu'elle implique.} Le coût par heure ne dépend que de deux choses : les kWh par heure et le coût d'un GW. Les deux sont incertains. L'hypothèse haute (1\,kWh par heure, sans baisse) donne 1,5\,€ ; l'hypothèse basse (0,005\,kWh), moins d'un centime. Même dans l'hypothèse haute, l'écart avec le salaire reste de l'ordre de 30. Le coût ne freine donc pas la diffusion de l'IA dans le modèle. Le prix facturé par les fournisseurs est plus élevé : leurs marges sont une partie de la fuite.
+
+\begin{commentlesait}
+\textbf{D'où viennent les 0,1\,kWh par heure ?} D'une construction, pas d'une mesure. Une requête simple à un assistant consomme environ 0,3\,Wh : 0,24\,Wh mesurés par Google pour la requête médiane à Gemini en mai 2025 \parencite{elsworth2025measuring}, environ 0,3\,Wh estimés pour ChatGPT \parencite{you2025chatgpt}. Une session d'un agent de programmation consomme beaucoup plus : environ 41\,Wh, soit 138 requêtes simples, pour la session médiane d'un utilisateur de Claude Code qui a fait le calcul sur ses propres journaux, en partant de l'estimation par requête et en l'avouant lui-même très approximatif \parencite{couch2026electricity}. On suppose qu'une heure de travail humain devant un écran équivaut à une à trois sessions de ce type, soit de 41 à 123\,Wh : d'où environ 0,1\,kWh. Cette équivalence est le paramètre libre ; la fourchette va de 0,005 à 1\,kWh. La baisse de 10\,\% par an est une hypothèse. L'Agence internationale de l'énergie constate que l'énergie par tâche a baissé d'au moins un facteur 10 par an ces dernières années ; mais les usages qui se répandent, le raisonnement, les agents, la vidéo, peuvent consommer des centaines ou des milliers de fois plus par requête qu'une simple question \parencite{iea2026keyquestions}. La baisse nette par heure de travail se situe entre les deux.
+\end{commentlesait}
+
+\section{Les ordres de grandeur électriques}
+
+Dans la figure~\ref{fig:m-extensions}, le panneau en haut à droite montre que tout dépend de la baisse des kWh. Dans le scénario « lent, captés », sans baisse, l'IA consomme jusqu'à 1,6\,TWh en 2050 ; avec 10\,\% de baisse par an, au plus 0,2\,TWh (en 2037) ; avec 30\,\%, presque rien. Le scénario compte moins : avec 10\,\% de baisse, l'IA consomme au plus 0,3\,TWh dans les scénarios lents, 0,6 dans « rapide, captés » (en 2031) et 1,0 dans « rapide, partagés » (en 2033) : plus l'IA fait de travail tôt, quand chaque heure consomme encore beaucoup, plus elle consomme. Il faut comparer ces TWh à ce que consomme la France :
+\begin{itemize}
+\item \textbf{La France consomme 451\,TWh d'électricité par an} \parencite{rte2026bilan}. Ses centres de données en consomment de 5 à 10\,TWh ; RTE en prévoit de 21 à 32 en 2035 \parencite{rte2025bilan}. Dans le modèle, l'IA en consomme au plus 1\,TWh par an avec 10\,\% de baisse des kWh, quel que soit le scénario. L'hypothèse haute (1\,kWh par heure, sans baisse) donnerait environ 16\,TWh en 2050 dans le scénario « lent, captés », et jusqu'à 28 dans « rapide, partagés » : l'ordre de grandeur des projections de RTE.
+\item \textbf{Usages français, sites étrangers.} Selon l'ADEME, sur environ 105\,TWh consommés pour des usages français en 2035, environ 37\,TWh le seraient en France \parencite{clik2026centres}. Les TWh du modèle sont des usages français, pas forcément consommés en France.
+\item \textbf{L'énergie pèse peu dans le coût.} Pour un site d'IA, l'énergie fait environ 7\,\% du coût total annuel (0,59 sur 8,5\,Md\$ par GW) ; les puces, environ 60\,\% \parencite{epoch2026tco}. La contrainte est le capital et les raccordements au réseau (début 2026, les projets de centres de données suivis par l'État recherchaient 28,6\,GW, dont 5,8\,GW sécurisés \parencite{minecon2026centres}), pas le prix du kWh.
+\item \textbf{Les annonces sont des flux, pas des stocks.} Les 109\,Md€ annoncés au sommet sur l'IA de février 2025 \parencite{elysee2025ia} sont des investissements bruts, étalés sur plusieurs années, dans des puces qui s'usent en 5 ans. Rapportés au patrimoine national (20\,196\,Md€ fin 2025) ou aux machines et équipements (831\,Md€), ils en feraient au plus 0,5\,\% et 13\,\% \parencite{insee2026patrimoine}, et ce capital est en grande partie étranger.
+\end{itemize}
+
+\section{Ce qu'on en retient}
+
+\textbf{L'IA n'est pas une révolution énergétique : elle consomme un peu d'énergie, elle n'en apporte pas.} Le charbon puis le pétrole avaient levé une limite physique de la production (\chapun{ch:charbon}) ; l'IA remplace du travail par un peu d'électricité et beaucoup de puces.
+
+\textbf{La valeur du capital de l'IA vient des profits qu'il capte, pas des machines.} Le capital physique du modèle reste de quelques milliards d'euros, au plus une vingtaine sans baisse des kWh (jusqu'à 190 environ dans l'hypothèse haute, 1\,kWh par heure sans baisse). L'effet des marges sur le patrimoine se compte, lui, en années de revenu national, soit environ 2 années de plus dans le scénario « lent, captés » en 2045.
+
+\pourallerplusloin{
+\textcite{epoch2026tco} détaille le coût d'un centre de données d'IA d'un gigawatt, poste par poste : c'est la source de $I_{\mathrm{GW}}$ et $A_{\mathrm{GW}}$.\\
+\textcite{iea2026keyquestions} fait le point sur l'électricité des centres de données dans le monde, et sur la baisse rapide de l'énergie par tâche.}

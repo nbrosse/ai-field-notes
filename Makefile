@@ -1,70 +1,57 @@
-# AI Field Notes : les deux manuscrits (LaTeX) et le site (Quarto).
+# AI Field Notes: two books in French and English (LaTeX) and the website (Quarto).
 #
-#   make manuscrits          les deux PDF de travail, avec les « À faire » (manuscrit/build/)
-#   make manuscrits-publics  les deux PDF du site, sans les « À faire » (site/pdf/)
-#   make modele              relance le modèle : CSV et tableaux de manuscrit/data/
-#   make test-modele         vérifie que le modèle du site (JS) redonne les chiffres du livre
-#   make site                PDF publics, test, puis rendu du site (site/_site/)
-#   make apercu              aperçu du site en local, rechargé à chaque modification
-#   make digest              digests texte du dépôt (gitingest) dans build/digest/
+#   make pdf          the four working PDFs, with the to-do notes (manuscripts/build/)
+#   make pdf-public   the four PDFs of the website, without the to-do notes (site/pdf/)
+#   make data         rerun the scripts: derived CSVs, model outputs and tables (manuscripts/data/)
+#   make site         public PDFs, then render the website (site/_site/)
+#   make preview      live preview of the website
+#   make clean        remove every build output
 
-MANUSCRITS := histoire modele-ia
+# Main files, relative to manuscripts/: first book, then second book, per edition.
+FR_BOOKS := fr/histoire fr/modele-ia
+EN_BOOKS := en/history en/ai-model
+# Name of each PDF on the website.
+PUBLIC_NAMES := fr/histoire:history-fr fr/modele-ia:ai-model-fr en/history:history-en en/ai-model:ai-model-en
 
-build:
-	mkdir -p build
+LATEXMK = latexmk -lualatex -interaction=nonstopmode -halt-on-error
 
-# Les renvois d'un livre à l'autre (xr-hyper) lisent le .aux de l'autre livre, dans le même
-# dossier de sortie (\dossieraux, voir les préambules). D'où trois passes : histoire, puis
-# modele-ia (qui lit le .aux complet d'histoire), puis histoire encore, forcée par -g : latexmk
-# ne voit pas que le .aux de l'autre livre est apparu ou a changé.
-#   $(call compiler,<dossier de sortie>,<code TeX avant le document>)
-compiler = cd manuscrit && \
-	latexmk -lualatex -outdir=$(1) -usepretex='$(2)\def\dossieraux{$(1)}' histoire.tex && \
-	latexmk -lualatex -outdir=$(1) -usepretex='$(2)\def\dossieraux{$(1)}' modele-ia.tex && \
-	latexmk -g -lualatex -outdir=$(1) -usepretex='$(2)\def\dossieraux{$(1)}' histoire.tex
+# Cross-book references (xr-hyper) read the other book's .aux in the same output folder
+# (\auxdir, see common/preamble.tex). Hence three passes per edition: first book, second book
+# (which reads the complete .aux of the first), first book again, forced with -g because latexmk
+# does not see that the other book's .aux appeared or changed.
+#   $(call compile_edition,<output folder>,<TeX code before the document>,<book 1>,<book 2>)
+compile_edition = cd manuscripts && \
+	$(LATEXMK) -outdir=$(1) -usepretex='$(2)\def\auxdir{$(1)}' $(3).tex && \
+	$(LATEXMK) -outdir=$(1) -usepretex='$(2)\def\auxdir{$(1)}' $(4).tex && \
+	$(LATEXMK) -g -outdir=$(1) -usepretex='$(2)\def\auxdir{$(1)}' $(3).tex
 
-manuscrits:
-	mkdir -p $(addprefix manuscrit/build/,histoire modele)
-	$(call compiler,build,)
+# \include writes one .aux per chapter, in the output folder mirrored on the source tree.
+chapter_dirs = $(addprefix manuscripts/$(1)/,fr/histoire fr/modele en/history en/model)
 
-# Même compilation, avec \def\versionpublique{} avant le document (voir manuscrit/editorial.tex).
-manuscrits-publics:
-	mkdir -p site/pdf $(addprefix manuscrit/build/public/,histoire modele)
-	$(call compiler,build/public,\def\versionpublique{})
-	cp $(foreach m,$(MANUSCRITS),manuscrit/build/public/$(m).pdf) site/pdf/
+pdf:
+	mkdir -p $(call chapter_dirs,build)
+	$(call compile_edition,build,,$(word 1,$(FR_BOOKS)),$(word 2,$(FR_BOOKS)))
+	$(call compile_edition,build,,$(word 1,$(EN_BOOKS)),$(word 2,$(EN_BOOKS)))
 
-modele:
-	cd manuscrit && python3 -I scripts/modele_ia.py
+pdf-public:
+	mkdir -p site/pdf $(call chapter_dirs,build/public)
+	$(call compile_edition,build/public,\def\publicversion{},$(word 1,$(FR_BOOKS)),$(word 2,$(FR_BOOKS)))
+	$(call compile_edition,build/public,\def\publicversion{},$(word 1,$(EN_BOOKS)),$(word 2,$(EN_BOOKS)))
+	$(foreach p,$(PUBLIC_NAMES),cp manuscripts/build/public/$(notdir $(word 1,$(subst :, ,$(p)))).pdf site/pdf/$(word 2,$(subst :, ,$(p))).pdf &&) true
 
-test-modele:
-	node site/modele/test_modele.mjs
+data:
+	cd manuscripts && python3 -I scripts/derive_figures.py
+	cd manuscripts && python3 -I scripts/derive_history_figures.py
+	cd manuscripts && python3 -I scripts/derive_employment_figure.py
+	cd manuscripts && python3 -I scripts/ai_model.py
 
-site: manuscrits-publics test-modele
+site: pdf-public
 	quarto render site
 
-apercu:
+preview:
 	quarto preview site
 
-# Digests gitingest (texte seul : .md, .qmd, .tex, .py, .js) dans build/digest/.
-# Les CSV, .bib et dossiers build/ sont exclus. On copie d'abord les sources
-# dans un dossier temporaire, car les filtres -e de gitingest ne sont pas fiables.
-DIGEST := build/digest
-STAGE  := $(DIGEST)/.stage
-RSYNC_TEXTE := rsync -a --prune-empty-dirs --exclude='build/' --exclude='_site/' --exclude='.quarto/' \
-  --exclude='__pycache__/' --include='*/' --include='*.md' --include='*.qmd' --include='*.tex' \
-  --include='*.py' --include='*.js' --include='*.mjs' --include='latexmkrc' --exclude='*'
-INGEST := uvx gitingest
-
-digest: | build
-	rm -rf $(STAGE) && mkdir -p $(STAGE)/tout
-	$(RSYNC_TEXTE) README.md manuscrit site $(STAGE)/tout/
-	$(INGEST) $(STAGE)/tout -o $(DIGEST)/tout.txt
-	$(INGEST) $(STAGE)/tout/manuscrit -o $(DIGEST)/manuscrit.txt
-	$(INGEST) $(STAGE)/tout/site -o $(DIGEST)/site.txt
-	rm -rf $(STAGE)
-	@wc -c $(DIGEST)/*.txt
-
 clean:
-	rm -rf build site/_site site/pdf
+	rm -rf manuscripts/build site/_site site/pdf site/data
 
-.PHONY: clean digest manuscrits manuscrits-publics modele test-modele site apercu
+.PHONY: pdf pdf-public data site preview clean

@@ -1,0 +1,40 @@
+% Editorial style shared by the books (magazine style). Every visible word goes through
+% \fren{<French>}{<English>}; macro names stay as the chapters use them.
+% Standfirst: three or four lines giving the thesis of the chapter.
+\newcommand{\chapeau}[1]{{\large\itshape #1\par}\bigskip}
+% Boxes: How do we know?, Key facts, The debate, Step by step.
+\newtcolorbox{encadre}[1]{enhanced, breakable, colback=bande, colframe=bande,
+  coltitle=black, fonttitle=\sffamily\bfseries, title={#1}, arc=0pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=1em, after skip=1em}
+\newenvironment{commentlesait}{\begin{encadre}{\fren{Comment le sait-on ?}{How do we know?}}\small}{\end{encadre}}
+\newenvironment{reperes}{\begin{encadre}{\fren{Repères}{Key facts}}\small}{\end{encadre}}
+\newenvironment{debat}{\begin{encadre}{\fren{Le débat}{The debate}}\small}{\end{encadre}}
+% Step by step: a formula derived on a worked example (second book).
+\newenvironment{pasapas}{\begin{encadre}{\fren{Pas à pas}{Step by step}}\small}{\end{encadre}}
+% Further reading, at the end of a chapter.
+\newcommand{\pourallerplusloin}[1]{\par\bigskip{\sffamily\bfseries \fren{Pour aller plus loin}{Further reading}}\par{\small #1\par}}
+% Work still to do, shown in working versions only. Public versions (site PDFs) are compiled
+% with \def\publicversion{} before the document (make pdf-public), which hides them.
+\newcommand{\afaire}[1]{\textcolor{rapide}{\sffamily\small[\fren{À faire : }{To do: }#1]}}
+\ifdefined\publicversion\renewcommand{\afaire}[1]{\ignorespaces}\fi
+% Source reliability: A (primary source read), B (secondary summary), C (weak).
+\newcommand{\note}[1]{\textsf{\footnotesize[#1]}}
+% The two books and the references from one to the other. Chapter numbers come from the
+% other book's .aux file (xr-hyper, \externaldocument in each main file): compile the other
+% book first, otherwise numbers show as "??".
+%   \voirun{ch:charbon}  ->  Who Benefits from Progress? (chapter 2)   in a sentence
+%   \chapun{ch:charbon}  ->  chapter 2 of Who Benefits from Progress?  in parentheses
+% Both titles end with "?": do not follow them with a comma or a full stop.
+\newcommand{\titreun}{\fren{Qui profite du progrès ?}{Who Benefits from Progress?}}
+\newcommand{\titredeux}{\fren{Qui profitera de l'IA ?}{Who Will Benefit from AI?}}
+\newcommand{\livreun}{\emph{\titreun}}
+\newcommand{\livredeux}{\emph{\titredeux}}
+\newcommand{\voirun}[1]{\livreun{} (\fren{chapitre}{chapter}~\ref{H-#1})}
+\newcommand{\voirdeux}[1]{\livredeux{} (\fren{chapitre}{chapter}~\ref{M-#1})}
+\newcommand{\chapun}[1]{\fren{chapitre}{chapter}~\ref{H-#1} \fren{de}{of} \livreun}
+\newcommand{\chapdeux}[1]{\fren{chapitre}{chapter}~\ref{M-#1} \fren{de}{of} \livredeux}
+% Footer: the page number alone.
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\thepage}}
+\pagestyle{plain}

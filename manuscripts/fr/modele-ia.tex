@@ -1,0 +1,35 @@
+% Qui profitera de l'IA ? Un modèle simple de l'économie française, 2025--2050 (French edition).
+% English edition: en/ai-model.tex. Compile from manuscripts/ (see the Makefile).
+% Table numbers come from scripts/ai_model.py (data/tables/): run make data before compiling.
+\documentclass[11pt]{report}
+\def\booklang{fr}
+\input{common/preamble}
+\externaldocument[H-]{\auxdir/histoire}
+% Break long URLs in the bibliography.
+\setcounter{biburlnumpenalty}{9000}\setcounter{biburllcpenalty}{9000}\setcounter{biburlucpenalty}{9000}
+
+\title{\titredeux\\[0.4ex]\large Un modèle simple de l'économie française, 2025--2050}
+\newcommand{\dateversion}{8 décembre 2026}
+\date{\dateversion}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\include{fr/modele/00-introduction}
+\include{fr/modele/01-point-de-depart}
+\include{fr/modele/02-production}
+\include{fr/modele/03-prix}
+\include{fr/modele/04-emploi}
+\include{fr/modele/05-boucle}
+\include{fr/modele/06-reconversion}
+\include{fr/modele/07-patrimoine-energie}
+\include{fr/modele/08-scenarios}
+\include{fr/modele/09-limites}
+
+\printbibliography[heading=bibintoc,title={Références}]
+
+\appendix
+\include{fr/modele/annexes}
+\include{fr/modele/glossaire}
+\end{document}
