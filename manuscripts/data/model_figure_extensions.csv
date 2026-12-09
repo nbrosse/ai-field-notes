@@ -1,6 +1,7 @@
-# Coût et électricité de l'IA, fil rouge « lent, captés » (scripts/modele_ia.py).
-# cout : euros par heure de travail faite par l'IA ; twh : électricité de l'IA (TWh/an).
-annee,cout_haut,cout_central,cout_bas,twh_b0,twh_b10,twh_b30
+# Cost and electricity of AI, running example “slow, captured” (scripts/ai_model.py).
+# cost: euros per hour of work done by AI; twh: AI electricity (TWh a year);
+# d0, d10, d30: annual decline of kWh per hour of 0, 10 and 30%.
+year,cost_high,cost_central,cost_low,twh_d0,twh_d10,twh_d30
 2025,1.5065,0.15065,0.0075324,0,0,0
 2026,1.5065,0.13558,0.0067791,0.033053,0.029748,0.023137
 2027,1.5065,0.12202,0.0061012,0.071989,0.058311,0.035275

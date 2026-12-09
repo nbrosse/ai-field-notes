@@ -1,9 +1,9 @@
 % L'électricité et le coût de l'IA (chapitre « Le patrimoine, l'énergie et le coût »).
-% Données : data/fig_modele_ia.csv (scénarios) et data/fig_modele_ia_ext.csv (hypothèses sur le
+% Données : data/model_figure_scenarios.csv (scénarios) et data/model_figure_extensions.csv (hypothèses sur le
 % fil rouge « lent, captés ») ; scripts/modele_ia.py. Les hypothèses de coût et de kWh, qui ne sont
 % pas des scénarios, sont en noir et gris. Taille réelle (pas de \resizebox).
-\def\dm{data/fig_modele_ia.csv}
-\def\dx{data/fig_modele_ia_ext.csv}
+\def\dm{data/model_figure_scenarios.csv}
+\def\dx{data/model_figure_extensions.csv}
 \begin{tikzpicture}
 \begin{groupplot}[modele panneau,
   group style={group size=2 by 2, horizontal sep=1.5cm, vertical sep=2.3cm},
@@ -13,10 +13,10 @@
 \nextgroupplot[title={Électricité de l'IA\\selon le scénario\\[-0.3ex]{\normalfont\footnotesize TWh par an (France : 451 TWh)}},
   ymin=0, ymax=1.2, ytick={0,0.25,0.5,0.75,1},
   legend to name=legext, legend columns=1, legend style={fill=none, row sep=0.5ex}]
-\addplot[sc prix] table[x=annee, y=twh_lentpart] {\dm};
-\addplot[sc prix, sc vite] table[x=annee, y=twh_rappart] {\dm};
-\addplot[sc central] table[x=annee, y=twh_lentcapt] {\dm};
-\addplot[sc central, sc vite] table[x=annee, y=twh_rapcapt] {\dm};
+\addplot[sc prix] table[x=year, y=twh_slowsh] {\dm};
+\addplot[sc prix, sc vite] table[x=year, y=twh_fastsh] {\dm};
+\addplot[sc central] table[x=year, y=twh_slowcap] {\dm};
+\addplot[sc central, sc vite] table[x=year, y=twh_fastcap] {\dm};
 \addlegendentry{lent, partagés}
 \addlegendentry{rapide, partagés}
 \addlegendentry{lent, captés}
@@ -25,9 +25,9 @@
 % ===== Électricité selon la baisse ==========================================
 \nextgroupplot[title={Électricité de l'IA\\selon la baisse des kWh par heure\\[-0.3ex]{\normalfont\footnotesize TWh par an ; lent, captés}},
   ymin=0, ymax=2, legend pos=north west, legend style={font=\scriptsize}]
-\addplot[hyp haut] table[x=annee, y=twh_b0] {\dx};
-\addplot[hyp central] table[x=annee, y=twh_b10] {\dx};
-\addplot[hyp bas] table[x=annee, y=twh_b30] {\dx};
+\addplot[hyp haut] table[x=year, y=twh_d0] {\dx};
+\addplot[hyp central] table[x=year, y=twh_d10] {\dx};
+\addplot[hyp bas] table[x=year, y=twh_d30] {\dx};
 \legend{aucune baisse, $-$10\,\% par an (central), $-$30\,\% par an}
 
 % ===== Coût par heure =======================================================
@@ -37,9 +37,9 @@
   legend style={font=\scriptsize}]
 \addplot[texte2, densely dotted, line width=1pt, forget plot] coordinates {(2025,44) (2050,44)};
 \node[font=\scriptsize, text=texte2, anchor=north east] at (axis cs:2050,44) {salaire chargé $\approx$ 44\,€};
-\addplot[hyp haut] table[x=annee, y=cout_haut] {\dx};
-\addplot[hyp central] table[x=annee, y=cout_central] {\dx};
-\addplot[hyp bas] table[x=annee, y=cout_bas] {\dx};
+\addplot[hyp haut] table[x=year, y=cost_high] {\dx};
+\addplot[hyp central] table[x=year, y=cost_central] {\dx};
+\addplot[hyp bas] table[x=year, y=cost_low] {\dx};
 \legend{{haut : 1 kWh/h, sans baisse}, {central : 0{,}1 kWh/h, $-$10\,\%/an}, {bas : 0{,}005 kWh/h, $-$10\,\%/an}}
 \end{groupplot}
 \node[anchor=center] at ($(group c1r2.center)+(8.9cm,0)$) {\pgfplotslegendfromname{legext}};

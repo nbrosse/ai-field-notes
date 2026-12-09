@@ -1,11 +1,11 @@
-# Dérivé par scripts/derive_fig_h_emploi.py. Part de l'emploi (ou de la population active) par secteur, en %.
-# fr_agri_est : France, agriculture, Allen (2000) via Broadberry et Gardner (2013), estimations indirectes 1400-1800.
-# fr_*_rec : France, recensements 1856-1946, Herrendorf, Rogerson et Valentinyi (2014) d'après Mitchell (2007), via OWID.
-# fr_*_off : France, INSEE, comptes nationaux base 2020, tableau 6.208, emploi intérieur 1949-2025.
-# gb_agri : agriculture, Angleterre (1381-1700) puis Grande-Bretagne (1759-1851), Broadberry, Campbell et van Leeuwen (2013),
-#   tableau 7B ; Royaume-Uni 1861-2010, HRV (2014). Rupture de source et de territoire en 1851/1861.
-# RUPTURE France : recensements (population active) jusqu'en 1946, emploi intérieur INSEE ensuite.
-annee,fr_agri_est,fr_agri_rec,fr_ind_rec,fr_serv_rec,fr_agri_off,fr_ind_off,fr_serv_off,gb_agri
+# Derived by scripts/derive_figure_data.py. Share of employment (or of the labor force) by sector, in %.
+# fr_agri_est: France, agriculture, Allen (2000) via Broadberry and Gardner (2013), indirect estimates 1400-1800.
+# fr_*_rec: France, censuses 1856-1946, Herrendorf, Rogerson and Valentinyi (2014) after Mitchell (2007), via OWID.
+# fr_*_off: France, INSEE, national accounts base 2020, table 6.208, domestic employment 1949-2025.
+# gb_agri: agriculture, England (1381-1700) then Great Britain (1759-1851), Broadberry, Campbell and van Leeuwen (2013),
+#   table 7B; United Kingdom 1861-2010, HRV (2014). Break in source and territory in 1851/1861.
+# BREAK France: censuses (labor force) up to 1946, INSEE domestic employment afterwards.
+year,fr_agri_est,fr_agri_rec,fr_ind_rec,fr_serv_rec,fr_agri_off,fr_ind_off,fr_serv_off,gb_agri
 1381,,,,,,,,57.2
 1400,71.4,,,,,,,
 1500,73.0,,,,,,,

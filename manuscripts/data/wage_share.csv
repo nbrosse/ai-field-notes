@@ -20,7 +20,7 @@
 #   de 45 % en 1949 a 8 % en 2024), d'ou l'interet de la serie ENF. Les ratios S11 ne corrigent pas les remunerations des dirigeants
 #   salaries. Les niveaux different de ceux des bases anterieures (base 2014 et avant). Annees 2023-2025 semi-definitives ou provisoires.
 #   Correction par imputation d'un salaire moyen aux non-salaries non calculee faute de serie d'emploi salarie/non salarie depuis 1949 dans les fichiers telecharges.
-annee,snf_d1_va,snf_taux_marge,enf_d1_va,eco_d1_va,eco_d1_va_hors_rm,eco_d1_va_cf_hors_rm,eco_rm_va
+year,nfc_d1_va,nfc_margin_rate,unincorporated_d1_va,economy_d1_va,economy_d1_va_excl_mixed,economy_d1_va_fc_excl_mixed,economy_mixed_va
 1949,69.04,29.76,45.76,50.00,70.70,72.25,29.28
 1950,65.32,33.31,43.52,48.26,68.03,69.58,29.06
 1951,65.38,33.01,44.22,48.84,67.75,69.34,27.91

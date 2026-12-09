@@ -1,15 +1,15 @@
 % Les quatre scénarios possibles et la référence sans IA (chapitre « Quatre scénarios possibles »).
-% Données : data/fig_modele_ia.csv (scripts/modele_ia.py). Scénarios possibles, pas des prévisions.
+% Données : data/model_figure_scenarios.csv (scripts/modele_ia.py). Scénarios possibles, pas des prévisions.
 % Couleur = partage des gains (vert : partagés ; orange : captés) ; trait = vitesse (plein : lent ;
 % tireté : rapide). Taille réelle (pas de \resizebox), légende sous les panneaux.
-\def\dm{data/fig_modele_ia.csv}
+\def\dm{data/model_figure_scenarios.csv}
 % Cinq courbes par panneau : #1 = préfixe de colonne. Ordre = ordre de la légende (2 colonnes).
 \newcommand{\cinqfuturs}[1]{%
-  \addplot[sc prix] table[x=annee, y=#1_lentpart] {\dm};
-  \addplot[sc prix, sc vite] table[x=annee, y=#1_rappart] {\dm};
-  \addplot[sc central] table[x=annee, y=#1_lentcapt] {\dm};
-  \addplot[sc central, sc vite] table[x=annee, y=#1_rapcapt] {\dm};
-  \addplot[sc sansia] table[x=annee, y=#1_sansia] {\dm};}
+  \addplot[sc prix] table[x=year, y=#1_slowsh] {\dm};
+  \addplot[sc prix, sc vite] table[x=year, y=#1_fastsh] {\dm};
+  \addplot[sc central] table[x=year, y=#1_slowcap] {\dm};
+  \addplot[sc central, sc vite] table[x=year, y=#1_fastcap] {\dm};
+  \addplot[sc sansia] table[x=year, y=#1_noai] {\dm};}
 \begin{tikzpicture}
 \begin{groupplot}[modele panneau,
   group style={group size=2 by 3, horizontal sep=1.5cm, vertical sep=1.9cm},
@@ -17,19 +17,19 @@
 
 \nextgroupplot[title={Emplois devant un écran\\[-0.3ex]{\normalfont\footnotesize millions}},
   ymin=0, ymax=15]
-\cinqfuturs{ecran}
+\cinqfuturs{screen}
 
 \nextgroupplot[title={Chômage\\[-0.3ex]{\normalfont\footnotesize \% des actifs}},
   ymin=0, ymax=40]
-\cinqfuturs{chom}
+\cinqfuturs{unemp}
 
 \nextgroupplot[title={Part des salaires\\[-0.3ex]{\normalfont\footnotesize \% de la valeur ajoutée}},
   ymin=40, ymax=70]
-\cinqfuturs{sal}
+\cinqfuturs{wages}
 
 \nextgroupplot[title={Consommation réelle des ménages\\[-0.3ex]{\normalfont\footnotesize indice 2025 = 100}},
   ymin=60, ymax=180]
-\cinqfuturs{conso}
+\cinqfuturs{cons}
 
 \nextgroupplot[title={Patrimoine / revenu national\\[-0.3ex]{\normalfont\footnotesize années de revenu}},
   ymin=4, ymax=10]
@@ -39,7 +39,7 @@
   ymin=0, ymax=360, ytick={0,100,200,300},
   legend to name=legfuturs, legend columns=2,
   legend style={fill=none, /tikz/every even column/.append style={column sep=1.2em}}]
-\cinqfuturs{jeunes}
+\cinqfuturs{young}
 \addlegendentry{lent, partagés}
 \addlegendentry{rapide, partagés}
 \addlegendentry{lent, captés}

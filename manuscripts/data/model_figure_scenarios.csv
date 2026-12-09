@@ -1,8 +1,9 @@
-# Les quatre scénarios et la référence sans IA (scripts/modele_ia.py).
-# ecran : emplois devant un écran (M) ; chom : chômage (%) ; conso : consommation réelle
-# (2025 = 100) ; sal : part des salaires (%) ; ky : patrimoine / revenu (années) ;
-# twh : électricité de l'IA (TWh) ; jeunes : embauches de débutants écran (milliers/an).
-annee,ecran_sansia,ecran_lentpart,ecran_lentcapt,ecran_rappart,ecran_rapcapt,chom_sansia,chom_lentpart,chom_lentcapt,chom_rappart,chom_rapcapt,conso_sansia,conso_lentpart,conso_lentcapt,conso_rappart,conso_rapcapt,sal_sansia,sal_lentpart,sal_lentcapt,sal_rappart,sal_rapcapt,ky_sansia,ky_lentpart,ky_lentcapt,ky_rappart,ky_rapcapt,twh_sansia,twh_lentpart,twh_lentcapt,twh_rappart,twh_rapcapt,jeunes_sansia,jeunes_lentpart,jeunes_lentcapt,jeunes_rappart,jeunes_rapcapt
+# The four scenarios and the no-AI reference (scripts/ai_model.py). Columns <variable>_<scenario>.
+# screen: jobs in front of a screen (M); unemp: unemployment (%); cons: real consumption
+# (2025 = 100); wages: wage share (%); ky: wealth / income (years);
+# twh: AI electricity (TWh); young: entry-level hiring in screen jobs (thousands a year).
+# Scenarios: noai, slowsh (slow, shared), slowcap (slow, captured), fastsh, fastcap.
+year,screen_noai,screen_slowsh,screen_slowcap,screen_fastsh,screen_fastcap,unemp_noai,unemp_slowsh,unemp_slowcap,unemp_fastsh,unemp_fastcap,cons_noai,cons_slowsh,cons_slowcap,cons_fastsh,cons_fastcap,wages_noai,wages_slowsh,wages_slowcap,wages_fastsh,wages_fastcap,ky_noai,ky_slowsh,ky_slowcap,ky_fastsh,ky_fastcap,twh_noai,twh_slowsh,twh_slowcap,twh_fastsh,twh_fastcap,young_noai,young_slowsh,young_slowcap,young_fastsh,young_fastcap
 2025,13.795,13.795,13.795,13.795,13.795,7.700,7.700,7.700,7.700,7.700,100.000,100.000,100.000,100.000,100.000,65.000,65.000,65.000,65.000,65.000,6.200,6.200,6.200,6.200,6.200,0.000,0.000,0.000,0.000,0.000,328.456,328.456,328.456,328.456,328.456
 2026,13.795,13.584,13.561,13.450,13.414,7.700,8.332,8.485,8.731,8.978,100.000,99.602,99.506,99.352,99.196,65.000,64.512,64.512,64.204,64.204,6.200,6.287,6.265,6.341,6.306,0.000,0.030,0.030,0.049,0.048,328.456,116.952,94.303,0.000,0.000
 2027,13.795,13.334,13.285,12.719,12.612,7.700,9.080,9.410,10.918,11.669,100.000,99.132,98.924,97.976,97.503,65.000,63.935,63.935,62.521,62.521,6.200,6.389,6.342,6.639,6.529,0.000,0.059,0.058,0.136,0.135,328.456,73.358,47.047,0.000,0.000

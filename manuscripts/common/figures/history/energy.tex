@@ -1,6 +1,6 @@
 % Chapitre « Le charbon et les machines » : énergie par habitant, Angleterre et Galles, France, Allemagne, 1560-1970.
-% Données : data/fig_energie_longue.csv (Warde 2007 ; Kander, Malanima et Warde 2013, via Rubio-Varas et Muñoz-Delgado 2019)
-% et data/fig_france_qualite.csv (France : e_rec = reconstruction, avant 1950 ; e_off après).
+% Données : data/energy_long_run.csv (Warde 2007 ; Kander, Malanima et Warde 2013, via Rubio-Varas et Muñoz-Delgado 2019)
+% et data/france_by_reliability.csv (France : e_rec = reconstruction, avant 1950 ; e_off après).
 % GJ par habitant et par an, nourriture humaine et fourrage compris ; électricité primaire à son contenu électrique.
 \begin{tikzpicture}
 \begin{axis}[
@@ -22,10 +22,10 @@
 % le plafond de l'économie organique
 \draw[texte2, densely dotted, line width=0.8pt] (axis cs:1560,20) -- (axis cs:1970,20);
 \node[font=\scriptsize, text=texte2, anchor=south west] at (axis cs:1562,4) {environ 20 GJ : le plafond de l'économie organique};
-\addplot[autres] table[x=annee, y=Allemagne] {data/fig_energie_longue.csv};
-\addplot[indus] table[x=annee, y=Angleterre_Galles] {data/fig_energie_longue.csv};
-\addplot[france, dash pattern=on 2.5pt off 1.5pt] table[x=annee, y=e_rec] {data/fig_france_qualite.csv};
-\addplot[france] table[x=annee, y=e_off] {data/fig_france_qualite.csv};
+\addplot[autres] table[x=year, y=Germany] {data/energy_long_run.csv};
+\addplot[indus] table[x=year, y=England_Wales] {data/energy_long_run.csv};
+\addplot[france, dash pattern=on 2.5pt off 1.5pt] table[x=year, y=e_rec] {data/france_by_reliability.csv};
+\addplot[france] table[x=year, y=e_off] {data/france_by_reliability.csv};
 % Annotations
 \node[font=\footnotesize\bfseries, text=indus, anchor=east] at (axis cs:1755,52) {Angleterre et Galles};
 \node[font=\footnotesize, anchor=south east, align=right] at (axis cs:1798,58) {1800 : 52};

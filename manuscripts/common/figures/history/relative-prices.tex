@@ -1,5 +1,5 @@
 % Chapitre « La société de services » : prix relatifs de la valeur ajoutée par branche (effet Baumol), France 1975-2025.
-% Données : data/D_prix_relatifs.csv (Eurostat, nama_10_a10, déflateurs de la VA, 2015 = 1), lignes pays = FR, sans cellule vide.
+% Données : data/relative_prices.csv (Eurostat, nama_10_a10, déflateurs de la VA, 2015 = 1), lignes pays = FR, sans cellule vide.
 % Prix relatif = déflateur de la branche / déflateur de la VA totale. ratio_OQ_sur_C = prix relatif O-Q / prix relatif C.
 % Valeurs repères : C 1,58 (1975) -> 0,97 (2025) ; O-Q 0,66 -> 1,02 ; J 1,90 -> 0,79 ; rapport O-Q / C 0,42 -> 1,05.
 \begin{tikzpicture}
@@ -17,13 +17,13 @@
 ]
 \draw[texte2!70, densely dotted, line width=0.6pt] (axis cs:1992,1) -- (axis cs:2025,1);
 % information-communication : un service dont la productivité progresse vite
-\addplot[autres] table[x=annee, y=prix_rel_J, discard if not={pays}{FR}] {data/D_prix_relatifs.csv};
+\addplot[autres] table[x=year, y=rel_price_J, discard if not={country}{FR}] {data/relative_prices.csv};
 % biens manufacturés
-\addplot[indus] table[x=annee, y=prix_rel_C, discard if not={pays}{FR}] {data/D_prix_relatifs.csv};
+\addplot[indus] table[x=year, y=rel_price_C, discard if not={country}{FR}] {data/relative_prices.csv};
 % administration, enseignement, santé, action sociale
-\addplot[serv] table[x=annee, y=prix_rel_O_Q, discard if not={pays}{FR}] {data/D_prix_relatifs.csv};
+\addplot[serv] table[x=year, y=rel_price_O_Q, discard if not={country}{FR}] {data/relative_prices.csv};
 % rapport des deux
-\addplot[rapide, line width=1.8pt] table[x=annee, y=ratio_OQ_sur_C, discard if not={pays}{FR}] {data/D_prix_relatifs.csv};
+\addplot[rapide, line width=1.8pt] table[x=year, y=ratio_OQ_over_C, discard if not={country}{FR}] {data/relative_prices.csv};
 \node[font=\footnotesize\bfseries, text=indus, anchor=south west] at (axis cs:1976,1.6) {biens manufacturés};
 \node[font=\footnotesize\bfseries, text=autres, anchor=west] at (axis cs:1981,2.08) {information-communication};
 \node[font=\footnotesize\bfseries, text=serv, anchor=south west, align=left] at (axis cs:1976,0.79) {administration,\\enseignement, santé};

@@ -1,10 +1,10 @@
-# France : séries découpées selon la fiabilité de la source. Dérivé de fig_maddison (sources : voir
-# maddison_pib_hab_population.csv), fig_energie_longue.csv, productivite_annuelle.csv, wid_capital_revenu.csv,
-# wid_inegalites.csv, E_heures_longue.csv. Mêmes unités que fig-grille-production.tex et fig-grille-revenu.tex.
-# Suffixes : est = estimation indirecte ; rec = reconstruction ; off = statistique officielle.
-# Coupures : PIB/hab 1820 et 1950 ; population 1820 ; énergie et productivité 1950 ; K/Y 1970 ;
-# top 10 % : repères avant 1900, données fiscales 1900-1979, comptes distributifs depuis 1980 ; heures 1950.
-annee,pib_est,pib_rec,pib_off,pop_est,pop_off,e_rec,e_off,yl_rec,yl_off,ky_rec,ky_off,top10_est,top10_rec,top10_off,h_est,h_off
+# France: series split by the reliability of their source. Derived by scripts/derive_figure_data.py from
+# maddison_gdp_population.csv, energy_long_run.csv, productivity.csv, wid_wealth_income.csv,
+# wid_inequality.csv, hours_long_run.csv. Same units as common/figures/history/grid-*.tex.
+# Suffixes: est = indirect estimate; rec = reconstruction; off = official statistics.
+# Cuts: GDP per capita 1820 and 1950; population 1820; energy and productivity 1950; K/Y 1970;
+# top 10%: benchmarks before 1900, tax data 1900-1979, distributional accounts since 1980; hours 1950.
+year,gdp_est,gdp_rec,gdp_off,pop_est,pop_off,e_rec,e_off,yl_rec,yl_off,ky_rec,ky_off,top10_est,top10_rec,top10_off,h_est,h_off
 1500,1.67,,,15,,,,,,,,,,,,
 1501,1.501,,,,,,,,,,,,,,,
 1502,1.399,,,,,,,,,,,,,,,

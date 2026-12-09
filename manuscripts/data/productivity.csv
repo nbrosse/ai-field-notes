@@ -11,7 +11,7 @@
 #   Allemagne = frontieres de chaque epoque (pas de correction territoriale homogene). PGF : methode et parametres des auteurs
 #   (fonction Cobb-Douglas, capital = equipement + batiments) ; voir la documentation sur longtermproductivity.com.
 #   Derniere annee renseignee : 2024 ; les dernieres annees sont susceptibles de revision d'une version a l'autre.
-annee,y_l_FRA,y_l_DEU,y_l_GBR,y_l_USA,pgf_FRA,pgf_DEU,pgf_GBR,pgf_USA
+year,y_l_FRA,y_l_DEU,y_l_GBR,y_l_USA,tfp_FRA,tfp_DEU,tfp_GBR,tfp_USA
 1890,3.281,4.258,7.820,5.854,1.3010,1.9081,3.7931,1.9954
 1891,3.337,4.235,7.831,6.056,1.3183,1.8890,3.7834,2.0400
 1892,3.409,4.393,7.640,6.443,1.3414,1.9499,3.6767,2.1652

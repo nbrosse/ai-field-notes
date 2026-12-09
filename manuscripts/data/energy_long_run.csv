@@ -1,7 +1,7 @@
 # Dérivé de C_energie_longue_periode.csv (Warde 2007 ; Kander, Malanima et Warde 2013, via Rubio-Varas et Muñoz-Delgado 2019).
 # GJ par habitant et par an, nourriture humaine et fourrage compris ; électricité primaire comptée à son contenu électrique.
 # Années multiples de 10, plus 1560 et 2009.
-annee,Angleterre_Galles,France,Allemagne,Italie,Pays-Bas
+year,England_Wales,France,Germany,Italy,Netherlands
 1560,20.00,,,,
 1570,19.10,,,,
 1580,18.20,,,,

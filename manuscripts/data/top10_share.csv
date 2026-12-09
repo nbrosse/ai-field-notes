@@ -1,6 +1,6 @@
-# Dérivé de wid_inegalites.csv (WID, sptinc992j p90p100).
-# Part du revenu national avant impôt des 10 % les plus riches, en %. fr_repere : années repères (1820, 1850, 1880).
-annee,fr_annuel,fr_repere,us_annuel
+# Derived from wid_inequality.csv (WID, sptinc992j p90p100) by scripts/derive_figure_data.py.
+# Pre-tax national income share of the top 10%, in %. fr_benchmark: benchmark years (1820, 1850, 1880).
+year,fr_annual,fr_benchmark,us_annual
 1820,,50.9,
 1850,,51.68,
 1880,,51.89,

@@ -1,5 +1,5 @@
 % Chapitre « Les Trente Glorieuses » : productivité horaire, PIB par habitant et heures, France, indice 1950 = 100.
-% Données : data/fig_h_indices.csv (scripts/derive_figures_histoire.py), dérivé de fig_france_qualite.csv (Bergeaud–Cette–Lecat v2.7 ; Maddison 2023 ; heures, OWID/Penn World Table).
+% Données : data/history_indices.csv (scripts/derive_figures_histoire.py), dérivé de fig_france_qualite.csv (Bergeaud–Cette–Lecat v2.7 ; Maddison 2023 ; heures, OWID/Penn World Table).
 % Valeurs 1950 : Y/L = 9,971 $/h ; Y/N = 8,266 milliers de $ ; heures = 2 350,96 h/an.
 \begin{tikzpicture}
 \begin{semilogyaxis}[
@@ -19,13 +19,13 @@
 \end{pgfonlayer}
 \node[font=\footnotesize\bfseries, text=texte2] at (axis cs:1959,900) {Trente Glorieuses};
 % productivité horaire
-\addplot[france, dash pattern=on 2.5pt off 1.5pt] table[x=annee, y=yl_rec] {data/fig_h_indices.csv};
-\addplot[france] table[x=annee, y=yl_off] {data/fig_h_indices.csv};
+\addplot[france, dash pattern=on 2.5pt off 1.5pt] table[x=year, y=yl_rec] {data/history_indices.csv};
+\addplot[france] table[x=year, y=yl_off] {data/history_indices.csv};
 % PIB par habitant
-\addplot[indus, dash pattern=on 2.5pt off 1.5pt] table[x=annee, y=pib_rec] {data/fig_h_indices.csv};
-\addplot[indus] table[x=annee, y=pib_off] {data/fig_h_indices.csv};
+\addplot[indus, dash pattern=on 2.5pt off 1.5pt] table[x=year, y=gdp_rec] {data/history_indices.csv};
+\addplot[indus] table[x=year, y=gdp_off] {data/history_indices.csv};
 % heures par travailleur
-\addplot[agri] table[x=annee, y=h_off] {data/fig_h_indices.csv};
+\addplot[agri] table[x=year, y=h_off] {data/history_indices.csv};
 \node[font=\footnotesize\bfseries, text=france, anchor=west] at (axis cs:1979,960) {productivité horaire};
 \node[font=\footnotesize\bfseries, text=indus, anchor=west] at (axis cs:1995,240) {PIB par habitant};
 \node[font=\footnotesize\bfseries, text=agri, anchor=west] at (axis cs:1990,52) {heures par travailleur};

@@ -1,8 +1,8 @@
 % Chapitre « Une société de paysans » : l'emploi par secteur, France 1400-2025 (fil rouge du livre), et l'agriculture britannique.
-% Données : data/fig_h_emploi.csv (scripts/derive_fig_h_emploi.py), dérivé de data/A_france_emploi_secteurs.csv
-% et de data/A_pays_emploi_secteurs.csv. Points : estimations indirectes ;
+% Données : data/history_employment.csv (scripts/derive_fig_h_emploi.py), dérivé de data/france_employment_by_sector.csv
+% et de data/countries_employment_by_sector.csv. Points : estimations indirectes ;
 % tirets : recensements reconstitués ; traits pleins : comptes nationaux (INSEE).
-\def\dsemploi{data/fig_h_emploi.csv}
+\def\dsemploi{data/history_employment.csv}
 \begin{tikzpicture}
 \begin{axis}[
   set layers, width=0.86\linewidth, height=7.2cm,
@@ -19,15 +19,15 @@
 \bandesperiodes
 \node[font=\scriptsize, text=texte2, anchor=north] at (axis cs:1847,89) {industrialisation};
 % Grande-Bretagne, agriculture (gris)
-\addplot[autres, mark=*, mark size=1.2pt] table[x=annee, y=gb_agri] {\dsemploi};
+\addplot[autres, mark=*, mark size=1.2pt] table[x=year, y=gb_agri] {\dsemploi};
 % France
-\addplot[agri, only marks, mark=*, mark size=2pt] table[x=annee, y=fr_agri_est] {\dsemploi};
-\addplot[agri, dash pattern=on 2.5pt off 1.5pt] table[x=annee, y=fr_agri_rec] {\dsemploi};
-\addplot[indus, dash pattern=on 2.5pt off 1.5pt] table[x=annee, y=fr_ind_rec] {\dsemploi};
-\addplot[serv, dash pattern=on 2.5pt off 1.5pt] table[x=annee, y=fr_serv_rec] {\dsemploi};
-\addplot[agri] table[x=annee, y=fr_agri_off] {\dsemploi};
-\addplot[indus] table[x=annee, y=fr_ind_off] {\dsemploi};
-\addplot[serv] table[x=annee, y=fr_serv_off] {\dsemploi};
+\addplot[agri, only marks, mark=*, mark size=2pt] table[x=year, y=fr_agri_est] {\dsemploi};
+\addplot[agri, dash pattern=on 2.5pt off 1.5pt] table[x=year, y=fr_agri_rec] {\dsemploi};
+\addplot[indus, dash pattern=on 2.5pt off 1.5pt] table[x=year, y=fr_ind_rec] {\dsemploi};
+\addplot[serv, dash pattern=on 2.5pt off 1.5pt] table[x=year, y=fr_serv_rec] {\dsemploi};
+\addplot[agri] table[x=year, y=fr_agri_off] {\dsemploi};
+\addplot[indus] table[x=year, y=fr_ind_off] {\dsemploi};
+\addplot[serv] table[x=year, y=fr_serv_off] {\dsemploi};
 % Annotations
 \node[font=\footnotesize\bfseries, text=agri, anchor=south] at (axis cs:1500,75) {France : agriculture};
 \node[font=\footnotesize, anchor=north west, align=left] at (axis cs:1395,52) {1500 : environ\\3 actifs sur 4};

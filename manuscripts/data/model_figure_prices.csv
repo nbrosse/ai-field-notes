@@ -1,6 +1,6 @@
-# Diffusion et prix (scripts/modele_ia.py). a : part du travail écran faite par l'IA ;
-# q : productivité écran (2025 = 1) ; p : prix des services écran (2025 = 1), diffusion lente.
-annee,a_lent,q_lent,a_rapide,q_rapide,p_inverse,p_partages,p_captes,p_concurrence
+# Diffusion and prices (scripts/ai_model.py). a: share of screen work done by AI;
+# q: screen productivity (2025 = 1); p: price of screen services (2025 = 1), slow diffusion.
+year,a_slow,q_slow,a_fast,q_fast,p_immediate,p_shared,p_captured,p_competition
 2025,0.00000,1.00000,0.00000,1.00000,1.00000,1.00000,1.00000,1.00000
 2026,0.02398,1.01625,0.03907,1.02674,0.98401,1.00000,1.00000,1.00000
 2027,0.05230,1.03613,0.12171,1.08831,0.96513,1.00000,1.00000,1.00000

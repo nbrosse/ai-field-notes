@@ -1,7 +1,7 @@
-# Dérivé de fig_france_qualite.csv par scripts/derive_figures_histoire.py. France, indice 1950 = 100.
-# yl : productivité horaire (Bergeaud–Cette–Lecat v2.7) ; pib : PIB par habitant (Maddison 2023) ;
-# h : heures par travailleur (OWID, Penn World Table). Suffixes : rec = reconstruction, off = statistique officielle.
-annee,yl_rec,yl_off,pib_rec,pib_off,h_off
+# Derived from france_by_reliability.csv by scripts/derive_figure_data.py. France, index 1950 = 100.
+# yl: hourly productivity (Bergeaud-Cette-Lecat v2.7); gdp: GDP per capita (Maddison 2023);
+# h: hours per worker (OWID, Penn World Table). Suffixes: rec = reconstruction, off = official statistics.
+year,yl_rec,yl_off,gdp_rec,gdp_off,h_off
 1890,32.9,,45.8,,
 1891,33.5,,46.9,,
 1892,34.2,,48.1,,

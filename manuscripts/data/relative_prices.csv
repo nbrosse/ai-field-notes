@@ -5,7 +5,7 @@
 # Unite: rapport sans dimension = deflateur de la branche / deflateur de la VA totale (2015 = 1 pour toutes les branches par construction de la base)
 # Colonne ratio_OQ_sur_C = prix relatif des services majoritairement non marchands (O-Q: administration, enseignement, sante, action sociale) rapporte a celui de l'industrie manufacturiere (C)
 # Branches: C manufacturier; F construction; G-I commerce-transport-hebergement-restauration; J information-communication; K finance-assurance; M_N services specialises, scientifiques, techniques et de soutien; O-Q admin publique-enseignement-sante-social; R-U autres services
-annee,pays,prix_rel_C,prix_rel_F,prix_rel_G_I,prix_rel_J,prix_rel_K,prix_rel_M_N,prix_rel_O_Q,prix_rel_R_U,ratio_OQ_sur_C
+year,country,rel_price_C,rel_price_F,rel_price_G_I,rel_price_J,rel_price_K,rel_price_M_N,rel_price_O_Q,rel_price_R_U,ratio_OQ_over_C
 1975,FR,1.5808,0.6499,1.3426,1.9034,1.3225,0.7633,0.6578,0.7149,0.4161
 1976,FR,1.5442,0.6412,1.3339,1.9029,1.2639,0.7847,0.6824,0.7213,0.4419
 1977,FR,1.5305,0.643,1.3243,1.9231,1.1909,0.8036,0.7022,0.751,0.4588

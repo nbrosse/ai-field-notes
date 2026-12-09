@@ -1,6 +1,6 @@
-# Dérivé de maddison_pib_hab_population.csv (Maddison Project Database 2023).
-# pib_* : PIB par habitant, milliers de dollars internationaux 2011 ; pop_FRA : millions. Années >= 1500.
-annee,pib_FRA,pib_GBR,pib_USA,pop_FRA
+# Derived from maddison_gdp_population.csv (Maddison Project Database 2023) by scripts/derive_figure_data.py.
+# gdp_*: GDP per capita, thousands of 2011 international dollars; pop_FRA: millions. Years >= 1500.
+year,gdp_FRA,gdp_GBR,gdp_USA,pop_FRA
 1500,1.67,1.697,,15
 1501,1.501,1.633,,
 1502,1.399,1.689,,

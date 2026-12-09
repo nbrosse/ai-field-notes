@@ -5,7 +5,7 @@
 # HRV2014_Mitchell : Herrendorf, Rogerson & Valentinyi (2014) donnees historiques (France 1856-1968 = Mitchell 2007, International Historical Statistics, Table B1 : population active des recensements) via Our World in Data, https://ourworldindata.org/grapher/employment-by-economic-sector (CSV telecharge le 2026-11-08) ; parts recalculees a partir des effectifs. OWID etiquette "manufacturing" ce qui est en fait l industrie au sens large (HRV, note 3).
 # INSEE_CNA2020_T6208 : INSEE, Comptes nationaux annuels base 2020, tableau 6.208 Emploi interieur total par branche en nombre de personnes (38 postes), milliers, 1949-2025. https://www.insee.fr/fr/statistiques/fichier/8988823/T_6208_fr.xlsx (page https://www.insee.fr/fr/statistiques/8988823). Agriculture=A5_AZ ; industrie_hors_construction=A5_BE ; manufacturier=A5_BE-A17_DE ; construction=A5_FZ ; services=A5_GU+A5_OQ. 2025 = compte provisoire.
 # RUPTURE : HRV (recensements, population active, y c. chomeurs selon les recensements) vs INSEE (emploi interieur, personnes occupees). En 1954-1968 HRV donne plus d industrie et moins de services que l INSEE (ex. 1968 : HRV industrie 40.4 % vs INSEE ~34 %). Ne pas raccorder sans le signaler.
-annee,agriculture,industrie,services,industrie_hors_construction,manufacturier,construction,emploi_total_milliers,emploi_industrie_hors_constr_milliers,emploi_industrie_y_c_constr_milliers,source_code
+year,agriculture,industry,services,industry_excl_construction,manufacturing,construction,employment_total_thousands,employment_industry_excl_constr_thousands,employment_industry_incl_constr_thousands,source_code
 1400,71.4,,,,,,,,,ALLEN2000_via_BG2013
 1500,73.0,,,,,,,,,ALLEN2000_via_BG2013
 1600,67.8,,,,,,,,,ALLEN2000_via_BG2013

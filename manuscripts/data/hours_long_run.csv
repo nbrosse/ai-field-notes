@@ -6,7 +6,7 @@
 # RUPTURE de source entre 1938 et 1950 ; les heures 1938 (France 1760) refletent les 40 h du Front populaire et la crise, pas une tendance.
 # Pas de valeur vers 1850 dans cette source (debut 1870). Unite : heures par an et par personne en emploi.
 # Pour 2024, la base OCDE (voir E_valeur_pays.csv) donne France 1513 h (definition voisine mais pas identique a PWT).
-annee,France,Allemagne,Royaume_Uni,Etats_Unis,source
+year,France,Germany,United_Kingdom,United_States,source
 1870,3168,3284,2755,3096,HubermanMinns2007
 1880,3165,3223,2740,3044,HubermanMinns2007
 1890,3119,3108,2669,2983,HubermanMinns2007

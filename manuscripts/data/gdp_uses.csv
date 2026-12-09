@@ -33,7 +33,7 @@
 #   JST et INSEE ne concordent pas autour de 1949-1950 (France, iy JST 1950 = 30,0 % contre FBCF/PIB INSEE = 18,3 %) : la serie JST d'avant 1950 et
 #   la jonction de 1950 sont fragiles ; de 1960 a 2020 jst_iy est proche de insee_fbcf_y/insee_fbc_y. Pas de ruptures de base dans les series INSEE
 #   (base 2020 retropolee depuis 1949). Annees 2023-2025 INSEE semi-definitives ou provisoires. Allemagne JST : frontieres de chaque epoque.
-pays,annee,insee_c_menages_y,insee_c_isblsm_y,insee_g_conso_apu_y,insee_conso_finale_y,insee_fbcf_y,insee_fbcf_apu_y,insee_fbc_y,insee_x_y,insee_m_y,insee_depense_publique_totale_y,jst_iy,jst_depense_publique_y
+country,year,insee_c_households_y,insee_c_npish_y,insee_g_gov_consumption_y,insee_final_consumption_y,insee_gfcf_y,insee_gfcf_gov_y,insee_gcf_y,insee_x_y,insee_m_y,insee_public_spending_total_y,jst_iy,jst_public_spending_y
 FRA,1870,,,,,,,,,,,10.19,13.23
 FRA,1871,,,,,,,,,,,9.15,12.88
 FRA,1872,,,,,,,,,,,12.09,10.90

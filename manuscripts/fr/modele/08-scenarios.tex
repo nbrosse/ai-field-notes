@@ -23,7 +23,7 @@ Pourquoi deux ans de retard, et pas zéro ? Avec $R = 0$ et $\theta = 1$, la par
 
 \section{Les quatre scénarios}
 
-\begin{table}[H]\centering\footnotesize\input{data/tab_modele_futurs}\caption[Quatre scénarios possibles]{\textbf{Quatre scénarios possibles}, gain $\times 3$ dans tous les cas (pas des prévisions). Pic de chômage, avec son année. Part des salaires : son point le plus bas sur 2025--2050. Consommation réelle : indice 2025 = 100. Années sans débutants : années où les métiers écran n'embauchent aucun débutant. Dernière colonne : le pic quand l'État soutient la dépense à mesure que le chômage monte ($\kappa = 5$, voir plus bas).}\label{tab:m-futurs}\end{table}
+\begin{table}[H]\centering\footnotesize\input{data/tables/\booklang/outcomes}\caption[Quatre scénarios possibles]{\textbf{Quatre scénarios possibles}, gain $\times 3$ dans tous les cas (pas des prévisions). Pic de chômage, avec son année. Part des salaires : son point le plus bas sur 2025--2050. Consommation réelle : indice 2025 = 100. Années sans débutants : années où les métiers écran n'embauchent aucun débutant. Dernière colonne : le pic quand l'État soutient la dépense à mesure que le chômage monte ($\kappa = 5$, voir plus bas).}\label{tab:m-futurs}\end{table}
 
 \paragraph{Lent, partagés : la diffusion tranquille.} L'IA s'installe comme l'informatique dans les années 1990 : vite dans quelques métiers, lentement dans les organisations. La concurrence entre fournisseurs et entre cabinets fait baisser les prix presque au fur et à mesure. L'emploi écran baisse quand même, de 13,8 à 9,5 millions en 2045, surtout par des départs à la retraite non remplacés. Les deux ans de retard suffisent pourtant à faire monter le chômage à 11,7\,\% en 2038 : tant que l'IA se diffuse, le gain des deux dernières années va aux marges, et la boucle de la consommation ralentit. Les premières études, faites sur les outils de 2023 et 2024, trouvaient des effets faibles sur les salaires et les heures \parencite{humlum2025large}. Mais l'IA de fin 2026 est bien plus capable, et la diffusion va déjà plus vite que dans ce scénario (section~\ref{sec:m-fin2026}). Son précédent est celui des Trente Glorieuses (\chapun{ch:trente-glorieuses}) : une productivité qui monte vite, une part des salaires stable, des gains partagés.
 
@@ -94,7 +94,7 @@ On part du fil rouge, « lent, captés ». Le choc n'est pas brutal, mais ses ga
 \item \textbf{La redistribution.} 30\,\% des profits en plus restés en France sont rendus aux ménages, par l'impôt et les transferts ($\tau = 0{,}3$).
 \end{itemize}
 
-\begin{table}[H]\centering\footnotesize\input{data/tab_modele_politique}\caption[Que peut faire l'État ?]{\textbf{Que peut faire l'État ?} Trois leviers appliqués au scénario « lent, captés », un par un puis ensemble. La ligne « pause raccourcie seule » ne fait que la moitié du levier de concurrence : $R = 5$, mais toujours $\theta = 0{,}5$. Indicateurs définis au tableau~\ref{tab:m-futurs}.}\label{tab:m-politique}\end{table}
+\begin{table}[H]\centering\footnotesize\input{data/tables/\booklang/policy}\caption[Que peut faire l'État ?]{\textbf{Que peut faire l'État ?} Trois leviers appliqués au scénario « lent, captés », un par un puis ensemble. La ligne « pause raccourcie seule » ne fait que la moitié du levier de concurrence : $R = 5$, mais toujours $\theta = 0{,}5$. Indicateurs définis au tableau~\ref{tab:m-futurs}.}\label{tab:m-politique}\end{table}
 
 Le tableau~\ref{tab:m-politique} donne une réponse nette.
 
@@ -113,7 +113,7 @@ C'est la leçon pratique du modèle. Face à l'IA, le levier décisif n'est ni l
 
 Les scénarios changent plusieurs paramètres à la fois. Pour savoir lesquels pèsent vraiment, on repart de « lent, captés » et on n'en change qu'un, en gardant tous les autres. Chaque ligne du tableau~\ref{tab:m-sensibilite} est une simulation complète de 2025 à 2050, résumée par quatre chiffres. Si un chiffre varie beaucoup d'une ligne à l'autre, son niveau n'est pas fiable ; si le sens de la variation est celui qu'annonce le mécanisme, le mécanisme l'est.
 
-\begin{table}[H]\centering\footnotesize\input{data/tab_modele_sensibilite}\caption[Sensibilité du scénario « lent, captés »]{\textbf{Sensibilité du scénario « lent, captés »}, un paramètre à la fois. Première ligne : le scénario lui-même ($\gamma = 3$, $R = 10$, $\theta = 0{,}5$, $f = 0{,}25$, $c_k = 0{,}6$, $\varepsilon = 0{,}4$, 250\,000 reconversions par an). Chaque ligne suivante ne change que le paramètre indiqué. Indicateurs définis au tableau~\ref{tab:m-futurs}.}\label{tab:m-sensibilite}\end{table}
+\begin{table}[H]\centering\footnotesize\input{data/tables/\booklang/sensitivity}\caption[Sensibilité du scénario « lent, captés »]{\textbf{Sensibilité du scénario « lent, captés »}, un paramètre à la fois. Première ligne : le scénario lui-même ($\gamma = 3$, $R = 10$, $\theta = 0{,}5$, $f = 0{,}25$, $c_k = 0{,}6$, $\varepsilon = 0{,}4$, 250\,000 reconversions par an). Chaque ligne suivante ne change que le paramètre indiqué. Indicateurs définis au tableau~\ref{tab:m-futurs}.}\label{tab:m-sensibilite}\end{table}
 
 \paragraph{Ce qui compte le plus : le gain et son partage.} Entre leurs valeurs extrêmes, quatre paramètres font varier le pic de 7 à 19 points.
 \begin{itemize}

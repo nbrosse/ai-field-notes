@@ -3,7 +3,7 @@
 # pib et rd en milliards USD courants (rd_mds_usd2017 : USD constants 2017, deflateur du PIB) ; rd_pct_pib et fin_*_pct_pib : tableau 1 (financement federal / entreprises en % du PIB).
 # fin_*_pct_rd : CALCUL a partir du tableau 6 (dollars courants) ; fin_autres = Etats federes + enseignement superieur + ISBL. rech_fond_* : recherche fondamentale (tableau 7), part dans la R&D totale et part financee par l Etat federal (CALCULS).
 # statut : e = 2023 estimation provisoire, f = 2024 prevision (NCSES). Annees calendaires. Chiffres differents de l OCDE (l OCDE classe autrement les Etats federes et arrondit autrement).
-annee,pib_mds_usd,rd_mds_usd_courants,rd_mds_usd2017,rd_pct_pib,fin_federal_pct_pib,fin_entreprises_pct_pib,fin_federal_pct_rd,fin_entreprises_pct_rd,fin_autres_pct_rd,rech_fond_mds_usd_courants,rech_fond_pct_rd,rech_fond_fin_federal_pct,statut
+year,gdp_bn_usd,rd_bn_usd_current,rd_bn_usd2017,rd_pct_gdp,fund_federal_pct_gdp,fund_business_pct_gdp,fund_federal_pct_rd,fund_business_pct_rd,fund_other_pct_rd,basic_research_bn_usd_current,basic_research_pct_rd,basic_research_federal_pct,status
 1953,389.2,5.2,38.4,1.33,0.71,0.58,53.9,43.5,2.5,0.46,8.9,57.6,
 1954,390.5,5.6,41.4,1.44,0.79,0.61,55.2,42.3,2.6,0.51,9.1,57.2,
 1955,425.5,6.2,44.8,1.45,0.82,0.59,56.7,40.8,2.5,0.57,9.2,55.8,
