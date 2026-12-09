@@ -1,18 +1,18 @@
-% Infographie : les cinq périodes du livre, avec le régime énergétique et la part de l'agriculture dans l'emploi.
-% Chiffres : data/france_employment_by_sector.csv (agriculture : 1700, 1913 ≈ 1901, 1946, 1973, 2025) ; data/energy_long_run.csv.
+% Infographic: the five periods of the book, with the energy regime and the share of agriculture in employment.
+% Figures: data/france_employment_by_sector.csv (agriculture: 1700, 1913 ≈ 1901, 1946, 1973, 2025); data/energy_long_run.csv.
 \begin{tikzpicture}[font=\footnotesize,
   per/.style={minimum height=1.0cm, align=center, text width=2.55cm, inner sep=2pt}]
 \def\w{2.75}
 \foreach \i/\c in {0/bande,1/white,2/bande,3/white,4/bande}{
   \fill[\c] (\i*\w,0) rectangle ++(\w,4.3);}
 \draw[texte2!60] (0,0) rectangle (5*\w,4.3);
-\foreach \i/\t/\d in {0/{L'économie\\organique}/{avant 1780},1/{Le charbon et\\les machines}/{1780--1914},2/{Les chocs}/{1914--1945},3/{Les Trente\\Glorieuses}/{1945--1973},4/{La société\\de services}/{depuis 1973}}{
+\foreach \i/\t/\d in {0/{\fren{L'économie\\organique}{The organic\\economy}}/{\fren{avant 1780}{before 1780}},1/{\fren{Le charbon et\\les machines}{Coal and\\machines}}/{1780--1914},2/{\fren{Les chocs}{The shocks}}/{1914--1945},3/{\fren{Les Trente\\Glorieuses}{The Trente\\Glorieuses}}/{1945--1973},4/{\fren{La société\\de services}{The service\\society}}/{\fren{depuis 1973}{since 1973}}}{
   \node[per, font=\small\bfseries] at (\i*\w+\w/2,3.6) {\t};
   \node[per, text=texte2] at (\i*\w+\w/2,2.85) {\d};}
-\node[anchor=west, font=\scriptsize\bfseries, text=agri] at (0.05,2.25) {énergie};
-\foreach \i/\t in {0/{bois, nourriture,\\animaux de trait},1/{le charbon},2/{charbon,\\début du pétrole},3/{le pétrole\\bon marché},4/{l'énergie\\plafonne}}{
+\node[anchor=west, font=\scriptsize\bfseries, text=agri] at (0.05,2.25) {\fren{énergie}{energy}};
+\foreach \i/\t in {0/{\fren{bois, nourriture,\\animaux de trait}{wood, food,\\draft animals}},1/{\fren{le charbon}{coal}},2/{\fren{charbon,\\début du pétrole}{coal,\\early oil}},3/{\fren{le pétrole\\bon marché}{cheap oil}},4/{\fren{l'énergie\\plafonne}{energy use\\levels off}}}{
   \node[per] at (\i*\w+\w/2,1.75) {\t};}
-\node[anchor=west, font=\scriptsize\bfseries, text=agri] at (0.05,0.95) {agriculture (\% de l'emploi)};
-\foreach \i/\t in {0/{63\,\% en 1700},1/{41\,\% en 1901},2/{36\,\% en 1946},3/{11\,\% en 1973},4/{2\,\% en 2025}}{
+\node[anchor=west, font=\scriptsize\bfseries, text=agri] at (0.05,0.95) {\fren{agriculture (\% de l'emploi)}{agriculture (\% of employment)}};
+\foreach \i/\t in {0/{\fren{63\,\% en 1700}{63\% in 1700}},1/{\fren{41\,\% en 1901}{41\% in 1901}},2/{\fren{36\,\% en 1946}{36\% in 1946}},3/{\fren{11\,\% en 1973}{11\% in 1973}},4/{\fren{2\,\% en 2025}{2\% in 2025}}}{
   \node[per] at (\i*\w+\w/2,0.45) {\t};}
 \end{tikzpicture}

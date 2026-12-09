@@ -1,16 +1,16 @@
-# Productivite horaire du travail (PIB par heure travaillee) et productivite globale des facteurs (PGF), series annuelles 1890-2024.
-# Source : Bergeaud, Cette & Lecat, Long-Term Productivity Database, version 2.7 (fevrier 2026), Banque de France,
-#   fichier http://www.longtermproductivity.com/download/BCLDatabase_online_v2.7.xlsx (telecharge le 2026-11-25),
-#   feuilles "Labor Productivity" et "TFP". Reference a citer : Bergeaud, A., Cette, G. et Lecat, R. (2016),
+# Hourly labour productivity (GDP per hour worked) and total factor productivity (TFP), annual series 1890-2024.
+# Source: Bergeaud, Cette & Lecat, Long-Term Productivity Database, version 2.7 (February 2026), Banque de France,
+#   file http://www.longtermproductivity.com/download/BCLDatabase_online_v2.7.xlsx (downloaded 2026-11-25),
+#   sheets "Labor Productivity" and "TFP". Reference to cite: Bergeaud, A., Cette, G. and Lecat, R. (2016),
 #   "Productivity Trends in Advanced Countries between 1890 and 2012", Review of Income and Wealth 62(3), 420-444.
-# Unites : y_l_* = dollars US 2020 PPA par heure travaillee ("$US 2020 ppp per hours") ;
-#   pgf_* = niveau de PGF tel que fourni par la base ("$US 2020 ppp based"), a utiliser en indice ou en taux de croissance, pas en niveau absolu.
-# Pays : FRA France, DEU Allemagne, GBR Royaume-Uni, USA Etats-Unis. Valeurs reprises telles quelles (aucun calcul de notre part).
-# Mises en garde : la base donne une valeur pour chaque annee, y compris 1914-1918 et 1939-1945 ; pour ces annees les series reposent
-#   largement sur des interpolations des auteurs et ne doivent pas etre lues comme des observations annuelles.
-#   Allemagne = frontieres de chaque epoque (pas de correction territoriale homogene). PGF : methode et parametres des auteurs
-#   (fonction Cobb-Douglas, capital = equipement + batiments) ; voir la documentation sur longtermproductivity.com.
-#   Derniere annee renseignee : 2024 ; les dernieres annees sont susceptibles de revision d'une version a l'autre.
+# Units: y_l_* = 2020 US dollars PPP per hour worked ("$US 2020 ppp per hours");
+#   tfp_* = TFP level as provided by the database ("$US 2020 ppp based"), to be used as an index or growth rate, not as an absolute level.
+# Countries: FRA France, DEU Germany, GBR United Kingdom, USA United States. Values taken as is (no computation on our part).
+# Caveats: the database gives a value for every year, including 1914-1918 and 1939-1945; for those years the series rely
+#   largely on the authors' interpolations and must not be read as annual observations.
+#   Germany = borders of each period (no consistent territorial adjustment). TFP: the authors' method and parameters
+#   (Cobb-Douglas function, capital = equipment + buildings); see the documentation on longtermproductivity.com.
+#   Last year with data: 2024; the latest years are subject to revision from one version to the next.
 year,y_l_FRA,y_l_DEU,y_l_GBR,y_l_USA,tfp_FRA,tfp_DEU,tfp_GBR,tfp_USA
 1890,3.281,4.258,7.820,5.854,1.3010,1.9081,3.7931,1.9954
 1891,3.337,4.235,7.831,6.056,1.3183,1.8890,3.7834,2.0400

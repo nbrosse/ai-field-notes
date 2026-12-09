@@ -1,0 +1,156 @@
+% The book's results: four possible scenarios (sharing x speed), what the state can do, sensitivity.
+\chapter{Four Possible Scenarios}
+\label{ch:m-scenarios}
+
+\chapeau{The model is complete. This chapter runs it. Two questions decide the outcome: are the gains from AI shared or captured, and is the shock slow or fast? Crossing them gives four scenarios. None of them is a forecast. But they teach three things: sharing matters more than speed; among the state's levers, competition is the one that decides; and the direction of these results holds, even when their level does not.}
+
+\section{A scenario is a set of parameters}
+
+The model does not say what will happen. It answers questions such as: \emph{if} AI triples the productivity of work in front of a screen, \emph{and if} prices only follow after ten years, what happens to employment? Each “if” is a parameter. A scenario is a value for each of them, chosen to fit with the others, with a story and, where possible, a precedent. The model runs the economy from 2025 to 2050, year by year, and produces the numbers in this chapter.
+
+The previous chapters showed the two mechanisms that decide the outcome. The first is the \textbf{sharing of the gains}: the delay $R$, the share $\theta$ that passes into prices, the leakage $f$ (Chapters~\ref{ch:m-prix} and~\ref{ch:m-boucle}). It drives the consumption loop. The second is the \textbf{speed of the shock}: the year $t_{1/2}$ and the length $\Delta$ of the diffusion (Chapter~\ref{ch:m-production}), set against the retraining ceiling $\rho$ (Chapter~\ref{ch:m-reconversion}). We cross these two axes. Each is defined only once, and the gain is the same everywhere: AI does the screen work it takes on three times faster ($\gamma = 3$).
+
+\begin{itemize}
+\item \textbf{Shared.} Prices follow the whole gain ($\theta = 1$), with a two-year delay ($R = 2$), and nothing goes abroad ($f = 0$).
+\item \textbf{Captured.} Prices only follow after ten years ($R = 10$), and only for half of the gain ($\theta = 0.5$). A quarter of the extra profits goes abroad ($f = 0.25$).
+\item \textbf{Slow.} AI is half diffused in 2035 ($t_{1/2}$), and goes from 10 to 90\% in twenty years ($\Delta = 20$).
+\item \textbf{Fast.} Half diffused in 2029, from 10 to 90\% in five years ($\Delta = 5$).
+\end{itemize}
+
+The other parameters are the same in every scenario, and they are those of the glossary: $\varepsilon = 0.4$, $c_w = 0.9$, $c_k = 0.6$, $b = 0.4$, at most 250,000 changes of sector per year ($\rho$), no redistribution, no work sharing. A fifth scenario, “no AI,” serves as the reference: productivity in the screen sector stays at 1, and unemployment stays at 7.7\% every year. It checks that the model, calibrated on 2025, does not drift on its own (Chapter~\ref{ch:m-boucle}).
+
+Why a two-year delay, and not zero? With $R = 0$ and $\theta = 1$, the wage share does not move, nor does nominal spending, and unemployment can only come from retraining: it does not rise when the shock is slow (Chapter~\ref{ch:m-boucle}). That is an ideal case, but no company cuts its prices on the very day it saves time. Two years is what well-functioning competition looks like.
+
+\section{The four scenarios}
+
+\begin{table}[H]\centering\footnotesize\input{data/tables/\booklang/outcomes}\caption[Four possible scenarios]{\textbf{Four possible scenarios}, gain $\times 3$ in every case (not forecasts). Peak unemployment, with its year. Wage share: its lowest point over 2025--2050. Real consumption: index 2025 = 100. Years without young entrants: years in which screen jobs hire no young entrants at all. Last column: the peak when the state supports spending as unemployment rises ($\kappa = 5$, see below).}\label{tab:m-futurs}\end{table}
+
+\paragraph{Slow, shared: the quiet diffusion.} AI settles in the way computers did in the 1990s: quickly in a few jobs, slowly in organizations. Competition between suppliers and between firms brings prices down almost as the gains arrive. Screen employment still falls, from 13.8 to 9.5 million in 2045, mostly through retirements that are not replaced. Yet the two-year delay is enough to push unemployment up to 11.7\% in 2038: as long as AI is spreading, the gain of the last two years goes to margins, and the consumption loop slows down. The first studies, done on the tools of 2023 and 2024, found small effects on wages and hours \parencite{humlum2025large}. But the AI of late 2026 is far more capable, and diffusion is already moving faster than in this scenario (Section~\ref{sec:m-fin2026}). Its precedent is the Trente Glorieuses (\chapun{ch:trente-glorieuses}): productivity rising fast, a stable wage share, shared gains.
+
+\paragraph{Slow, captured: the platform rent.} The AI is the same, but it is supplied by a few players, largely foreign, who charge a lot. Only half of the gain ends up in prices, after ten years. The wage share falls to 50\%, unemployment climbs to 30.9\% in 2045, and it is still 29.2\% in 2050. Real consumption in 2045 (93) stays below its 2025 level, even though the economy produces nearly two and a half times more per hour in front of a screen. For 17 years, from 2028 to 2044, screen jobs hire no young entrants at all. The precedent is Engels' pause in the British Industrial Revolution (\chapun{ch:charbon}), with a dimension history did not have: part of the rent leaves the country.
+
+\paragraph{Fast, shared: the retraining shock.} AI agents arrive quickly: most of the gain spreads between 2027 and 2031. Competition makes prices follow. The problem is not sharing, but pace. At the peak, screen employment falls by 6 points of total employment in a single year. The historical record, set by the rural exodus, was 0.8 points per year (\chapun{ch:trente-glorieuses}; here, Chapter~\ref{ch:m-reconversion}). Up to 1.2 million people wait for a place in the hands-on sector. Unemployment peaks at 21.9\% in 2031. Then it comes back down to 7.7\%, and this scenario becomes the richest of all: 154 in real consumption in 2045.
+
+\paragraph{Fast, captured: both shocks at once.} The shock is fast, and the gains are captured at first. The two mechanisms add up: unemployment peaks at 39.0\% in 2035, and the wage share falls to 45\%. There is no historical precedent. The two risks are not independent: a very fast shock leaves little time for competition to take hold, which makes capture more likely.
+
+\section{Reading the main figure}
+
+\begin{figure}[tp]
+\centering
+\input{common/figures/model/scenarios}
+\caption[The four scenarios, panel by panel]{\textbf{The four scenarios}, from 2025 to 2050 (not forecasts). Color shows sharing: green, the gains are shared (they pass into prices); orange, they are captured (they stay in margins). Line style shows speed: solid, slow diffusion (half in 2035, over twenty years); dashed, fast (half in 2029, over five years). In gray, the “no AI” economy. Gain $\times 3$ everywhere. Six panels, in the order of the loop: jobs in front of a screen, unemployment, the wage share, households' real consumption, wealth in years of income, and entry-level hiring in screen jobs. Unemployment takes the retraining ceiling into account; wealth follows the profits that stay in France. Only the direction of the effects is robust.}
+\label{fig:m-principale}
+\end{figure}
+
+Figure~\ref{fig:m-principale} shows the four scenarios and the “no AI” reference, with the same colors and line styles in every panel. It is read in the order of the loop.
+
+\begin{enumerate}
+\item \textbf{Jobs in front of a screen.} All the curves with AI go down: for the same output, fewer people are needed. But they do not go down as far. In 2045, 9.2 to 9.5 million screen jobs remain in the shared scenarios, against 6.1 to 6.4 million in the captured ones: when prices fall, households buy more screen services, which keeps some of the jobs. In the fast scenarios, the drop is almost vertical between 2027 and 2031.
+\item \textbf{Unemployment.} This is the panel that separates the scenarios. The green curves form a hump, long and low when the shock is slow, high and brief when it is fast, then come back down toward 7.7 or 8.7\%. The orange curves climb much higher, and stay high until 2050.
+\item \textbf{Wage share.} It falls in every scenario, while prices catch up. In the shared scenarios, it returns almost to 65\%. In the captured scenarios, it stays around 51 to 54\% in 2050: half of the gain stays in margins for good.
+\item \textbf{Real consumption.} Households are better off when the gains are shared: 138 in 2045 for “slow, shared,” 154 for “fast, shared.” In the captured scenarios, it falls at first, down to 89 in 2040 for “slow, captured” and 80 in 2035 for “fast, captured,” then rises again when prices finally follow, in part.
+\item \textbf{Wealth.} It is the mirror image of the wage share: it rises when the wage share falls (Chapter~\ref{ch:m-patrimoine}). In “slow, captured,” it goes from 6.2 to 8.2 years of income in 2045. The shared scenarios only have a hump, which lasts as long as the diffusion: the gain of the last two years always stays in margins. The hump is brief in “fast, shared,” back to 6.2 well before 2045; it is long in “slow, shared,” still at 6.5 in 2045.
+\item \textbf{Entry-level hiring.} Without AI, screen jobs hire about 328,000 young entrants a year, to replace those who leave. In every scenario with AI, this hiring falls to zero for years: from 2035 to 2037 in “slow, shared,” from 2028 to 2044 in “slow, captured,” from 2026 in the two fast scenarios (Chapter~\ref{ch:m-reconversion}). It then picks up again, but never to its starting level: there are fewer screen jobs, so fewer departures to replace. The rebound in “slow, shared” in 2028 comes from the two-year pause: in 2026 and 2027, prices do not move and the whole productivity gain eliminates jobs; from 2028, prices follow, and only the gain of the last two years, not yet passed into prices, still eliminates jobs. Screen job losses then drop at once from 250,000 to 157,000, and hiring climbs back to 160,000, before falling again as diffusion speeds up. The rebound is also this sharp because the model starts the fall in prices all at once; in reality, it would be more gradual.
+\end{enumerate}
+
+\section{What crossing the scenarios teaches}
+
+\begin{enumerate}
+\item \textbf{Sharing weighs twice as much as speed.} Going from “shared” to “captured” adds 19 points to the peak when the shock is slow, and 17 when it is fast. Going from “slow” to “fast” adds 10 when the gains are shared, and 8 when they are captured.
+\item \textbf{Speed makes unemployment brief, sharing makes it lasting.} In the shared scenarios, unemployment is back to 7.7 or 8.7\% in 2050. In the captured scenarios, it is still 24.5 to 29.2\%. It comes down a little when prices finally follow, but nothing in the model brings it back to its starting level: there is no restoring force (Chapter~\ref{ch:m-limites}).
+\item \textbf{The entry door closes in every case, but not for as long.} Screen jobs stop hiring young entrants for 3 years when AI is slow and the gains are shared, and for 17 years when they are captured. When the shock is fast, the door closes earlier, from 2026. It then stays closed longer if the gains are shared (6 years instead of 3), and for less time if they are captured (9 years instead of 17).
+\end{enumerate}
+
+\section{Where do we stand at the end of 2026?}
+\label{sec:m-fin2026}
+
+No scenario is a forecast. But we can compare their first years with what we already observe. One caution first, which changes how all the data should be read.
+
+\paragraph{A survey describes the AI of its own date.} AI capabilities are growing exponentially. The METR laboratory measures the length of the tasks an AI agent completes half the time, counted in human working time. In March 2025, the best models completed tasks of about an hour. At the end of 2026, they complete tasks of up to about 27 hours on part of its tests, and, across all its tests, this length doubles roughly every 3.6 months \parencite{metr2026q4}. At that pace, it is multiplied by ten in a year. METR itself warns that its tests may overstate what models do in real work. But the order of magnitude is there: a survey conducted in 2025, or a study of 2023 and 2024 data such as that of \textcite{humlum2025large}, measures the effects of tools far less capable than today's. The first numbers are therefore lower bounds. What matters is their slope more than their level.
+
+The model's S-curve does not see this progress: it assumes that the technical capability is there from the start, and only describes its adoption by organizations (Chapter~\ref{ch:m-production}). If capability grows during diffusion, each company that adopts AI hands it more work year after year. That is a reason to think that slow diffusion, over twenty years, is a minimum rather than a central scenario.
+
+\paragraph{Diffusion is moving faster than “slow.”} In France, the share of companies with at least 10 employees that use AI tripled in two years, from 6 to 18\% \parencite{lefebvre2026tic}. Read as a logistic curve, this rise gives a diffusion of about 7 years from 10 to 90\%, between the 5 years of “fast” and the 20 years of “slow.” That is an upper bound: it is the share of companies that use AI, and the share of work they hand to it, which is what the model tracks, rises more slowly (Chapter~\ref{ch:m-production}). In the United States, the share of people in the labor force who use generative AI for their job went from 28 to 39\% between summer 2024 and spring 2026. They say they save 2.2\% of all their working hours with it, against 1.6\% two years earlier \parencite{bick2026timesavings}. If this gain were entirely in work in front of a screen, it would amount to about 5\% of the hours there. The model gives +1.6\% productivity in the screen sector in 2026 for “slow,” and +2.7\% for “fast.” These gains are self-reported, and American; they probably overstate the real gain, and they even exceed that of “fast.” So they do not say which scenario is under way. They only say that the gain of “slow” has probably already been reached.
+
+\paragraph{The entry door is closing, as expected.} This is the clearest sign, and it follows the model's mechanism: employment adjusts through the young entrants who are no longer hired, not through layoffs (Chapter~\ref{ch:m-reconversion}). In the United States, employment of 22- to 25-year-olds in the jobs most exposed to AI is about 19\% below that of young people of the same age in less exposed jobs. The gap was 15\% a year earlier, and there is no comparable gap among experienced workers \parencite{brynjolfsson2026canaries}. In France, employment of 15- to 29-year-olds (excluding apprentices) fell in one year by 7.4\% in IT services, by 5.8\% in publishing and by 3.7\% in management consulting, against 0.7\% for all private-sector employees, all ages combined. INSEE sees in this “a slowdown in entries and hiring into early-career positions rather than a generalized contraction” \parencite{insee2026ndcmars}. Neither INSEE nor the American authors attribute the whole decline to AI: employment is also slowing for other reasons.
+
+\paragraph{A flow is not a stock.} At first sight, the model moves much faster than the data: even in “slow, shared,” screen jobs hire only 117,000 young entrants in 2026 instead of 328,000, two thirds fewer. Yet screen employment falls by only 1.5\%. That is because, in the model, hiring only replaces retirements, one employee in 42 per year (Chapter~\ref{ch:m-reconversion}). This small flow absorbs every one of the 212,000 jobs eliminated: a modest fall in employment becomes a massive drop in hiring.
+
+But the data measure a stock: how many young people work in these jobs, not how many enter them. The model does not make this conversion; we do it separately, with a construction that is not one of its results. If the under-30s in screen jobs are the young entrants of the last seven years, there are about 2.3 million of them. The lost hiring reduces their number by about 9\% in 2026, and by 20\% by the end of 2027. We observe $-7.4$\% in one year among young people in IT services in France, and a gap of 19\% in three and a half years in the United States. \textbf{The orders of magnitude agree.}
+
+The model probably exaggerates somewhat. Its screen sector covers nearly half of all jobs, whereas the observed declines hit the most exposed jobs. And its hiring only replaces retirees: in reality, firms also replace those who quit or change jobs, so hiring falls much less in percentage terms. In the other direction, the shock begins in 2025 in the model, and in late 2022 in the data: the data have had more time to accumulate.
+
+\paragraph{Sharing cannot be read yet.} In the model, “shared” and “captured” are identical in 2026 and 2027: prices do not move for two years, even when competition works. Today's data therefore cannot tell the two families of scenarios apart. Only one price is already falling fast, that of AI itself: for a given performance, it is divided by 9 to 900 each year depending on the task \parencite{epoch2025inference}. Competition among AI suppliers is working, for now. The model's question is this: will the companies that buy this cheap AI lower the prices of their own services? That is what the prices of business services and the wage share will tell us, from around 2028 (Chapter~\ref{ch:m-limites}).
+
+\paragraph{In short.} At the end of 2026, the data place speed between “slow” and “fast,” and the progress in capabilities pushes it toward “fast.” They confirm the entry-door mechanism, and its order of magnitude, once the model's hiring is translated into a number of young people at work. They say nothing yet about sharing, which is nonetheless what matters most. The choice of the running example, “slow, captured,” therefore remains a cautious choice about speed and a pessimistic one about sharing, not a reading of the data.
+
+\section{What can the state do?}
+
+We start from the running example, “slow, captured.” The shock is not abrupt, but its gains stay in margins. We test three levers, first one at a time, then together.
+
+\begin{itemize}
+\item \textbf{Competition.} A competition policy in the markets for screen services (consultancies, software publishers, IT services firms) forces companies that use AI to cut their prices faster and more fully: the pause goes from 10 to 5 years ($R$), and the whole gain ends up in prices ($\theta = 1$). The leakage does not change ($f = 0.25$).
+\item \textbf{Work sharing.} A fifth of the gains is taken as free time rather than as output ($\eta = 0.2$), as in France since 1950 (Chapter~\ref{ch:m-emploi}).
+\item \textbf{Redistribution.} 30\% of the extra profits that stay in France are returned to households, through taxes and transfers ($\tau = 0.3$).
+\end{itemize}
+
+\begin{table}[H]\centering\footnotesize\input{data/tables/\booklang/policy}\caption[What can the state do?]{\textbf{What can the state do?} Three levers applied to the “slow, captured” scenario, one at a time and then together. The “shorter pause only” row applies only half of the competition lever: $R = 5$, but still $\theta = 0.5$. Indicators defined in Table~\ref{tab:m-futurs}.}\label{tab:m-politique}\end{table}
+
+Table~\ref{tab:m-politique} gives a clear answer.
+
+\begin{itemize}
+\item \textbf{Work sharing and redistribution bring relief, but settle nothing.} Each lowers the peak by 1.5 to 2 points. Work sharing even lowers real consumption in 2045 (88 instead of 93): we produce less, since we work less.
+\item \textbf{Competition changes the outcome.} The peak falls to 19.1\%, unemployment comes back down to 11.8\% in 2050, and real consumption in 2045 rises to 125.
+\item \textbf{What matters is that the whole gain ends up in prices.} Shortening the pause without changing $\theta$ only brings the peak down to 26.4\%, and unemployment stays at 25.7\% in 2050. Having the gain reach prices sooner helps little if only half of it gets there.
+\item \textbf{All three levers together} bring the peak down to 16.5\%, and unemployment to 8\% in 2050. Competition does most of the work; the other two levers help along.
+\end{itemize}
+
+One caution: the levers are not all the same size. Competition, as tested here, passes the whole gain into prices instead of half of it. Redistribution only returns 30\% of the extra profits that stay in France. Stronger redistribution would do more. But it would not do better than prices that follow: returning half ($\tau = 0.5$) only brings the peak of “slow, captured” down to 28.2\%, and unemployment is still 26.6\% in 2050.
+
+This is the model's practical lesson. Faced with AI, the decisive lever is neither taxation nor working time: it is competition policy, which passes the gains to households through prices. The post-1945 period combined it with the other two; the model says in what order they matter.
+
+\section{What matters most}
+
+The scenarios change several parameters at once. To find out which ones really matter, we start again from “slow, captured” and change only one, keeping all the others. Each row of Table~\ref{tab:m-sensibilite} is a complete simulation from 2025 to 2050, summed up in four numbers. If a number varies a lot from one row to the next, its level is not reliable; if the direction of the change is the one the mechanism predicts, the mechanism is.
+
+\begin{table}[H]\centering\footnotesize\input{data/tables/\booklang/sensitivity}\caption[Sensitivity of the “slow, captured” scenario]{\textbf{Sensitivity of the “slow, captured” scenario}, one parameter at a time. First row: the scenario itself ($\gamma = 3$, $R = 10$, $\theta = 0.5$, $f = 0.25$, $c_k = 0.6$, $\varepsilon = 0.4$, 250,000 retrainings per year). Each following row changes only the parameter shown. Indicators defined in Table~\ref{tab:m-futurs}.}\label{tab:m-sensibilite}\end{table}
+
+\paragraph{What matters most: the gain and how it is shared.} Between their extreme values, four parameters move the peak by 7 to 19 points.
+\begin{itemize}
+\item \textbf{The gain $\gamma$.} With a cautious gain ($\times 1.4$, about 0.7 points of productivity per year, between the low and high estimates \parencite{acemoglu2025simple,aghion2024ai}), the peak falls to 17.3\%; with $\times 5$, it rises to 35.9\%. Productivity sets the size of the shock. But a small gain badly shared still produces more unemployment (17.3\%) than a much larger gain well shared (11.7\% in “slow, shared”).
+\item \textbf{The pause $R$.} With no pause, the peak is 23.9\%; with 5 years, 26.4\%; with 20 years, 36.6\%. Even with no pause, the half of the gain that never passes into prices is enough to keep unemployment rising until 2050.
+\item \textbf{The share of the gain in prices $\theta$.} If none of the gain passes into prices, the peak rises to 38.0\%, and unemployment is still rising in 2050. If the whole gain passes into them, even with a ten-year delay, the peak falls to 27.2\%, and above all unemployment comes back down to 20.0\% in 2050: $R$ decides the height of the hump, $\theta$ what remains afterward.
+\item \textbf{The leakage $f$.} With no leakage, the peak is 27.3\%; with half leaking out, 34.1\%. Profits that go abroad are neither spent in France nor available for redistribution.
+\end{itemize}
+
+\paragraph{What matters less.} Three parameters move the result little.
+\begin{itemize}
+\item \textbf{Retraining $\rho$.} Doubling the retraining ceiling changes nothing: in “slow, captured,” nobody is waiting to retrain. Unemployment comes from spending, not from pace (Chapter~\ref{ch:m-reconversion}).
+\item \textbf{The elasticity $\varepsilon$.} With elastic demand ($\varepsilon = 1.2$), households buy more than proportionally of the screen services that have become cheaper. That saves nothing: the peak even rises a little (32.8\%). During the pause, prices do not fall, so elasticity plays no role; afterward, it sends spending toward the sector where margins are highest.
+\item \textbf{Spending out of profits $c_k$.} If owners spend or invest 80\% of their profits instead of 60\%, the peak falls from 30.9 to 27.0\%; if they spend only half, it rises to 32.3\%. That is less than the sharing parameters, but not nothing, and this parameter is poorly known: only the gap between $c_w$ and $c_k$, about 0.3 for France, is measured \parencite{onaran2014income}. The level of unemployment depends on it; its existence, as soon as the gains stay in margins, does not.
+\end{itemize}
+
+None of these variants brings the unemployment of “slow, captured” close to its starting level. The only ones that lower it clearly touch the gain itself or how it is shared. That is also what crossing the scenarios says, and what the state's levers say.
+
+\section{Levels too high, a robust ranking}
+
+The unemployment numbers in this chapter are too high, and that must be said. The model has no stabilizers: no investment that reacts, no central bank, no state that boosts spending; only unemployment benefits, paid without being financed, play this role a little (Chapter~\ref{ch:m-limites}). To measure what this changes, we run a test, without adding it to the model: autonomous spending $Z$ rises with the previous year's unemployment,
+\[
+Z_t = Z_0 \,\bigl(1 + \kappa\,(u_{t-1} - u_0)\bigr) \quad \text{when } u_{t-1} > u_0,
+\]
+where $u$ is the unemployment rate and $u_0 = 7.7\%$. With $\kappa = 5$, ten extra points of unemployment raise $Z$ by half, or about 9 points of GDP of extra spending: roughly one point of GDP per point of unemployment. That is no more than what the state did in 2009. That year, unemployment went from 7.4 to 9.1\% \parencite{insee2011chomage}, and the public deficit from 3.3 to 7.5\% of GDP \parencite{insee2010apu}: more than two points of deficit per point of unemployment. The comparison is rough, because part of that deficit came from the tax revenue the recession cut, which the model does not have. What has no precedent, then, is not the state's response, but the size and length of the unemployment it would have to offset. In “fast, captured,” where unemployment rises by 16 points even with this stabilizer, the effort reaches nearly 15 points of GDP, and in the captured scenarios it lasts for years: no state has ever sustained that, and the model has neither debt nor interest rates to say how long it could. So we do not try to calibrate $\kappa$: the value of 5 is a test, and it gives an optimistic bound on what a fiscal stabilizer can do.
+
+The last column of Table~\ref{tab:m-futurs} gives the result. The peaks fall by between a sixth and more than two-fifths: from 11.7 to 9.8\% for the calmest scenario, from 30.9 to 17.8\% for “slow, captured.” The captured scenarios fall the most: the state supports spending in proportion to unemployment, and that is where unemployment is highest. \textbf{The ranking of the scenarios does not change.} But the gaps narrow: with this stabilizer, sharing adds 7 to 8 points to the peak, and speed 6 to 7. “Fast, shared” (16.4\%) and “slow, captured” (17.8\%) are almost level. Sharing remains what decides most, but “twice as much” only holds for an economy without defenses. That is what the model can say with confidence: the direction and the ranking, not the level.
+
+\section{What the leakage assumes}
+
+In the captured scenarios, a quarter of the extra profits goes abroad. At the peak, this amounts to about 4 points of France's value added in “slow, captured,” and 5 in “fast, captured.” In the model, the cost of AI itself is tiny, a few cents per hour (Chapter~\ref{ch:m-patrimoine}). Leakage of this size therefore assumes that AI suppliers charge well above their cost, or that the French companies pocketing the margins are partly foreign-owned. That is possible in a market held by a few suppliers, but it is a lot. France's value added is about €2,600bn \parencite{insee2026cna}: 4 points come to about €100bn a year. Yet large French companies today spend about €66bn a year on cloud and software, of which 83\%, or €54bn, goes to American suppliers \parencite{asteres2025cloud}. The leakage in the captured scenarios is therefore worth one and a half times \emph{all} of this spending, and nearly twice its American share, even though it counts only extra profits, not revenue. To reach it, AI suppliers would have to capture far more than software suppliers receive today, or a large share of French companies' margins would have to go to foreign shareholders. The value $f = 0.25$ is therefore a judgment call, on the high side; Table~\ref{tab:m-sensibilite} shows what zero leakage changes.
+
+\pourallerplusloin{
+\textcite{allen2009engels} tells the story of the wage pause of the Industrial Revolution: the precedent for the “slow, captured” scenario.\\
+\textcite{humlum2025large} measures the first effects of AI assistants on wages and hours in Denmark: they were small, but for tools from 2023 and 2024, far less capable than today's.\\
+\textcite{metr2026q4}, at the METR laboratory, measure the length of the tasks AI agents complete on their own, and how fast it grows: the best measure of how quickly today's data go out of date.\\
+\textcite{insee2026ndcmars} shows, for France, the fall in youth employment in IT services, publishing and consulting: the first sign of the entry door closing.\\
+\textcite{onaran2014income} measures, country by country, the gap between what workers spend and what owners spend: the piece that drives the loop, and the main uncertainty in the sensitivity table.\\
+\textcite{asteres2025cloud} estimates the share of American suppliers in French companies' spending on cloud and software: the starting point for the leakage.
+}

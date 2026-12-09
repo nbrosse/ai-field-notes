@@ -1,28 +1,28 @@
-% Le prix des services écran selon le partage du gain, sur la diffusion lente (2035, 20 ans).
-% Couleurs (_styles.tex) : scénarios en orange et vert ; le levier et le cas « tout de suite », qui ne
-% sont pas des scénarios, en gris foncé tireté et en noir.
-% Données : data/model_figure_prices.csv (scripts/modele_ia.py).
+% The price of screen services by sharing of the gain, on the slow diffusion (2035, 20 years).
+% Colors (common/figures/styles.tex): scenarios in orange and green; the lever and the "right away" case, which
+% are not scenarios, in dashed dark gray and in black.
+% Data: data/model_figure_prices.csv (scripts/ai_model.py).
 \def\dpx{data/model_figure_prices.csv}
 \begin{tikzpicture}
 \begin{axis}[modele panneau, width=12cm, height=6.8cm,
   ymin=0, ymax=1.1, ytick={0,0.25,0.5,0.75,1},
-  ylabel={\footnotesize prix, 2025 = 1},
+  ylabel={\fren{\footnotesize prix, 2025 = 1}{\footnotesize price, 2025 = 1}},
   legend style={at={(0.5,-0.16)}, anchor=north, fill=none,
     /tikz/every even column/.append style={column sep=1.2em}}, legend columns=2,
   transpose legend]
-% La marge gardée : entre « tout de suite, en entier » et le fil rouge.
+% The margin kept: between "in full, right away" and the running example.
 \addplot[name path=tds, draw=none, forget plot] table[x=year, y=p_immediate] {\dpx};
 \addplot[name path=fil, draw=none, forget plot] table[x=year, y=p_captured] {\dpx};
 \addplot[indus!14, forget plot] fill between[of=tds and fil];
 \node[font=\footnotesize, text=indus!70!black, align=center] at (axis cs:2045,0.62)
-  {gain gardé\\en marge};
+  {\fren{gain gardé\\en marge}{gain kept\\as margin}};
 \addplot[sc central] table[x=year, y=p_captured] {\dpx};
-\addlegendentry{captés : la moitié, après 10 ans}
+\addlegendentry{\fren{captés : la moitié, après 10 ans}{captured: half, after 10 years}}
 \addplot[hyp haut] table[x=year, y=p_competition] {\dpx};
-\addlegendentry{concurrence : en entier, après 5 ans}
+\addlegendentry{\fren{concurrence : en entier, après 5 ans}{competition: in full, after 5 years}}
 \addplot[sc prix] table[x=year, y=p_shared] {\dpx};
-\addlegendentry{partagés : en entier, après 2 ans}
+\addlegendentry{\fren{partagés : en entier, après 2 ans}{shared: in full, after 2 years}}
 \addplot[hyp central] table[x=year, y=p_immediate] {\dpx};
-\addlegendentry{en entier, tout de suite ($R = 0$)}
+\addlegendentry{\fren{en entier, tout de suite ($R = 0$)}{in full, right away ($R = 0$)}}
 \end{axis}
 \end{tikzpicture}

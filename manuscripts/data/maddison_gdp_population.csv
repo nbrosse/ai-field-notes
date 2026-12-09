@@ -1,43 +1,43 @@
-# PIB par habitant et population, tres longue periode : France, Royaume-Uni, Allemagne, Etats-Unis, Italie, Chine, Inde, Monde. Format LONG (une ligne par pays x annee).
-# Source : Maddison Project Database 2023 (MPD2023), Groningen Growth and Development Centre (GGDC), Universite de Groningue. Derniere version publiee a la date de consultation (aucune version posterieure annoncee sur https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/).
-# Reference a citer : Bolt, J. et van Zanden, J. L. (2024), "Maddison style estimates of the evolution of the world economy: A new 2023 update", Journal of Economic Surveys, 1-41, doi:10.1111/joes.12618 .
-#   Jeu de donnees : Bolt, J. et van Zanden, J. L. (2024), Maddison Project Database 2023, DataverseNL, V1, doi:10.34894/INZBF2 (publie le 2024-04-26).
-#   Politique de citation MPD (onglet Notes) : si les donnees sont montrees sous forme graphique, ou si l on utilise un sous-ensemble de moins de 12 pays (c est le cas ici), il FAUT citer aussi les travaux originaux par pays (voir ci-dessous).
-# Fichier : mpd2023_web.xlsx, onglets "Full data" (pays) et "Regional data" (Monde). URL officielle : https://dataverse.nl/api/access/datafile/421302 (page https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023).
-#   ATTENTION : le 2026-11-25 cette URL officielle (et celle du .dta, datafile/421303) renvoyait HTTP 404 ("Failed to locate and/or open physical file"). Le fichier a donc ete recupere via la copie de l Internet Archive :
+# GDP per capita and population, very long run: France, United Kingdom, Germany, United States, Italy, China, India, World. LONG format (one row per country x year).
+# Source: Maddison Project Database 2023 (MPD2023), Groningen Growth and Development Centre (GGDC), University of Groningen. Latest version published at the access date (no later version announced on https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/).
+# Reference to cite: Bolt, J. and van Zanden, J. L. (2024), "Maddison style estimates of the evolution of the world economy: A new 2023 update", Journal of Economic Surveys, 1-41, doi:10.1111/joes.12618 .
+#   Dataset: Bolt, J. and van Zanden, J. L. (2024), Maddison Project Database 2023, DataverseNL, V1, doi:10.34894/INZBF2 (published 2024-04-26).
+#   MPD citation policy (Notes sheet): if the data are shown in graphical form, or if a subset of fewer than 12 countries is used (the case here), the original country studies MUST also be cited (see below).
+# File: mpd2023_web.xlsx, sheets "Full data" (countries) and "Regional data" (World). Official URL: https://dataverse.nl/api/access/datafile/421302 (page https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023).
+#   WARNING: on 2026-11-25 this official URL (and that of the .dta, datafile/421303) returned HTTP 404 ("Failed to locate and/or open physical file"). The file was therefore retrieved from the Internet Archive copy:
 #   https://web.archive.org/web/20241211195130id_/https://dataverse.nl/api/access/datafile/421302
-#   et verifie octet pour octet : SHA-1 1480521f602fbd5df64e108867ac971caa00ed1a, identique a la somme publiee par DataverseNL dans les metadonnees du jeu (4 903 804 octets).
-# Consulte le 2026-11-25.
-# Colonnes : code_pays (ISO3 ; WLD = Monde) ; pays ; annee ; pib_hab = PIB reel par habitant en dollars internationaux de 2011 (PPA, "2011$" ; la version 2023 reste en dollars 2011, PAS en dollars 2023) ;
-#   population_milliers = population en milieu d annee, en milliers d habitants ; onglet_source = onglet du classeur MPD d ou vient la ligne. Cellule vide = pas de valeur dans la MPD (aucune valeur ajoutee ni interpolee ici).
-#   Valeurs arrondies a 2 decimales (pib_hab) et 3 decimales (population) ; aucun autre traitement.
-# Couverture (annees min-max, nombre d annees renseignees) :
-#   France      pib_hab 1-2022 (748 ans ; annuel a partir de 1276) ; population 1-2022 (208 ans : 1, 1000, 1500, 1600, 1700 puis annuel 1820-2022)
-#   Royaume-Uni pib_hab 1000-2022 (772 ; annuel a partir de 1252) ; population idem France (208)
-#   Allemagne   pib_hab 1500-2022 (523 ; annuel) ; population 208
-#   Etats-Unis  pib_hab 1650-2022 (226) ; population 208 (valeurs 1-1700 : territoire actuel, donc essentiellement populations autochtones - interpretation, non precise dans le fichier)
-#   Italie      pib_hab 1, 1451-1751 tous les 50 ans, annuel 1801-2022 (230) ; population 208
-#   Chine       pib_hab 1000-2022 (136 ; points epars avant 1950, trous 1939-1949) ; population 208
-#   Inde        pib_hab 1600-2022 (152 ; points epars avant 1884) ; population 208
-#   Monde       1820, 1850, 1870, 1900, 1920, 1940, 1950-2010 par decennie, 2015-2022 annuel (21 points ; onglet Regional data, "World GDP pc" et "World Population").
-# Sources par pays declarees dans l onglet Sources du classeur (a citer si graphique) :
-#   France : an 1 = Scheidel & Friesen (2009, Journal of Roman Studies 99, p.61-91) ; 1276-1800 = Ridolfi & Nuvolari (2021), "L histoire immobile?", European Review of Economic History 25(3), p.405-428.
-#   Royaume-Uni : 1252-1700 = ANGLETERRE seule (selon l onglet Sources), 1700-1870 : Broadberry, Campbell, Klein, Overton & van Leeuwen (2015), British Economic Growth 1270-1870, CUP.
-#   Allemagne : 1500-1850 = Pfister (2022), Journal of Economic History 82(4), p.1071-1107.
-#   Etats-Unis : 1650-1790 McCusker (Historical Statistics of the US) ; 1790-1870 Sutch (idem) ; 1800-1830 Prados de la Escosura (2009).
-#   Italie : 1451-1861 Chilosi & Ciccarelli (2023, SSRN 4514091) ; 1861-1871 Malanima (2010, Italie du Centre-Nord) ; 1871-1990 Baffigi (2011, Banca d Italia).
-#   Chine : 1000-1933 Broadberry, Guan & Li (2018, JEH 78(4)) et Xu et al. (2016, AEHR) ; 1952-2008 Wu (2014, Conference Board EWP 14-01).
-#   Inde : 1600-1870 Broadberry, Custodis & Gupta (2015, Explorations in Economic History 55).
-#   Autres periodes : base Maddison originale (2010) ; PIB/hab 2008-2022 : Total Economy Database (Conference Board), sinon comptes nationaux ONU.
-# MISES EN GARDE :
-#   1) Annees anciennes = ESTIMATIONS indirectes (salaires reels, demande, prix, urbanisation...), pas des mesures. Avant ~1820 (et avant 1870 hors Europe de l Ouest) l incertitude est de l ordre de plusieurs dizaines de %. Les valeurs de l an 1 (Gaule/Italie romaines, Scheidel & Friesen) et les populations 1-1700 (Maddison original, chiffres ronds) sont des ordres de grandeur.
-#   2) Les series annuelles medievales/modernes (France 1276-1800, Angleterre 1252-1700) refletent les fluctuations des recoltes et des prix ; ne pas lire une annee isolee, preferer des moyennes.
-#   3) INTERPOLATIONS (non signalees dans le fichier MPD, reperees ici par differences/taux de croissance constants) : population quasi entierement interpolee entre recensements ou reperes pour la Chine 1820-1950 (dont 1933-1950), l Inde 1820-1900 et 1991-2017 (croissance lisse), l Italie 1820-1862 ; segments plus courts pour Etats-Unis (1821-1900 entre recensements decennaux), Royaume-Uni (1821-1841), France (1825-1860). PIB/hab Italie 1856-1860 visiblement interpole lineairement. Population annuelle 1820-1950 en general : a traiter comme lissee.
-#   4) FRONTIERES : la MPD vise en principe le territoire actuel des pays, mais les sources historiques portent parfois sur un autre territoire (Angleterre seule avant 1700 ; Italie du Centre-Nord 1861-1871 ; Allemagne : changements de frontieres 1871, 1919, 1945, 1990 ; Inde avant 1947 : territoire non precise dans le fichier). Comparer des niveaux de part et d autre de ces dates avec prudence.
-#   5) RUPTURES de source aux dates de raccord ci-dessus (ex. France 1800/1820, Italie 1861/1871, Chine 1933/1952) : le niveau peut sauter sans que cela traduise une evolution reelle.
-#   6) Guerres : chutes brutales reelles mais mal mesurees (ex. Allemagne 1945 = 7195, 1946 = 3534 ; France 1944 = 3861). Chine : PIB/hab absent 1939-1949.
-#   7) Monde : agregat MPD calcule "a partir de toutes les estimations de PIB/hab et de population disponibles" (onglet Regional data) ; composition variable dans le temps, surtout avant 1950. Les autres lignes de l onglet (decennies 1830-1910 hors repere) ne contiennent pas de valeur Monde.
-#   8) Dollars PPA 2011 : utiles pour comparer des niveaux de vie dans l espace et le temps, mais la comparaison de niveaux entre pays tres eloignes (et avant 1820) depend fortement des choix de raccordement PPA ; les taux de croissance d un meme pays sont plus robustes que les niveaux relatifs.
+#   and verified byte for byte: SHA-1 1480521f602fbd5df64e108867ac971caa00ed1a, identical to the checksum published by DataverseNL in the dataset metadata (4 903 804 bytes).
+# Accessed 2026-11-25.
+# Columns: country_code (ISO3; WLD = World); country; year; gdp_per_capita = real GDP per capita in 2011 international dollars (PPP, "2011$"; the 2023 version stays in 2011 dollars, NOT in 2023 dollars);
+#   population_thousands = mid-year population, in thousands; source_sheet = sheet of the MPD workbook the row comes from. Empty cell = no value in the MPD (no value added or interpolated here).
+#   Values rounded to 2 decimals (gdp_per_capita) and 3 decimals (population); no other processing.
+# Coverage (min-max years, number of years with data):
+#   France         gdp_per_capita 1-2022 (748 years; annual from 1276); population 1-2022 (208 years: 1, 1000, 1500, 1600, 1700 then annual 1820-2022)
+#   United Kingdom gdp_per_capita 1000-2022 (772; annual from 1252); population same as France (208)
+#   Germany        gdp_per_capita 1500-2022 (523; annual); population 208
+#   United States  gdp_per_capita 1650-2022 (226); population 208 (values 1-1700: present-day territory, hence essentially indigenous populations - interpretation, not stated in the file)
+#   Italy          gdp_per_capita 1, 1451-1751 every 50 years, annual 1801-2022 (230); population 208
+#   China          gdp_per_capita 1000-2022 (136; scattered points before 1950, gaps 1939-1949); population 208
+#   India          gdp_per_capita 1600-2022 (152; scattered points before 1884); population 208
+#   World          1820, 1850, 1870, 1900, 1920, 1940, 1950-2010 by decade, 2015-2022 annual (21 points; Regional data sheet, "World GDP pc" and "World Population").
+# Country sources stated in the Sources sheet of the workbook (to be cited if shown in a chart):
+#   France: year 1 = Scheidel & Friesen (2009, Journal of Roman Studies 99, p.61-91); 1276-1800 = Ridolfi & Nuvolari (2021), "L histoire immobile?", European Review of Economic History 25(3), p.405-428.
+#   United Kingdom: 1252-1700 = ENGLAND only (according to the Sources sheet), 1700-1870: Broadberry, Campbell, Klein, Overton & van Leeuwen (2015), British Economic Growth 1270-1870, CUP.
+#   Germany: 1500-1850 = Pfister (2022), Journal of Economic History 82(4), p.1071-1107.
+#   United States: 1650-1790 McCusker (Historical Statistics of the US); 1790-1870 Sutch (same); 1800-1830 Prados de la Escosura (2009).
+#   Italy: 1451-1861 Chilosi & Ciccarelli (2023, SSRN 4514091); 1861-1871 Malanima (2010, Centre-North Italy); 1871-1990 Baffigi (2011, Banca d Italia).
+#   China: 1000-1933 Broadberry, Guan & Li (2018, JEH 78(4)) and Xu et al. (2016, AEHR); 1952-2008 Wu (2014, Conference Board EWP 14-01).
+#   India: 1600-1870 Broadberry, Custodis & Gupta (2015, Explorations in Economic History 55).
+#   Other periods: original Maddison database (2010); GDP per capita 2008-2022: Total Economy Database (Conference Board), otherwise UN national accounts.
+# CAVEATS:
+#   1) Early years = indirect ESTIMATES (real wages, demand, prices, urbanization...), not measurements. Before ~1820 (and before 1870 outside Western Europe) the uncertainty is of the order of several tens of %. The year-1 values (Roman Gaul/Italy, Scheidel & Friesen) and the 1-1700 populations (original Maddison, round figures) are orders of magnitude.
+#   2) The annual medieval/early modern series (France 1276-1800, England 1252-1700) reflect fluctuations in harvests and prices; do not read a single year, prefer averages.
+#   3) INTERPOLATIONS (not flagged in the MPD file, detected here through constant differences/growth rates): population almost entirely interpolated between censuses or benchmarks for China 1820-1950 (including 1933-1950), India 1820-1900 and 1991-2017 (smooth growth), Italy 1820-1862; shorter segments for the United States (1821-1900 between decennial censuses), the United Kingdom (1821-1841), France (1825-1860). Italy GDP per capita 1856-1860 visibly interpolated linearly. Annual population 1820-1950 in general: treat as smoothed.
+#   4) BORDERS: the MPD in principle targets the present-day territory of countries, but historical sources sometimes cover another territory (England only before 1700; Centre-North Italy 1861-1871; Germany: border changes 1871, 1919, 1945, 1990; India before 1947: territory not stated in the file). Compare levels across these dates with caution.
+#   5) Source BREAKS at the splice dates above (e.g. France 1800/1820, Italy 1861/1871, China 1933/1952): the level may jump without reflecting a real change.
+#   6) Wars: real but poorly measured sharp falls (e.g. Germany 1945 = 7195, 1946 = 3534; France 1944 = 3861). China: GDP per capita missing 1939-1949.
+#   7) World: MPD aggregate computed "from all available GDP per capita and population estimates" (Regional data sheet); composition varies over time, especially before 1950. The other rows of the sheet (decades 1830-1910 outside the benchmarks) contain no World value.
+#   8) 2011 PPP dollars: useful for comparing living standards across space and time, but comparing levels between very distant countries (and before 1820) depends heavily on PPP linking choices; growth rates within one country are more robust than relative levels.
 country_code,country,year,gdp_per_capita,population_thousands,source_sheet
 FRA,France,1,956,5000,Full data
 FRA,France,1000,,6500,Full data

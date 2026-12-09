@@ -1,0 +1,76 @@
+% Appendix A, How do we know? How the quantities are calculated and how reliable they are.
+\chapter{How Do We Know? The Numbers and Their Uncertainty}
+\label{ch:mesure}
+
+\chapeau{No one measured France's GDP in 1700. Economic quantities are not read off an instrument: they are constructed, from surveys, registers, taxes and reconstructions, according to conventions, and then revised. This appendix explains what the book's curves are worth, and how to read them.}
+
+\section*{A thermometer that does not exist}
+
+A physicist measuring a temperature knows how precise the thermometer is. An economist giving the GDP of 1820 has no thermometer. He has a few indices of agricultural and industrial output, censuses, series of prices and wages, and a great many assumptions to fill the gaps. The number he publishes is the result of a calculation, sometimes of a full-blown model. It carries an uncertainty, which is almost never published with it.
+
+This does not mean that all numbers are equally good, or that we know nothing. It means that for each curve, we need to know where it comes from and what it can tell us. That is the purpose of this appendix.
+
+\section{Reliability depends mostly on the period}
+
+The first rule is simple: the further back in time, the less certain the numbers. Three ages of measurement can be distinguished.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+\textbf{Period} & \textbf{How the numbers are obtained} & \textbf{Reliability} \\
+\midrule
+Since 1949 & Official national accounts from INSEE, surveys, registers & Good \\
+1820--1950 & Reconstructions by economic historians, from production indices, censuses, tax data & Medium \\
+Before 1820 & Indirect estimates: wages, prices, urbanization, population & Low \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Since 1949}, France has had complete national accounts. Their figures are revised, sometimes by a few tenths of a point, and they rest on known conventions. They can be read with confidence, as long as one knows what they measure.
+
+\textbf{From 1820 to 1950}, the numbers are reconstructions. Economic historians, such as Angus Maddison for the world or Jean-Claude Toutain for France, gathered the available data after the fact and assembled them into continuous series. The trends and growth rates are fairly reliable. The levels much less so.
+
+\textbf{Before 1820}, only indirect estimates are available. For example, the share of peasants is inferred from the share of town dwellers, or income per person from wages and wheat prices. These are orders of magnitude.
+
+\section{Each variable has its weak point}
+
+The second rule: some variables are more solid than others, whatever the period.
+
+\textbf{Population} is one of the most reliable series: baptisms and burials were counted in parish registers, then inhabitants in censuses, since 1801 in France. Fossil \textbf{energy} is well recorded, because coal and oil pass through mines, ports and customs. But food, fodder and wood, which dominate before 1850, have to be estimated \parencite{kander2013power}.
+
+Other variables are more fragile. \textbf{Productivity} is the ratio of two quantities measured with error, output and hours: it inherits both errors. \textbf{Working hours} have only a few reference points before 1950 \parencite{huberman2007times}. \textbf{Wealth} depends on real estate and stock prices: when the stock market rises, capital “increases” without a single machine being built \parencite{piketty2014capitalback}.
+
+\begin{commentlesait}
+\textbf{Three examples from this book's data.}
+
+\textbf{The wage share in 1973 is 57, 66 or 69\%}, depending on whether, and how, the income of the self-employed (farmers, artisans, shopkeepers) is counted. All three numbers are right: they do not measure the same thing \parencite{insee2026cna}.
+
+\textbf{The share of the richest 10\% goes from 32\% in 1979 to 29\% in 1980.} This is not a tax revolution: it is a change of method. Before 1980, the series is based on tax returns; after, on national accounts distributed across households \parencite{garbinti2018income}. The grid in the conclusion leaves a gap at this point.
+
+\textbf{Investment in 1950 is 30\% or 18\% of GDP}, depending on whether one uses the historical database of \textcite{jorda2017macrofinancial} or the INSEE accounts. The two sources do not join up: for this date, only an order of magnitude is retained.
+\end{commentlesait}
+
+\section{One quantity can have several correct values}
+
+The third rule is the most surprising: a well-measured quantity can have several values, all correct, depending on its definition. Public spending is one example. It may or may not include pensions, interest on the debt, or the spending of local governments. The price of public services is another. Since schools and hospitals do not sell their services, they are valued at their cost: part of the rise in their relative price comes from this convention (Chapter~\ref{ch:services}).
+
+There is no single right answer. One has to choose a definition, state it, and stick to it.
+
+\section{The reading rules of this book}
+
+From all this come five rules, applied throughout the book.
+
+\begin{enumerate}
+\item \textbf{Read trends and orders of magnitude, not precise numbers.} “Agriculture goes from three quarters to 2\% of employment” is solid; “73.0\% in 1500” is not. Before 1900, rarely more than one or two significant figures are given.
+\item \textbf{Show reliability on the figures.} A single convention throughout the book: dots or dotted lines for indirect estimates, dashes for reconstructions, solid lines for official statistics.
+\item \textbf{Cross-check two sources when possible}, and show the gap rather than hide it.
+\item \textbf{Distinguish what is observed from what is modeled.} A series extended back into the past, or whose gaps have been filled, is partly the result of a model.
+\item \textbf{State which definition is used}, when a quantity has several.
+\end{enumerate}
+
+These precautions do not make history uncertain. The great movements this book tells, the end of agriculture, the takeoff of income with energy, the U-curve of capital, are visible whatever the source. It is the details that must be read with caution.
+
+\pourallerplusloin{%
+Jutta Bolt and Jan Luiten van Zanden, “Maddison-style estimates of the evolution of the world economy: A new 2023 update,” \emph{Journal of Economic Surveys}, 2024: how historical GDP figures are reconstructed.\\
+Thomas Piketty and Gabriel Zucman, “Capital is Back,” \emph{Quarterly Journal of Economics}, 2014: measuring wealth over three centuries.}

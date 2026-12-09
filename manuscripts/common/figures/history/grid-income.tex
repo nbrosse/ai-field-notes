@@ -1,6 +1,6 @@
-% Grille des grandes variables (2/2 : travail, revenu, dépense), observations seulement. France en bleu, autres pays en gris.
-% Deux figures de six panneaux (production ; travail, revenu et dépense), lisibles sans réduction.
-% Style des panneaux, légende et bandes des périodes : figures/_styles.tex. Données : en-têtes des CSV de data/.
+% Grid of the main variables (2/2: labor, income, spending), observations only. France in blue, other countries in gray.
+% Two figures of six panels (production; labor, income and spending), readable without scaling.
+% Panel style, legend and period bands: common/figures/styles.tex. Data: headers of the CSV files in data/.
 \def\ds{data/maddison.csv}
 \legendegrille\par\smallskip
 \begin{tikzpicture}
@@ -8,8 +8,8 @@
   group style={group size=2 by 3, horizontal sep=1.5cm, vertical sep=2.1cm},
   panneau,
 ]
-% --- Heures par travailleur -----------------------------------------------
-\nextgroupplot[title={Heures par travailleur\\[-0.3ex]{\normalfont\footnotesize heures par an}},
+% --- Hours per worker -----------------------------------------------------
+\nextgroupplot[title={\fren{Heures par travailleur\\[-0.3ex]{\normalfont\footnotesize heures par an}}{Hours per worker\\[-0.3ex]{\normalfont\footnotesize hours per year}}},
   haut, ymin=0, ymax=3600]
 \bandesperiodes \nomsperiodes
 \addplot[autres] table[x=year, y=United_Kingdom] {data/hours_long_run.csv};
@@ -18,18 +18,18 @@
 \addplot[fr est] table[x=year, y=h_est] {data/france_by_reliability.csv};
 \addplot[fr off] table[x=year, y=h_off] {data/france_by_reliability.csv};
 \node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1860,3170) {France};
-\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,800) {pas de données};
+\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,800) {\fren{pas de données}{no data}};
 
-% --- Part des salaires (INSEE) --------------------------------------------
-\nextgroupplot[title={Part des salaires ($wL/Y$), France\\[-0.3ex]{\normalfont\footnotesize \% de la valeur ajoutée hors indépendants}},
+% --- Wage share (INSEE) --------------------------------------------------
+\nextgroupplot[title={\fren{Part des salaires ($wL/Y$), France\\[-0.3ex]{\normalfont\footnotesize \% de la valeur ajoutée hors indépendants}}{Wage share ($wL/Y$), France\\[-0.3ex]{\normalfont\footnotesize \% of value added, excl.\ self-employed}}},
   haut, ymin=50, ymax=80]
 \bandesperiodes \nomsperiodes
 \addplot[france] table[x=year, y=economy_d1_va_excl_mixed] {data/wage_share.csv};
-\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,56) {pas de données};
+\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,56) {\fren{pas de données}{no data}};
 \node[font=\footnotesize\bfseries, anchor=south] at (axis cs:1982,72) {1982};
 
-% --- Part des 10 % les plus riches (WID) ----------------------------------
-\nextgroupplot[title={Part des 10 \% les plus riches\\[-0.3ex]{\normalfont\footnotesize \% du revenu national avant impôt}},
+% --- Share of the top 10% (WID) -----------------------------------------
+\nextgroupplot[title={\fren{Part des 10 \% les plus riches\\[-0.3ex]{\normalfont\footnotesize \% du revenu national avant impôt}}{Share of the top 10\%\\[-0.3ex]{\normalfont\footnotesize \% of pre-tax national income}}},
   ymin=0, ymax=60]
 \bandesperiodes
 \addplot[autres] table[x=year, y=us_annual] {data/top10_share.csv};
@@ -37,32 +37,32 @@
 \addplot[fr rec] table[x=year, y=top10_rec] {data/france_by_reliability.csv};
 \addplot[fr off] table[x=year, y=top10_off] {data/france_by_reliability.csv};
 \node[font=\footnotesize\bfseries, anchor=north] at (axis cs:1960,27) {France};
-\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1958,55) {États-Unis};
+\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1958,55) {\fren{États-Unis}{US}};
 
-% --- C, I, G en part du PIB (INSEE) ---------------------------------------
-\nextgroupplot[title={Emplois du PIB, France\\[-0.3ex]{\normalfont\footnotesize \% du PIB}},
+% --- C, I, G as a share of GDP (INSEE) ----------------------------------
+\nextgroupplot[title={\fren{Emplois du PIB, France\\[-0.3ex]{\normalfont\footnotesize \% du PIB}}{Uses of GDP, France\\[-0.3ex]{\normalfont\footnotesize \% of GDP}}},
   ymin=0, ymax=70]
 \bandesperiodes
 \addplot[serv] table[x=year, y=insee_c_households_y, discard if not={country}{FRA}] {data/gdp_uses.csv};
 \addplot[indus] table[x=year, y=insee_gfcf_y, discard if not={country}{FRA}] {data/gdp_uses.csv};
 \addplot[agri] table[x=year, y=insee_g_gov_consumption_y, discard if not={country}{FRA}] {data/gdp_uses.csv};
-\node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1940,57) {$C$ ménages};
+\node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1940,57) {\fren{$C$ ménages}{$C$ households}};
 \node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1940,24) {$I$};
-\node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1940,12) {$G$ (conso.)};
+\node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1940,12) {\fren{$G$ (conso.)}{$G$ (consumption)}};
 
-% --- Dépense publique totale (INSEE) --------------------------------------
-\nextgroupplot[title={Dépense publique totale, France\\[-0.3ex]{\normalfont\footnotesize \% du PIB, transferts compris}},
+% --- Total public spending (INSEE) --------------------------------------
+\nextgroupplot[title={\fren{Dépense publique totale, France\\[-0.3ex]{\normalfont\footnotesize \% du PIB, transferts compris}}{Total public spending, France\\[-0.3ex]{\normalfont\footnotesize \% of GDP, transfers included}}},
   ymin=0, ymax=70]
 \bandesperiodes
 \addplot[france] table[x=year, y=insee_public_spending_total_y, discard if not={country}{FRA}] {data/gdp_uses.csv};
-\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,20) {pas de données};
+\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,20) {\fren{pas de données}{no data}};
 
-% --- Prix relatifs --------------------------------------------------------
-\nextgroupplot[title={Prix services publics / biens\\[-0.3ex]{\normalfont\footnotesize France, 2015 = 1}},
-  ymin=0, ymax=1.2, y tick label style={/pgf/number format/.cd, fixed, precision=1, use comma}]
+% --- Relative prices ------------------------------------------------------
+\nextgroupplot[title={\fren{Prix services publics / biens\\[-0.3ex]{\normalfont\footnotesize France, 2015 = 1}}{Price of public services / goods\\[-0.3ex]{\normalfont\footnotesize France, 2015 = 1}}},
+  ymin=0, ymax=1.2, y tick label style={/pgf/number format/.cd, fixed, precision=1, /tikz/lang numbers}]
 \bandesperiodes
 \addplot[france] table[x=year, y=ratio_OQ_over_C, discard if not={country}{FR}] {data/relative_prices.csv};
-\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,0.6) {pas de données};
+\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,0.6) {\fren{pas de données}{no data}};
 
 \end{groupplot}
 \end{tikzpicture}

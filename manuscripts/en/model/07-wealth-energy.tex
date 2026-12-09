@@ -1,0 +1,119 @@
+% Side calculations, with no feedback on the economy.
+\chapter{On the Side: Wealth, Energy, Cost}
+\label{ch:m-patrimoine}
+
+\chapeau{The model calculates three more things, which change nothing in the rest: the value of wealth, AI's electricity use and what AI costs. Wealth climbs when profits climb, because an asset is worth what it earns. Electricity and cost stay tiny: an hour of work done by AI costs about 15 cents, against about 44 euros for an employee. AI is not an energy revolution.}
+
+\section{A calculation on the side, with no feedback}
+
+The previous chapters form a loop: spending sets employment, and employment feeds back into spending. The block in this chapter sits outside the loop. It is calculated once the year is solved, and it changes neither spending nor employment.
+
+For wealth, this is a choice made for simplicity: owners do not spend more when their assets are worth more. For energy and cost, the reason is sturdier: AI does an hour of work for about 15 cents in 2025, and 2 cents in 2045, against about €44 for an employee. Even if it were off by a factor of 10, this cost would not matter.
+
+\section{Wealth is worth what it earns}
+
+\paragraph{The idea.} How much is an apartment rented out for €10,000 a year worth? If investments earn 5\% a year, it is worth about €200,000: that is the sum which, invested at 5\%, would bring in the same rent. The value of an asset is what it earns, divided by the \emph{return}, that is, what one euro invested earns each year. The model applies the same rule to the whole country's wealth: what earns is profits.
+
+National wealth is measured in \emph{years of national income}: wealth of 6.2 is worth six and one-fifth times what the country earns in a year. In 2025, profits make up 35\% of income ($1-s_L^0$) and wealth 6.2 years ($\beta^0$). From this we get the starting return:
+\[
+  r_0 = \frac{1-s_L^0}{\beta^0} = \frac{0.35}{6.2} \approx 5.6\%.
+\]
+
+\begin{pasapas}
+\textbf{If profits go from 35 to 50\% of income.} At the 2025 return, wealth is worth $0.35/0.056 = 6.2$ years of income. If profits rise to 50\% of income, wealth is worth $0.50/0.056 \approx 8.9$ years. The same assets are worth more because they earn more. This is roughly what happens in the “slow, captured” scenario around 2045, when the wage share hits its low point, barely above 50\%: if no profits went abroad, wealth would be worth 8.8 years there.
+\end{pasapas}
+
+\paragraph{The formula.}
+\[
+  \beta = \frac{(1-\omega) - f\,x}{r_0}.
+\]
+\begin{itemize}
+\item $\beta$ is national wealth, in years of income;
+\item $1-\omega$ is the profit share of spending, which is also income (Chapter~\ref{ch:m-boucle});
+\item $x$ is the share of “extra” profits, above the 2025 share, and $f$ is the \emph{leakage}, the share of these extra profits that goes to foreign owners;
+\item $r_0$ is the return, held at its 2025 level.
+\end{itemize}
+We subtract $f\,x$ because a profit paid abroad earns for foreign wealth: it does not enter the wealth of the French.
+
+\paragraph{What it implies.} Wealth follows the share of profits that stay in France (Figure~\ref{fig:m-principale}, Chapter~\ref{ch:m-scenarios}). Without AI, it stays at 6.2 years. In 2045, it is worth 6.5 years in the “slow, shared” scenario, 8.2 in “slow, captured,” 7.6 in “fast, captured,” and 6.2 in “fast, shared,” where the wage share has returned to 65\%. The fast scenarios go through an earlier peak: 8.0 years in 2030 in “fast, shared,” during the price pause, and 8.9 in 2035 in “fast, captured.” Leakage matters: in the captured scenarios, a quarter of the extra profits goes abroad. Without it, “slow, captured” would rise to 8.8 years in 2045 instead of 8.2. The extra profits are a \emph{rent}: an income drawn from a position, here using AI without cutting prices, and not from extra work. Capturing this rent does not benefit French wealth if it goes elsewhere.
+
+The formula does not capture what moves the return itself: interest rates, expectations, bubbles. It only says that, for a given return, more profits mean more wealth, and widening gaps in fortune.
+
+\begin{figure}[tbp]
+\centering
+\input{common/figures/model/extensions}
+\caption[AI's electricity use and cost]{\textbf{AI's electricity use and cost.} The scenarios keep the same colors as in Figure~\ref{fig:m-principale}; their legend is at bottom right. \emph{Top left}: AI's electricity use in each scenario, in TWh a year, with kWh per hour falling by 10\% a year. France uses 451\,TWh a year. \emph{Top right}: AI's electricity use in the “slow, captured” scenario, depending on the yearly fall in kWh per hour. \emph{Bottom left}: AI's cost per hour of work done (wear of chips and buildings, energy, operations), on a logarithmic scale: each tick mark multiplies by 100. The dotted horizontal line is the cost of an employee. The assumptions about kWh per hour are not scenarios: they are in black (central) and gray (high and low). Possible scenarios, not forecasts.}
+\label{fig:m-extensions}
+\end{figure}
+
+\section{From the hour of work to the gigawatt}
+
+\paragraph{The idea.} To find out what AI uses, we count the work it does, then the electricity of each hour of that work, then the capacity of the data centers needed to supply it, and finally what these centers cost. It is a chain of four links: hours, TWh, GW, billions of euros.
+
+\begin{reperes}
+\textbf{The kilowatt-hour} (kWh) is the energy a 1,000-watt appliance uses in one hour. A terawatt-hour (TWh) is a billion kWh. \textbf{The gigawatt} (GW) is a unit of power: a billion watts. A one-GW site running all year, 8,760 hours, would use 8.76\,TWh. \textbf{The utilization rate} $\mu$ says what share of that power is actually used on average.
+\end{reperes}
+
+\paragraph{The hours done by AI.} In the screen sector, $E_e$ people work $h$ times 1,500 hours a year, with a productivity $q_e$. They produce as much as $q_e E_e h \times 1{,}500$ hours of 2025. Humans do $E_e h \times 1{,}500$ of them; the rest is done by AI:
+\[
+  H_{\text{IA}} = (q_e - 1)\, E_e\, h \times 1{,}500 .
+\]
+In 2045, in the “slow, captured” scenario, $q_e \approx 2.45$, $E_e \approx 6.14$ million and $h \approx 1$: AI does $1.46 \times 6.14$ million $\times\,1{,}500 \approx 13$ billion hours, about one and a half times the hours of the sector's humans (9 billion).
+
+\paragraph{The TWh, the GW, the billions.} Each hour done by AI uses $k_0 = 0.1$\,kWh in 2025, cooling included, and this figure falls by $g = 10\%$ a year: $k(t) = k_0 (1-g)^{t-2025}$. Then
+\[
+  \text{TWh} = H_{\text{IA}}\,k(t), \qquad
+  \text{GW} = \frac{\text{TWh}}{8.76\,\mu}, \qquad
+  K_{\text{IA}} = \text{GW}\times I_{\mathrm{GW}}, \qquad
+  \text{annual cost} = \text{GW}\times A_{\mathrm{GW}} .
+\]
+\begin{itemize}
+\item $k(t)$: the kWh per hour of work done by AI, in year $t$;
+\item $\mu = 0.5$: the utilization rate of data centers;
+\item $I_{\mathrm{GW}} \approx$ €29bn: the investment needed (chips, building, grid) for one GW of site;
+\item $A_{\mathrm{GW}} \approx$ €6.6bn: what one GW of site costs each year, counting wear of chips and buildings, energy and operations.
+\end{itemize}
+These two costs come from Epoch AI \parencite{epoch2026tco}, scaled to the GW of site and converted into euros (Appendix~\ref{ch:m-parametres}).
+
+Continuing the 2045 example: $k(2045) = 0.1 \times 0.9^{20} \approx 0.012$\,kWh, hence $13 \times 0.012 \approx 0.16$\,TWh, or about 0.04\,GW. That amounts to about €1bn of chips and buildings, and a quarter of a billion euros of cost a year.
+
+\paragraph{The cost per hour.} If we divide the annual cost by the hours done, the volume drops out:
+\[
+  \text{cost per hour} = \frac{k(t)\, A_{\mathrm{GW}}}{8.76\,\mu}.
+\]
+
+\begin{pasapas}
+\textbf{An hour of work done by AI in 2025.}
+\begin{enumerate}
+\item A one-GW site running all year would supply 8.76\,TWh. Used at half capacity ($\mu = 0.5$), it supplies $8.76 \times 0.5 = 4.38$\,TWh, or 4.38 billion kWh.
+\item It costs $A_{\mathrm{GW}} = $ €6.6bn a year. So each kWh supplied costs $6.6 / 4.38 \approx$ €1.5. This is not the price of electricity: it is the price of the whole site (chips included), spread over each kWh it uses.
+\item An hour of work done by AI uses $k_0 = 0.1$\,kWh. So it costs $0.1 \times 1.5 \approx$ €0.15.
+\end{enumerate}
+An employee costs about €44 an hour in 2025, including employer contributions \parencite{eurostat_lc_lci_lev}. AI is nearly 300 times cheaper. With the 10\% yearly fall, it costs only 2 cents in 2045.
+\end{pasapas}
+
+\paragraph{What it implies.} The cost per hour depends on only two things: kWh per hour and the cost of a GW. Both are uncertain. The high assumption (1\,kWh per hour, with no fall) gives €1.5; the low assumption (0.005\,kWh), less than one cent. Even under the high assumption, the gap with the wage remains of the order of 30. So in the model, cost does not slow the diffusion of AI. The price charged by providers is higher: their margins are part of the leakage.
+
+\begin{commentlesait}
+\textbf{Where does 0.1\,kWh per hour come from?} From a construction, not a measurement. A simple query to an assistant uses about 0.3\,Wh: 0.24\,Wh measured by Google for the median Gemini query in May 2025 \parencite{elsworth2025measuring}, about 0.3\,Wh estimated for ChatGPT \parencite{you2025chatgpt}. A session with a coding agent uses much more: about 41\,Wh, or 138 simple queries, for the median session of a Claude Code user who did the calculation on his own logs, starting from the per-query estimate and admitting himself that it is very rough \parencite{couch2026electricity}. We assume that an hour of human work in front of a screen is equivalent to one to three sessions of this kind, or 41 to 123\,Wh: hence about 0.1\,kWh. This equivalence is the free parameter; the range runs from 0.005 to 1\,kWh. The 10\% yearly fall is an assumption. The International Energy Agency notes that energy per task has fallen by at least a factor of 10 a year in recent years; but the uses that are spreading, reasoning, agents, video, can use hundreds or thousands of times more per query than a simple question \parencite{iea2026keyquestions}. The net fall per hour of work lies somewhere in between.
+\end{commentlesait}
+
+\section{Orders of magnitude for electricity}
+
+In Figure~\ref{fig:m-extensions}, the top-right panel shows that everything depends on the fall in kWh. In the “slow, captured” scenario, with no fall, AI uses up to 1.6\,TWh in 2050; with a 10\% fall a year, at most 0.2\,TWh (in 2037); with 30\%, almost nothing. The scenario matters less: with a 10\% fall, AI uses at most 0.3\,TWh in the slow scenarios, 0.6 in “fast, captured” (in 2031) and 1.0 in “fast, shared” (in 2033): the more work AI does early, when each hour still uses a lot, the more it uses. These TWh need to be compared with what France uses:
+\begin{itemize}
+\item \textbf{France uses 451\,TWh of electricity a year} \parencite{rte2026bilan}. Its data centers use 5 to 10\,TWh of it; RTE, the grid operator, expects 21 to 32 in 2035 \parencite{rte2025bilan}. In the model, AI uses at most 1\,TWh a year with a 10\% fall in kWh, whatever the scenario. The high assumption (1\,kWh per hour, with no fall) would give about 16\,TWh in 2050 in the “slow, captured” scenario, and up to 28 in “fast, shared”: the order of magnitude of RTE's projections.
+\item \textbf{French uses, foreign sites.} According to ADEME, the French environment and energy agency, of about 105\,TWh used for French purposes in 2035, about 37\,TWh would be used in France \parencite{clik2026centres}. The model's TWh are French uses, not necessarily consumed in France.
+\item \textbf{Energy weighs little in the cost.} For an AI site, energy makes up about 7\% of the total annual cost (0.59 out of \$8.5bn per GW); chips, about 60\% \parencite{epoch2026tco}. The constraint is capital and grid connections (in early 2026, data center projects tracked by the government were seeking 28.6\,GW, of which 5.8\,GW were secured \parencite{minecon2026centres}), not the price of a kWh.
+\item \textbf{Announcements are flows, not stocks.} The €109bn announced at the AI summit of February 2025 \parencite{elysee2025ia} is gross investment, spread over several years, in chips that wear out in 5 years. Compared with national wealth (€20,196bn at the end of 2025) or with machinery and equipment (€831bn), it would make up at most 0.5\% and 13\% \parencite{insee2026patrimoine}, and much of this capital is foreign-owned.
+\end{itemize}
+
+\section{What to take away}
+
+\textbf{AI is not an energy revolution: it uses a little energy, it does not supply any.} Coal and then oil lifted a physical limit on production (\chapun{ch:charbon}); AI replaces labor with a little electricity and a lot of chips.
+
+\textbf{The value of AI capital comes from the profits it captures, not from the machines.} The model's physical capital stays at a few billion euros, at most twenty or so with no fall in kWh (up to about 190 under the high assumption, 1\,kWh per hour with no fall). The effect of margins on wealth, by contrast, is counted in years of national income: about 2 more years in the “slow, captured” scenario in 2045.
+
+\pourallerplusloin{
+\textcite{epoch2026tco} breaks down the cost of a one-gigawatt AI data center, item by item: it is the source of $I_{\mathrm{GW}}$ and $A_{\mathrm{GW}}$.\\
+\textcite{iea2026keyquestions} reviews the electricity use of data centers worldwide, and the rapid fall in energy per task.}

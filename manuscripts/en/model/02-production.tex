@@ -1,0 +1,127 @@
+% The diffusion of AI and the productivity of the screen sector.
+\chapter{Production: An S-Curve}
+\label{ch:m-production}
+
+\chapeau{A new technology does not spread all at once. It starts slowly, speeds up, then slows down when almost everyone has adopted it: this is an S-curve. The model assumes that AI takes over a growing share of screen work in this way, and from this it derives the sector's productivity. Two parameters set everything: the speed of diffusion, and the time AI saves on each task.}
+
+\section{What diffusion is}
+
+\textbf{Diffusion} is the way a technology spreads through a population: households, firms, or here, tasks. The first to adopt it are few. Then everyone sees their neighbors using it, and adoption speeds up. At the end, only a few latecomers remain, and it slows down. Plotted over time, the share of adopters traces an S.
+
+The personal computer is a good example. In the United States, 8\% of households had one in 1984, 15\% in 1989, 37\% in 1997, 51\% in 2000 and about 77\% in 2010 \parencite{file2013computer}. It took about 25 years to go from 10\% to 75\%. AI is moving faster. In France, the share of firms with at least 10 employees that use at least one AI technology rose from 6\% in 2023 to 10\% in 2024, then 18\% in 2025 \parencite{lefebvre2025tic,lefebvre2026tic}.
+
+But using AI is not the same as handing it your work. In Denmark, in 2023 and 2024, employees who used it reported that it saved them about 3\% of their time \parencite{humlum2025large}. In the United States, in spring 2026, AI assists with about 6\% of all working hours and saves 2.2\% of them, according to the employees themselves \parencite{bick2026timesavings}. These figures are rising fast, partly because AI itself is improving fast (Section~\ref{sec:m-fin2026}). What the model wants to track is the share of work actually done with AI. It rises much more slowly than the share of firms that have tried it.
+
+\section{The S-curve, step by step}
+
+\begin{reperes}
+\textbf{Exponential and logarithm.} The exponential $e^x$ multiplies by $e \approx 2.72$ each time $x$ increases by 1: $e^0 = 1$, and $e^{-x}$ tends to 0 as $x$ grows. The logarithm $\ln$ does the reverse: $\ln(e^x) = x$, and $\ln(a \times b) = \ln a + \ln b$.
+\end{reperes}
+
+The simplest S-curve is called the \textbf{logistic}. It is written
+\[
+  S(t) = \frac{1}{1 + e^{-\lambda\,(t - t_{1/2})}} ,
+\]
+where $t$ is the year, $t_{1/2}$ the year of the midpoint of diffusion, and $\lambda$ (“lambda”) the slope, which says how fast one goes from the bottom to the top of the S. At $t = t_{1/2}$, the exponential equals 1 and $S = 1/2$: half the way has been covered. Well before $t_{1/2}$, the exponential is very large and $S$ is close to 0. Well after, it is almost zero, and $S$ is close to 1.
+
+Rather than the slope $\lambda$, which says little, the model uses the \textbf{diffusion time} $\Delta$: the number of years to go from 10\% to 90\%. So we need to link $\lambda$ to $\Delta$.
+
+\begin{pasapas}
+\textbf{Where does $\ln 81$ come from?} Let us turn the formula around. From $S = 1/(1+e^{-\lambda(t-t_{1/2})})$, we get $1/S - 1 = e^{-\lambda(t-t_{1/2})}$, that is,
+\[
+  \ln\frac{S}{1-S} = \lambda\,(t - t_{1/2}).
+\]
+The ratio $S/(1-S)$ compares those who have adopted with those who have not yet done so. Its logarithm increases by exactly $\lambda$ each year: that is what makes the logistic simple.
+
+When $S = 10\%$, this logarithm equals $\ln(0.1/0.9) = -\ln 9$. When $S = 90\%$, it equals $\ln(0.9/0.1) = \ln 9$. Between the two, it increases by $\ln 9 - (-\ln 9) = 2 \ln 9 = \ln 81 \approx 4.39$. Since it increases by $\lambda$ a year, it takes $\ln 81 / \lambda$ years. For this time to be $\Delta$, we therefore need
+\[
+  \lambda = \frac{\ln 81}{\Delta}.
+\]
+With $\Delta = 20$ years, $\lambda = 4.39/20 \approx 0.22$: the ratio of adopters to non-adopters is multiplied by $e^{0.22} \approx 1.25$ each year. With $\Delta = 5$ years, $\lambda = 4.39/5 \approx 0.88$: it is multiplied by $e^{0.88} \approx 2.4$ each year.
+\end{pasapas}
+
+The model's S-curve is therefore written
+\[
+  S(t) = \frac{1}{1 + e^{-(t - t_{1/2})\,\ln 81 / \Delta}} ,
+\]
+with two settings, the two speeds of the scenarios (Chapter~\ref{ch:m-scenarios}): a \textbf{slow diffusion}, with $t_{1/2} = 2035$ and $\Delta = 20$ years, and a \textbf{fast diffusion}, with $t_{1/2} = 2029$ and $\Delta = 5$ years. The “slow, captured” scenario, used for the worked examples, has the slow diffusion.
+
+It can be computed by hand. Since $\lambda = \ln 81/20$, we have $e^{\lambda \times 5} = 81^{1/4} = 3$ and $e^{\lambda \times 10} = 81^{1/2} = 9$. In 2030, five years before the midpoint, $S = 1/(1+3) = 0.25$; in 2040, five years after, $S = 1/(1+1/3) = 0.75$. In 2045, $S = 1/(1+1/9) = 0.9$.
+
+\section{Starting from zero in 2025}
+
+A problem arises. With the slow diffusion, the logistic is not 0 in 2025: 2025 is ten years before the midpoint, and $S(2025) = 1/(1+9) = 0.1$ exactly. This is normal: ten years is half of $\Delta$, and the curve passes 10\% half a diffusion time before its midpoint. But the model starts from an economy with no AI, calibrated on the 2025 figures. So we rescale the curve so that it starts at 0 in 2025 and reaches 1 at the end:
+\[
+  a(t) = \frac{S(t) - S(2025)}{1 - S(2025)} .
+\]
+\begin{itemize}
+\item $a(t)$ is the \textbf{share of screen work done by AI} in year $t$, from 0 to 1;
+\item the numerator removes what was “already diffused” in 2025, so as to start from 0;
+\item the denominator stretches the rest, so that $a$ still tends to 1.
+\end{itemize}
+
+With the slow diffusion, $a = (S - 0.1)/0.9$. It is therefore $(0.25 - 0.1)/0.9 \approx 17\%$ in 2030, $(0.5 - 0.1)/0.9 \approx 44\%$ in 2035, 72\% in 2040 and 89\% in 2045. The rescaling has a small side effect: $a$ reaches one half around 2036 rather than in 2035, and goes from 10\% to 90\% in about 17 years rather than 20. For the fast diffusion ($\Delta = 5$ years, midpoint in 2029), $S(2025) \approx 0.03$ and the rescaling changes almost nothing.
+
+The left-hand part of Figure~\ref{fig:m-courbe-s} shows the document's two diffusions. Why 20 years and 5 years? If the share of firms using AI (from 6\% to 18\% in two years) were read as a logistic, the logarithm of $S/(1-S)$ would go from $-2.75$ to $-1.52$: a slope of about 0.6 a year, or $\Delta \approx 7$ years. The slow diffusion takes roughly three times that, 20 years, because a firm that uses AI still hands it only a small part of its work: the work handed to AI follows adoption with a delay, as with the computer. The fast diffusion takes 5 years, a little less than those 7 years: it assumes that firms adopting AI very quickly hand it whole tasks, for example with agents able to work on their own.
+
+\begin{figure}[t]
+\centering
+\input{common/figures/model/s-curve}
+\caption[The S-curve and productivity]{\textbf{The diffusion of AI and the productivity of the screen sector.} Left: the share of screen work done by AI, $a(t)$, rescaled to 0 in 2025, for the two speeds of the scenarios in Chapter~\ref{ch:m-scenarios}: the slow diffusion (an S-curve with its midpoint in 2035, from 10 to 90\% in 20 years; after rescaling, $a$ reaches one half around 2036 and takes about 17 years) and the fast diffusion (midpoint in 2029, in 5 years). Right: the resulting hourly productivity of the screen sector, for a maximum gain $\gamma = 3$. It rises more slowly than diffusion at first, and never exceeds $\gamma$.}
+\label{fig:m-courbe-s}
+\end{figure}
+
+\section{From time saved to productivity}
+
+It remains to go from diffusion to productivity. \textbf{Hourly productivity} is what one hour of work produces. We write it $q_e$ for the screen sector and $q_m$ for the hands-on sector, and both equal 1 in 2025.
+
+The idea is as follows. AI takes over a share $a$ of the screen sector's tasks. For these tasks, $\gamma$ times less human time is needed than before: someone still has to ask the question, check, correct, sign off. For the other tasks, nothing changes.
+
+\begin{pasapas}
+\textbf{The productivity of the 43 screen workers in 2035.} In 2025, the 43 people of the running example who work in front of a screen put in $43 \times 1{,}500 = 64{,}500$ hours a year. Let us count the time they need in 2035 to do the same work, in the “slow, captured” scenario: AI takes over $a = 44\%$ of the tasks, and does them $\gamma = 3$ times faster.
+\begin{itemize}
+\item The tasks handed to AI used to take $0.44 \times 64{,}500 = 28{,}380$ hours. They now take a third as long: $9{,}460$ hours.
+\item The others used to take $0.56 \times 64{,}500 = 36{,}120$ hours. They take just as long.
+\item In total, the same work requires $9{,}460 + 36{,}120 = 45{,}580$ hours.
+\end{itemize}
+One hour in 2035 therefore produces what $64{,}500/45{,}580 \approx 1.42$ hours produced in 2025: $q_e = 1.42$. Per hour, the time needed is $(1-a) + a/\gamma = 0.56 + 0.44/3 \approx 0.71$, and productivity is its inverse.
+
+The same work could be done by $45{,}580 / 1{,}500 \approx 30$ people instead of 43. What becomes of the other 13? That depends on prices and spending: this is the subject of the following chapters.
+\end{pasapas}
+
+In general, the time needed for work that took one hour in 2025 is $(1-a) + a/\gamma$, and productivity is its inverse:
+\[
+  q_e(t) = \frac{1}{\bigl(1 - a(t)\bigr) + a(t)/\gamma}, \qquad q_m = 1 .
+\]
+\begin{itemize}
+\item $q_e(t)$ is the hourly productivity of the screen sector in year $t$ (2025 = 1);
+\item $a(t)$ is the share of screen work done with AI, given by the S-curve;
+\item $\gamma$ is the \textbf{maximum gain}: how many times less human time a task handed to AI requires;
+\item $q_m$ is the productivity of the hands-on sector, which AI does not touch: it stays at 1.
+\end{itemize}
+There is no AI before 2025: $q_e(t) = 1$ if $t \le 2025$, and for every year in the “no AI” economy.
+
+\section{Why productivity levels off}
+
+When diffusion is complete ($a = 1$), the formula gives $q_e = \gamma$. Productivity therefore levels off at the maximum gain, not at infinity. That is the meaning of $\gamma$: even when AI does all the tasks, human time is still needed to request them, check them and answer for them. With the slow diffusion, $q_e$ is 1.42 in 2035, 1.93 in 2040, 2.45 in 2045 and 2.78 in 2050: it approaches 3 without reaching it. With the fast diffusion, it is already 2.97 in 2035.
+
+The formula has another, more surprising property. As long as diffusion is incomplete, it is the tasks AI does not do that limit the gain. Even if AI did its share instantly ($\gamma$ infinite), productivity in 2035 would be only $1/(1-0.44) \approx 1.79$, because 56\% of the work would still be done as before. Computer scientists know this result as Amdahl's law: speeding up one part of a job helps only in proportion to the place it takes up. That is why the right-hand curve in Figure~\ref{fig:m-courbe-s} rises more slowly than the left-hand one at first.
+
+What the formula does not capture: the new tasks that AI creates, the errors it introduces that have to be corrected, and jobs whose tasks are not all affected in the same way. The screen sector is treated as a single block.
+
+\section{How much does AI save?}
+
+The maximum gain $\gamma$ is the most uncertain parameter in this chapter. The four scenarios all take the same value, $\gamma = 3$ (a strong gain), so that their differences come only from sharing and speed. The sensitivity table (Table~\ref{tab:m-sensibilite}, Chapter~\ref{ch:m-scenarios}) also tries $\times 1.4$ (cautious) and $\times 5$ (very strong).
+
+\begin{commentlesait}
+\textbf{Gains measured task by task.} The most solid studies compare workers with and without AI, on the same tasks. In a call center with more than 5,000 agents, AI increases the number of problems solved per hour by 15\%, and by 34\% for novices \parencite{brynjolfsson2025generative}. In an experiment on writing professional texts, it cuts the time taken by 40\% \parencite{noy2023experimental}, which corresponds to $\gamma = 1/0.6 \approx 1.7$ for these tasks. These figures measure gains on selected tasks, with the AI available at the time of the studies.
+
+\textbf{Estimates for the whole economy.} They are much lower. For Daron Acemoglu, AI would add only about 0.07 points a year to productivity growth \parencite{acemoglu2025simple}. Philippe Aghion and Simon Bunel take a median of 0.68 points a year \parencite{aghion2024ai}. The cautious value, $\times 1.4$, is set to this order of magnitude: a 40\% gain on 47\% of jobs raises the productivity of the whole economy by about 15\% (by Amdahl's law: $1/(0.53 + 0.47/1.4) \approx 1.15$), which, spread over 25 years, comes to about 0.6 points a year.
+
+\textbf{The $\times 3$ and $\times 5$ values are assumptions.} They assume AI more capable than in the studies, taking over whole tasks rather than assisting with them. Nothing today allows us to confirm or rule them out. The model uses them to see what happens if the gain is strong, not because it is likely.
+\end{commentlesait}
+
+\pourallerplusloin{%
+\textcite{brynjolfsson2025generative}: the reference study on AI in a call center, with a result that matters for what follows: it is novices who gain the most.\\
+\textcite{humlum2025large}: in Denmark, AI is widely used, but its measured effects on working time and wages remained small, for the tools of 2023 and 2024. A useful counterpoint to gains measured in the lab.\\
+\textcite{acemoglu2025simple}: why the gain for the whole economy is much smaller than the gain per task.}

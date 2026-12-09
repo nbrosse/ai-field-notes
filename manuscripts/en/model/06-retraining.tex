@@ -1,0 +1,112 @@
+% The pace of moving between sectors, entry-level hiring.
+\chapter{Retraining and the Young}
+\label{ch:m-reconversion}
+
+\chapeau{When spending moves from the screen sector to the hands-on sector, jobs have to follow. But nobody becomes a care assistant or a roofer overnight. The model lets screen employment fall first through retirements that are not replaced, then through a limited number of moves to another sector, at the record pace of the rural exodus. When AI spreads slowly, that is enough, and it is the young who pay: AI shuts the entry door. When it spreads fast, it is no longer enough.}
+
+\section{A career lasts about 42 years}
+
+Take the 100 people in the labor force of the running example again. Of them, 43 work in front of a screen. If their ages are spread roughly evenly over a career of about 42 years, just one retires each year. So each year, one place opens up. Normally, a young person takes it. But if the screen sector has to lose one person that year, it only has to leave the place empty: nobody is laid off.
+
+The model uses this rule: each year, a share $\delta = 1/42$ of screen-sector workers retires. In 2025, the screen sector has 13.8 million jobs: about 330,000 people leave it each year. This is the figure that drives this whole chapter. If screen employment falls by less than 330,000 a year, the adjustment happens without layoffs. If it falls faster, people in mid-career have to move to another sector.
+
+An even age pyramid is a simplification, and 42 years is an order of magnitude. It is consistent with the contribution period required for a full pension, 43 years for people born in 1966 or later \parencite{cor2026rapport}, and with the observed flow: 718,000 people retired in 2024, about 2.3\% of the labor force, or one in 44 \parencite{drees2026effectifs}.
+
+\section{A ceiling taken from the rural exodus}
+
+How many people can move to another sector in a year? Nobody knows for AI. So the model takes the French historical record: that of the rural exodus. Between 1954 and 1964, agriculture's share of employment fell by 0.8 points a year. No other shift between sectors has been so fast in France: industry's share, at the height of deindustrialization, fell by 0.6 points a year (from 1977 to 1987). Applied to the model's 29.35 million jobs in 2025, 0.8 points comes to about 240,000 people a year; the model rounds it to 250,000.
+
+\begin{commentlesait}
+\textbf{The record, recalculated.} This figure is not copied from somewhere: it is recalculated from INSEE's national accounts (INSEE is the national statistics office), which give employment by industry since 1949 \parencite{insee2026emploi}. For agriculture and then for industry, we look for the 10-year period in which the share of employment fell fastest. We find 0.82 points a year for agriculture, from 1954 to 1964 (from 26.2\% to 18.0\% of employment), and 0.62 points a year for industry, from 1977 to 1987.
+\end{commentlesait}
+
+So the model sets a ceiling: at most $\rho = 0.25$ million moves between sectors a year, on top of retirements. This ceiling has two flaws. The rural exodus happened mostly between generations: the parents stayed, the children left \parencite{mendras1967fin}. So the ceiling counts young people who did not go into farming more than adults who left it. But the model already counts these young people separately, through retirements that are not replaced, and adds $\rho$ on top: the ceiling is therefore generous, since it counts the passage between generations twice. And yesterday's record is not a law: a country that prepares for it could do better.
+
+\section{Not replacing those who leave}
+
+Each year, the screen sector loses $\delta\,E_e(t-1)$ people to retirement, where $E_e(t-1)$ is its employment the year before. It hires young entrants to replace some of them. How many? Enough to reach its new employment $E_e(t)$, but never more than the number who left:
+\[
+J(t) = \min\Bigl(\delta E_e(t-1),\; \max\bigl(0,\; \delta E_e(t-1) + E_e(t) - E_e(t-1)\bigr)\Bigr).
+\]
+\begin{itemize}
+\item $J(t)$ is the number of young entrants hired into screen jobs in year $t$;
+\item $\delta E_e(t-1)$ is the number of retirements;
+\item $E_e(t) - E_e(t-1)$ is the change in screen employment: negative when it falls.
+\end{itemize}
+The middle term says: replace those who leave, minus the jobs lost. The $\max$ keeps hiring from going negative, and the $\min$ keeps it from exceeding retirements.
+
+\begin{pasapas}
+\textbf{Three years, three cases.}
+
+\emph{A slow decline.} The “slow, captured” scenario, in 2027. Screen employment goes from 13.561 to 13.285 million: it loses 0.276 million jobs. Retirements are $13.561/42 = 0.323$ million. Replace those who leave, minus the jobs lost: $J = 0.323 - 0.276 = 0.047$ million, or 47,000 young entrants instead of 330,000. Nobody is laid off.
+
+\emph{A fast decline.} Same scenario, in 2033. Screen employment goes from 11.21 to 10.67 million: it loses 0.54 million jobs. Retirements are only $11.21/42 = 0.267$ million. The calculation gives $0.267 - 0.54 < 0$: the $\max$ brings hiring back to zero. No young entrant gets in, and $0.54 - 0.267 \approx 0.27$ million people in post have to leave.
+
+\emph{A recovery.} The “fast, shared” scenario, in 2033. Prices have fallen, and screen employment rises again, from 7.80 to 8.15 million. Retirements are $7.80/42 = 0.186$ million. The middle term would be $0.186 + 0.35 \approx 0.54$, but the $\min$ brings it back to 0.186: those who leave are replaced, and the extra jobs are filled from among the unemployed, without limit.
+\end{pasapas}
+
+\section{How many jobs can the hands-on sector fill?}
+
+On the other side, the hands-on sector needs people. Who can take its new jobs? First, the young entrants who did not go into screen jobs: there are $\delta E_e(t-1) - J(t)$ of them. Then at most $\rho$ people who move to another sector in mid-career. This is the year's \emph{retraining capacity}. Hands-on employment cannot rise faster than that:
+\[
+E_m(t) = \min\Bigl(E_m^d(t),\; E_m(t-1) + \underbrace{\delta E_e(t-1) - J(t) + \rho}_{\text{retraining capacity}}\Bigr).
+\]
+\begin{itemize}
+\item $E_m^d(t)$ is the employment that spending demands from the hands-on sector (Chapter~\ref{ch:m-emploi});
+\item $E_m(t)$ is the employment it actually gets, the jobs filled;
+\item the difference, $M = E_m^d - E_m$, is the number of vacant jobs. The people who could fill them are waiting to retrain, and the model counts them as unemployed.
+\end{itemize}
+
+In 2031, in the “fast, shared” scenario, screen employment falls from 8.55 to 7.81 million. Retirements are $8.55/42 = 0.20$ million, and no young entrant is hired. The capacity is $0.20 + 0.25 = 0.45$ million. So the hands-on sector goes from 16.59 to 17.04 million jobs filled, while spending would demand 17.34 million: 0.30 million people are waiting. The wait then grows. From 2033, screen employment rises again and screen jobs once more hire all the young entrants who replace those who leave: the capacity falls to $\rho = 0.25$ million a year. In 2034, 1.22 million people are waiting. These people receive unemployment benefit instead of a wage, which cuts spending: this is step~7 of Chapter~\ref{ch:m-boucle}, solved as a fixed point.
+
+The model thus separates two kinds of unemployment. The first comes from demand: spending no longer pays for enough hours, because the gain stays in the margins. This is the unemployment of the “slow, captured” scenario: nobody there ever waits to retrain ($M = 0$), but unemployment reaches 22\% in 2035, then 30.9\% in 2045, because the hands-on sector demands hardly anyone extra. The second comes from retraining: the jobs exist, but nobody is ready to take them. This is the unemployment of the fast scenarios.
+
+\section{AI shuts the entry door}
+
+The clearest result of this chapter is not about those who have a job, but about those who do not have one yet. In all four scenarios, the adjustment goes first through entry-level hiring. Figure~\ref{fig:m-principale} shows this in its bottom-right panel (Chapter~\ref{ch:m-scenarios}).
+
+\begin{itemize}
+\item \textbf{No AI}: screen jobs hire about 330,000 young entrants a year, as many as leave.
+\item \textbf{Slow, shared.} Hiring drops right away in 2026 (117,000) and 2027 (73,000), rises back to 160,000 in 2028, then stops completely for 3 years, from 2035 to 2037. It then resumes, but at a lower level: about 197,000 a year in 2050.
+\item \textbf{Slow, captured.} Hiring drops to 94,000 in 2026, then stops for 17 years, from 2028 to 2044. It rises back to 143,000 a year in 2050.
+\item \textbf{Fast, shared.} Hiring stops from 2026, for 6 years, until 2031. It resumes quickly when prices fall: about 220,000 a year in 2050. But the halt comes with a wave of unemployment, described below.
+\item \textbf{Fast, captured.} Hiring stops for 9 years, from 2026 to 2034, and only rises back to 154,000 a year in 2050.
+\end{itemize}
+
+In total, from 2026 to 2050, compared with an economy without AI, about 6.0 million first hires into screen jobs are missing in the “slow, shared” scenario, 7.5 million in “slow, captured,” 4.2 million in “fast, shared” and 6.1 million in “fast, captured.” A 17-year halt means whole generations of graduates who do not start their careers where they expected to.
+
+So the question becomes less “how do we retrain the laid-off?” than “how do we redirect a generation, and fast?”: it is a question for schools and career guidance. And entry-level jobs were where people learned the trade: without them, there will later be a shortage of experienced professionals, the ones who know how to judge AI's work. The model, which treats the screen sector as a single block, does not see the new jobs that might appear within it.
+
+\begin{debat}
+\textbf{Like the rural exodus?} Adjustment through the generations recalls what happened in the countryside: farms disappeared as farmers retired, for lack of anyone to take them over \parencite{mendras1967fin}. But farmers' sons were heading for something better: a higher wage, the city, a status. Here, graduates would go into care, construction or retail, often less well paid and less respected. Going from accountant to care assistant changes the job, the status and often the pay, not just the skills. The risk is a fall in status, and the sense that the promise of education was broken. What AI does to entry-level hiring is starting to show. In Danish administrative records for 2023 and 2024, \textcite{humlum2025large} still found no measurable effect on earnings or hours in exposed occupations. Yet at the end of 2025, employment of 15- to 29-year-olds in IT services in France was down 7.4\% over one year, through fewer entry-level hires rather than through layoffs \parencite{insee2026ndcmars}; in the United States, employment of 22- to 25-year-olds in the most exposed occupations is about 19\% below that of their peers \parencite{brynjolfsson2026canaries}. This is exactly adjustment through the generations, even if nobody yet attributes it entirely to AI (Chapter~\ref{ch:m-scenarios}).
+\end{debat}
+
+\section{A fast scenario: retraining becomes the constraint}
+
+In the “fast, shared” scenario, the productivity of screen work triples, and most of it happens between 2027 and 2031. Prices fall after a short pause of 2 years, and then fully. According to Chapter~\ref{ch:m-boucle}, the wage share therefore returns to 65\%, and sharing the gains creates, in the end, no unemployment. Yet unemployment rises to 21.9\% in 2031.
+
+The reason is speed. In 2029, screen employment falls by 1.6 million in one year, or 6 points of total employment: more than seven times the record of the rural exodus. At first, these people are unemployed because spending does not demand them: with prices lagging, the gains of the last two years stay in the margins. Then prices fall, spending moves back toward the hands-on sector, and jobs open faster than they can be filled. In 2034 and 2035, 1.22 million hands-on jobs are vacant, and as many people are unemployed, waiting to retrain.
+
+To separate the two kinds of unemployment, we can run the model with one or the other removed:
+\begin{itemize}
+\item \textbf{With unlimited retraining}, only demand unemployment is left, caused by the pause. The peak would be 20.7\% (in 2030), and unemployment would return to 7.7\% by 2039.
+\item \textbf{With prices falling right away} ($R = 0$), only retraining unemployment is left. The peak would be only 11.8\% (in 2032), and unemployment would return to 7.7\% in 2037.
+\item \textbf{With both}, the peak is 21.9\% in 2031, and unemployment does not return to 7.7\% until 2044.
+\end{itemize}
+So retraining adds little to the peak, barely more than one point. But it adds a lot to the duration: in 2035, unemployment is still 15.8\%, instead of 9.0\% with unlimited retraining. It comes down slowly, at the pace of 250,000 retrainings a year: retirements are once again replaced in screen jobs, and no longer free up young entrants for the hands-on sector.
+
+The feedback effect plays a part too. The people who are waiting receive unemployment benefit instead of a wage, and spending falls by about 3\% in 2034 and 2035. Without this effect, spending would not fall, but the hands-on sector would demand more people: 1.89 million people would be waiting, and unemployment would be 16.4\% in 2034 instead of 17.3\%. So the feedback effect adds about one point net: it removes jobs through spending, but reduces the number of people waiting.
+
+Nearly twenty years of unemployment above its starting level, from 2026 to 2043, in a scenario where the gains nonetheless go to consumers: \textbf{with fast diffusion, it is retraining, and no longer just the sharing of the gains, that sets how long unemployment lasts.}
+
+\section{What history says about retraining adults}
+
+The ceiling of 250,000 a year assumes that adults can change sectors as fast as the children of farmers changed their lives. History calls for caution. In the Lorraine steel industry, the plans of the 1980s first sent the oldest workers into early retirement, from age 50 on 75\% of their wage, and retraining the others worked poorly: in 1983, of the 280 jobs created in the Longwy area, only seven were held by former steelworkers \parencite{raggi2018plan}. Those who do find a new job lose out for a long time. In the United States, workers with seniority laid off by distressed firms still earn about 25\% less a year several years later \parencite{jacobson1993earnings}. In France, workers laid off for economic reasons who find a new job have a monthly wage 15 to 20\% lower than it would have been, and they are nine times more likely to lose their job again \parencite{nafilyan2016lost}.
+
+Retraining seems to work better when it is tied to employers' real needs: training designed with the firms of a sector that is hiring. In the United States, randomized trials of these programs, aimed at low-paid workers, find wage gains of 12 to 34\% after training, and lasting ones. They come mainly from access to better-paid jobs, more than from a higher employment rate \parencite{katz2022sectoral}. This is good news for the model: the hands-on sector, care, construction, retail, is already short of workers. But it is also the model's limit. It treats the move from screen to hands-on as a simple shift, when this is probably where the real bottleneck lies: the job, the status and the pay all change at once.
+
+\pourallerplusloin{%
+\textcite{mendras1967fin}, \emph{La Fin des paysans} (The End of the Peasants): the rural exodus seen from the inside, and the adjustment between generations.\\
+\textcite{humlum2025large}: a large study of the effects of generative AI on jobs and wages, using Danish administrative data; small effects, for the tools of 2023 and 2024.\\
+\textcite{brynjolfsson2026canaries}: month-by-month tracking of young people's employment in AI-exposed occupations in the United States; the gap is widening, among young entrants only.\\
+“The Trente Glorieuses,” \chapun{ch:trente-glorieuses}: farmers leave the land, at the record pace used here as a ceiling.}

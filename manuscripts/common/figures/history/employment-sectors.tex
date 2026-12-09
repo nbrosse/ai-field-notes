@@ -1,7 +1,7 @@
-% Chapitre « Une société de paysans » : l'emploi par secteur, France 1400-2025 (fil rouge du livre), et l'agriculture britannique.
-% Données : data/history_employment.csv (scripts/derive_fig_h_emploi.py), dérivé de data/france_employment_by_sector.csv
-% et de data/countries_employment_by_sector.csv. Points : estimations indirectes ;
-% tirets : recensements reconstitués ; traits pleins : comptes nationaux (INSEE).
+% Chapter "A society of peasants": employment by sector, France 1400-2025 (the book's running example), and British agriculture.
+% Data: data/history_employment.csv (scripts/derive_figure_data.py), derived from data/france_employment_by_sector.csv
+% and data/countries_employment_by_sector.csv. Dots: indirect estimates;
+% dashes: reconstructed censuses; solid lines: national accounts (INSEE).
 \def\dsemploi{data/history_employment.csv}
 \begin{tikzpicture}
 \begin{axis}[
@@ -11,14 +11,14 @@
   ytick={0,20,40,60,80},
   x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
   y tick label style={font=\footnotesize},
-  ylabel={\% de l'emploi}, ylabel style={font=\footnotesize},
+  ylabel={\fren{\% de l'emploi}{\% of employment}}, ylabel style={font=\footnotesize},
   axis line style={texte2!60}, tick style={texte2!60},
   ymajorgrids, grid style={gray!18}, unbounded coords=discard,
   every axis plot/.append style={line width=1.3pt},
 ]
 \bandesperiodes
-\node[font=\scriptsize, text=texte2, anchor=north] at (axis cs:1847,89) {industrialisation};
-% Grande-Bretagne, agriculture (gris)
+\node[font=\scriptsize, text=texte2, anchor=north] at (axis cs:1847,89) {\fren{industrialisation}{industrialization}};
+% Great Britain, agriculture (gray)
 \addplot[autres, mark=*, mark size=1.2pt] table[x=year, y=gb_agri] {\dsemploi};
 % France
 \addplot[agri, only marks, mark=*, mark size=2pt] table[x=year, y=fr_agri_est] {\dsemploi};
@@ -29,13 +29,13 @@
 \addplot[indus] table[x=year, y=fr_ind_off] {\dsemploi};
 \addplot[serv] table[x=year, y=fr_serv_off] {\dsemploi};
 % Annotations
-\node[font=\footnotesize\bfseries, text=agri, anchor=south] at (axis cs:1500,75) {France : agriculture};
-\node[font=\footnotesize, anchor=north west, align=left] at (axis cs:1395,52) {1500 : environ\\3 actifs sur 4};
-\node[font=\footnotesize, text=texte2, anchor=north, align=center] at (axis cs:1720,30) {Grande-Bretagne :\\agriculture};
-\node[font=\footnotesize, anchor=south] (n1901) at (axis cs:1901,58) {1901 : 41\,\%};
+\node[font=\footnotesize\bfseries, text=agri, anchor=south] at (axis cs:1500,75) {\fren{France : agriculture}{France: agriculture}};
+\node[font=\footnotesize, anchor=north west, align=left] at (axis cs:1395,52) {\fren{1500 : environ\\3 actifs sur 4}{1500: about\\3 workers in 4}};
+\node[font=\footnotesize, text=texte2, anchor=north, align=center] at (axis cs:1720,30) {\fren{Grande-Bretagne :\\agriculture}{Great Britain:\\agriculture}};
+\node[font=\footnotesize, anchor=south] (n1901) at (axis cs:1901,58) {\fren{1901 : 41\,\%}{1901: 41\%}};
 \draw[line width=0.5pt] (n1901.south) -- (axis cs:1901,43);
-\node[font=\footnotesize\bfseries, text=serv, anchor=west] at (axis cs:2028,81) {services};
-\node[font=\footnotesize\bfseries, text=indus, anchor=west] at (axis cs:2028,17) {industrie};
-\node[font=\footnotesize\bfseries, text=agri, anchor=west, align=left] at (axis cs:2028,4) {agri.\\[-0.5ex]2\,\%};
+\node[font=\footnotesize\bfseries, text=serv, anchor=west] at (axis cs:2028,81) {\fren{services}{services}};
+\node[font=\footnotesize\bfseries, text=indus, anchor=west] at (axis cs:2028,17) {\fren{industrie}{industry}};
+\node[font=\footnotesize\bfseries, text=agri, anchor=west, align=left] at (axis cs:2028,4) {\fren{agri.\\[-0.5ex]2\,\%}{agri.\\[-0.5ex]2\%}};
 \end{axis}
 \end{tikzpicture}

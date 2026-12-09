@@ -1,23 +1,23 @@
-# Part du revenu national avant impot (pre-tax national income) detenue par les 10 % (p90p100) et 1 % (p99p100) les plus aises, adultes (20 ans et +),
-#   revenu partage a egalite au sein des couples (equal-split). France, Royaume-Uni, Allemagne, Etats-Unis, 1820-2025.
-# Source : World Inequality Database (WID.world), bulk download https://wid.world/bulk_download/wid_all_data.zip (version du 2026-11-24),
-#   fichiers WID_data_XX.csv / WID_metadata_XX.csv, consulte le 2026-11-25.
-# Variable WID : sptinc992j (s = part, ptinc = revenu national avant impot, 992 = adultes, j = equal-split), percentiles p90p100 et p99p100.
-# Unite : % du revenu national avant impot (converti depuis la fraction stockee par WID : 0,3384 -> 33,84).
-# References a citer : France 1900-2014 : Garbinti, Goupille-Lebret, Piketty (2018), "Income inequality in France, 1900-2014: Evidence from Distributional
-#   National Accounts (DINA)", Journal of Public Economics 162 ; 1980- : Bozio, Garbinti, Goupille-Lebret, Guillot, Piketty (2024), "Predistribution versus
-#   Redistribution: Evidence from France and the United States", AEJ: Applied 16(2) ; Europe : Blanchet, Chancel, Gethin (2022), AEJ: Applied ;
-#   Etats-Unis : Piketty, Saez, Zucman (2018), QJE 133(2) ; avant 1900 : Chancel & Piketty (2021), "Global Income Inequality 1820-2020",
-#   http://wid.world/document/longrunpaper/ et Chancel, Moshrif, Piketty, Xuereb (2023), WIL Technical Note 2023/01 ; mise a jour Europe :
+# Share of pre-tax national income held by the top 10 % (p90p100) and top 1 % (p99p100), adults (aged 20 and over),
+#   income split equally within couples (equal-split). France, United Kingdom, Germany, United States, 1820-2025.
+# Source: World Inequality Database (WID.world), bulk download https://wid.world/bulk_download/wid_all_data.zip (version of 2026-11-24),
+#   files WID_data_XX.csv / WID_metadata_XX.csv, accessed 2026-11-25.
+# WID variable: sptinc992j (s = share, ptinc = pre-tax national income, 992 = adults, j = equal-split), percentiles p90p100 and p99p100.
+# Unit: % of pre-tax national income (converted from the fraction stored by WID: 0.3384 -> 33.84).
+# References to cite: France 1900-2014: Garbinti, Goupille-Lebret, Piketty (2018), "Income inequality in France, 1900-2014: Evidence from Distributional
+#   National Accounts (DINA)", Journal of Public Economics 162; 1980-: Bozio, Garbinti, Goupille-Lebret, Guillot, Piketty (2024), "Predistribution versus
+#   Redistribution: Evidence from France and the United States", AEJ: Applied 16(2); Europe: Blanchet, Chancel, Gethin (2022), AEJ: Applied;
+#   United States: Piketty, Saez, Zucman (2018), QJE 133(2); before 1900: Chancel & Piketty (2021), "Global Income Inequality 1820-2020",
+#   http://wid.world/document/longrunpaper/ and Chancel, Moshrif, Piketty, Xuereb (2023), WIL Technical Note 2023/01; Europe update:
 #   Andreescu & Sodano (2026), https://wid.world/document/2026-dina-update-for-europe
-# type_annee : "repere" = 1820, 1850, 1880 seulement (estimations de reperes du long-run paper, tres incertaines, wid_data_quality faible) ; "annuel" sinon.
-# RUPTURES ET MISES EN GARDE :
-#   - Couverture annuelle : France 1900, 1910, puis 1915-2025 ; Royaume-Uni 1900, 1908-1960, 1962-2025 ; Etats-Unis 1900, 1910, 1913-2025 ;
-#     Allemagne 1871-1920, 1925-1930, 1932-1938, 1940, puis annees isolees 1949-1977, 1980-2025 (trous non combles ici).
-#   - Avant 1980 : series reconstruites a partir de la tendance des parts de revenu fiscal (statistiques fiscales) ; apres 1980 : DINA (fiscal + enquetes
-#     + comptes nationaux). Rupture de methode en 1980 (France : 32,1 % en 1979, 28,8 % en 1980).
-#   - France 2017-2024 : prolongement par les tabulations fiscales (ratio 2016 avant impot / fiscal). 2025 : provisoire (wid_data_quality = 1).
-#   - Allemagne : perimetre territorial non precise dans les metadonnees (a verifier). Royaume-Uni avant 1908, Allemagne avant 1949, Etats-Unis avant 1913, France avant 1900 : methodologie du long-run paper.
+# year_type: "benchmark" = 1820, 1850, 1880 only (benchmark estimates from the long-run paper, very uncertain, low wid_data_quality); "annual" otherwise.
+# BREAKS AND CAVEATS:
+#   - Annual coverage: France 1900, 1910, then 1915-2025; United Kingdom 1900, 1908-1960, 1962-2025; United States 1900, 1910, 1913-2025;
+#     Germany 1871-1920, 1925-1930, 1932-1938, 1940, then isolated years 1949-1977, 1980-2025 (gaps not filled here).
+#   - Before 1980: series reconstructed from the trend in fiscal income shares (tax statistics); after 1980: DINA (tax data + surveys
+#     + national accounts). Method break in 1980 (France: 32.1 % in 1979, 28.8 % in 1980).
+#   - France 2017-2024: extended using tax tabulations (2016 pre-tax / fiscal ratio). 2025: provisional (wid_data_quality = 1).
+#   - Germany: territorial coverage not stated in the metadata (to be checked). United Kingdom before 1908, Germany before 1949, United States before 1913, France before 1900: long-run paper methodology.
 country,year,top10_share,top1_share,year_type,wid_data_quality
 France,1820,50.9,19.7,benchmark,1
 France,1850,51.68,20.8,benchmark,1

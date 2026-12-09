@@ -1,38 +1,38 @@
-# Parts des emplois du PIB (consommation, investissement, depense publique) en % du PIB nominal, series annuelles.
-# Source 1 (colonnes insee_*, France seulement, 1949-2025) : INSEE, Comptes nationaux annuels base 2020, "Les comptes de la Nation en 2025",
-#   tableau 1.101 "Le produit interieur brut et ses composantes a prix courants", fichier
-#   https://www.insee.fr/fr/statistiques/fichier/8988797/T_1101_1103_fr.xlsx (onglet "T_1101 en niveau", telecharge le 2026-11-25),
-#   et tableau 3.201 "Depenses et recettes des administrations publiques (S13)", fichier
-#   https://www.insee.fr/fr/statistiques/fichier/8988845/t_3201_fr.xlsx (ligne "Total des depenses", 1959-2025, telecharge le 2026-11-25).
-#   Reference a citer : INSEE, Comptes nationaux annuels (base 2020), edition "Les comptes de la Nation en 2025" (fichiers dates du 2026-05-21 ; 2025 provisoire).
-# Source 2 (colonnes jst_*, FRA/DEU/GBR/USA, 1870-2020) : Jorda-Schularick-Taylor Macrohistory Database, release 6,
-#   fichier https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx (telecharge le 2026-11-25), variables iy, expenditure, gdp ;
+# Shares of the expenditure components of GDP (consumption, investment, public spending) in % of nominal GDP, annual series.
+# Source 1 (insee_* columns, France only, 1949-2025): INSEE, Comptes nationaux annuels base 2020, "Les comptes de la Nation en 2025",
+#   table 1.101 "Le produit interieur brut et ses composantes a prix courants" (GDP and its components at current prices), file
+#   https://www.insee.fr/fr/statistiques/fichier/8988797/T_1101_1103_fr.xlsx (sheet "T_1101 en niveau", downloaded 2026-11-25),
+#   and table 3.201 "Depenses et recettes des administrations publiques (S13)" (general government expenditure and revenue), file
+#   https://www.insee.fr/fr/statistiques/fichier/8988845/t_3201_fr.xlsx (row "Total des depenses", 1959-2025, downloaded 2026-11-25).
+#   Reference to cite: INSEE, Comptes nationaux annuels (base 2020), edition "Les comptes de la Nation en 2025" (files dated 2026-05-21; 2025 provisional).
+# Source 2 (jst_* columns, FRA/DEU/GBR/USA, 1870-2020): Jorda-Schularick-Taylor Macrohistory Database, release 6,
+#   file https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx (downloaded 2026-11-25), variables iy, expenditure, gdp;
 #   documentation https://www.macrohistory.net/app/download/9834516169/JST_documentationR6.pdf.
-#   Reference a citer : Jorda, O., Schularick, M. et Taylor, A. M. (2017), "Macrofinancial History and the New Business Cycle Facts",
+#   Reference to cite: Jorda, O., Schularick, M. and Taylor, A. M. (2017), "Macrofinancial History and the New Business Cycle Facts",
 #   NBER Macroeconomics Annual 2016, vol. 31, University of Chicago Press.
-# Concepts (tous en % du PIB, calcules par nous a partir des niveaux en milliards a prix courants, sauf jst_iy) :
-#   insee_c_menages_y = depense de consommation finale des menages (P3, S14B menages hors EI) / PIB (B1GQ) ;
-#   insee_c_isblsm_y = consommation finale des ISBLSM (P3, S15) / PIB ;
-#   insee_g_conso_apu_y = depense de consommation finale des administrations publiques (P3, S13 ; individuelle + collective) / PIB
-#     -> c'est le "G" de la comptabilite nationale (consommation publique), PAS la depense publique totale ;
-#   insee_conso_finale_y = consommation finale totale (P3) / PIB ;
-#   insee_fbcf_y = formation brute de capital fixe totale (P51G, tous secteurs y compris APU et menages-logement) / PIB ;
-#   insee_fbcf_apu_y = FBCF des administrations publiques (P51G, S13) / PIB ;
-#   insee_fbc_y = formation brute de capital = FBCF + variation des stocks (P52) + objets de valeur (P53) / PIB ;
-#   insee_x_y, insee_m_y = exportations (P6) et importations (P7) de biens et services / PIB
-#     (identite : conso_finale + fbc + x - m = 100) ;
-#   insee_depense_publique_totale_y = total des depenses des APU (S13 ; fonctionnement, transferts, interets, investissement) / PIB, 1959-2025
-#     (concept "depense publique" au sens courant, environ 57 % du PIB en 2024 ; inclut des elements imputes et des credits d'impots, cf. notes du tableau 3.201) ;
-#   jst_iy = variable iy de JST ("investment-to-GDP ratio") x 100 ; pour la France, FBCF nominale / PIB d'apres la documentation
-#     (1870-1918 et 1925-1950 Mitchell ; 1920-1924 attribue dans la documentation a van Meerten, ouvrage sur la Belgique : probable erreur de documentation ;
-#     1950-2020 FMI, IFS) ; manquants FRA 1919 et 1945 ;
-#   jst_depense_publique_y = expenditure / gdp x 100 (calcul par nous). ATTENTION : pour la France, expenditure = depenses de l'ADMINISTRATION CENTRALE
-#     (Mitchell, 1870-1977 ; OCDE secteur S1311, 1978-2020), hors administrations locales et securite sociale : ce n'est ni G ni la depense publique totale.
-#     Pour les autres pays, perimetre (central ou general) a verifier pays par pays dans la documentation JST.
-# Mises en garde : JST ne fournit pas de part de la consommation privee en valeur (seulement un indice reel rconsbarro) : pas de C/Y avant 1949 ici.
-#   JST et INSEE ne concordent pas autour de 1949-1950 (France, iy JST 1950 = 30,0 % contre FBCF/PIB INSEE = 18,3 %) : la serie JST d'avant 1950 et
-#   la jonction de 1950 sont fragiles ; de 1960 a 2020 jst_iy est proche de insee_fbcf_y/insee_fbc_y. Pas de ruptures de base dans les series INSEE
-#   (base 2020 retropolee depuis 1949). Annees 2023-2025 INSEE semi-definitives ou provisoires. Allemagne JST : frontieres de chaque epoque.
+# Concepts (all in % of GDP, computed by us from levels in billions at current prices, except jst_iy):
+#   insee_c_households_y = household final consumption expenditure (P3, S14B households excluding sole proprietors) / GDP (B1GQ);
+#   insee_c_npish_y = final consumption of NPISHs (P3, S15) / GDP;
+#   insee_g_gov_consumption_y = general government final consumption expenditure (P3, S13; individual + collective) / GDP
+#     -> this is the national accounts "G" (government consumption), NOT total public spending;
+#   insee_final_consumption_y = total final consumption (P3) / GDP;
+#   insee_gfcf_y = total gross fixed capital formation (P51G, all sectors including general government and household housing) / GDP;
+#   insee_gfcf_gov_y = GFCF of general government (P51G, S13) / GDP;
+#   insee_gcf_y = gross capital formation = GFCF + changes in inventories (P52) + valuables (P53) / GDP;
+#   insee_x_y, insee_m_y = exports (P6) and imports (P7) of goods and services / GDP
+#     (identity: final_consumption + gcf + x - m = 100);
+#   insee_public_spending_total_y = total general government expenditure (S13; operating costs, transfers, interest, investment) / GDP, 1959-2025
+#     ("public spending" in the everyday sense, about 57 % of GDP in 2024; includes imputed items and tax credits, see the notes to table 3.201);
+#   jst_iy = JST variable iy ("investment-to-GDP ratio") x 100; for France, nominal GFCF / GDP according to the documentation
+#     (1870-1918 and 1925-1950 Mitchell; 1920-1924 attributed in the documentation to van Meerten, a work on Belgium: probably a documentation error;
+#     1950-2020 IMF, IFS); missing FRA 1919 and 1945;
+#   jst_public_spending_y = expenditure / gdp x 100 (computed by us). WARNING: for France, expenditure = CENTRAL GOVERNMENT spending
+#     (Mitchell, 1870-1977; OECD sector S1311, 1978-2020), excluding local government and social security: it is neither G nor total public spending.
+#     For the other countries, the coverage (central or general government) must be checked country by country in the JST documentation.
+# Caveats: JST provides no share of private consumption in value terms (only a real index, rconsbarro): hence no C/Y before 1949 here.
+#   JST and INSEE disagree around 1949-1950 (France, JST iy 1950 = 30.0 % versus INSEE GFCF/GDP = 18.3 %): the JST series before 1950 and
+#   the 1950 splice are fragile; from 1960 to 2020 jst_iy is close to insee_gfcf_y/insee_gcf_y. No base breaks in the INSEE series
+#   (2020 base backcast to 1949). INSEE years 2023-2025 semi-final or provisional. Germany in JST: borders of each period.
 country,year,insee_c_households_y,insee_c_npish_y,insee_g_gov_consumption_y,insee_final_consumption_y,insee_gfcf_y,insee_gfcf_gov_y,insee_gcf_y,insee_x_y,insee_m_y,insee_public_spending_total_y,jst_iy,jst_public_spending_y
 FRA,1870,,,,,,,,,,,10.19,13.23
 FRA,1871,,,,,,,,,,,9.15,12.88

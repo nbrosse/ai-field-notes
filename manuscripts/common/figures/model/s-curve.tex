@@ -1,18 +1,18 @@
-% La courbe en S de la diffusion, et la productivité qui en résulte, pour les deux vitesses des scénarios.
-% Données : data/model_figure_prices.csv (scripts/modele_ia.py).
+% The S-curve of diffusion, and the resulting productivity, for the two speeds of the scenarios.
+% Data: data/model_figure_prices.csv (scripts/ai_model.py).
 \def\dpx{data/model_figure_prices.csv}
 \begin{tikzpicture}
 \begin{groupplot}[modele panneau,
   group style={group size=2 by 1, horizontal sep=1.5cm},
   width=7.9cm, height=5.8cm]
-\nextgroupplot[title={La diffusion $a(t)$\\[-0.3ex]{\normalfont\footnotesize part du travail écran faite par l'IA}},
-  ymin=0, ymax=1.05, ytick={0,0.1,0.5,0.9,1}, yticklabels={0,10\,\%,50\,\%,90\,\%,100\,\%},
+\nextgroupplot[title={\fren{La diffusion $a(t)$\\[-0.3ex]{\normalfont\footnotesize part du travail écran faite par l'IA}}{Diffusion $a(t)$\\[-0.3ex]{\normalfont\footnotesize share of screen work done by AI}}},
+  ymin=0, ymax=1.05, ytick={0,0.1,0.5,0.9,1}, yticklabels={0,\fren{10\,\%}{10\%},\fren{50\,\%}{50\%},\fren{90\,\%}{90\%},\fren{100\,\%}{100\%}},
   legend to name=legcourbes, legend columns=2, legend style={fill=none, /tikz/every even column/.append style={column sep=1.2em}}]
 \addplot[black] table[x=year, y=a_slow] {\dpx};
-\addlegendentry{lente : moitié en 2035, 20 ans}
+\addlegendentry{\fren{lente : moitié en 2035, 20 ans}{slow: half in 2035, 20 years}}
 \addplot[black, sc vite] table[x=year, y=a_fast] {\dpx};
-\addlegendentry{rapide : moitié en 2029, 5 ans}
-\nextgroupplot[title={La productivité $q_e(t)$\\[-0.3ex]{\normalfont\footnotesize secteur écran, 2025 = 1}},
+\addlegendentry{\fren{rapide : moitié en 2029, 5 ans}{fast: half in 2029, 5 years}}
+\nextgroupplot[title={\fren{La productivité $q_e(t)$\\[-0.3ex]{\normalfont\footnotesize secteur écran, 2025 = 1}}{Productivity $q_e(t)$\\[-0.3ex]{\normalfont\footnotesize screen sector, 2025 = 1}}},
   ymin=1, ymax=3.2, ytick={1,1.5,2,2.5,3}]
 \addplot[black] table[x=year, y=q_slow] {\dpx};
 \addplot[black, sc vite] table[x=year, y=q_fast] {\dpx};

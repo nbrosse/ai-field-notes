@@ -1,25 +1,25 @@
-# Partage de la valeur ajoutee en France : part des remunerations des salaries dans la valeur ajoutee brute, en %, 1949-2025.
-# Source : INSEE, Comptes nationaux annuels base 2020, "Les comptes de la Nation en 2025" :
-#   tableau 4.101 "Principaux ratios des comptes des societes non financieres (S11) et des entreprises individuelles non financieres (S14AA)",
-#   fichier https://www.insee.fr/fr/statistiques/fichier/8988829/T_4101_fr.xlsx ;
-#   tableau 1.107 "Partage de la valeur ajoutee brute a prix courants" (economie totale S1), fichier
-#   https://www.insee.fr/fr/statistiques/fichier/8988797/T_1107_fr.xlsx (telecharges le 2026-11-25).
-#   Reference a citer : INSEE, Comptes nationaux annuels (base 2020), edition "Les comptes de la Nation en 2025" (fichiers dates du 2026-05-21).
-# Colonnes :
-#   snf_d1_va = societes non financieres (S11) : remuneration des salaries (D1, salaires bruts + cotisations employeurs) / VA brute (ratio publie par l'INSEE) ;
-#   snf_taux_marge = S11 : excedent brut d'exploitation / VA brute (ratio publie ; complement = D1 + impots nets sur la production) ;
-#   enf_d1_va = entreprises non financieres (S11 + entreprises individuelles S14AA) : D1 / VA brute (ratio publie) ;
-#   eco_d1_va = economie totale : D1 / VA brute (calcul par nous ; non corrige des non-salaries, donc biaise vers le bas quand les independants pesent lourd) ;
-#   eco_d1_va_hors_rm = economie totale : D1 / (VA brute - revenu mixte brut B3G) (calcul par nous) : correction des non-salaries par exclusion
-#     du revenu mixte (equivaut a supposer que la VA des independants se partage comme celle du reste de l'economie) ;
-#   eco_d1_va_cf_hors_rm = D1 / (VA brute - impots sur la production D29 + subventions D39 - revenu mixte) : idem, VA au cout des facteurs (calcul par nous) ;
-#   eco_rm_va = revenu mixte brut / VA brute de l'economie totale (poids des independants), pour information.
-# Mises en garde : la VA de l'economie totale inclut l'EBE des menages proprietaires de leur logement (loyers imputes) et la VA des APU
-#   (dont l'EBE se reduit a la consommation de capital fixe) : la part D1/VA totale n'est pas une part "capital-travail" pure.
-#   Le perimetre des SNF change dans le temps (incorporation progressive des entreprises individuelles : leur poids dans la VA des ENF passe
-#   de 45 % en 1949 a 8 % en 2024), d'ou l'interet de la serie ENF. Les ratios S11 ne corrigent pas les remunerations des dirigeants
-#   salaries. Les niveaux different de ceux des bases anterieures (base 2014 et avant). Annees 2023-2025 semi-definitives ou provisoires.
-#   Correction par imputation d'un salaire moyen aux non-salaries non calculee faute de serie d'emploi salarie/non salarie depuis 1949 dans les fichiers telecharges.
+# Value-added split in France: share of compensation of employees in gross value added, in %, 1949-2025.
+# Source: INSEE, Comptes nationaux annuels base 2020, "Les comptes de la Nation en 2025":
+#   table 4.101 "Principaux ratios des comptes des societes non financieres (S11) et des entreprises individuelles non financieres (S14AA)" (main ratios for non-financial corporations and non-financial sole proprietorships),
+#   file https://www.insee.fr/fr/statistiques/fichier/8988829/T_4101_fr.xlsx;
+#   table 1.107 "Partage de la valeur ajoutee brute a prix courants" (split of gross value added at current prices) (total economy S1), file
+#   https://www.insee.fr/fr/statistiques/fichier/8988797/T_1107_fr.xlsx (downloaded 2026-11-25).
+#   Reference to cite: INSEE, Comptes nationaux annuels (base 2020), edition "Les comptes de la Nation en 2025" (files dated 2026-05-21).
+# Columns:
+#   nfc_d1_va = non-financial corporations (S11): compensation of employees (D1, gross wages + employer contributions) / gross VA (ratio published by INSEE);
+#   nfc_margin_rate = S11: gross operating surplus / gross VA (published ratio; complement = D1 + net taxes on production);
+#   unincorporated_d1_va = non-financial enterprises (S11 + sole proprietorships S14AA): D1 / gross VA (published ratio);
+#   economy_d1_va = total economy: D1 / gross VA (computed by us; not adjusted for the self-employed, hence biased downward when the self-employed weigh heavily);
+#   economy_d1_va_excl_mixed = total economy: D1 / (gross VA - gross mixed income B3G) (computed by us): adjustment for the self-employed by excluding
+#     mixed income (equivalent to assuming that the VA of the self-employed is split like that of the rest of the economy);
+#   economy_d1_va_fc_excl_mixed = D1 / (gross VA - taxes on production D29 + subsidies D39 - mixed income): same, VA at factor cost (computed by us);
+#   economy_mixed_va = gross mixed income / gross VA of the total economy (weight of the self-employed), for information.
+# Caveats: total-economy VA includes the operating surplus of owner-occupier households (imputed rents) and the VA of general government
+#   (whose operating surplus reduces to consumption of fixed capital): the D1/total VA share is not a pure "capital-labour" share.
+#   The scope of non-financial corporations changes over time (gradual incorporation of sole proprietorships: their weight in the VA of non-financial enterprises falls
+#   from 45 % in 1949 to 8 % in 2024), hence the value of the unincorporated_d1_va series. The S11 ratios do not adjust for the compensation of salaried
+#   executives. Levels differ from those of earlier bases (2014 base and before). Years 2023-2025 semi-final or provisional.
+#   Adjustment by imputing an average wage to the self-employed not computed, for lack of a salaried/self-employed employment series since 1949 in the downloaded files.
 year,nfc_d1_va,nfc_margin_rate,unincorporated_d1_va,economy_d1_va,economy_d1_va_excl_mixed,economy_d1_va_fc_excl_mixed,economy_mixed_va
 1949,69.04,29.76,45.76,50.00,70.70,72.25,29.28
 1950,65.32,33.31,43.52,48.26,68.03,69.58,29.06

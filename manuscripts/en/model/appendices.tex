@@ -1,0 +1,121 @@
+% Technical appendices: all the equations, the parameters and their sources.
+\chapter{All the Equations}
+\label{ch:m-equations}
+
+Here is the complete model, in the order in which a year $t$ is computed. The symbols are those of the glossary (Appendix~\ref{ch:m-glossaire}). The hourly wage is 1, prices in 2025 are 1, and jobs are in millions of people.
+
+\paragraph{0. Calibration, once and for all.} With $E_0 = N(1-u_0)$ jobs in 2025 and $D_0 = v_0 E_0$, autonomous spending is
+\[
+  v_0 = \frac{1}{s_L^0}, \qquad
+  Z = D_0\bigl(1 - c_w s_L^0 - c_k(1-s_L^0)\bigr) - c_w\, b\,(N - E_0).
+\]
+We also write $Z_0$ for this 2025 value. In the stabilizer test only (Chapter~\ref{ch:m-scenarios}), autonomous spending becomes $Z_t = Z_0\bigl(1 + \kappa \max(0,\; u_{t-1} - u_0)\bigr)$; everywhere else, $\kappa = 0$ and $Z_t = Z_0$.
+
+\paragraph{1. Production.}
+\[
+  S(t) = \frac{1}{1+e^{-(t-t_{1/2})\ln 81/\Delta}}, \qquad
+  a(t) = \frac{S(t)-S(2025)}{1-S(2025)}, \qquad
+  q_e(t) = \frac{1}{(1-a) + a/\gamma}, \qquad q_m = 1.
+\]
+Before 2025 and without AI, $q_e(t) = 1$: $a$ is only computed from 2026 on.
+
+\paragraph{2. Prices and value added per hour.}
+\[
+  p_e(t) = q_e(t-R)^{-\theta}, \qquad p_m = 1, \qquad v_i = v_0\, p_i\, q_i \quad (i = e, m).
+\]
+
+\paragraph{3. Split of spending, wage share, hours.}
+\[
+  \sigma_e = \frac{\sigma_0\, p_e^{1-\varepsilon}}{\sigma_0\, p_e^{1-\varepsilon} + (1-\sigma_0)\, p_m^{1-\varepsilon}}, \quad
+  \sigma_m = 1-\sigma_e, \quad
+  \omega = \frac{\sigma_e}{v_e} + \frac{\sigma_m}{v_m}, \quad
+  h = \Bigl(\frac{1}{\omega}\Bigl[\frac{\sigma_e q_e}{v_e} + \frac{\sigma_m q_m}{v_m}\Bigr]\Bigr)^{-\eta}.
+\]
+The term in parentheses in $h$ is average productivity $\bar q$, weighted by each sector's hours.
+
+\paragraph{4. Extra profits.}
+\[
+  x = \max\bigl(0,\; (1-\omega) - (1-s_L^0)\bigr).
+\]
+
+\paragraph{5. Spending, when $M$ people are waiting to retrain.}
+\[
+  D = \frac{c_w\, b\, h\, N \;-\; c_w (1-b)\, h\, M \;+\; Z}
+           {1 - c_w\,\omega(1-b) - c_w\,\tau(1-f)\,x - c_k\bigl[(1-\omega) - f x - \tau(1-f) x\bigr]}.
+\]
+It comes from $D = c_w[\text{wages} + \text{benefits} + \text{redistribution}] + c_k[\text{profits kept}] + Z$, with wages $\omega D - hM$ and benefits $b\,h\,(N - \omega D/h + M)$: each person waiting receives $b\,h$ instead of $h$.
+
+\paragraph{6. Jobs demanded.}
+\[
+  E^{d} = \frac{\omega D}{h}, \qquad E_e = \frac{\sigma_e D}{v_e\, h}, \qquad E_m^{d} = \frac{\sigma_m D}{v_m\, h}.
+\]
+If $E^d > N$, employment hits its ceiling: $E^d = N$ and $D = N h/\omega$.
+
+\paragraph{7. Retraining} (from 2026 on; in 2025, $M = 0$).
+\[
+  J = \min\Bigl(\delta E_e(t-1),\; \max\bigl(0,\; \delta E_e(t-1) + E_e - E_e(t-1)\bigr)\Bigr),
+\]
+\[
+  E_m = \min\bigl(E_m^{d},\; E_m(t-1) + \delta E_e(t-1) - J + \rho\bigr), \qquad
+  M = E_m^{d} - E_m .
+\]
+$E_m(t-1)$ is the previous year's \emph{filled} hands-on employment. Steps 5 to 7 are repeated starting from $M = 0$ until $M$ no longer moves (a fixed point). Each round multiplies the gap by $-(\sigma_m/v_m)\,c_w(1-b)/\text{denominator}$, about $-0.5$ in 2034 and 2035 in “fast, shared,” when the wait is longest: the sequence oscillates and converges.
+
+\paragraph{8. Employment and unemployment.}
+\[
+  E = E^{d} - M, \qquad u = 1 - \frac{E}{N}.
+\]
+
+\paragraph{9. Real consumption.}
+\[
+  C = \frac{c_w\,\bigl[h E + b\,h\,(N-E) + \tau(1-f)\,x\,D\bigr]}{P}, \qquad
+  P = \bigl(\sigma_0\, p_e^{1-\varepsilon} + (1-\sigma_0)\, p_m^{1-\varepsilon}\bigr)^{1/(1-\varepsilon)},
+\]
+where $P$ is the price index of the two services (with $\varepsilon = 1$, $P = p_e^{\sigma_0}$).
+
+\paragraph{10. On the side: wealth, energy, cost.} With no feedback on the previous steps:
+\[
+  r_0 = \frac{1-s_L^0}{\beta^0}, \qquad \beta = \frac{(1-\omega) - f\,x}{r_0}, \qquad
+  H_{\text{IA}} = (q_e - 1)\, E_e\, h \times 1{,}500, \qquad k(t) = k_0(1-g)^{t-2025},
+\]
+\[
+  \text{TWh} = H_{\text{IA}}\, k(t), \qquad
+  \text{GW} = \frac{\text{TWh}}{8.76\,\mu}, \qquad
+  K_{\text{IA}} = \text{GW}\, I_{\mathrm{GW}},
+\]
+\[
+  \text{annual cost} = \text{GW}\, A_{\mathrm{GW}}, \qquad
+  \text{cost per hour} = \frac{k(t)\, A_{\mathrm{GW}}}{8.76\,\mu}.
+\]
+
+\chapter{The Parameters and Their Sources}
+\label{ch:m-parametres}
+
+Reliability: \note{A} primary source read; \note{B} secondary summary; \note{C} weak, or a construction.
+
+{\footnotesize
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Parameter & Value & Source \\
+\midrule
+\endhead
+$\sigma_0$, share of the screen sector & 0.47 & High assumption: from 5 to 60\% of jobs exposed depending on the study \parencite{tresor2026ia}; 34\% in rich countries \parencite{gmyrek2025genai}, about 60\% in advanced economies \parencite{cazzaniga2024genai} \note{C} \\
+$\gamma$, maximum gain & ×3 in the scenarios and the levers; ×1.4 and ×5 in the sensitivity table & ×1.4 $\approx$ +0.7 points of productivity per year \parencite{aghion2024ai} \note{B}; gains per task of +14 to +67\% (40\% less time) \parencite{brynjolfsson2025generative,noy2023experimental} \note{A}; ×3 and ×5: assumptions \\
+$t_{1/2}$, $\Delta$, diffusion & Slow: 2035; 20 years. Fast: 2029; 5 years & The personal computer: about 25 years from 10 to 75\% (United States) \parencite{file2013computer}; AI in French companies with 10 or more employees: 6\% (2023), 18\% (2025), INSEE \parencite{lefebvre2025tic,lefebvre2026tic} \note{A} \\
+$\varepsilon$, elasticity & 0.4 (1.2 in the sensitivity table) & From almost 0 to 0.85 depending on the measure (0.26 and 0.57 in Comin et al.) \parencite{comin2021structural,herrendorf2013two} \note{A} \\
+$\theta$, $R$, sharing and delay & Shared: $\theta = 1$, $R = 2$ years; captured: $\theta = 0.5$, $R = 10$ years; competition lever: $\theta = 1$, $R = 5$ years. Sensitivity table: $R$ = 0, 5 or 20 years; $\theta$ = 0 or 1 & Assumptions. Historical benchmark: Engels' pause, about half a century of wages lagging behind productivity in Britain (1780--1840, the core between 1800 and 1830; \chapun{ch:charbon}) \parencite{allen2009engels} \note{C} \\
+$c_w$, $c_k$ & 0.9; 0.6 ($c_k$: 0.5 and 0.8 in the sensitivity table) & Gap of 0.3 for France \parencite{onaran2014income} \note{A}; the levels are less certain \\
+$b$, benefit & 0.4 of the wage & 72\% of the former net wage on average \parencite{unedic2026assurance} \note{B}; 32\% of registered jobseekers not eligible for benefits at the end of 2025 \parencite{francetravail2026indemnisables} \note{A}; 0.4: order of magnitude \\
+$\tau$, redistribution & 0 in the scenarios; 0.3 (redistribution lever); 0.5 as a variant & Assumption \\
+$\eta$, free time & 0 in the scenarios; 0.2 (work-sharing lever) & France 1950--2023: hours per person from 2,350 to 1,490, hourly productivity $\times$8.2, hence $\eta \approx 0.22$ \parencite{huberman2007times,bergeaud2016productivity} \note{B} \\
+$f$, leakage & Shared: 0; captured: 0.25; 0.5 in the sensitivity table & Large companies spend about €66bn a year on cloud and software, of which 83\% (€54bn) with American suppliers \parencite{asteres2025cloud} \note{C: six interviews}; imports of IT services and licenses: €48bn in 2025 \parencite{bdf2026balance} \note{A}. The leakage applies to extra profits, not to spending. At the peak, it is worth about 4 points of value added, or €100bn \parencite{insee2026cna}: one and a half times all current spending, nearly twice its American share. 0.25 is a judgment call, on the high side, kept to show the effect of a rent that leaves the country (Chapter~\ref{ch:m-scenarios}) \\
+$\delta$, departures & 1/42 per year & Contribution period for a full pension: 43 years \parencite{cor2026rapport} \note{A}; 718,000 retirements in 2024, 2.3\% of the labor force \parencite{drees2026effectifs} \note{A} \\
+$\kappa$, response of $Z$ to unemployment & 0; 5 (stabilizer test) & A test, not a calibration: about one point of GDP of extra spending per point of unemployment, less than in 2009 (unemployment from 7.4 to 9.1\%, deficit from 3.3 to 7.5\% of GDP) \parencite{insee2011chomage,insee2010apu} \note{A} \\
+$\rho$, retraining & 250,000 per year (500,000 in the sensitivity table) & Record of the rural exodus: 0.8 points of employment per year (1954--1964), INSEE \note{A} \\
+$k_0$, kWh per hour & 0.1 (from 0.005 to 1) & Construction based on about 0.3\,Wh per query \parencite{elsworth2025measuring,you2025chatgpt} \note{B} and about 41\,Wh per agent session \parencite{couch2026electricity} \note{C}; the equivalence between a session and an hour of work is the free parameter \\
+$g$, fall in kWh & 10\% per year (from 0 to 30\%) & The IEA observes a fall of at least a factor of 10 per year in energy per task, but uses that are hundreds or thousands of times more energy-intensive are spreading \parencite{iea2026keyquestions} \note{A}; 10\% net: assumption \\
+$\mu$, utilization & 0.5 & 71\% for an AI site \parencite{epoch2026tco} \note{A}; about 20\% of connected capacity in 2030 \parencite{rte2025bilan} \note{B} \\
+$I_{\mathrm{GW}}$, $A_{\mathrm{GW}}$ & €29bn and €6.6bn per GW & \$37.9bn and \$8.5bn per year per GW of servers \parencite{epoch2026tco} \note{A}, divided by 1.14 (site electricity over server electricity) and by \$1.13 per euro (ECB 2026) \note{A}; Bernstein \$35bn, Nvidia \$50 to 60bn \note{B} \\
+Cost of an employee & €44 per hour & Hourly labor cost in France, 2025, companies with 10 or more employees \parencite{eurostat_lc_lci_lev} \note{A}; used only for comparison \\
+\bottomrule
+\end{xltabular}}

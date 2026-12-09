@@ -1,7 +1,7 @@
-% Chapitre « Les Trente Glorieuses » : part des salaires dans la valeur ajoutée, France 1949-2025.
-% Données : data/wage_share.csv (INSEE, comptes nationaux base 2020, colonne eco_d1_va_hors_rm :
-%   rémunérations des salariés / valeur ajoutée, hors revenu mixte des indépendants).
-% Valeurs : 70,7 (1949), 65,9 (1960), 66,3 (1973), 69,5 (1982), 62,2 (1990), 60,9 (2025).
+% Chapter "The Trente Glorieuses": wage share of value added, France 1949-2025.
+% Data: data/wage_share.csv (INSEE, national accounts base 2020, column economy_d1_va_excl_mixed:
+%   compensation of employees / value added, excluding the mixed income of the self-employed).
+% Values: 70.7 (1949), 65.9 (1960), 66.3 (1973), 69.5 (1982), 62.2 (1990), 60.9 (2025).
 \begin{tikzpicture}
 \begin{axis}[
   set layers, clip mode=individual,
@@ -11,7 +11,7 @@
   x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
   ytick={50,60,70,80},
   y tick label style={font=\footnotesize},
-  ylabel={\% de la valeur ajoutée}, ylabel style={font=\footnotesize},
+  ylabel={\fren{\% de la valeur ajoutée}{\% of value added}}, ylabel style={font=\footnotesize},
   axis line style={texte2!60}, tick style={texte2!60},
   ymajorgrids, grid style={gray!18}, unbounded coords=discard,
   every axis plot/.append style={line width=1.4pt},
@@ -21,10 +21,10 @@
 \end{pgfonlayer}
 \node[font=\footnotesize\bfseries, text=texte2] at (axis cs:1959,78) {1945--1973};
 \addplot[fr off] table[x=year, y=economy_d1_va_excl_mixed] {data/wage_share.csv};
-\node[font=\scriptsize, anchor=north] at (axis cs:1962,62.5) {entre 66 et 71\,\%};
-\node[font=\scriptsize, anchor=south] at (axis cs:1982,72) {1982 : 69,5\,\%};
+\node[font=\scriptsize, anchor=north] at (axis cs:1962,62.5) {\fren{entre 66 et 71\,\%}{between 66 and 71\%}};
+\node[font=\scriptsize, anchor=south] at (axis cs:1982,72) {\fren{1982 : 69,5\,\%}{1982: 69.5\%}};
 \draw[-{Stealth[length=4pt]}, texte2] (axis cs:1990,56) -- (axis cs:1990,61.3);
-\node[font=\scriptsize, anchor=north] at (axis cs:1990,56) {1990 : 62\,\%};
-\node[font=\scriptsize, anchor=south east] at (axis cs:2025,62) {2025 : 61\,\%};
+\node[font=\scriptsize, anchor=north] at (axis cs:1990,56) {\fren{1990 : 62\,\%}{1990: 62\%}};
+\node[font=\scriptsize, anchor=south east] at (axis cs:2025,62) {\fren{2025 : 61\,\%}{2025: 61\%}};
 \end{axis}
 \end{tikzpicture}

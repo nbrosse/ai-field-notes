@@ -1,7 +1,7 @@
-% L'électricité et le coût de l'IA (chapitre « Le patrimoine, l'énergie et le coût »).
-% Données : data/model_figure_scenarios.csv (scénarios) et data/model_figure_extensions.csv (hypothèses sur le
-% fil rouge « lent, captés ») ; scripts/modele_ia.py. Les hypothèses de coût et de kWh, qui ne sont
-% pas des scénarios, sont en noir et gris. Taille réelle (pas de \resizebox).
+% The electricity and the cost of AI (chapter "Wealth, energy and cost").
+% Data: data/model_figure_scenarios.csv (scenarios) and data/model_figure_extensions.csv (assumptions on the
+% running example "slow, captured"); scripts/ai_model.py. The cost and kWh assumptions, which are
+% not scenarios, are in black and gray. Real size (no \resizebox).
 \def\dm{data/model_figure_scenarios.csv}
 \def\dx{data/model_figure_extensions.csv}
 \begin{tikzpicture}
@@ -9,38 +9,38 @@
   group style={group size=2 by 2, horizontal sep=1.5cm, vertical sep=2.3cm},
   width=7.9cm, height=5.6cm]
 
-% ===== Électricité selon le scénario ===========================================
-\nextgroupplot[title={Électricité de l'IA\\selon le scénario\\[-0.3ex]{\normalfont\footnotesize TWh par an (France : 451 TWh)}},
+% ===== Electricity by scenario ====================================================
+\nextgroupplot[title={\fren{Électricité de l'IA\\selon le scénario\\[-0.3ex]{\normalfont\footnotesize TWh par an (France : 451 TWh)}}{Electricity used by AI\\by scenario\\[-0.3ex]{\normalfont\footnotesize TWh per year (France: 451 TWh)}}},
   ymin=0, ymax=1.2, ytick={0,0.25,0.5,0.75,1},
   legend to name=legext, legend columns=1, legend style={fill=none, row sep=0.5ex}]
 \addplot[sc prix] table[x=year, y=twh_slowsh] {\dm};
 \addplot[sc prix, sc vite] table[x=year, y=twh_fastsh] {\dm};
 \addplot[sc central] table[x=year, y=twh_slowcap] {\dm};
 \addplot[sc central, sc vite] table[x=year, y=twh_fastcap] {\dm};
-\addlegendentry{lent, partagés}
-\addlegendentry{rapide, partagés}
-\addlegendentry{lent, captés}
-\addlegendentry{rapide, captés}
+\addlegendentry{\fren{lent, partagés}{slow, shared}}
+\addlegendentry{\fren{rapide, partagés}{fast, shared}}
+\addlegendentry{\fren{lent, captés}{slow, captured}}
+\addlegendentry{\fren{rapide, captés}{fast, captured}}
 
-% ===== Électricité selon la baisse ==========================================
-\nextgroupplot[title={Électricité de l'IA\\selon la baisse des kWh par heure\\[-0.3ex]{\normalfont\footnotesize TWh par an ; lent, captés}},
+% ===== Electricity by the decline ============================================
+\nextgroupplot[title={\fren{Électricité de l'IA\\selon la baisse des kWh par heure\\[-0.3ex]{\normalfont\footnotesize TWh par an ; lent, captés}}{Electricity used by AI\\by the decline in kWh per hour\\[-0.3ex]{\normalfont\footnotesize TWh per year; slow, captured}}},
   ymin=0, ymax=2, legend pos=north west, legend style={font=\scriptsize}]
 \addplot[hyp haut] table[x=year, y=twh_d0] {\dx};
 \addplot[hyp central] table[x=year, y=twh_d10] {\dx};
 \addplot[hyp bas] table[x=year, y=twh_d30] {\dx};
-\legend{aucune baisse, $-$10\,\% par an (central), $-$30\,\% par an}
+\legend{\fren{aucune baisse}{no decline}, \fren{$-$10\,\% par an (central)}{$-$10\% per year (central)}, \fren{$-$30\,\% par an}{$-$30\% per year}}
 
-% ===== Coût par heure =======================================================
-\nextgroupplot[title={Coût de l'IA\\par heure de travail faite\\[-0.3ex]{\normalfont\footnotesize euros, échelle logarithmique ; lent, captés}},
+% ===== Cost per hour =========================================================
+\nextgroupplot[title={\fren{Coût de l'IA\\par heure de travail faite\\[-0.3ex]{\normalfont\footnotesize euros, échelle logarithmique ; lent, captés}}{Cost of AI\\per hour of work done\\[-0.3ex]{\normalfont\footnotesize euros, log scale; slow, captured}}},
   ymode=log, ymin=1e-6, ymax=100, ytick={1e-4,1e-2,1,100},
-  yticklabels={0{,}0001,0{,}01,1,100}, legend pos=south west,
+  yticklabels={\fren{0{,}0001}{0.0001},\fren{0{,}01}{0.01},1,100}, legend pos=south west,
   legend style={font=\scriptsize}]
 \addplot[texte2, densely dotted, line width=1pt, forget plot] coordinates {(2025,44) (2050,44)};
-\node[font=\scriptsize, text=texte2, anchor=north east] at (axis cs:2050,44) {salaire chargé $\approx$ 44\,€};
+\node[font=\scriptsize, text=texte2, anchor=north east] at (axis cs:2050,44) {\fren{salaire chargé $\approx$ 44\,€}{labor cost $\approx$ €44}};
 \addplot[hyp haut] table[x=year, y=cost_high] {\dx};
 \addplot[hyp central] table[x=year, y=cost_central] {\dx};
 \addplot[hyp bas] table[x=year, y=cost_low] {\dx};
-\legend{{haut : 1 kWh/h, sans baisse}, {central : 0{,}1 kWh/h, $-$10\,\%/an}, {bas : 0{,}005 kWh/h, $-$10\,\%/an}}
+\legend{{\fren{haut : 1 kWh/h, sans baisse}{high: 1 kWh/h, no decline}}, {\fren{central : 0{,}1 kWh/h, $-$10\,\%/an}{central: 0.1 kWh/h, $-$10\%/year}}, {\fren{bas : 0{,}005 kWh/h, $-$10\,\%/an}{low: 0.005 kWh/h, $-$10\%/year}}}
 \end{groupplot}
 \node[anchor=center] at ($(group c1r2.center)+(8.9cm,0)$) {\pgfplotslegendfromname{legext}};
 \end{tikzpicture}

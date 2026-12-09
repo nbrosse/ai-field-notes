@@ -1,4 +1,4 @@
-% Carte du modèle : les maillons et la boucle de la consommation.
+% Map of the model: the links and the consumption loop.
 \begin{tikzpicture}[
   font=\small, >={Stealth[length=2.2mm]},
   boite/.style={draw=texte2!60, fill=bande, rounded corners=2pt, align=center,
@@ -7,21 +7,21 @@
   fleche/.style={->, line width=0.9pt, texte2},
   boucle/.style={->, line width=1.2pt, indus},
   lib/.style={font=\scriptsize, text=texte2, align=center}]
-\node[boite] (prod) at (0,0) {\textbf{Production}\\[0.2ex]\scriptsize courbe en S : $a$, $q_e$\\[-0.3ex]\scriptsize chap.~\ref{ch:m-production}};
-\node[boite] (prix) at (4.9,0) {\textbf{Prix}\\[0.2ex]\scriptsize partage du gain : $\theta$, $R$\\[-0.3ex]\scriptsize chap.~\ref{ch:m-prix}};
-\node[boite] (part) at (9.8,0) {\textbf{Partage de la dépense}\\[0.2ex]\scriptsize entre secteurs : $\varepsilon$, $\sigma_e$\\[-0.3ex]\scriptsize chap.~\ref{ch:m-emploi}};
-\node[boite] (dep) at (4.9,-3.2) {\textbf{Dépense}\\[0.2ex]\scriptsize $D$ : $c_w$, $c_k$, $Z$\\[-0.3ex]\scriptsize chap.~\ref{ch:m-boucle}};
-\node[boite] (emp) at (9.8,-3.2) {\textbf{Emploi}\\[0.2ex]\scriptsize $E^d = \omega D / h$\\[-0.3ex]\scriptsize chap.~\ref{ch:m-emploi}};
-\node[boite] (rev) at (7.35,-6.0) {\textbf{Revenus}\\[0.2ex]\scriptsize salaires, allocations, profits\\[-0.3ex]\scriptsize $\omega$, $b$, $f$, $\tau$\\[-0.3ex]\scriptsize chap.~\ref{ch:m-boucle}};
-\node[cote] (rec) at (14.7,-3.2) {\textbf{Reconversion}\\[0.2ex]\scriptsize $\delta$, $\rho$ : jeunes,\\[-0.3ex]\scriptsize postes vacants\\[-0.3ex]\scriptsize chap.~\ref{ch:m-reconversion}};
-\node[cote] (cap) at (0,-4.6) {\textbf{À côté}\\[0.2ex]\scriptsize patrimoine $\beta$,\\[-0.3ex]\scriptsize énergie, coût\\[-0.3ex]\scriptsize chap.~\ref{ch:m-patrimoine}};
-\draw[fleche] (prod) -- node[lib, above] {gain} (prix);
-\draw[fleche] (prix) -- node[lib, above] {prix $p_e$} (part);
-\draw[fleche] (part) -- node[lib, right] {part des\\salaires $\omega$} (emp);
-\draw[boucle] (dep) -- node[lib, above] {fait\\travailler} (emp);
-\draw[boucle] (emp) |- node[lib, pos=0.3, right] {paie} (rev);
-\draw[boucle] (rev) -| node[lib, pos=0.7, left] {est\\dépensé} (dep);
-\draw[fleche, dashed] (rec) -- node[lib, above] {plafonne} (emp);
+\node[boite] (prod) at (0,0) {\textbf{Production}\\[0.2ex]\scriptsize \fren{courbe en S :}{S-curve:} $a$, $q_e$\\[-0.3ex]\scriptsize \fren{chap.}{ch.}~\ref{ch:m-production}};
+\node[boite] (prix) at (4.9,0) {\textbf{\fren{Prix}{Prices}}\\[0.2ex]\scriptsize \fren{partage du gain :}{sharing of the gain:} $\theta$, $R$\\[-0.3ex]\scriptsize \fren{chap.}{ch.}~\ref{ch:m-prix}};
+\node[boite] (part) at (9.8,0) {\textbf{\fren{Partage de la dépense}{Split of spending}}\\[0.2ex]\scriptsize \fren{entre secteurs :}{between sectors:} $\varepsilon$, $\sigma_e$\\[-0.3ex]\scriptsize \fren{chap.}{ch.}~\ref{ch:m-emploi}};
+\node[boite] (dep) at (4.9,-3.2) {\textbf{\fren{Dépense}{Spending}}\\[0.2ex]\scriptsize $D$\fren{ :}{:} $c_w$, $c_k$, $Z$\\[-0.3ex]\scriptsize \fren{chap.}{ch.}~\ref{ch:m-boucle}};
+\node[boite] (emp) at (9.8,-3.2) {\textbf{\fren{Emploi}{Employment}}\\[0.2ex]\scriptsize $E^d = \omega D / h$\\[-0.3ex]\scriptsize \fren{chap.}{ch.}~\ref{ch:m-emploi}};
+\node[boite] (rev) at (7.35,-6.0) {\textbf{\fren{Revenus}{Incomes}}\\[0.2ex]\scriptsize \fren{salaires, allocations, profits}{wages, benefits, profits}\\[-0.3ex]\scriptsize $\omega$, $b$, $f$, $\tau$\\[-0.3ex]\scriptsize \fren{chap.}{ch.}~\ref{ch:m-boucle}};
+\node[cote] (rec) at (14.7,-3.2) {\textbf{\fren{Reconversion}{Retraining}}\\[0.2ex]\scriptsize $\delta$, $\rho$\fren{ : jeunes,}{: young entrants,}\\[-0.3ex]\scriptsize \fren{postes vacants}{vacancies}\\[-0.3ex]\scriptsize \fren{chap.}{ch.}~\ref{ch:m-reconversion}};
+\node[cote] (cap) at (0,-4.6) {\textbf{\fren{À côté}{Alongside}}\\[0.2ex]\scriptsize \fren{patrimoine}{wealth} $\beta$,\\[-0.3ex]\scriptsize \fren{énergie, coût}{energy, cost}\\[-0.3ex]\scriptsize \fren{chap.}{ch.}~\ref{ch:m-patrimoine}};
+\draw[fleche] (prod) -- node[lib, above] {\fren{gain}{gain}} (prix);
+\draw[fleche] (prix) -- node[lib, above] {\fren{prix $p_e$}{price $p_e$}} (part);
+\draw[fleche] (part) -- node[lib, right] {\fren{part des\\salaires $\omega$}{wage\\share $\omega$}} (emp);
+\draw[boucle] (dep) -- node[lib, above] {\fren{fait\\travailler}{creates\\work}} (emp);
+\draw[boucle] (emp) |- node[lib, pos=0.3, right] {\fren{paie}{pays}} (rev);
+\draw[boucle] (rev) -| node[lib, pos=0.7, left] {\fren{est\\dépensé}{is\\spent}} (dep);
+\draw[fleche, dashed] (rec) -- node[lib, above] {\fren{plafonne}{caps}} (emp);
 \draw[fleche, dashed] (rev.west) -| (cap.south);
-\node[lib, text=indus] at (7.35,-4.6) {\textbf{la boucle de}\\\textbf{la consommation}};
+\node[lib, text=indus] at (7.35,-4.6) {\fren{\textbf{la boucle de}\\\textbf{la consommation}}{\textbf{the consumption}\\\textbf{loop}}};
 \end{tikzpicture}

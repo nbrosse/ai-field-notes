@@ -1,6 +1,6 @@
-% Grille des grandes variables (1/2 : production), observations seulement. France en bleu, autres pays en gris.
-% Deux figures de six panneaux (production ; travail, revenu et dépense), lisibles sans réduction.
-% Style des panneaux, légende et bandes des périodes : figures/_styles.tex. Données : en-têtes des CSV de data/.
+% Grid of the main variables (1/2: production), observations only. France in blue, other countries in gray.
+% Two figures of six panels (production; labor, income and spending), readable without scaling.
+% Panel style, legend and period bands: common/figures/styles.tex. Data: headers of the CSV files in data/.
 \def\ds{data/maddison.csv}
 \legendegrille\par\smallskip
 \begin{tikzpicture}
@@ -8,8 +8,8 @@
   group style={group size=2 by 3, horizontal sep=1.5cm, vertical sep=2.1cm},
   panneau,
 ]
-% --- Y/N : PIB par habitant (Maddison) ------------------------------------
-\nextgroupplot[title={PIB par habitant ($Y/N$)\\[-0.3ex]{\normalfont\footnotesize milliers de dollars 2011 (PPA)}},
+% --- Y/N: GDP per person (Maddison) --------------------------------------
+\nextgroupplot[title={\fren{PIB par habitant ($Y/N$)\\[-0.3ex]{\normalfont\footnotesize milliers de dollars 2011 (PPA)}}{GDP per person ($Y/N$)\\[-0.3ex]{\normalfont\footnotesize thousands of 2011 dollars (PPP)}}},
   haut, ymin=0, ymax=65, unbounded coords=discard]
 \bandesperiodes \nomsperiodes
 \addplot[autres] table[x=year, y=gdp_USA] {\ds};
@@ -18,27 +18,27 @@
 \addplot[fr rec] table[x=year, y=gdp_rec] {data/france_by_reliability.csv};
 \addplot[fr off] table[x=year, y=gdp_off] {data/france_by_reliability.csv};
 \node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1985,42) {France};
-\node[font=\footnotesize, text=texte2, anchor=west, align=left] at (axis cs:1710,40) {gris :\\États-Unis,\\Royaume-Uni};
+\node[font=\footnotesize, text=texte2, anchor=west, align=left] at (axis cs:1710,40) {\fren{gris :\\États-Unis,\\Royaume-Uni}{gray:\\United States,\\United Kingdom}};
 
-% --- N : population (Maddison) --------------------------------------------
-\nextgroupplot[title={Population de la France ($N$)\\[-0.3ex]{\normalfont\footnotesize millions}},
+% --- N: population (Maddison) -------------------------------------------
+\nextgroupplot[title={\fren{Population de la France ($N$)\\[-0.3ex]{\normalfont\footnotesize millions}}{Population of France ($N$)\\[-0.3ex]{\normalfont\footnotesize millions}}},
   haut, ymin=0, ymax=75, unbounded coords=discard]
 \bandesperiodes \nomsperiodes
 \addplot[fr est] table[x=year, y=pop_est] {data/france_by_reliability.csv};
 \addplot[fr off] table[x=year, y=pop_off] {data/france_by_reliability.csv};
 
-% --- E/N : énergie par habitant -------------------------------------------
-\nextgroupplot[title={Énergie par habitant ($E/N$)\\[-0.3ex]{\normalfont\footnotesize GJ par an, nourriture et fourrage compris}},
+% --- E/N: energy per person ---------------------------------------------
+\nextgroupplot[title={\fren{Énergie par habitant ($E/N$)\\[-0.3ex]{\normalfont\footnotesize GJ par an, nourriture et fourrage compris}}{Energy per person ($E/N$)\\[-0.3ex]{\normalfont\footnotesize GJ per year, food and fodder included}}},
   ymin=0, ymax=200]
 \bandesperiodes
 \addplot[autres] table[x=year, y=England_Wales] {data/energy_long_run.csv};
 \addplot[fr rec] table[x=year, y=e_rec] {data/france_by_reliability.csv};
 \addplot[fr off] table[x=year, y=e_off] {data/france_by_reliability.csv};
-\node[font=\footnotesize, text=texte2, anchor=east] at (axis cs:1880,150) {Angleterre};
+\node[font=\footnotesize, text=texte2, anchor=east] at (axis cs:1880,150) {\fren{Angleterre}{England}};
 \node[font=\footnotesize\bfseries, anchor=west] at (axis cs:1710,75) {France};
 
-% --- Y/L : productivité horaire (Bergeaud, Cette, Lecat) ------------------
-\nextgroupplot[title={Productivité horaire ($Y/L$)\\[-0.3ex]{\normalfont\footnotesize dollars 2020 (PPA) par heure}},
+% --- Y/L: hourly productivity (Bergeaud, Cette, Lecat) ------------------
+\nextgroupplot[title={\fren{Productivité horaire ($Y/L$)\\[-0.3ex]{\normalfont\footnotesize dollars 2020 (PPA) par heure}}{Hourly productivity ($Y/L$)\\[-0.3ex]{\normalfont\footnotesize 2020 dollars (PPP) per hour}}},
   ymin=0, ymax=100]
 \bandesperiodes
 \addplot[autres] table[x=year, y=y_l_USA] {data/productivity.csv};
@@ -47,11 +47,11 @@
 \addplot[fr rec] table[x=year, y=yl_rec] {data/france_by_reliability.csv};
 \addplot[fr off] table[x=year, y=yl_off] {data/france_by_reliability.csv};
 \node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1975,60) {France};
-\node[font=\footnotesize, text=texte2, anchor=west, align=left] at (axis cs:1710,60) {gris : É.-U.,\\R.-U., All.};
-\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,12) {pas de données};
+\node[font=\footnotesize, text=texte2, anchor=west, align=left] at (axis cs:1710,60) {\fren{gris : É.-U.,\\R.-U., All.}{gray: US,\\UK, Germany}};
+\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,12) {\fren{pas de données}{no data}};
 
-% --- K/Y : capital / revenu (WID) -----------------------------------------
-\nextgroupplot[title={Capital / revenu national ($K/Y$)\\[-0.3ex]{\normalfont\footnotesize années de revenu national}},
+% --- K/Y: capital / income (WID) -----------------------------------------
+\nextgroupplot[title={\fren{Capital / revenu national ($K/Y$)\\[-0.3ex]{\normalfont\footnotesize années de revenu national}}{Capital / national income ($K/Y$)\\[-0.3ex]{\normalfont\footnotesize years of national income}}},
   ymin=0, ymax=9]
 \bandesperiodes
 \addplot[autres] table[x=year, y=k_over_y, discard if not={country}{United_Kingdom}] {data/wid_wealth_income.csv};
@@ -59,10 +59,10 @@
 \addplot[fr rec] table[x=year, y=ky_rec] {data/france_by_reliability.csv};
 \addplot[fr off] table[x=year, y=ky_off] {data/france_by_reliability.csv};
 \node[font=\footnotesize\bfseries, anchor=west] at (axis cs:1710,8.3) {France};
-\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,1.2) {gris : R.-U., É.-U.};
+\node[font=\footnotesize, text=texte2, anchor=west] at (axis cs:1710,1.2) {\fren{gris : R.-U., É.-U.}{gray: UK, US}};
 
-% --- L : emploi par secteur, France ---------------------------------------
-\nextgroupplot[title={Emploi par secteur, France ($L$)\\[-0.3ex]{\normalfont\footnotesize \% de l'emploi}},
+% --- L: employment by sector, France -------------------------------------
+\nextgroupplot[title={\fren{Emploi par secteur, France ($L$)\\[-0.3ex]{\normalfont\footnotesize \% de l'emploi}}{Employment by sector, France ($L$)\\[-0.3ex]{\normalfont\footnotesize \% of employment}}},
   ymin=0, ymax=90]
 \bandesperiodes
 \addplot[agri, only marks, mark=*, mark size=1.4pt] table[x=year, y=agriculture, discard if not={source_code}{ALLEN2000_via_BG2013}] {data/france_employment_by_sector.csv};
@@ -72,9 +72,9 @@
 \addplot[agri] table[x=year, y=agriculture, discard if not={source_code}{INSEE_CNA2020_T6208}] {data/france_employment_by_sector.csv};
 \addplot[indus] table[x=year, y=industry, discard if not={source_code}{INSEE_CNA2020_T6208}] {data/france_employment_by_sector.csv};
 \addplot[serv] table[x=year, y=services, discard if not={source_code}{INSEE_CNA2020_T6208}] {data/france_employment_by_sector.csv};
-\node[font=\footnotesize\bfseries, anchor=south west] at (axis cs:1705,66) {Agriculture};
-\node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1850,33) {Industrie};
-\node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1990,74) {Services};
+\node[font=\footnotesize\bfseries, anchor=south west] at (axis cs:1705,66) {\fren{Agriculture}{Agriculture}};
+\node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1850,33) {\fren{Industrie}{Industry}};
+\node[font=\footnotesize\bfseries, anchor=east] at (axis cs:1990,74) {\fren{Services}{Services}};
 
 \end{groupplot}
 \end{tikzpicture}

@@ -1,0 +1,72 @@
+% Introduction: why a model, the direction and not the level, the map, the running example.
+\chapter{What a Model Can Tell Us}
+\label{ch:m-intro}
+
+\chapeau{Nearly half of French jobs are exposed to AI, which can do a growing share of that work. What happens to employment, then? This document does not answer with a forecast. It builds a deliberately simple model, one you can redo by hand, to show which parameters decide the outcome. Its main answer fits in one sentence: unemployment depends less on how fast the machines are than on how their gains are shared.}
+
+\section{Why a simple model}
+
+Nobody knows what AI will do to the French economy by 2050. Estimates of its effect on productivity growth range from about 0.07 points a year to more than one point a year, depending on the author: a ratio of more than ten \parencite{acemoglu2025simple,aghion2024ai}. Under these conditions, a detailed model with hundreds of equations would give a false impression of precision. It would also hide what matters most: we could no longer see which gear produces which result.
+
+The model in this document makes the opposite choice. It splits the economy into just two sectors, and it describes each link with a single formula. All the formulas fit on two pages (Appendix~\ref{ch:m-equations}), and they are computed year by year, from 2025 to 2050. Each formula is explained here in words, then on a worked example, before it is written out.
+
+A model, in the sense used here, is a machine for reasoning: you set the assumptions, and the calculation draws the consequences. It does not say what will happen, but what would happen if the assumptions were true, and above all which ones matter. You then know what to watch, and where to act.
+
+\section{The direction is robust, the level is exaggerated}
+
+The results must be read with one caution, the most important in the whole document. The model has no stabilizers. In a real economy, when consumption falls, other forces hold it up: firms invest, foreigners buy our products, the central bank cuts its rates. The model contains none of these. It therefore shows the raw force of the shock, before any stabilizer.
+
+This is deliberate. Without stabilizers, the mechanism is easier to see. But the levels that come out, for example unemployment rising to 30.9\% in 2045 in one of the scenarios presented below, are exaggerated, and must not be read as forecasts. What is robust is the direction of the effects: what pushes unemployment up, what brings it down, and the order of importance of the parameters. History is a reminder: from 1982 to 1990, the wage share fell by about 7 points in France, from 69.5 to 62\% \parencite{insee2026cna}, with no such effect on unemployment.
+
+\section{The grid: production, income, spending}
+
+The model takes up the grid used in a first book, \livreun{} That book tells how France moved from the fields to the offices. What is produced is paid out as income, to those who work (wages) and to those who own the firms (profits). This income is spent, and that spending drives production. When one link changes, the others follow, often with a delay.
+
+The model adds one behavior per link to this grid. Production: how fast does AI spread, and how much does it save? Prices: does the gain go to the customer or to the firm? Employment: toward which sector does spending shift? Income and spending: who receives the money, and do they spend it? Figure~\ref{fig:m-carte} shows these links and the order in which the document goes through them. Chapter~\ref{ch:m-depart} sets out the starting point, France in 2025. Chapters~\ref{ch:m-production} to~\ref{ch:m-patrimoine} go through the links one by one. Chapter~\ref{ch:m-scenarios} compares the scenarios, and Chapter~\ref{ch:m-limites} says what the model leaves out.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{common/figures/model/map}}
+\caption[The map of the model]{\textbf{The map of the model.} Each box is a link, described by a formula in the chapter shown, with its main parameters. The top row reads from left to right: AI saves time in the screen sector (production), this gain does or does not change prices, and prices decide the share of spending that goes to each sector and to wages. In orange, the consumption loop: spending creates work, work pays income, income is spent. The dashed boxes sit beside the loop: retraining caps the number of people who can change sector each year; wealth, energy and the cost of AI are computed, but do not change the loop.}
+\label{fig:m-carte}
+\end{figure}
+
+\section{A running example: an economy of 100 people in the labor force}
+
+Millions and billions are hard to read. To follow the calculations by hand, we shrink the France of 2025 to an economy of 100 people in the labor force, that is, 100 people who have a job or are looking for one. Unemployment is 7.7\%: we round it to 8 unemployed, which leaves 92 people in work. Of these, about 43 work in front of a screen, and 49 “hands-on.” Each chapter comes back to these 100 people to do a calculation: how many of them does AI make unnecessary in their job, who receives the gain, where do they find work again?
+
+\section{Four scenarios}
+
+The model does not tell a single future. It compares four, which cross the two questions on which the outcome depends (Chapter~\ref{ch:m-scenarios}). In all of them, AI does the screen work it takes over three times faster.
+
+\begin{itemize}
+\item \textbf{How the gains are shared.} The gains are \emph{shared} when prices follow the whole productivity gain, with a two-year delay, and nothing leaks abroad. They are \emph{captured} when prices wait ten years, then follow only half of the gain, and a quarter of the extra profits goes abroad.
+\item \textbf{The speed of diffusion.} It is \emph{slow} when AI is halfway there in 2035, and goes from 10 to 90\% of its diffusion in twenty years. It is \emph{fast} when the halfway point is reached in 2029, in five years.
+\end{itemize}
+
+That gives four scenarios: “slow, shared,” “slow, captured,” “fast, shared” and “fast, captured.” An economy with “no AI” serves as the benchmark: its unemployment stays at 7.7\% until 2050.
+
+The worked examples in this document follow only one of these scenarios: \textbf{“slow, captured.”} Its parameters are a $\times 3$ gain, a diffusion half done in 2035 and spread over twenty years, prices that follow only after ten years and for half of the gain, and a quarter of the extra profits leaking abroad. This is not a forecast. It is chosen out of caution, not because the data point to it: at the end of 2026, diffusion is already going faster than “slow” (Chapter~\ref{ch:m-scenarios}). A slow diffusion shows the shock without exaggerating it, and all the mechanisms of the model are at work in it at once: the price pause, the gain that stays partly in margins, the leakage. When a mechanism is easier to see elsewhere, for example the retraining shock in “fast, shared,” the text says so.
+
+This scenario must not be confused with the running example. The 100 people in the labor force are a way of counting: they shrink France to a size you can follow by hand. “Slow, captured” is a set of assumptions about AI. The boxes apply the assumptions of this scenario to these 100 people.
+
+\section{How to read this document}
+
+Each chapter follows the same sequence. First the idea in words: what we want to represent, and why it matters. Then a worked example, often with the 100 people in the labor force. Then the formula, with each symbol explained. Finally, what it implies, and what it does not capture.
+
+The “Step by step” boxes derive a formula on a worked example: they are the heart of the document. The “How do we know?” boxes say where a figure comes from, the “Key facts” boxes give a definition, and “The debate” presents what is being argued over; you can skip these three on a first reading. The appendices gather all the equations (Appendix~\ref{ch:m-equations}), and the parameters with their sources (Appendix~\ref{ch:m-parametres}). The glossary (Appendix~\ref{ch:m-glossaire}) gives the meaning of each symbol: each has only one throughout the document.
+
+\section{Three results}
+
+Three results stand out from the model. They are established in Chapter~\ref{ch:m-scenarios}, from the four scenarios, but it helps to have them in mind from the start.
+
+\begin{enumerate}
+\item \textbf{Lasting unemployment comes from how the gains are shared, more than from productivity.} With the same AI and the same slow diffusion, unemployment peaks at 11.7\% when the gains are shared, and at 30.9\% when they are captured. If the gains from AI pass into prices, employment shifts from one sector to the other without lasting unemployment. If the shock is fast, unemployment rises sharply, up to 21.9\% in “fast, shared,” but it falls back to 7.7\% in 2050. If the gains stay in firms' margins, the wage share falls, and with it employment, then household spending. When part of these margins leaks abroad, it is worse. The decisive lever is therefore competition policy, which passes the gains into prices: it matters more than redistribution or work sharing.
+\item \textbf{AI does not cause mass layoffs: it shuts the door on young entrants.} Screen jobs first disappear at the pace of retirements that are not replaced. It is the young who no longer get in. In the “slow, captured” scenario, these jobs hire no young entrants for 17 years, from 2028 to 2044. Even in “slow, shared,” the door stays shut for 3 years.
+\item \textbf{Neither cost nor electricity use holds it back.} AI costs about €0.15 per hour of work it does, in 2025, against about €44 for an hour of an employee's work \parencite{eurostat_lc_lci_lev}. What holds it back is adoption by organizations, the retraining of people, and, if the shock is fast, chips and grid connections.
+\end{enumerate}
+
+\pourallerplusloin{%
+“The Grid and Its Notation” (Appendix~\ref{H-ann:grille} of \livreun): the framework of which this model is the numerical version.\\
+\textcite{acemoglu2025simple}: also a simple model, which concludes that the macroeconomic gains will be modest. Comparing it with this one shows how much the result depends on the share of tasks affected.\\
+\textcite{aghion2024ai}: the note that served as the basis for France's AI Commission, with a range for the expected productivity gains.}

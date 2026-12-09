@@ -1,0 +1,203 @@
+% The multiplier, total spending, leakage, redistribution, waiting to retrain.
+\chapter{The Consumption Loop}
+\label{ch:m-boucle}
+
+\chapeau{What one person spends, another receives, and spends again in part. This loop multiplies every euro of spending. But it does not turn at the same speed depending on who receives the money: an employee spends almost everything, an owner much less. When AI shifts part of income from wages to profits, total spending hardly falls, but it pays fewer wages, and employment falls. This is the heart of the model.}
+
+\section{A euro spent goes around several times}
+
+A town hall has the school roof redone for €10,000. The roofer receives this money, spends a good part of it at the baker's, the garage, the bookshop, and puts a little aside. The baker, the mechanic and the bookseller do the same with what they received. Each of the town hall's euros thus goes around several times before running out. In the end, total spending is much larger than the initial €10,000. Economists call this ratio the \emph{multiplier}.
+
+The model distinguishes two kinds of spending. \emph{Autonomous spending}, written $Z$, does not depend on the year's incomes: it is government spending, purchases from abroad (exports) and part of investment. It is constant in the model. \emph{Induced spending} comes from incomes: people spend because they have received. The share of income that is spent is called the \emph{propensity to spend}. The rest is saved, and leaves the loop.
+
+\begin{pasapas}
+\textbf{Step 1: the simplest multiplier.} Suppose everyone spends a share $c = 0.9$ of what they receive, and that autonomous spending is $Z = 10$.
+\begin{itemize}
+\item First round: autonomous spending, 10, becomes someone's income.
+\item Second round: they spend $0.9 \times 10 = 9$ of it.
+\item Third round: whoever receives these 9 spends $0.9 \times 9 = 8.1$ of it.
+\item And so on: 7.29, then 6.56\ldots
+\end{itemize}
+Total spending is the sum of all the rounds:
+\[
+D = 10\,(1 + 0.9 + 0.9^2 + 0.9^3 + \cdots) = \frac{10}{1 - 0.9} = 100 .
+\]
+The sum of a geometric series with ratio $c < 1$ is $1/(1-c)$. With $c = 0.9$, each autonomous euro makes 10.
+
+\textbf{The same result, in one line.} Total spending is induced spending, $c\,D$, plus autonomous spending: $D = c\,D + Z$. Solving: $D\,(1 - c) = Z$, so $D = Z/(1-c)$. This is the shortcut the model uses at every step.
+\end{pasapas}
+
+What decides the multiplier is the \emph{loss} at each round: what is saved or goes abroad. The rest of the chapter refines this loss in six more steps (Figure~\ref{fig:m-boucle}): two incomes that are not spent the same way (step~2), benefits (step~3), extra profits, which can go abroad or be redistributed (step~4), the full equation and its solution (step~5), calibration on 2025 (step~6), and the people waiting to retrain (step~7).
+
+\begin{figure}[t]
+\centering
+\resizebox{0.85\linewidth}{!}{\input{common/figures/model/loop}}
+\caption[The consumption loop]{\textbf{The consumption loop: where each euro spent goes.} Total spending $D$ is paid out in wages (a share $\omega$) and in profits (the rest). Households spend 90\% of their income, owners 60\% of profits. Autonomous spending $Z$ is added. What is saved, and the share $f$ of extra profits that goes abroad, leave the loop. When $\omega$ falls, more money flows through the right-hand branch, which spends less in turn. Without benefits, the loop would slow down; with them, spending holds up, but it pays fewer wages.}
+\label{fig:m-boucle}
+\end{figure}
+
+\section{Two incomes, two ways of spending}
+
+Not everyone spends the same share of what they receive. A household living on its wages spends almost all of it: rent, groceries, holidays. An owner receiving profits spends a smaller share: he consumes or invests part of it, places another part, and his needs are already covered. The model uses two propensities: $c_w = 0.9$ for household income, $c_k = 0.6$ for profits, consumed or invested (the letters $w$ and $k$ stand for \emph{wages} and for capital).
+
+\begin{commentlesait}
+\textbf{The 0.3 gap is measured, the levels less so.} \textcite{onaran2014income} estimate, for the G20 countries, the effect of a rise in the profit share on consumption. For France, a one-point rise in the profit share reduces consumption by about 0.3 point of GDP (gross domestic product, the value produced in the year): that is the gap $c_w - c_k$. The levels themselves, 0.9 and 0.6, are usual values in this kind of model, but less well established. The measured gap concerns consumption alone, whereas $c_k$ also counts investment out of profits: it is an approximation. Chapter~\ref{ch:m-scenarios} shows that the level of unemployment depends noticeably on $c_k$ (Table~\ref{tab:m-sensibilite}).
+\end{commentlesait}
+
+\begin{pasapas}
+\textbf{Step 2: two incomes, two propensities, no benefits for now.} Spending $D$ is paid out as a share $\omega$ in wages, and the rest, $1-\omega$, in profits (Chapter~\ref{ch:m-emploi}). Wages are 90\% spent, profits 60\%:
+\[
+D = c_w\,\omega D + c_k\,(1-\omega)\,D + Z
+\qquad\Longrightarrow\qquad
+D = \frac{Z}{1 - c_w\,\omega - c_k\,(1-\omega)} .
+\]
+With $Z = 10$:
+\begin{itemize}
+\item if $\omega = 0.65$ (2025), the loss per round is $1 - 0.9 \times 0.65 - 0.6 \times 0.35 = 0.205$, and $D = 10/0.205 = 48.8$. Wages come to $0.65 \times 48.8 = 31.7$;
+\item if $\omega = 0.50$, the loss is $1 - 0.45 - 0.30 = 0.25$, and $D = 10/0.25 = 40$. Wages come to $0.5 \times 40 = 20$.
+\end{itemize}
+When the wage share goes from 65\% to 50\%, spending falls by 18\%, and wages, and therefore hours paid, by 37\%.
+\end{pasapas}
+
+When AI saves time without prices falling, the wage share $\omega$ falls (Chapter~\ref{ch:m-emploi}). A larger part of each euro goes to profits, which are spent less than wages ($c_w > c_k$). Without benefits, the loss per round grows and the loop slows down. Employment then falls twice: each euro pays for fewer hours, and there are fewer euros. We will see in step 3 that benefits cancel the second effect: only the first remains.
+
+\section{Benefits cushion the fall}
+
+Someone who loses their job does not stop spending. They receive an unemployment benefit, which they spend like a wage. The model sets the benefit at a share $b = 0.4$ of the wage, an order of magnitude: the benefit amounts on average to 72\% of the former net wage \parencite{unedic2026assurance}, but some of the unemployed do not receive it (at the end of 2025, 32\% of those registered with France Travail, the public employment service, were not entitled to it \parencite{francetravail2026indemnisables}), and the net wage is lower than what the wage costs the company.
+
+\begin{pasapas}
+\textbf{Step 3: benefits.} There are $N = 31.8$ million people in the labor force, of whom $E$ are in work. Each unemployed person receives $b\,h$ (the benefit is proportional to the wage of one job, $h$ hours paid 1). Benefits come to $b\,h\,(N - E)$, and household income becomes $\omega D + b\,h\,(N - E)$. As long as nobody is waiting to retrain, employment is what spending demands, $E = E^d = \omega D/h$ (Chapter~\ref{ch:m-emploi}):
+\[
+D = c_w\bigl[\omega D + b\,h\,N - b\,\omega D\bigr] + c_k\,(1-\omega)\,D + Z
+= c_w(1-b)\,\omega D + c_w\,b\,h\,N + c_k\,(1-\omega)\,D + Z .
+\]
+\textbf{What changes.} Follow one euro that moves from wages to profits. The employee who loses this euro spends €0.90 less. Now unemployed, he receives €0.40 of benefit, which he spends at 90\%: €0.36. The owner who receives the euro spends €0.60 of it. The balance is $-0.90 + 0.36 + 0.60 = +0.06$ euro. With these values, $c_w(1-b) = 0.54$ is slightly \emph{lower} than $c_k = 0.6$. \emph{Nominal} spending therefore no longer falls when $\omega$ falls. It even rises slightly.
+\end{pasapas}
+
+Should we conclude that employment no longer falls? No. What drives employment is not spending $D$, it is the wage bill $\omega D$: $E^d = \omega D/h$. Yet spending rises by only about 2\% when $\omega$ loses fifteen points, if no profits go abroad (we check this below, for 2045). The wage bill therefore falls almost as much as $\omega$. Benefits keep the loop from collapsing, but they do not create jobs. They also have a cost that the model does not count: they are financed neither by a tax nor by explicit debt (Chapter~\ref{ch:m-limites}).
+
+\section{Extra profits: leakage and redistribution}
+
+\begin{pasapas}
+\textbf{Step 4: extra profits.} Two parameters say what happens to the profits that AI adds. We call \emph{extra profits} the share of profits above its 2025 level:
+\[
+x = \max\bigl(0,\ (1-\omega) - (1-s_L^0)\bigr) .
+\]
+If $\omega$ falls from 0.65 to 0.50, the profit share goes from 0.35 to 0.50, and $x = 0.15$: with AI, 15\% of spending has moved from wages to profits.
+
+\begin{itemize}
+\item \textbf{Leakage $f$.} A share $f$ of these extra profits goes to foreign owners: the American providers of models, cloud and software. This money is neither spent in France nor available for redistribution. With $f = 0.25$ and $x = 0.15$, 3.75\% of spending leaves the loop at each round. Chapter~\ref{ch:m-scenarios} discusses this figure, and Table~\ref{tab:m-sensibilite} measures its effect.
+\item \textbf{Redistribution $\tau$.} A share $\tau$ of the extra profits \emph{that stay in France} is paid back to households, through taxes or a dividend. It is then 90\% spent instead of 60\%. With $\tau = 0.5$, $f = 0.25$ and $x = 0.15$, households receive $0.5 \times 0.75 \times 0.15 = 5.6\%$ of spending.
+\end{itemize}
+\end{pasapas}
+
+In the “slow, captured” scenario, $f = 0.25$ and $\tau = 0$: a quarter of extra profits goes abroad, and nothing is redistributed. In the “shared” scenarios, $f = 0$. Redistribution appears only in the state's levers ($\tau = 0.3$, Chapter~\ref{ch:m-scenarios}).
+
+\section{The full equation, and its solution in one line}
+
+\begin{pasapas}
+\textbf{Step 5: the full equation.} We can now put everything together. Household income includes wages, benefits and redistributed profits. The profits spent by their owners are those that stay in France and are not redistributed:
+\[
+D = c_w\Bigl[\underbrace{\omega D}_{\text{wages}} + \underbrace{b\,h\,(N-E)}_{\text{benefits}} + \underbrace{\tau (1-f)\, x\, D}_{\text{redistribution}}\Bigr]
+    + c_k\Bigl[\underbrace{(1-\omega) - f\,x - \tau(1-f)\,x}_{\text{profits kept in France}}\Bigr] D + Z .
+\]
+With $E = E^d = \omega D/h$, all the terms are multiples of $D$, except two: the benefits that the $N$ people in the labor force would receive, $c_w\,b\,h\,N$, and autonomous spending $Z$. We gather the terms in $D$ on the left:
+\[
+D = \frac{c_w\, b\, h\, N + Z}{1 - c_w\,\omega(1-b) - c_w\,\tau(1-f)\,x - c_k\bigl[(1-\omega) - f\, x - \tau(1-f)\, x\bigr]} .
+\]
+\end{pasapas}
+
+The denominator is the loss per round, and its inverse is the multiplier. Higher $c_w$ and $c_k$, or stronger redistribution $\tau$, reduce the loss; stronger leakage $f$ increases it.
+
+\section{Calibrating the model on 2025}
+
+One unknown remains: autonomous spending $Z$. It is not measured directly. It is \emph{calibrated}: we choose the value of $Z$ that exactly reproduces the 2025 economy.
+
+\begin{pasapas}
+\textbf{Step 6: calibrating $Z$.} We count spending in 2025 annual wages. In 2025, $E_0 = 31.8 \times (1 - 0.077) = 29.35$ million people have a job. They are paid $\omega = s_L^0 = 0.65$ of spending: $D_0 = E_0/s_L^0 = 29.35/0.65 = 45.2$. There are no extra profits yet ($x = 0$) and $h = 1$. The spending equation reads
+\[
+D_0 = c_w\,s_L^0\,D_0 + c_w\,b\,(N - E_0) + c_k\,(1-s_L^0)\,D_0 + Z ,
+\]
+hence
+\[
+Z = D_0\,\bigl[1 - c_w\, s_L^0 - c_k\,(1-s_L^0)\bigr] - c_w\, b\,(N - E_0)
+  = 45.2 \times 0.205 - 0.9 \times 0.4 \times 2.45 = 8.4 .
+\]
+Autonomous spending is about 18.5\% of total spending. The denominator of step 5 is $1 - 0.9 \times 0.65 \times 0.6 - 0.6 \times 0.35 = 0.439$. It should not be confused with the loss of 0.205 in step 2: here, the wage counts only for what it adds to the benefit, hence the factor $1-b = 0.6$. The 2025 multiplier is $1/0.439 = 2.3$: each euro of autonomous spending makes 2.3; each euro of benefit, 90\% spent, makes 2.1.
+\end{pasapas}
+
+This calibration has a simple consequence: without AI, every quantity stays at its 2025 level, and unemployment stays at 7.7\% every year. This is the first check on the calculation: if it were otherwise, the model would drift on its own.
+
+$Z$ plays only one role here: closing the loop at the right level. It does not react to anything: neither investment, nor exports, nor the central bank step in to support spending when the loop slows down. This is why the model's unemployment levels are exaggerated (Chapter~\ref{ch:m-limites}).
+
+\section{Those waiting to retrain}
+
+One last term completes the equation. Chapter~\ref{ch:m-reconversion} shows that, when employment shifts too fast, jobs in the hands-on sector stay vacant: there are not enough trained people to fill them. Their candidates wait in unemployment, and the model counts them as unemployed: $E = E^d - M$, where $E^d$ is the employment demanded by spending. Let $M$ be their number, in millions. These people receive the benefit, $b\,h$, instead of the wage, $h$: household income falls by $(1-b)\,h\,M$, and spending with it:
+\[
+D = \frac{c_w\, b\, h\, N - c_w\,(1-b)\,h\,M + Z}{\text{denominator above}} .
+\]
+But there is a difficulty. The number $M$ itself depends on spending: less spending means fewer jobs to fill in the hands-on sector, and therefore fewer people waiting. We need an $M$ and a $D$ that are consistent with each other. The calculation proceeds by \emph{fixed point}: it starts from $M = 0$, calculates $D$, deduces the unfilled jobs, recalculates $D$ with this new $M$, and repeats until nothing moves.
+
+\begin{pasapas}
+\textbf{Step 7: the fixed point, in 2034, in the “fast, shared” scenario.} This is the scenario where the most people are waiting: from 2030 to 2034, the number of people waiting rises to 1.2 million. In 2034, the hands-on sector can fill 17.80 million jobs (Chapter~\ref{ch:m-reconversion}).
+\begin{itemize}
+\item Round 1: with $M = 0$, $D = 45.3$. The hands-on sector would want $E_m^d = 19.68$ million people: $M = 19.68 - 17.80 = 1.88$ million are waiting.
+\item Round 2: these 1.88 million receive the benefit instead of the wage. Spending drops to 43.0. The hands-on sector now wants only 18.67 million people: $M = 0.87$.
+\item Round 3: with $M = 0.87$, $D = 44.2$, and $M = 1.41$.
+\item Then $M = 1.12$; 1.28; 1.19; 1.24\ldots{} The gaps shrink by about half at each round.
+\end{itemize}
+The calculation converges to $M = 1.22$ million and $D = 43.8$, 3\% less than in 2025.
+\end{pasapas}
+
+Why does the calculation converge? Follow one more person waiting. They remove 0.54 of spending ($c_w(1-b)$), multiplied by the loop (×2.3): 1.23. The hands-on sector gets 0.43 hour out of each euro in 2034 ($\sigma_m/v_m$): it loses about 0.5 job, and therefore 0.5 person waiting. Each round corrects the previous one in the other direction, by about half the gap: the sequence oscillates, and the gaps die down.
+
+This feedback matters. In the “fast, shared” scenario, in 2034, it raises unemployment from 16.4\% to 17.3\%. Paradoxically, it reduces the number of people waiting, from 1.89 to 1.22 million (1.89: the model reruns the whole path without feedback, hence a figure slightly different from round 1): spending falls, so there are fewer jobs to fill. But the jobs that disappear this way leave their candidates unemployed all the same.
+
+\section{When prices fall right away, nothing moves}
+
+One property of the model is surprising, and it sheds light on everything else. If all the productivity gain passes into prices, and right away ($\theta = 1$, $R = 0$), the wage share does not move, whatever the elasticity $\varepsilon$.
+
+The proof takes three lines. With $\theta = 1$ and $R = 0$, the screen price is the inverse of productivity: $p_e = q_e^{-1}$ (Chapter~\ref{ch:m-prix}), so $p_e\,q_e = 1$. Value added per hour in the screen sector then stays at its 2025 level: $v_e = v_0\,p_e\,q_e = v_0$. Since $v_m = v_0$ too,
+\[
+\omega = \frac{\sigma_e}{v_0} + \frac{\sigma_m}{v_0} = \frac{\sigma_e + \sigma_m}{v_0} = \frac{1}{v_0} = s_L^0 ,
+\]
+whatever the shares $\sigma_e$ and $\sigma_m$, and therefore whatever $\varepsilon$. Extra profits are zero, the denominator does not change, and neither does spending (with $\eta = 0$ and nobody waiting). Total employment demanded, $E^d = \omega D/h$, stays at its 2025 level.
+
+AI then destroys no jobs overall: it moves them. Spending leaves the screen sector, now cheaper, for the hands-on sector, and employment follows, at the pace of the $\sigma_i$. The only possible unemployment comes from the time it takes people to change sectors: that is the subject of Chapter~\ref{ch:m-reconversion}. With slow diffusion, retraining keeps up easily: unemployment stays at 7.7\% every year. None of the four scenarios is quite in this limiting case: even in the “shared” scenarios, prices wait two years.
+
+\section{One year from start to finish}
+
+Table~\ref{tab:m-pas-a-pas} follows the “slow, captured” scenario in 2025, 2035 and 2045. It reads from top to bottom, in the order of the calculation.
+
+\begin{table}[H]\centering\footnotesize
+\input{data/tables/\booklang/step-by-step}
+\caption[The “slow, captured” scenario, step by step]{\textbf{The “slow, captured” scenario, one variable after another.} Gain ×3, slow diffusion (midpoint of diffusion in 2035, from 10\% to 90\% in 20 years), prices that fall only after 10 years and for only half the gain, a quarter of extra profits going abroad. Each row is calculated from the previous ones: diffusion sets productivity, productivity and the delay set the price, the two set value added per hour, then the share of spending, the wage share, leakage, spending and jobs.}
+\label{tab:m-pas-a-pas}
+\end{table}
+
+\begin{itemize}
+\item \textbf{2035.} AI does 44\% of screen work, and the sector's productivity has risen by 42\%. But prices have not moved: the pause lasts ten years. Value added per screen hour therefore goes from 1.54 to 2.19, and the wage share drops from 65\% to 56\%. Extra profits sent abroad already amount to 2.3\% of spending. It takes 4.3 million fewer screen jobs to produce almost as much, and the hands-on sector gains none: it even loses 0.3 million, because spending has fallen by 2\%. Unemployment reaches 22\%.
+\item \textbf{2045.} AI does 89\% of screen work, and productivity has risen by 145\%. Prices have started to fall, but ten years late, and for only half the gain: they reflect only half of the 2035 gains, hence a price of 0.84. The screen sector's share of spending therefore falls only from 47\% to 44\%, and the wage share is at 50\%. Leakage reaches 3.7\% of spending. The screen sector has lost 7.7 million jobs; the hands-on sector has gained 0.3 million. Unemployment is 30.9\%: this is its peak.
+\end{itemize}
+
+One point in the table is counterintuitive. Nominal spending $D$ \emph{barely falls}: 98 in 2035, 97 in 2045. And yet unemployment goes from 7.7\% to 30.9\%. How is that possible? Because $\omega$ falls: each euro spent pays for fewer hours of work. In 2045, a euro pays for 0.502 hour, against 0.65 in 2025, or 23\% less. Spending, for its part, has fallen by only 3\%. Employment is therefore $0.97 \times 0.502/0.65 = 0.75$ times its 2025 level: $0.75 \times 29.35 = 22.0$ million, and unemployment $1 - 22.0/31.8 \approx 30.9\%$ (30.8\% with these rounded values). With the labor force of 100 in the running example: 92 jobs in 2025, 69 in 2045.
+
+\begin{pasapas}
+\textbf{Spending in 2045, by hand.} Nobody is waiting to retrain in this scenario ($M = 0$), and $h = 1$. The wage share is $\omega = 0.502$, so the profit share is 0.498, and extra profits are $x = 0.498 - 0.35 = 0.148$. A quarter goes abroad: $f\,x = 0.25 \times 0.148 = 0.037$, or 3.7\% of spending. Owners in France receive $0.498 - 0.037 = 0.461$ of each euro.
+\begin{itemize}
+\item The denominator of step 5 is $1 - 0.9 \times 0.502 \times 0.6 - 0.6 \times 0.461 = 1 - 0.271 - 0.277 = 0.452$.
+\item The numerator has not changed since 2025: $c_w\,b\,N + Z = 0.9 \times 0.4 \times 31.8 + 8.4 = 19.8$.
+\item Spending is $D = 19.8/0.452 = 43.8$, or 97\% of its 2025 level (45.2).
+\item Employment is $\omega D = 0.502 \times 43.8 = 22.0$ million, and unemployment 30.9\%.
+\end{itemize}
+\textbf{Without leakage} ($f = 0$), owners would keep their whole share, 0.498. The denominator would be $1 - 0.271 - 0.6 \times 0.498 = 0.430$, spending $19.8/0.430 = 46.1$, or 102\% of its 2025 level, and employment $0.502 \times 46.1 = 23.1$ million: unemployment of about 27.3\%. The profits sent abroad, 3.7\% of spending, therefore cost 1.1 million jobs, because they leave the loop: nobody spends them in France, neither at 60\% like profits, nor at 90\% like wages.
+\end{pasapas}
+
+Spending holds up thanks to benefits and profits (step 3), but it no longer buys as much work: it is the wage bill $\omega D$ that falls. An economy can therefore spend as much as before, produce more, and employ far fewer people.
+
+Households, for their part, consume less. \emph{Real consumption} $C$ is what they spend, $c_w \times$ (wages + benefits + redistribution), divided by the price index $P$: it counts quantities, not euros. It is households' purchasing power. In the “slow, captured” scenario, it stands at 93 in 2045 (2025 = 100; Figure~\ref{fig:m-principale}).
+
+\pourallerplusloin{%
+\textcite{onaran2014income}: the source of the gap $c_w - c_k$; the article also shows that most large economies have “wage-led” demand.\\
+\textcite{keynes1936general}, translated into French as \emph{Théorie générale de l'emploi, de l'intérêt et de la monnaie} \parencite{keynes1942theorie}: the book that made spending the engine of employment, and where the idea of the multiplier comes from.\\
+“The Trente Glorieuses,” \chapun{ch:trente-glorieuses}: the loop running at full speed when wages keep up with productivity.}

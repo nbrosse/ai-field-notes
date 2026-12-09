@@ -1,0 +1,89 @@
+% Two sectors, the starting figures, the units.
+\chapter{The Starting Point: France in 2025}
+\label{ch:m-depart}
+
+\chapeau{The model starts from France in 2025, summed up in a handful of figures: how many people in the labor force, how many unemployed, what share of output goes to wages. It splits the economy in two: work in front of a screen, which AI can do, and hands-on work, which it does not touch. And it picks its units so that the calculations can be done by hand.}
+
+\section{Two sectors: screen and hands-on}
+
+The model knows only two kinds of work. A \textbf{sector} here is a group of jobs that react to AI in the same way, not an industry in the usual sense. The accountant in a car factory is in the screen sector; the worker on the line in the same factory is in the hands-on sector.
+
+\begin{itemize}
+\item \textbf{The screen sector} (written $e$) brings together work done in front of a screen and exposed to AI: writing, calculating, filing, answering a customer in writing, programming, analyzing. It accounts for 47\% of jobs in 2025, or 13.8 million people.
+\item \textbf{The hands-on sector} (written $m$) brings together everything else: care, construction, retail, manufacturing, restaurants, transport. It accounts for 53\% of jobs, or 15.6 million people. In the model, AI does not touch it.
+\end{itemize}
+
+This split is crude, and that is deliberate. It is enough to ask the central question: what happens when one type of work becomes much cheaper, and the other does not? History has seen this before, with the farmer's work and then the factory worker's: \livreun{} tells that story.
+
+\begin{commentlesait}
+\textbf{47\% or 58\%?} The previous book says that 58\% of French jobs are “office” jobs, or jobs “in front of a screen,” and the model keeps only 47\%. The two figures do not measure the same thing.
+
+The 58\% figure comes from Eurostat's Labour Force Survey \parencite{eurostat_lfsa_egais}. It adds up the first four major groups of the international classification of occupations: managers, professionals, technicians, and clerical support workers. In France in 2025, they make up 58.3\% of employment. This is a classification by occupation: it says where people work, not what AI can do.
+
+The 47\% figure aims to measure something else: the share of jobs \emph{exposed} to AI, that is, jobs where a good part of the tasks can be done by it. Not all office jobs are exposed in the same way. A doctor, a school principal or a maintenance technician are classified in the first groups, but much of their work is done in contact with people or machines. It is therefore logical that the exposed share should be smaller than the share of office jobs.
+
+\textbf{But 47\% is not a measurement: it is an assumption.} No study gives this figure for France. Estimates of the share of jobs exposed to AI range from 5 to 60\% depending on the method \parencite{tresor2026ia}. The International Labour Organization counts 34\% in rich countries \parencite{gmyrek2025genai}, the IMF about 60\% in advanced economies \parencite{cazzaniga2024genai}. Studies specific to France give less: from 5 to 15\% of jobs threatened or enhanced \parencite{baquero2025panorama}, about 20\% of jobs both highly exposed and poorly protected \parencite{bergeaud2024exposition}. The model therefore takes a high value: it counts as exposed any job where a good part of the tasks can be done by AI, not only those it threatens. With a lower share, the shock would be smaller, but its mechanism the same.
+\end{commentlesait}
+
+\section{The starting figures}
+
+Six figures are needed to describe France in 2025 in the model.
+
+\begin{itemize}
+\item $N = 31.8$ million people in the \textbf{labor force}. A member of the labor force is a person who has a job or is looking for one \parencite{insee2026active}.
+\item $u_0 = 7.7\%$ \textbf{unemployment} \parencite{insee2026chomage}. There are therefore $31.8 \times (1-0.077) \approx 29.4$ million people in work.
+\item $\sigma_0 = 0.47$: the \textbf{share of the screen sector} in employment, as we have just seen.
+\item $s_L^0 = 0.65$: the \textbf{wage share} of value added. A sector's value added is what it produces, minus what it buys from others in order to produce. It is split between wages and profits: in 2025, 65\% goes to wages and 35\% to profits. This figure is the one for non-financial corporations \parencite{insee2026cna}. For the whole economy, excluding the income of the self-employed, the wage share is lower, about 61\%: this is the measure followed in \livreun{} The model keeps the first, which describes the firms it is talking about; the choice does not change the direction of the results.
+\item $\beta^0 = 6.2$: \textbf{national wealth}, that is, the value of everything the inhabitants own (housing, firms, investments, minus debts), is worth 6.2 years of national income \parencite{wid2026}. It is used only in Chapter~\ref{ch:m-patrimoine}.
+\item \textbf{1,500 hours} of work per person per year.
+\end{itemize}
+
+With the 100 people in the labor force of the running example, this gives 92 people in work, of whom 43 work in front of a screen ($0.47 \times 92 \approx 43$) and 49 hands-on. Together, they work $92 \times 1{,}500 = 138{,}000$ hours a year.
+
+\section{The units: one hour of wages is worth 1}
+
+The model does not count in euros, but in hours of wages. For large aggregates, it counts in 2025 annual wages: one annual wage is worth 1,500 hours of wages. When the text speaks of “a euro spent,” it is a convenient image. Two conventions simplify all the calculations.
+
+\textbf{The hourly wage is 1}, in both sectors and for the whole period. Everything is therefore measured in “hours of wages”: spending of 2 means spending equal to what an employee earns in two hours. The AI shock will therefore work through the number of jobs, not through the level of wages. This is a limit of the model, discussed in Chapter~\ref{ch:m-limites}.
+
+\textbf{2025 prices are 1}. A “unit” of screen services, or of hands-on services, is the quantity that could be bought in 2025 for a sum of 1. If the price of screen services falls to 0.8, the same sum buys $1/0.8 = 1.25$ units. This is how we tell apart \emph{nominal} quantities, counted in hours of wages, and \emph{real} quantities, adjusted for prices, which count volumes.
+
+What, then, does one hour of work produce? If the wage is 65\% of the value produced, the value produced is the wage divided by 0.65. An hour paid 1 therefore produces a value added of
+\[
+  v_0 = \frac{1}{s_L^0} = \frac{1}{0.65} \approx 1.54 .
+\]
+Of these 1.54, 1 goes to the employee and 0.54 to profits. For the 100 people in the labor force, the 138,000 hours produce $138{,}000 \times 1.54 \approx 212{,}000$ in value added, or $212{,}000/1{,}500 \approx 142$ annual wages: 92 go to wages, and about 50 to profits.
+
+The model assumes that the hourly wage and the value added per hour are the same in both sectors in 2025. This is a convenient simplification: a sector's share of employment is then also its share of spending. With 47\% of jobs, the screen sector receives 47\% of total spending. That is why the same symbol, $\sigma_0 = 0.47$, is used for both.
+
+
+\section{A model solved year by year}
+
+The model is annual. For each year from 2025 to 2050, it first computes productivity, then prices, then how spending is split between sectors, then total spending and employment, and finally retraining. A year depends on the previous one only through retraining (and, in the stabilizer test alone, through the previous year's unemployment): how many people have already changed sector, and how many jobs remain to be filled (Chapter~\ref{ch:m-reconversion}). Everything else is recomputed each year from year $t$ alone.
+
+One last figure is not observed, but calibrated. Autonomous spending $Z$ (spending by the state, by foreigners, and investment that does not depend on the year's income) is chosen so that the model gives exactly 7.7\% unemployment in 2025. With no AI, unemployment then stays at 7.7\% until 2050: this is the first check on the calculation (Chapter~\ref{ch:m-boucle}).
+
+\section{What history teaches the parameters}
+
+A simple model needs figures for its parameters. For AI, there are no observations yet: so we borrow orders of magnitude from the episodes told in \livreun{} Table~\ref{tab:m-histoire} gathers them. Each row says which episode bounds which parameter, and where to find it in the two books.
+
+\begin{table}[H]\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{2.6cm}>{\raggedright}X>{\raggedright}p{3.1cm}>{\raggedright\arraybackslash}p{1.6cm}@{}}
+\toprule
+Parameter & What history shows & What the model takes from it & Book 1 \\
+\midrule
+Price pause, $R$; share of the gains that ends up in prices, $\theta$ & Engels' pause: in Britain, from 1780 to 1840, output per worker rose by 46\%, the real wage by 12\%. The gains stayed in profits for decades. & “Captured” scenarios: $R = 10$ years, $\theta = 0.5$; in the sensitivity analysis, $R$ from 0 to 20 years, $\theta$ from 0 to 1 (Chapters~\ref{ch:m-prix} and~\ref{ch:m-scenarios}) & ch.~\ref{H-ch:charbon} \\
+Shared gains & The Trente Glorieuses (France's postwar boom, 1945--1973): hourly productivity was multiplied by 3.5, and the wage share stayed between 66 and 71\%. & “Shared” scenarios: $\theta = 1$, $R = 2$ (Chapter~\ref{ch:m-scenarios}) & ch.~\ref{H-ch:trente-glorieuses} \\
+Retraining, $\rho$ & The rural exodus: agriculture's share of employment fell by 0.8 points a year, the fastest pace in French history. & At most 250,000 changes of sector a year (Chapter~\ref{ch:m-reconversion}) & ch.~\ref{H-ch:trente-glorieuses} \\
+Free time, $\eta$ & From 1950 to 2023, hours per person fell from 2,350 to 1,490 a year, while hourly productivity was multiplied by 8.2. & $\eta = 0.2$: the work-sharing lever (Chapters~\ref{ch:m-emploi} and~\ref{ch:m-scenarios}) & ch.~\ref{H-ch:trente-glorieuses} and~\ref{H-ch:services} \\
+Elasticity, $\varepsilon$ & The Baumol effect: the relative price of public services was multiplied by 2.5 in fifty years, and people kept buying them. Demand responds little to prices. & $\varepsilon = 0.4$, less than 1 (Chapter~\ref{ch:m-emploi}) & ch.~\ref{H-ch:services} \\
+Screen sector & 58\% of jobs are office jobs in 2025. & 47\% of jobs exposed to AI, a high assumption (above) & ch.~\ref{H-ch:services} \\
+Stabilizers & From 1982 to 1990, the wage share went from 69.5 to 62\%, without mass unemployment comparable to the model's. & The model has none: its levels are too high (Chapter~\ref{ch:m-limites}) & ch.~\ref{H-ch:services} \\
+\bottomrule
+\end{tabularx}
+\caption[What history teaches the parameters]{\textbf{What history teaches the parameters.} The episodes told in \livreun{} and the value the model draws from them. These are orders of magnitude, not calibrations: AI is neither coal nor the tractor.}\label{tab:m-histoire}
+\end{table}
+
+\pourallerplusloin{%
+“The Service Society” (\chapun{ch:services}): where the split between hands-on and screen work comes from, and how computing has already transformed office work.\\
+\textcite{eurostat_lfsa_egais}: the breakdown of employment by occupation, country by country, which gives the 58\% of office jobs.}

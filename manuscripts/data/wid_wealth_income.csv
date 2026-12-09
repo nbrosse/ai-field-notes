@@ -1,27 +1,27 @@
-# Rapport patrimoine / revenu national (K/Y), France, Royaume-Uni, Allemagne, Etats-Unis, 1800-2025 (annuel).
-# Source : World Inequality Database (WID.world), telechargement groupe (bulk download), fichiers WID_data_XX.csv et WID_metadata_XX.csv
-#   (XX = FR, GB, DE, US) extraits de https://wid.world/bulk_download/wid_all_data.zip (version du 2026-11-24), consulte le 2026-11-25.
-# Variables WID (percentile p0p100, age 999 = tous ages, pop i = individus) :
-#   k_sur_y        = wnweal999i : patrimoine national NET aux prix de marche (actifs non financiers + actifs etrangers nets) / revenu national NET.
-#   k_sur_y_prive  = wpweal999i : patrimoine PRIVE net (menages + ISBLSM) / revenu national net.
-#   k_sur_y_public = wgweal999i : patrimoine public net / revenu national net (national = prive + public, a l'arrondi pres).
-# Unite : rapport en annees de revenu national (6,87 = 687 % du revenu national net). La metadonnee WID dit "% of national income" mais la valeur stockee est un rapport.
-# References a citer : Bauluz, L. (2017), "Revised and extended national wealth series: Australia, Canada, France, Germany, Italy, Japan, the UK and the USA",
-#   WID Working Paper 2017/23, https://wid.world/www-site/uploads/2019/09/WID_WORKING_PAPER_2017_23_Updates_Bauluz.pdf ;
-#   mise a jour : Bauluz, Brassac, Martinez-Toledano, Piketty, Sodano (2026), "Estimation of Global Wealth Aggregates in WID.world: Methodology",
-#   https://wid.world/document/estimation-of-global-wealth-aggregates-in-wid-tn-2026-03 ; pour la France la serie prolonge Piketty & Zucman (2014),
-#   "Capital is Back: Wealth-Income Ratios in Rich Countries 1700-2010", QJE 129(3). Mise a jour generale : Arias-Osorio, Moshrif, Nievas, Piketty,
+# Wealth / national income ratio (K/Y), France, United Kingdom, Germany, United States, 1800-2025 (annual).
+# Source: World Inequality Database (WID.world), bulk download, files WID_data_XX.csv and WID_metadata_XX.csv
+#   (XX = FR, GB, DE, US) extracted from https://wid.world/bulk_download/wid_all_data.zip (version of 2026-11-24), accessed 2026-11-25.
+# WID variables (percentile p0p100, age 999 = all ages, pop i = individuals):
+#   k_over_y         = wnweal999i: NET national wealth at market prices (non-financial assets + net foreign assets) / NET national income.
+#   k_over_y_private = wpweal999i: net PRIVATE wealth (households + NPISHs) / net national income.
+#   k_over_y_public  = wgweal999i: net public wealth / net national income (national = private + public, up to rounding).
+# Unit: ratio in years of national income (6.87 = 687 % of net national income). The WID metadata says "% of national income" but the stored value is a ratio.
+# References to cite: Bauluz, L. (2017), "Revised and extended national wealth series: Australia, Canada, France, Germany, Italy, Japan, the UK and the USA",
+#   WID Working Paper 2017/23, https://wid.world/www-site/uploads/2019/09/WID_WORKING_PAPER_2017_23_Updates_Bauluz.pdf;
+#   update: Bauluz, Brassac, Martinez-Toledano, Piketty, Sodano (2026), "Estimation of Global Wealth Aggregates in WID.world: Methodology",
+#   https://wid.world/document/estimation-of-global-wealth-aggregates-in-wid-tn-2026-03; for France the series extends Piketty & Zucman (2014),
+#   "Capital is Back: Wealth-Income Ratios in Rich Countries 1700-2010", QJE 129(3). General update: Arias-Osorio, Moshrif, Nievas, Piketty,
 #   Van Der Ree (2026), WIL Technical Note 2026/04, https://wid.world/document/world-inequality-lab-technical-note-2026-04/
-# segment_k_sur_y (d'apres la colonne "method" des metadonnees WID pour wnweal) : "calcul_WID" = annee calculee par WID (pweal + gweal), prive ancre
-#   sur les estimations WID (FR 1800-1819 ; GB 1800-1854 ; DE 1800-1894 ; US 1800-1879, 1881-1899, 1901-1909, 1911-1912) ; "source_externe" = Bauluz (2017) mis a jour.
-# MISES EN GARDE :
-#   - Les series sont annuelles dans WID mais les sources anciennes reposent sur des estimations de reperes (souvent decennales) ; les valeurs
-#     annuelles du XIXe siecle et des guerres sont en bonne partie interpolees ou reconstruites. Ne pas lire de fluctuations annuelles avant ~1900
-#     (ex. France : 7,52 en 1819 puis 7,90 en 1820 = raccord entre segment calcule et source externe ; 7,71 en 1910 contre 6,93 en 1913).
-#   - Allemagne : perimetre territorial non precise dans les metadonnees WID (vraisemblablement territoire de l'epoque : Empire, RFA, Allemagne reunifiee ; a verifier dans Bauluz 2017) ; 1914-1924 marques par l'hyperinflation, valeurs fragiles.
-#   - Royaume-Uni XIXe : patrimoine public net fortement negatif (dette publique), d'ou k_sur_y_prive > k_sur_y.
-#   - 2024-2025 : annees recentes provisoires (prolongations WID). wid_data_quality = indicateur de qualite fourni par WID, non documente dans le README du bulk.
-#   - Valeurs arrondies a 4 decimales. Aucune valeur ajoutee ni modifiee.
+# segment_k_over_y (from the "method" column of the WID metadata for wnweal): "WID_computed" = year computed by WID (pweal + gweal), private wealth anchored
+#   on WID estimates (FR 1800-1819; GB 1800-1854; DE 1800-1894; US 1800-1879, 1881-1899, 1901-1909, 1911-1912); "external_source" = Bauluz (2017) updated.
+# CAVEATS:
+#   - The series are annual in WID but the early sources rest on benchmark estimates (often decennial); the annual
+#     values for the 19th century and the wars are largely interpolated or reconstructed. Do not read annual fluctuations before ~1900
+#     (e.g. France: 7.52 in 1819 then 7.90 in 1820 = splice between the computed segment and the external source; 7.71 in 1910 versus 6.93 in 1913).
+#   - Germany: territorial coverage not stated in the WID metadata (probably the territory of each period: Empire, West Germany, reunified Germany; to be checked in Bauluz 2017); 1914-1924 marked by hyperinflation, fragile values.
+#   - United Kingdom, 19th century: strongly negative net public wealth (public debt), hence k_over_y_private > k_over_y.
+#   - 2024-2025: recent years provisional (WID extensions). wid_data_quality = quality indicator provided by WID, not documented in the bulk download README.
+#   - Values rounded to 4 decimals. No value added or modified.
 country,year,k_over_y,k_over_y_private,k_over_y_public,segment_k_over_y,wid_data_quality
 France,1800,6.7395,6.5126,0.2269,WID_computed,5
 France,1801,6.765,6.5381,0.2269,WID_computed,5
