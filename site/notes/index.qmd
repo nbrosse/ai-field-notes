@@ -11,4 +11,4 @@ listing:
   fields: [date, title, description, categories]
 ---
 
-Each note starts from a question, offers a provisional answer, and ends with open questions. They are lines of thought, not final texts.
+Each note gives a short answer to one question, then leaves open questions. They are lines of thought, not final texts.
