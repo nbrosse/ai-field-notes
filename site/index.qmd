@@ -18,9 +18,9 @@ listing:
   filter-ui: false
 ---
 
-I have always worked in intellectual jobs, the kind of work that AI is now learning to do. This site started from that question: what does AI change for this work and, more broadly, for the society built around it?
+I am Nicolas Brosse, a researcher in machine learning: I work on the mathematics of generative models and on human–AI collaboration in mathematical research. My work is to build and study AI, and I watch it learn to do a growing part of intellectual work, my own included: reading, writing, analyzing, even searching for proofs. That raises a question my field does not answer: what does AI change for this work and, more broadly, for the society built around it?
 
-It gathers two books, mostly on the economic side of the question, and shorter notes. They start from data and from a simple model that anyone can redo, rather than from predictions. Nothing here is final: these are lines of thought, shared to open the discussion. [More about this site](about.qmd), or get in touch through [my website](https://nbrosse.github.io/).
+I am not an economist. So this site starts from data and from a simple model that anyone can redo, rather than from predictions. It gathers two books, mostly on the economic side of the question, and shorter notes. Nothing here is final: these are lines of thought, shared to open the discussion. [More about this site](about.qmd), or get in touch through [my website](https://nbrosse.github.io/).
 
 ## The books
 
