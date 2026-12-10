@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - pdf/*.pdf
+    - card.png
 
 lang: en
 
@@ -11,6 +12,11 @@ website:
   description: "What AI changes in society, starting from data and a simple model."
   site-url: https://nbrosse.github.io/ai-field-notes/
   repo-url: https://github.com/nbrosse/ai-field-notes
+  # Preview shown when a page is shared (built by `make card`).
+  image: https://nbrosse.github.io/ai-field-notes/card.png
+  image-alt: "AI Field Notes: share of employment in agriculture, industry and services, France and Great Britain, 1400–2020."
+  open-graph: true
+  twitter-card: true
   page-navigation: true
   navbar:
     left:
@@ -40,3 +46,9 @@ format:
     lightbox: auto
     smooth-scroll: true
     link-external-newwindow: true
+    include-in-header:
+      - text: |
+          <script data-goatcounter="https://nbrosse.goatcounter.com/count"
+                  async src="https://gc.zgo.at/count.js"></script>
+          <link rel="alternate" type="application/rss+xml" title="AI Field Notes"
+                href="https://nbrosse.github.io/ai-field-notes/notes/index.xml">

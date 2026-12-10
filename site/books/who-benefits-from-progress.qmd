@@ -3,6 +3,7 @@ title: "Who Benefits from Progress?"
 subtitle: "Energy, Work and Income in France, 1780–2025"
 author: "Nicolas Brosse"
 date: "2026-12-08"
+image: https://nbrosse.github.io/ai-field-notes/card.png
 date-format: "D MMMM YYYY"
 citation:
   type: book
