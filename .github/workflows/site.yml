@@ -22,14 +22,18 @@ jobs:
     container: texlive/texlive:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install make
-        run: apt-get update -qq && apt-get install -y -qq make > /dev/null
+      - name: Install make and pdftocairo
+        run: apt-get update -qq && apt-get install -y -qq make poppler-utils > /dev/null
       - name: Compile the four books (without the to-do notes)
         run: make pdf-public
+      - name: Figures of the website, in SVG
+        run: make figures-web
       - uses: actions/upload-artifact@v4
         with:
           name: pdf
-          path: site/pdf/*.pdf
+          path: |
+            site/pdf/*.pdf
+            site/figures/*.svg
           if-no-files-found: error
 
   site:
@@ -48,7 +52,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: pdf
-          path: site/pdf
+          path: site
       - uses: quarto-dev/quarto-actions/setup@v2
       - name: Render the website
         run: quarto render site

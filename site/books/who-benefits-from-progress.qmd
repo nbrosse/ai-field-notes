@@ -4,6 +4,10 @@ subtitle: "Energy, Work and Income in France, 1780–2025"
 author: "Nicolas Brosse"
 date: "2026-12-08"
 date-format: "D MMMM YYYY"
+citation:
+  type: book
+  id: brosse2026progress
+  title: "Who Benefits from Progress? Energy, Work and Income in France, 1780–2025"
 ---
 
 ::: {.standfirst}
@@ -14,60 +18,63 @@ Two centuries ago, six in ten French people worked the land. Today, eight in ten
 [PDF in English](../pdf/history-en.pdf){.btn .btn-primary} [PDF in French](../pdf/history-fr.pdf){.btn .btn-outline-primary} [Next: *Who Will Benefit from AI?*](who-will-benefit-from-ai.qmd){.btn .btn-outline-secondary}
 :::
 
+::: {.callout-note appearance="simple"}
+## Key messages
+
+1. **Today's society rests on five pillars**, each born at a specific date, often through conflict: abundant energy, work paid well enough to consume, nearly six jobs in ten in front of a screen, a state that redistributes, and science turned into an industry.
+2. **Change starts with production.** A new energy source, machine or organization raises what the same work produces.
+3. **Income adjusts decades later, and not by itself.** The gains first go to those who own the new technology; sharing changes through conflict, laws, taxes and sometimes crises.
+4. **The human cost is hidden by averages.** The least painful transitions happened between generations: parents finished their careers in the old trade while their children entered the new one.
+:::
+
 ## The question
 
-Artificial intelligence could be the next technology that makes one kind of work cheap. For the first time, it is not work done by hand but work done by the mind. Before asking what it could shake, this book looks at what the society it touches rests on, and how that society was formed.
+Every great transformation of the economy begins the same way: a technology makes one kind of work cheap, or lifts a physical limit. The steam engine and the power loom made the spinner's and the weaver's work cheap; the assembly line, the factory worker's; the tractor, the peasant's; the computer, part of office work.
 
-## What the book shows
+Artificial intelligence could be the next of these technologies, and the first to make cheap **work done with the mind**: writing, summarizing, translating, programming, analyzing. That is the work that fills nearly six jobs in ten today. Before asking what AI could shake, this book looks at what today's society rests on, and how it took shape.
 
-The book reads two centuries of history through a single grid: **production**, **income** and **spending**, set on a physical base of energy and population. Four ideas stand out.
+## The reading grid
 
-1. **Today's society rests on five pillars:** abundant energy; work paid well enough for wage earners to consume; nearly six jobs in ten in front of a screen; a state that redistributes; and science turned into an industry.
-2. **Change starts with production.** A new energy source, machine or organization raises what the same work can produce: coal and the loom, the tractor, the assembly line, the computer.
-3. **Income adjusts decades later, and not by itself.** The gains first go to those who own the new technology. Sharing changes only afterwards, through social conflict, laws, taxes and sometimes crises. Spending and employment then follow income.
-4. **The human cost is hidden by averages.** New jobs rarely go to those who lost the old ones. The least painful transitions happened between generations: parents finished their careers in the old trade while their children entered the new one.
+The book reads two centuries of history through a single grid, the one economists use to measure GDP three ways. **What is produced is paid out as income, and that income is spent**, which drives production in turn. Underneath lies a physical base: energy and population. Each period is examined with the same four questions: which physical limit lifts, what kind of work becomes cheap, who loses and who gains, and how long the adjustment takes.
 
-The lesson the book hands on to the next one: it is not the technology that decides a society's fate, but how it shares the gains, and how much time it gives those who must change their lives.
+![**The grid of the book.** Production, income and spending are three ways of measuring the same GDP, set on a physical base of energy and population.](../figures/history-three-views.svg){.column-page group="history" fig-alt="Diagram: production is paid out as income, income is spent, spending drives production; underneath, the physical base of energy and population."}
 
-## One chart: the end of the peasant society
+## Five periods
 
-```{ojs}
-//| echo: false
-employment = {
-  const text = await FileAttachment("../data/history_employment.csv").text();
-  const rows = d3.csvParse(text.split("\n").filter(l => !l.startsWith("#")).join("\n"), d3.autoType);
-  const series = [
-    ["France, agriculture", ["fr_agri_est", "fr_agri_rec", "fr_agri_off"]],
-    ["France, industry", ["fr_ind_rec", "fr_ind_off"]],
-    ["France, services", ["fr_serv_rec", "fr_serv_off"]],
-    ["Great Britain, agriculture", ["gb_agri"]]
-  ];
-  const out = [];
-  for (const [name, cols] of series)
-    for (const r of rows)
-      for (const c of cols)
-        if (r[c] !== null && r[c] !== undefined && r[c] !== "")
-          out.push({year: r.year, share: r[c], series: name,
-                    reliability: c.endsWith("_est") ? "indirect estimate" : "series"});
-  return out;
-}
+**Before 1780: a society of peasants.** Almost all energy comes from the land: bread for people, hay for horses, wood for the hearth. Producing more requires more land, and land is scarce. For five centuries, the average income of a French person barely rises, and agriculture employs between three-quarters and three-fifths of workers. **England leaves the land much earlier.**
 
-Plot.plot({
-  width: 760, height: 380,
-  marginLeft: 45,
-  x: {label: null, tickFormat: d => String(d)},
-  y: {label: "Share of employment (%)", domain: [0, 100], grid: true},
-  color: {legend: true, domain: ["France, agriculture", "France, industry", "France, services", "Great Britain, agriculture"],
-          range: ["#4e8a3a", "#8a5a2b", "#2f6db5", "#9aa5b1"]},
-  marks: [
-    Plot.line(employment.filter(d => d.reliability === "series"), {x: "year", y: "share", stroke: "series", strokeWidth: 2}),
-    Plot.dot(employment.filter(d => d.reliability !== "series"), {x: "year", y: "share", stroke: "series", r: 2.5}),
-    Plot.tip(employment, Plot.pointer({x: "year", y: "share",
-      title: d => `${d.series}\n${d.year}: ${d.share}%\n(${d.reliability})`}))
-  ]
-})
-```
+![**The end of the peasant society.** Share of employment by sector in France, and British agriculture in gray. In 1800, about 59% of the French workforce works the land; in 2025, 2%.](../figures/history-employment-sectors.svg){.column-page group="history" fig-alt="Line chart of the share of employment in agriculture, industry and services in France from 1400 to 2025, with British agriculture for comparison."}
 
-*Share of employment by sector, France 1400–2025, and British agriculture. Dots: indirect estimates. Sources: Allen (2000) via Broadberry and Gardner (2013); Herrendorf, Rogerson and Valentinyi (2014) after Mitchell; INSEE, national accounts; Broadberry, Campbell and van Leeuwen (2013). Break in the French source in 1946 (labor force, then domestic employment).*
+**1780–1914: coal and machines.** Coal lifts the limit of the land, and output per person rises for good. But **the gains go first to profits**: in England, workers' wages wait half a century before catching up with productivity. The trades the machine replaces are skilled ones, and those who lose them are not the ones who find the new jobs: the factories hire women and young people, not the handloom weavers.
 
-The book is written for curious readers without training in economics: every number is sourced, and the “How do we know?” boxes say where it comes from and how uncertain it is.
+![**Coal lifts the limit of the land.** Energy used per person per year. England triples its energy per person in the nineteenth century; France stays three times lower.](../figures/history-energy.svg){.column-page group="history" fig-alt="Line chart of energy per person in England and Wales, Germany and France, 1550 to 1970, rising sharply after 1780 in England."}
+
+**1914–1945: the shocks.** Two wars and a global depression wipe out half a century of growth. Wealth, once worth seven years of national income, falls to three, and the share of income going to the richest 10% drops by a third. **The more equal postwar society is built by shocks**, and by the policies that answer them, not by a slow drift.
+
+**1945–1973: the Trente Glorieuses.** In less than a generation, France produces two and a half times more per person, and an hour of work yields three and a half times more. This time, **wages keep pace with productivity from the start**: the people who build the cars can buy them. This moment is exceptional, and it has precise conditions: cheap oil, a gap to close with the United States, and institutions that share the gains (minimum wage, collective agreements, progressive taxation).
+
+![**The wage share, stable during the Trente Glorieuses.** Share of value added paid as wages in France. It stays between 66 and 71% until the early 1980s, then falls to about 62%.](../figures/history-wage-share.svg){.column-page group="history" fig-alt="Line chart of the wage share of value added in France from 1949 to 2025: stable around 66 to 71 percent until 1982, then a fall to about 62 percent."}
+
+**Since 1973: the service society.** Services grow to four jobs in five. Objects are made by very few people, and **we pay more and more for whatever takes human time**: caring, teaching, serving. Growth slows, capital and inequality climb back, the state grows to more than half of GDP. And this society is anything but immaterial: it uses as much energy per person as in 1973.
+
+![**Human time becomes expensive.** Relative prices by industry. In fifty years, a unit of public services has become 2.5 times more expensive relative to manufactured goods.](../figures/history-relative-prices.svg){.column-page group="history" fig-alt="Line chart of relative prices from 1975 to 2025: manufactured goods and information services get cheaper, administration, education and health get more expensive."}
+
+A last chapter follows **science**, which runs through every period: from the scholar paid by a prince to laboratories employing hundreds of thousands of people, funded first by patrons, then by the state, and now mostly by business.
+
+## The five pillars, and the lesson for AI
+
+| pillar | where it comes from |
+|---|---|
+| **Abundant energy** | coal, then oil, lifted the limit of the land |
+| **Work paid well enough to consume** | the shocks of 1914–1945 and the institutions of the postwar years |
+| **Nearly six jobs in ten in front of a screen** | the land emptied, then the factory; the office is where employment took refuge |
+| **A state that redistributes** | built in stages, through wars, crisis and reconstruction; from a tenth to more than half of GDP |
+| **Science turned into an industry** | from patrons to the state, then to business |
+
+AI touches the third pillar directly, and the second through it, because the income from screen work drives a large share of consumption. Put to AI, the book's four questions give a worrying answer. **No physical limit lifts**: AI consumes energy but supplies none. The work that becomes cheap is office work, **the refuge of earlier waves**. Who gains will depend, as always, on how the gains are shared. And if diffusion is faster than the turnover of generations, history offers few reassuring precedents.
+
+**The lesson handed on to the next book: it is not the technology that decides a society's fate, but how it shares the gains, and how much time it gives those who must change their lives.** The second book, [*Who Will Benefit from AI?*](who-will-benefit-from-ai.qmd), turns this lesson into a model.
+
+## How the book is written
+
+The book is written for curious readers without training in economics. Every number is sourced, and the “How do we know?” boxes say where each series comes from and how uncertain it is: in the figures, the line style shows whether a value is an indirect estimate, a historians' reconstruction or official statistics. Click on a figure to enlarge it.

@@ -2,8 +2,9 @@
 #
 #   make pdf          the four working PDFs, with the to-do notes (manuscripts/build/)
 #   make pdf-public   the four PDFs of the website, without the to-do notes (site/pdf/)
+#   make figures-web  the figures of the books shown on the website, in SVG (site/figures/)
 #   make data         rerun the scripts: derived CSVs, model outputs and tables (manuscripts/data/)
-#   make site         public PDFs, then render the website (site/_site/)
+#   make site         public PDFs and figures, then render the website (site/_site/)
 #   make preview      live preview of the website
 #   make clean        remove every build output
 
@@ -39,17 +40,30 @@ pdf-public:
 	$(call compile_edition,build/public,\def\publicversion{},$(word 1,$(EN_BOOKS)),$(word 2,$(EN_BOOKS)))
 	$(foreach p,$(PUBLIC_NAMES),cp manuscripts/build/public/$(notdir $(word 1,$(subst :, ,$(p)))).pdf site/pdf/$(word 2,$(subst :, ,$(p))).pdf &&) true
 
+# Figures of the books shown on the website, relative to manuscripts/common/figures/. Each one is
+# compiled alone in English (manuscripts/web/figure.tex), then converted to SVG: site/figures/<book>-<name>.svg,
+# and given a display size fit for the website (manuscripts/web/scale_svg.py).
+WEB_FIGURES := history/three-views history/employment-sectors history/energy history/wage-share \
+	history/relative-prices model/s-curve model/prices model/loop model/scenarios model/extensions
+
+figures-web:
+	mkdir -p manuscripts/build/web site/figures
+	$(foreach f,$(WEB_FIGURES),cd manuscripts && lualatex -interaction=nonstopmode -halt-on-error \
+		-output-directory=build/web -jobname=$(subst /,-,$(f)) '\def\figname{$(f)}\input{web/figure.tex}' > /dev/null \
+		&& pdftocairo -svg build/web/$(subst /,-,$(f)).pdf ../site/figures/$(subst /,-,$(f)).svg && cd .. &&) true
+	python3 -I manuscripts/web/scale_svg.py $(foreach f,$(WEB_FIGURES),site/figures/$(subst /,-,$(f)).svg)
+
 data:
 	cd manuscripts && python3 -I scripts/derive_figure_data.py
 	cd manuscripts && python3 -I scripts/ai_model.py
 
-site: pdf-public
+site: pdf-public figures-web
 	quarto render site
 
 preview:
 	quarto preview site
 
 clean:
-	rm -rf manuscripts/build site/_site site/pdf site/data
+	rm -rf manuscripts/build site/_site site/pdf site/figures
 
-.PHONY: pdf pdf-public data site preview clean
+.PHONY: pdf pdf-public figures-web data site preview clean

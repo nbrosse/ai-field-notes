@@ -1,11 +1,8 @@
 project:
   type: website
   output-dir: _site
-  # Copy into site/data/ the manuscript CSVs read by the charts.
-  pre-render: python3 -I copy_data.py
   resources:
     - pdf/*.pdf
-    - data/*.csv
 
 lang: en
 
@@ -26,16 +23,20 @@ website:
       - href: notes/index.qmd
         text: Notes
     right:
+      - href: about.qmd
+        text: About
       - icon: github
         href: https://github.com/nbrosse/ai-field-notes
         aria-label: Source code
   page-footer:
-    center: "AI Field Notes · texts, data and code on [GitHub](https://github.com/nbrosse/ai-field-notes)"
+    center: "AI Field Notes · by [Nicolas Brosse](https://nbrosse.github.io/) · texts, data and code on [GitHub](https://github.com/nbrosse/ai-field-notes)"
 
 format:
   html:
     theme: cosmo
     css: styles.css
     toc: true
+    # Figures open enlarged on click.
+    lightbox: auto
     smooth-scroll: true
     link-external-newwindow: true
