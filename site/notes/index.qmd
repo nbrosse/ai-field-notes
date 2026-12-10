@@ -9,6 +9,7 @@ listing:
   categories: true
   date-format: "D MMMM YYYY"
   fields: [date, title, description, categories]
+  feed: true
 ---
 
 Each note gives a short answer to one question, then leaves open questions. They are lines of thought, not final texts.

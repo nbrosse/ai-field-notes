@@ -6,6 +6,7 @@
 #   make data         rerun the scripts: derived CSVs, model outputs and tables (manuscripts/data/)
 #   make site         public PDFs and figures, then render the website (site/_site/)
 #   make preview      live preview of the website
+#   make card         the social card of the website (site/card.png), after make figures-web
 #   make clean        remove every build output
 
 # Main files, relative to manuscripts/: first book, then second book, per edition.
@@ -53,6 +54,9 @@ figures-web:
 		&& pdftocairo -svg build/web/$(subst /,-,$(f)).pdf ../site/figures/$(subst /,-,$(f)).svg && cd .. &&) true
 	python3 -I manuscripts/web/scale_svg.py $(foreach f,$(WEB_FIGURES),site/figures/$(subst /,-,$(f)).svg)
 
+card:
+	cd manuscripts && python3 -I web/make_card.py
+
 data:
 	cd manuscripts && python3 -I scripts/derive_figure_data.py
 	cd manuscripts && python3 -I scripts/ai_model.py
@@ -66,4 +70,4 @@ preview:
 clean:
 	rm -rf manuscripts/build site/_site site/pdf site/figures
 
-.PHONY: pdf pdf-public figures-web data site preview clean
+.PHONY: pdf pdf-public figures-web card data site preview clean
