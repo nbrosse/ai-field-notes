@@ -1,0 +1,27 @@
+% Annexes.
+\chapter{Les sources des séries}
+\label{ann:sources}
+
+Toutes les séries du livre sont dans le dossier \texttt{manuscripts/data/} du dépôt, au format CSV. L'en-tête de chaque fichier donne la source, l'adresse, la date de consultation, les unités et les ruptures de série. Le tableau ci-dessous les résume, pour la France.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+\textbf{Variable} & \textbf{Période} & \textbf{Source} \\
+\midrule
+PIB par habitant, population & 1500--2022 & Maddison Project Database 2023 \parencite{bolt2024maddison} \\
+Énergie par habitant & 1800--2009 & \textcite{warde2007energy} (Angleterre, depuis 1560) ; \textcite{kander2013power}, via \textcite{rubiovaras2019data} \\
+Emploi par secteur & 1400--2025 & \textcite{allen2000economic} via \textcite{broadberry2013africa} ; recensements via \textcite{herrendorf2014growth} ; INSEE, comptes nationaux base 2020 \\
+Heures par travailleur & 1870--2023 & \textcite{huberman2007times}, puis Penn World Table \parencite{feenstra2015next}, via Our World in Data \\
+Productivité horaire & 1890--2024 & \textcite{bergeaud2016productivity}, base v2.7 \\
+Capital / revenu national & 1800--2025 & World Inequality Database \parencite{wid2026} ; \textcite{piketty2014capitalback} \\
+Part des 10\,\% les plus riches & 1820--2025 & World Inequality Database ; \textcite{garbinti2018income} \\
+Part des salaires & 1949--2025 & INSEE, comptes nationaux base 2020 \parencite{insee2026cna} \\
+Consommation, investissement, dépense publique & 1870--2025 & INSEE depuis 1949 ; \textcite{jorda2017macrofinancial} avant \\
+Prix relatifs des services & 1975--2025 & Eurostat, comptes nationaux par branche \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Avant 1950, ces séries sont des reconstructions ou des estimations : voir l'annexe~\ref{ch:mesure}.

@@ -1,0 +1,96 @@
+% How the gain is split between prices and margins, and the pause.
+\chapter{Prices: Who Gets the Gain?}
+\label{ch:m-prix}
+
+\chapeau{When the same hours produce more, the gain has to go to someone. Either the price falls, and the customer benefits. Or the price stays the same, and the company keeps the difference. The model allows both: part of the gain ends up in prices, after a delay, the “pause,” and the rest goes to margins. This split matters more than anything else in the model, and it is what we know least about.}
+
+\section{The customer or the company}
+
+Let us go back to the 43 screen workers of the running example. In 2035, in the “slow, captured” scenario, they do in 45,580 hours the work that took them 64,500 hours in 2025 (Chapter~\ref{ch:m-production}). A case file, a report, a reply to a client takes almost 30\% less working time. Where does this saving go?
+
+There are only two places it can go. If the company cuts its prices in proportion, the customer pays almost 30\% less for the case file: the gain goes to the customer, who can buy something else with the money saved. If the company keeps its prices, it takes in the same amount for fewer paid hours: the gain goes to its \textbf{margin}, that is, to what is left of the price once wages are paid. In reality, the gain is most often split, and competition ends up pushing prices down. But that can take a long time.
+
+\section{The price formula}
+
+The model sums up this split with two parameters: the share $\theta$ of the gain that ends up in prices, and the delay $R$ before it gets there. The price of screen services is
+\[
+  p_e(t) = q_e(t - R)^{-\theta}, \qquad p_m = 1 .
+\]
+\begin{itemize}
+\item $p_e(t)$ is the price of screen services in year $t$ (2025 = 1), and $p_m$ the price of hands-on services, which does not move;
+\item $q_e(t-R)$ is the productivity of the screen sector $R$ years earlier: today's price reflects the gains of $R$ years ago;
+\item $\theta$ is the share of the gain that passes into prices: 1 if all of it does, 0 if none does. It is 1 in the “shared” scenarios and 0.5 in the “captured” scenarios (Chapter~\ref{ch:m-scenarios});
+\item $R$ is the delay, or the \textbf{pause}: 2 years in the “shared” scenarios, 10 years in the “captured” scenarios, and 5 years for the competition lever (Chapter~\ref{ch:m-scenarios}); from 0 to 20 years in the sensitivity table (Table~\ref{tab:m-sensibilite}).
+\end{itemize}
+
+Why a negative exponent? With $\theta = 1$, the formula gives $p_e = 1/q_e$. If an hour produces 1.42 times more, the labor contained in one unit of service is divided by 1.42, and so is its price: it falls to $1/1.42 \approx 0.70$. The price falls exactly as the cost in hours of work does. With $\theta = 0$, the exponent is zero and $p_e = 1$: the price never moves. In between, $\theta = 0.5$ divides the price by the square root of productivity: $1.42^{-0.5} = 1/\sqrt{1.42} \approx 0.84$. The price falls by 16\% instead of 30\%. That is the rule in the “captured” scenarios: part of the gain stays in margins for good.
+
+\begin{pasapas}
+\textbf{The price in the “slow, captured” scenario.} This scenario has $\theta = 0.5$ and $R = 10$ years. The price in a given year is therefore one over the square root of productivity ten years earlier: $p_e(t) = q_e(t-10)^{-0.5}$.
+\begin{itemize}
+\item \textbf{In 2035}, we need the productivity of 2025, which is 1. So $p_e(2035) = 1$. The price has not moved yet, although productivity is already 1.42.
+\item \textbf{In 2040}, we need the productivity of 2030: $q_e(2030) \approx 1.125$. So $p_e(2040) = 1.125^{-0.5} \approx 0.94$. The price has fallen by 6\%, while productivity is 1.93.
+\item \textbf{In 2045}, $p_e = q_e(2035)^{-0.5} = 1.42^{-0.5} \approx 0.84$, for a productivity of 2.45.
+\item \textbf{In 2050}, $p_e = q_e(2040)^{-0.5} = 1.93^{-0.5} \approx 0.72$.
+\end{itemize}
+If all the gain passed into prices right away ($R = 0$, $\theta = 1$), we would simply have $p_e = 1/q_e$: 0.70 in 2035, 0.52 in 2040, 0.41 in 2045 and 0.36 in 2050. In the “shared” scenarios ($R = 2$, $\theta = 1$), the price follows $1/q_e$ two years late: 0.78 in 2035, 0.59 in 2040, 0.44 in 2045. If prices never fell ($\theta = 0$), $p_e$ would stay at 1.
+\end{pasapas}
+
+Figure~\ref{fig:m-prix} shows these paths under slow diffusion: all the gain in prices right away; the “shared” scenarios, where all the gain passes into prices after 2 years; the competition lever of Chapter~\ref{ch:m-scenarios}, where it does so after 5 years; and the “captured” scenarios, where only half of it does, after 10 years. The shaded area, between the “right away” curve and the curve of the captured scenarios, is the gain that companies keep. It widens during the pause, then never closes: with $\theta = 0.5$, part of the gain stays in margins for good.
+
+\begin{figure}[t]
+\centering
+\input{common/figures/model/prices}
+\caption[The price of screen services]{\textbf{The price of screen services, depending on how the gain is split.} The same diffusion for every curve, slow diffusion: gain $\gamma = 3$, midpoint in 2035, from 10 to 90\% in 20 years; 2025 = 1. When all the gain passes into prices right away ($R = 0$, $\theta = 1$), the price follows the inverse of productivity. The “shared” scenarios and the competition lever (Chapter~\ref{ch:m-scenarios}) follow the same path, shifted by 2 or 5 years. The “captured” scenarios wait 10 years, then pass only half the gain into prices ($\theta = 0.5$): in 2050, their price has only fallen to 0.72, against 0.36 when all the gain passes through right away. The shaded area, between these two curves, is the gain kept as margin.}
+\label{fig:m-prix}
+\end{figure}
+
+\section{The value of an hour of work, and the margin}
+
+An hour of work produces $q_i$ units, sold at price $p_i$. In 2025, it produced a value added of $v_0 = 1.54$ (Chapter~\ref{ch:m-depart}). Its value added in year $t$ is therefore
+\[
+  v_i = v_0 \, p_i \, q_i , \qquad i = e \text{ or } m.
+\]
+\begin{itemize}
+\item $v_i$ is the value added per hour of work in sector $i$, in hours of wages;
+\item $v_0 = 1/s_L^0 \approx 1.54$ is its value in 2025;
+\item $p_i \, q_i$ measures how the hour has changed: it produces $q_i$ times more units, and each unit sells at price $p_i$ (2025 = 1).
+\end{itemize}
+
+The hourly wage is always 1. On each hour, the employee therefore receives 1, and the company keeps $v_i - 1$. The wage share in the sector's value added is $1/v_i$.
+
+If prices fall right away, $p_e \, q_e = 1$: value added per hour stays at 1.54, and the split does not move. The hour produces more, but each unit is worth less: the gain has passed to the customer. If prices do not fall, value added per hour rises with productivity, and the whole surplus goes to the margin.
+
+\begin{pasapas}
+\textbf{An hour in front of a screen in 2035, in the “slow, captured” scenario.} The price has not fallen yet ($p_e = 1$) and productivity is 1.42. An hour therefore produces $v_e = 1.54 \times 1 \times 1.42 \approx 2.19$. The employee receives 1, the company keeps 1.19, more than double the 0.54 of 2025. The wage share in this sector goes from 65\% to $1/2.19 \approx 46\%$. In 2045, the price has started to fall, but much less than productivity has risen: $v_e = 1.54 \times 0.84 \times 2.45 \approx 3.17$, and the wage share in this sector drops to $1/3.17 \approx 32\%$.
+
+For the 43 employees of the running example, suppose customers buy the same quantity of screen services as in 2025 (at the same price, they spend the same amount). It takes 45,580 hours instead of 64,500. Customers still pay $64{,}500 \times 1.54 \approx 99{,}000$. But wages now come to only 45,580, instead of 64,500: almost 19,000 hours of wages have passed to profits.
+\end{pasapas}
+
+This transfer from wages to profits is the starting point of the consumption loop: profits are spent less than wages, and each euro spent pays for fewer hours. Employment therefore falls, even though total spending hardly falls at all (Chapter~\ref{ch:m-boucle}).
+
+\begin{debat}
+\textbf{Engels' pause.} History has seen a long pause. During the British Industrial Revolution, output per worker rose by 46\% between 1780 and 1840, and the real wage by only 12\%. The heart of the pause lies between 1800 and 1830. The gains went to profits, and labor's share of income fell. Then the situation reversed: from 1840 to 1900, the real wage rose faster than output. The historian Robert Allen gave this phenomenon the name “Engels' pause” \parencite{allen2009engels}. As \voirun{ch:charbon} recounts, the wait lasted about half a century, a whole working life.
+
+The mechanism was different. Back then, it was wages that failed to keep up with productivity. In the model, the hourly wage is fixed, and the gain should reach households through lower prices. But the effect is the same: if prices do not fall, an hour of work buys no more than before, and the gain stays with profits.
+
+How large the British pause was is debated (see “The debate” box in \chapun{ch:charbon}). The model takes no side: it uses 2 or 10 years in the scenarios, and 0 to 20 years in the sensitivity table, all shorter than Engels' pause. With $\theta = 0.5$, the “captured” scenarios even go further than a pause: part of the gain never comes back to households through prices.
+\end{debat}
+
+\section{The split decides, and we know little about it}
+
+How the gain is split decides almost everything. It has three settings: the pause $R$, the share $\theta$ that passes into prices, and the leakage $f$, the share of extra profits that goes abroad (Chapter~\ref{ch:m-boucle}). Table~\ref{tab:m-sensibilite} changes them one at a time in the “slow, captured” scenario, where unemployment rises to 30.9\% in 2045.
+
+\begin{itemize}
+\item \textbf{No single setting is enough.} Removing the pause ($R = 0$) brings the peak down only to 23.9\%: half the gain stays in margins for good, and unemployment keeps rising until 2050. Passing all the gain into prices, but after ten years ($\theta = 1$), brings it down to 27.2\%. Removing the leakage ($f = 0$), to 27.3\%. Stretching the pause to 20 years pushes it up to 36.6\%, and keeping all the gain in margins ($\theta = 0$), to 38.0\%.
+\item \textbf{Together, they change everything.} If all the gain passes into prices right away ($R = 0$ and $\theta = 1$), unemployment does not move: it stays at 7.7\%, with or without leakage, since there are no extra profits left to send abroad. The “slow, shared” scenario comes close: with a two-year pause, all the gain in prices and no leakage, unemployment peaks at 11.7\%, against 30.9\% for “slow, captured,” with the same diffusion.
+\item \textbf{The AI gain matters, but depending on the split.} When gains are captured, it sets the size of the shock: the peak ranges from 17.3\% with a cautious gain ($\times 1.4$) to 35.9\% with a very strong gain ($\times 5$). When they are shared, it changes little: with slow diffusion, the peak ranges from 9.2\% ($\times 1.4$) to 12.9\% ($\times 5$), two calculations that are not in the table.
+\end{itemize}
+
+Productivity sets the size of the shock; it is the split, not the pause alone, that decides whether it turns into unemployment.
+
+Yet this split is very poorly known. No data today tell us whether the prices of office services are falling with AI, how fast, or for what share of the gain. It depends on competition between the companies that sell these services, on the share that goes to AI providers, often foreign ones (Chapter~\ref{ch:m-boucle}), and on the rules the state sets. It is therefore also the parameter most worth watching: price indices for business services are one of the first signals to follow (Chapter~\ref{ch:m-limites}).
+
+\pourallerplusloin{%
+\textcite{allen2009engels}: the article that gave Engels' pause its name, with the output and wage series of the Industrial Revolution.\\
+“Coal and Machines” (\chapun{ch:charbon}): the pause told as a story, with the debate on its size.}

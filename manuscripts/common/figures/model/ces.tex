@@ -1,0 +1,21 @@
+% Share of spending going to the screen sector as a function of its price, for three elasticities.
+% sigma_e = sigma0 p^(1-eps) / (sigma0 p^(1-eps) + 1 - sigma0), sigma0 = 0.47.
+\begin{tikzpicture}[declare function={sig(\p,\e) = 0.47*\p^(1-\e)/(0.47*\p^(1-\e)+0.53);}]
+\begin{axis}[
+  width=9cm, height=6cm, domain=0.1:1, samples=101,
+  xmin=0.1, xmax=1, ymin=0, ymax=0.75, x dir=reverse,
+  xlabel={\fren{\footnotesize prix des services écran $p_e$ (2025 = 1)}{\footnotesize price of screen services $p_e$ (2025 = 1)}},
+  ylabel={\fren{\footnotesize part de la dépense $\sigma_e$}{\footnotesize share of spending $\sigma_e$}},
+  ytick={0,0.2,0.47,0.6}, yticklabels={0,\fren{20\,\%}{20\%},\fren{47\,\%}{47\%},\fren{60\,\%}{60\%}},
+  xtick={0.1,0.25,0.5,0.75,1}, xticklabels={{\fren{0,1}{0.1}},{\fren{0,25}{0.25}},{\fren{0,5}{0.5}},{\fren{0,75}{0.75}},1},
+  x tick label style={font=\scriptsize}, y tick label style={font=\scriptsize},
+  axis line style={texte2!60}, tick style={texte2!60},
+  ymajorgrids, grid style={gray!18},
+  every axis plot/.append style={line width=1.3pt},
+  legend style={font=\scriptsize, draw=none, fill=none, at={(0.02,0.98)}, anchor=north west},
+  legend cell align=left]
+\addplot[indus] {sig(x,0.4)}; \addlegendentry{\fren{$\varepsilon = 0{,}4$ : la part baisse (le modèle)}{$\varepsilon = 0.4$: the share falls (the model)}}
+\addplot[autres]{sig(x,1)};   \addlegendentry{\fren{$\varepsilon = 1$ : la part ne bouge pas}{$\varepsilon = 1$: the share does not move}}
+\addplot[serv]  {sig(x,1.2)}; \addlegendentry{\fren{$\varepsilon = 1{,}2$ : la part monte}{$\varepsilon = 1.2$: the share rises}}
+\end{axis}
+\end{tikzpicture}

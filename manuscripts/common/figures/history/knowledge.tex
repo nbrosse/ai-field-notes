@@ -1,0 +1,34 @@
+% Chapter "Knowledge becomes an industry": US R&D by funder, in % of GDP, 1953-2024.
+% Data: data/us_rd.csv, copy of C_usa_rd_national_1953_2024.csv (former article, in the Git history)
+% (NCSES, National Patterns of R&D Resources, NSF 26-313). 2023: estimate; 2024: projection.
+% Benchmarks: federal government 0.71 (1953), 1.86 (1964), 0.63 (2024); business 0.58 (1953), 2.54 (2024); crossover in 1980 (1.08 vs 1.05).
+\begin{tikzpicture}
+\begin{axis}[
+  set layers, width=0.92\linewidth, height=7cm,
+  xmin=1950, xmax=2027, ymin=0, ymax=3.1,
+  xtick={1953,1964,1980,1990,2000,2024},
+  ytick={0,0.5,1,1.5,2,2.5,3},
+  yticklabels={0,{\fren{0,5}{0.5}},1,{\fren{1,5}{1.5}},2,{\fren{2,5}{2.5}},3},
+  x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
+  y tick label style={font=\footnotesize},
+  ylabel={\fren{R\&D financée, en \% du PIB}{R\&D funded, in \% of GDP}}, ylabel style={font=\footnotesize},
+  axis line style={texte2!60}, tick style={texte2!60},
+  ymajorgrids, grid style={gray!18}, unbounded coords=discard,
+  every axis plot/.append style={line width=1.3pt},
+]
+\begin{pgfonlayer}{axis background}
+  \fill[bande] ({axis cs:1950,0} |- {rel axis cs:0,0}) rectangle ({axis cs:1990,0} |- {rel axis cs:0,1});
+\end{pgfonlayer}
+\node[font=\footnotesize\bfseries, text=texte2] at (axis cs:1970,2.95) {\fren{guerre froide}{Cold War}};
+\addplot[autres] table[x=year, y=fund_federal_pct_gdp] {data/us_rd.csv};
+\addplot[indus] table[x=year, y=fund_business_pct_gdp] {data/us_rd.csv};
+\node[font=\footnotesize\bfseries, text=texte2, anchor=west] at (axis cs:2003,0.42) {\fren{État fédéral}{federal government}};
+\node[font=\footnotesize\bfseries, text=indus, anchor=west] at (axis cs:1999,2.12) {\fren{entreprises}{business}};
+\node[circle, fill=black, inner sep=1.3pt] at (axis cs:1964,1.86) {};
+\node[font=\footnotesize, anchor=south west, align=left] at (axis cs:1965,1.9) {\fren{1964 : l'État fédéral finance\\les deux tiers de la R\&D}{1964: the federal government funds\\two thirds of R\&D}};
+\node[circle, fill=black, inner sep=1.3pt] (x80) at (axis cs:1980,1.065) {};
+\draw[texte2, thin] (axis cs:1981,0.62) -- (x80);
+\node[font=\footnotesize, anchor=north west, align=left] at (axis cs:1981,0.62) {\fren{1980 : les entreprises\\passent devant}{1980: business\\takes the lead}};
+\node[font=\footnotesize, anchor=south east, align=right] at (axis cs:2024,2.62) {\fren{2024 : les trois quarts\\financés par les entreprises}{2024: three quarters\\funded by business}};
+\end{axis}
+\end{tikzpicture}

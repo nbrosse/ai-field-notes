@@ -1,6 +1,6 @@
 /_site/
 /.quarto/
 /pdf/
-/donnees/
+/figures/
 
 **/*.quarto_ipynb

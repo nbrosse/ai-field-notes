@@ -1,0 +1,34 @@
+% Chapter "The Trente Glorieuses": hourly productivity, GDP per person and hours, France, index 1950 = 100.
+% Data: data/history_indices.csv (scripts/derive_figure_data.py), derived from data/france_by_reliability.csv (Bergeaud–Cette–Lecat v2.7; Maddison 2023; hours, OWID/Penn World Table).
+% 1950 values: Y/L = 9.971 $/h; Y/N = 8.266 thousand $; hours = 2,350.96 h/year.
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+  set layers, width=0.92\linewidth, height=7.2cm,
+  xmin=1900, xmax=2025, ymin=30, ymax=1100,
+  xtick={1900,1925,1950,1973,2000,2025},
+  ytick={50,100,200,400,800}, yticklabels={50,100,200,400,800},
+  x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
+  y tick label style={font=\footnotesize},
+  ylabel={\fren{indice, 1950 = 100 (échelle log.)}{index, 1950 = 100 (log scale)}}, ylabel style={font=\footnotesize},
+  axis line style={texte2!60}, tick style={texte2!60},
+  ymajorgrids, grid style={gray!18}, unbounded coords=discard,
+  every axis plot/.append style={line width=1.3pt},
+]
+\begin{pgfonlayer}{axis background}
+  \fill[bande] ({axis cs:1945,30} |- {rel axis cs:0,0}) rectangle ({axis cs:1973,30} |- {rel axis cs:0,1});
+\end{pgfonlayer}
+\node[font=\footnotesize\bfseries, text=texte2] at (axis cs:1959,900) {\fren{Trente Glorieuses}{Trente Glorieuses}};
+% hourly productivity
+\addplot[france, dash pattern=on 2.5pt off 1.5pt] table[x=year, y=yl_rec] {data/history_indices.csv};
+\addplot[france] table[x=year, y=yl_off] {data/history_indices.csv};
+% GDP per person
+\addplot[indus, dash pattern=on 2.5pt off 1.5pt] table[x=year, y=gdp_rec] {data/history_indices.csv};
+\addplot[indus] table[x=year, y=gdp_off] {data/history_indices.csv};
+% hours per worker
+\addplot[agri] table[x=year, y=h_off] {data/history_indices.csv};
+\node[font=\footnotesize\bfseries, text=france, anchor=west] at (axis cs:1979,960) {\fren{productivité horaire}{hourly productivity}};
+\node[font=\footnotesize\bfseries, text=indus, anchor=west] at (axis cs:1995,240) {\fren{PIB par habitant}{GDP per person}};
+\node[font=\footnotesize\bfseries, text=agri, anchor=west] at (axis cs:1990,52) {\fren{heures par travailleur}{hours per worker}};
+\node[font=\footnotesize, anchor=east, align=right] at (axis cs:1971,520) {\fren{1973 : productivité ×3,5\\depuis 1950}{1973: productivity ×3.5\\since 1950}};
+\end{semilogyaxis}
+\end{tikzpicture}

@@ -1,0 +1,83 @@
+% Glossary of symbols: the reference for notation throughout the second book.
+% Fixed before writing; any new symbol is added here.
+\chapter{The Symbols}
+\label{ch:m-glossaire}
+
+Each symbol has a single meaning throughout the document. The first value is that of the “slow, captured” scenario; the following ones are those of the other scenarios and of the state's levers (Chapter~\ref{ch:m-scenarios}). The values in the sensitivity table are in Appendix~\ref{ch:m-parametres}.
+
+{\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Symbol & What it stands for & Value \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\emph{The starting point (France, 2025)}} \\
+$N$ & Labor force: people in work or unemployed, in millions & 31.8 \\
+$u_0$ & Starting unemployment rate & 7.7\% \\
+$\sigma_0$ & Share of the screen sector in employment and in spending in 2025 & 0.47 \\
+$s_L^0$ & Wage share of value added in 2025 & 0.65 \\
+$\beta^0$ & National wealth, in years of national income & 6.2 \\
+$v_0$ & Value added per hour in 2025, when the hourly wage is 1: $v_0 = 1/s_L^0$ & 1.54 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Production (Chapter~\ref{ch:m-production})}} \\
+$t$ & The year & 2025 to 2050 \\
+$\gamma$ & Maximum gain: how many times faster AI does the screen work it takes on & 3 (all scenarios) \\
+$t_{1/2}$ & Midpoint year of the diffusion & 2035 (slow); 2029 (fast) \\
+$\Delta$ & Length of the diffusion: years for the S-curve $S(t)$ to go from 10\% to 90\% (a little less for $a(t)$, rescaled) & 20 years (slow); 5 years (fast) \\
+$S(t)$ & S-curve (logistic), before rescaling & \\
+$\lambda$ & Slope of the S-curve: $\lambda = \ln 81/\Delta$ & 0.22 per year (slow); 0.88 (fast) \\
+$a(t)$ & Share of screen work done by AI, rescaled to 0 in 2025 & from 0 to 1 \\
+$q_e$, $q_m$ & Hourly productivity of the screen sector and of the hands-on sector (2025 = 1) & $q_m = 1$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Prices (Chapter~\ref{ch:m-prix})}} \\
+$\theta$ & Share of the gain that ends up in prices & 0.5 (captured); 1 (shared, competition lever) \\
+$R$ & Delay before the gain passes into prices (the pause) & 10 years (captured); 2 years (shared); 5 years (competition lever) \\
+$p_e$, $p_m$ & Prices of screen services and of hands-on services (2025 = 1) & $p_m = 1$ \\
+$v_e$, $v_m$ & Value added per hour of work: $v_i = v_0\,p_i\,q_i$ & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Employment (Chapter~\ref{ch:m-emploi})}} \\
+$\varepsilon$ & Elasticity of substitution between screen services and hands-on services & 0.4 \\
+$\sigma_e$, $\sigma_m$ & Share of spending going to each sector & 0.47 and 0.53 in 2025 \\
+$\omega$ & Wage share of total spending & 0.65 in 2025 \\
+$\eta$ & Share of productivity gains taken as free time & 0; 0.2 (work-sharing lever) \\
+$h$ & Hours per person (2025 = 1) & 1 \\
+$\bar q$ & Average hourly productivity of the two sectors, weighted by their hours (2025 = 1): $h = \bar q^{\,-\eta}$ & 1 in 2025 \\
+$E$, $E_e$, $E_m$ & Total, screen and hands-on employment (filled jobs), in millions of people & 29.4; 13.8; 15.6 \\
+$E^d$, $E_m^d$ & Employment demanded by spending, total and hands-on, before the retraining ceiling & \\
+$E_0$, $D_0$ & Employment and spending in 2025 (spending in millions of annual wages) & 29.4; 45.2 \\
+$C$ & Households' real consumption: their spending divided by the price index $P$ & index 2025 = 100 \\
+$P$ & Consumer price index (2025 = 1), used to go from nominal to real & 1 in 2025 \\
+$u$ & Unemployment rate: $u = 1 - E/N$ & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The consumption loop (Chapter~\ref{ch:m-boucle})}} \\
+$D$ & Total (nominal) spending, equal to value added & \\
+$c$ & Share of each income that is spent, in the simplest multiplier (before distinguishing $c_w$ and $c_k$) & 0.9 \\
+$Z$, $Z_0$ & Autonomous spending: the state, exports, autonomous investment; constant, calibrated on 2025 ($Z = Z_0$) & 8.4 \\
+$Z_t$ & Autonomous spending in year $t$: equal to $Z_0$, except in the stabilizer test, where $Z_t = Z_0\,(1 + \kappa\,(u_{t-1} - u_0))$ when $u_{t-1} > u_0$ & \\
+$\kappa$ & Response of autonomous spending to the previous year's unemployment (stabilizer test, Chapter~\ref{ch:m-scenarios}) & 0; 5 \\
+$c_w$ & Share of household income that is spent & 0.9 \\
+$c_k$ & Share of profits that comes back as spending & 0.6 \\
+$b$ & Unemployment benefit, as a share of the wage & 0.4 \\
+$x$ & “Extra” profits: the profit share above its 2025 level & \\
+$f$ & Leakage: share of extra profits that goes abroad & 0.25 (captured); 0 (shared) \\
+$\tau$ & Share of extra profits (that stay in France) redistributed to households & 0; 0.3 (redistribution lever) \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Retraining (Chapter~\ref{ch:m-reconversion})}} \\
+$\delta$ & Share of workers who retire each year & 1/42 \\
+$\rho$ & Maximum number of sector changes possible per year, in millions (the retraining ceiling) & 0.25 \\
+$J$ & Entry-level hiring in screen jobs & \\
+$M$ & People waiting to retrain (unfilled hands-on jobs) & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{On the side: wealth, energy, cost (Chapter~\ref{ch:m-patrimoine})}} \\
+$r_0$ & Return on wealth, fixed at its 2025 level: $(1-s_L^0)/\beta^0$ & 5.6\% \\
+$\beta$ & National wealth, in years of income & \\
+$H_{\text{IA}}$ & Hours of work done by AI (2025 equivalent), in billions & \\
+$k_0$, $k(t)$ & Electricity per hour done by AI, in kWh (2025, then year $t$) & 0.1 \\
+$K_{\text{IA}}$ & Physical capital of AI (data centers, chips), in €bn & \\
+$g$ & Annual fall in these kWh & 10\% \\
+$\mu$ & Utilization rate of data centers & 0.5 \\
+$I_{\mathrm{GW}}$ & Investment per GW of site capacity & €29bn \\
+$A_{\mathrm{GW}}$ & Total annual cost per GW of site & €6.6bn \\
+\bottomrule
+\end{xltabular}
+}

@@ -1,0 +1,83 @@
+% Glossaire des symboles : la référence des notations pour tout le manuscrit 2.
+% Fixé avant la rédaction ; tout nouveau symbole s'ajoute ici.
+\chapter{Les symboles}
+\label{ch:m-glossaire}
+
+Chaque symbole a un seul sens dans tout le document. La première valeur est celle du scénario « lent, captés » ; les suivantes sont celles des autres scénarios et des leviers de l'État (chapitre~\ref{ch:m-scenarios}). Les valeurs du tableau de sensibilité sont dans l'annexe~\ref{ch:m-parametres}.
+
+{\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Symbole & Ce qu'il désigne & Valeur \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\emph{Le point de départ (France, 2025)}} \\
+$N$ & Actifs : personnes en emploi ou au chômage, en millions & 31,8 \\
+$u_0$ & Taux de chômage de départ & 7,7\,\% \\
+$\sigma_0$ & Part du secteur écran dans l'emploi et dans la dépense en 2025 & 0,47 \\
+$s_L^0$ & Part des salaires dans la valeur ajoutée en 2025 & 0,65 \\
+$\beta^0$ & Patrimoine national, en années de revenu national & 6,2 \\
+$v_0$ & Valeur ajoutée par heure en 2025, quand le salaire horaire vaut 1 : $v_0 = 1/s_L^0$ & 1,54 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{La production (chapitre~\ref{ch:m-production})}} \\
+$t$ & L'année & 2025 à 2050 \\
+$\gamma$ & Gain maximal : combien de fois plus vite l'IA fait le travail écran qu'elle prend en charge & 3 (tous les scénarios) \\
+$t_{1/2}$ & Année du milieu de la diffusion & 2035 (lent) ; 2029 (rapide) \\
+$\Delta$ & Durée de diffusion : années pour que la courbe en S $S(t)$ passe de 10\,\% à 90\,\% (un peu moins pour $a(t)$, recalée) & 20 ans (lent) ; 5 ans (rapide) \\
+$S(t)$ & Courbe en S (logistique), avant recalage & \\
+$\lambda$ & Pente de la courbe en S : $\lambda = \ln 81/\Delta$ & 0,22 par an (lent) ; 0,88 (rapide) \\
+$a(t)$ & Part du travail écran faite par l'IA, recalée à 0 en 2025 & de 0 à 1 \\
+$q_e$, $q_m$ & Productivité horaire du secteur écran et du secteur main (2025 = 1) & $q_m = 1$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Les prix (chapitre~\ref{ch:m-prix})}} \\
+$\theta$ & Part du gain qui finit dans les prix & 0,5 (captés) ; 1 (partagés, levier de la concurrence) \\
+$R$ & Retard avant que le gain passe dans les prix (la pause) & 10 ans (captés) ; 2 ans (partagés) ; 5 ans (levier de la concurrence) \\
+$p_e$, $p_m$ & Prix des services écran et des services main (2025 = 1) & $p_m = 1$ \\
+$v_e$, $v_m$ & Valeur ajoutée par heure de travail : $v_i = v_0\,p_i\,q_i$ & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{L'emploi (chapitre~\ref{ch:m-emploi})}} \\
+$\varepsilon$ & Élasticité de substitution entre services écran et services main & 0,4 \\
+$\sigma_e$, $\sigma_m$ & Part de la dépense pour chaque secteur & 0,47 et 0,53 en 2025 \\
+$\omega$ & Part des salaires dans la dépense totale & 0,65 en 2025 \\
+$\eta$ & Part des gains de productivité prise en temps libre & 0 ; 0,2 (levier du partage du travail) \\
+$h$ & Heures par personne (2025 = 1) & 1 \\
+$\bar q$ & Productivité horaire moyenne des deux secteurs, pondérée par leurs heures (2025 = 1) : $h = \bar q^{\,-\eta}$ & 1 en 2025 \\
+$E$, $E_e$, $E_m$ & Emploi total, écran, main (postes pourvus), en millions de personnes & 29,4 ; 13,8 ; 15,6 \\
+$E^d$, $E_m^d$ & Emploi demandé par la dépense, total et main, avant le plafond de la reconversion & \\
+$E_0$, $D_0$ & Emploi et dépense de 2025 (la dépense en millions de salaires annuels) & 29,4 ; 45,2 \\
+$C$ & Consommation réelle des ménages : leur dépense divisée par l'indice des prix $P$ & indice 2025 = 100 \\
+$P$ & Indice des prix à la consommation (2025 = 1), qui sert à passer du nominal au réel & 1 en 2025 \\
+$u$ & Taux de chômage : $u = 1 - E/N$ & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{La boucle de la consommation (chapitre~\ref{ch:m-boucle})}} \\
+$D$ & Dépense totale (nominale), égale à la valeur ajoutée & \\
+$c$ & Part dépensée de chaque revenu, dans le multiplicateur le plus simple (avant de distinguer $c_w$ et $c_k$) & 0,9 \\
+$Z$, $Z_0$ & Dépense autonome : État, exportations, investissement autonome ; constante, calée sur 2025 ($Z = Z_0$) & 8,4 \\
+$Z_t$ & Dépense autonome de l'année $t$ : égale à $Z_0$, sauf dans le test des amortisseurs, où $Z_t = Z_0\,(1 + \kappa\,(u_{t-1} - u_0))$ quand $u_{t-1} > u_0$ & \\
+$\kappa$ & Réaction de la dépense autonome au chômage de l'année précédente (test des amortisseurs, chapitre~\ref{ch:m-scenarios}) & 0 ; 5 \\
+$c_w$ & Part du revenu des ménages qui est dépensée & 0,9 \\
+$c_k$ & Part des profits qui revient en dépense & 0,6 \\
+$b$ & Allocation chômage, en part du salaire & 0,4 \\
+$x$ & Profits « en plus » : part des profits au-delà de celle de 2025 & \\
+$f$ & Fuite : part des profits en plus qui part à l'étranger & 0,25 (captés) ; 0 (partagés) \\
+$\tau$ & Part des profits en plus (restés en France) redistribuée aux ménages & 0 ; 0,3 (levier de la redistribution) \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{La reconversion (chapitre~\ref{ch:m-reconversion})}} \\
+$\delta$ & Part des travailleurs qui partent à la retraite chaque année & 1/42 \\
+$\rho$ & Changements de secteur possibles par an, au plus, en millions (le plafond de la reconversion) & 0,25 \\
+$J$ & Embauches de débutants dans les métiers écran & \\
+$M$ & Personnes en attente de reconversion (postes main non pourvus) & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{À côté : patrimoine, énergie, coût (chapitre~\ref{ch:m-patrimoine})}} \\
+$r_0$ & Rendement du patrimoine, fixé à son niveau de 2025 : $(1-s_L^0)/\beta^0$ & 5,6\,\% \\
+$\beta$ & Patrimoine national, en années de revenu & \\
+$H_{\text{IA}}$ & Heures de travail faites par l'IA (équivalent 2025), en milliards & \\
+$k_0$, $k(t)$ & Électricité par heure faite par l'IA, en kWh (2025, puis année $t$) & 0,1 \\
+$K_{\text{IA}}$ & Capital physique de l'IA (centres de données, puces), en Md€ & \\
+$g$ & Baisse annuelle de ces kWh & 10\,\% \\
+$\mu$ & Taux d'utilisation des centres de données & 0,5 \\
+$I_{\mathrm{GW}}$ & Investissement par GW de puissance de site & 29\,Md€ \\
+$A_{\mathrm{GW}}$ & Coût total annuel par GW de site & 6,6\,Md€ \\
+\bottomrule
+\end{xltabular}
+}

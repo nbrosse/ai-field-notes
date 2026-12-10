@@ -1,0 +1,38 @@
+% Chapter "Coal and machines": energy per person, England and Wales, France, Germany, 1560-1970.
+% Data: data/energy_long_run.csv (Warde 2007; Kander, Malanima and Warde 2013, via Rubio-Varas and Muñoz-Delgado 2019)
+% and data/france_by_reliability.csv (France: e_rec = reconstruction, before 1950; e_off after).
+% GJ per person per year, human food and fodder included; primary electricity at its electrical content.
+\begin{tikzpicture}
+\begin{axis}[
+  set layers, width=0.92\linewidth, height=7.2cm,
+  xmin=1560, xmax=1970, ymin=0, ymax=190,
+  xtick={1600,1700,1780,1850,1914,1970},
+  ytick={0,50,100,150},
+  x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
+  y tick label style={font=\footnotesize},
+  ylabel={\fren{GJ par habitant et par an}{GJ per person per year}}, ylabel style={font=\footnotesize},
+  axis line style={texte2!60}, tick style={texte2!60},
+  ymajorgrids, grid style={gray!18}, unbounded coords=discard,
+  every axis plot/.append style={line width=1.3pt},
+]
+\begin{pgfonlayer}{axis background}
+  \fill[bande] ({axis cs:1780,0} |- {rel axis cs:0,0}) rectangle ({axis cs:1914,0} |- {rel axis cs:0,1});
+\end{pgfonlayer}
+\node[font=\footnotesize\bfseries, text=texte2] at (axis cs:1847,178) {\fren{révolution industrielle}{Industrial Revolution}};
+% the ceiling of the organic economy
+\draw[texte2, densely dotted, line width=0.8pt] (axis cs:1560,20) -- (axis cs:1970,20);
+\node[font=\scriptsize, text=texte2, anchor=south west] at (axis cs:1562,4) {\fren{environ 20 GJ : le plafond de l'économie organique}{about 20 GJ: the ceiling of the organic economy}};
+\addplot[autres] table[x=year, y=Germany] {data/energy_long_run.csv};
+\addplot[indus] table[x=year, y=England_Wales] {data/energy_long_run.csv};
+\addplot[france, dash pattern=on 2.5pt off 1.5pt] table[x=year, y=e_rec] {data/france_by_reliability.csv};
+\addplot[france] table[x=year, y=e_off] {data/france_by_reliability.csv};
+% Annotations
+\node[font=\footnotesize\bfseries, text=indus, anchor=east] at (axis cs:1755,52) {\fren{Angleterre et Galles}{England and Wales}};
+\node[font=\footnotesize, anchor=south east, align=right] at (axis cs:1798,58) {\fren{1800 : 52}{1800: 52}};
+\node[font=\footnotesize, anchor=south east, align=right] at (axis cs:1898,152) {\fren{1900 : 146}{1900: 146}};
+\node[font=\footnotesize\bfseries, text=texte2, anchor=west] (all) at (axis cs:1872,112) {\fren{Allemagne}{Germany}};
+\draw[texte2, line width=0.5pt] (all.south) -- (axis cs:1902,78);
+\node[font=\footnotesize\bfseries, text=france, anchor=north] at (axis cs:1825,14) {France};
+\node[font=\footnotesize, text=france, anchor=north west, align=left] at (axis cs:1902,45) {\fren{1900 : 49}{1900: 49}};
+\end{axis}
+\end{tikzpicture}

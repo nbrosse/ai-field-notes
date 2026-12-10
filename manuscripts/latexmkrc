@@ -1,0 +1,2 @@
+# The \addbibresource paths are relative to manuscripts/: biber must look for them here, not in build/.
+$biber = 'biber --input-directory=. %O %S';

@@ -1,0 +1,35 @@
+% Chapter "The service society": relative prices of value added by industry (Baumol effect), France 1975-2025.
+% Data: data/relative_prices.csv (Eurostat, nama_10_a10, value-added deflators, 2015 = 1), rows with country = FR, no empty cell.
+% Relative price = industry deflator / deflator of total value added. ratio_OQ_over_C = relative price O-Q / relative price C.
+% Benchmark values: C 1.58 (1975) -> 0.97 (2025); O-Q 0.66 -> 1.02; J 1.90 -> 0.79; ratio O-Q / C 0.42 -> 1.05.
+\begin{tikzpicture}
+\begin{axis}[
+  set layers, width=0.92\linewidth, height=7cm,
+  xmin=1975, xmax=2025, ymin=0.3, ymax=2.2,
+  xtick={1975,1985,1995,2005,2015,2025},
+  ytick={0.5,1,1.5,2},
+  x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
+  y tick label style={lang numbers, font=\footnotesize},
+  ylabel={\fren{prix relatif (2015 = 1)}{relative price (2015 = 1)}}, ylabel style={font=\footnotesize},
+  axis line style={texte2!60}, tick style={texte2!60},
+  ymajorgrids, grid style={gray!18}, unbounded coords=discard,
+  every axis plot/.append style={line width=1.3pt},
+]
+\draw[texte2!70, densely dotted, line width=0.6pt] (axis cs:1992,1) -- (axis cs:2025,1);
+% information and communication: a service whose productivity grows fast
+\addplot[autres] table[x=year, y=rel_price_J, discard if not={country}{FR}] {data/relative_prices.csv};
+% manufactured goods
+\addplot[indus] table[x=year, y=rel_price_C, discard if not={country}{FR}] {data/relative_prices.csv};
+% public administration, education, health, social work
+\addplot[serv] table[x=year, y=rel_price_O_Q, discard if not={country}{FR}] {data/relative_prices.csv};
+% ratio of the two
+\addplot[rapide, line width=1.8pt] table[x=year, y=ratio_OQ_over_C, discard if not={country}{FR}] {data/relative_prices.csv};
+\node[font=\footnotesize\bfseries, text=indus, anchor=south west] at (axis cs:1976,1.6) {\fren{biens manufacturés}{manufactured goods}};
+\node[font=\footnotesize\bfseries, text=autres, anchor=west] at (axis cs:1981,2.08) {\fren{information-communication}{information and communication}};
+\node[font=\footnotesize\bfseries, text=serv, anchor=south west, align=left] at (axis cs:1976,0.79) {\fren{administration,\\enseignement, santé}{administration,\\education, health}};
+\node[font=\footnotesize\bfseries, text=rapide, anchor=west, align=left] at (axis cs:2003,0.62) {\fren{rapport des deux :\\services publics / biens}{ratio of the two:\\public services / goods}};
+\node[font=\footnotesize, text=rapide, anchor=south west] at (axis cs:1975.3,0.44) {\fren{0,42}{0.42}};
+\node[font=\footnotesize, text=rapide, anchor=south east] at (axis cs:2025,1.07) {\fren{1,05}{1.05}};
+\node[font=\footnotesize, anchor=north east, align=right] at (axis cs:2024,1.95) {\fren{en 50 ans, une unité de service public\\coûte 2,5 fois plus cher\\en biens manufacturés}{in 50 years, a unit of public service\\has become 2.5 times as expensive\\in manufactured goods}};
+\end{axis}
+\end{tikzpicture}

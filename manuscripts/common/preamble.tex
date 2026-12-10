@@ -1,0 +1,43 @@
+% Preamble shared by the four books. Each main file sets \booklang (fr or en), then inputs this file,
+% then adds what is specific to it (title, cross-book references, chapters).
+% Compile from manuscripts/ (paths below are relative to it): see the Makefile.
+\input{common/lang}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\ifen\setmainlanguage{english}\else\setmainlanguage{french}\fi
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{booktabs, makecell, tabularx, xltabular, array, float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots,fillbetween}
+\input{common/figures/styles}
+\usepackage[most]{tcolorbox}
+\usepackage[backend=biber,style=authoryear,maxcitenames=2,maxbibnames=6,uniquelist=false,giveninits=true,doi=false,isbn=false,url=true]{biblatex}
+% One bibliography for both books: only the works a book cites are printed.
+\addbibresource{common/bib/history.bib}
+\addbibresource{common/bib/data.bib}
+\addbibresource{common/bib/history-peasants.bib}
+\addbibresource{common/bib/history-coal-machines.bib}
+\addbibresource{common/bib/history-shocks.bib}
+\addbibresource{common/bib/history-postwar-boom.bib}
+\addbibresource{common/bib/history-services.bib}
+\addbibresource{common/bib/model.bib}
+% Cross-book references (xr-hyper): each book reads the other's .aux in \auxdir.
+% \auxdir is build, or build/public for the site PDFs (set by the Makefile).
+\usepackage{xr-hyper}
+\providecommand{\auxdir}{build}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\input{common/editorial}
+% Author and date: on the title page only (the footer carries the page number alone).
+\newcommand{\auteur}{Nicolas Brosse}
+\author{\auteur}
+% Compile a single chapter while working on it:
+%   latexmk -lualatex -outdir=build/<name> -usepretex='\def\onlychapter{fr/histoire/05-chocs}' fr/histoire.tex
+\ifdefined\onlychapter\includeonly{\onlychapter}\fi

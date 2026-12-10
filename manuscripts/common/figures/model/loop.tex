@@ -1,0 +1,22 @@
+% The consumption loop: where each euro spent goes.
+\begin{tikzpicture}[
+  font=\small, >={Stealth[length=2.2mm]},
+  boite/.style={draw=texte2!60, fill=bande, rounded corners=2pt, align=center,
+    minimum width=3.4cm, minimum height=1.1cm, inner sep=4pt},
+  fleche/.style={->, line width=1pt, texte2},
+  boucle/.style={->, line width=1.3pt, indus},
+  lib/.style={font=\scriptsize, text=texte2, align=center}]
+\node[boite, fill=indus!20] (D) at (0,0) {\fren{\textbf{Dépense totale} $D$}{\textbf{Total spending} $D$}};
+\node[boite, fill=white] (Z) at (0,2.2) {\fren{\textbf{Dépense autonome} $Z$\\\scriptsize État, exportations, investissement}{\textbf{Autonomous spending} $Z$\\\scriptsize government, exports, investment}};
+\node[boite] (men) at (-4,-3.6) {\fren{\textbf{Revenu des ménages}\\\scriptsize salaires + allocations\\[-0.3ex]\scriptsize + profits redistribués}{\textbf{Household income}\\\scriptsize wages + benefits\\[-0.3ex]\scriptsize + redistributed profits}};
+\node[boite] (prof) at (4,-3.6) {\fren{\textbf{Profits}\\\scriptsize $(1-\omega)\,D$}{\textbf{Profits}\\\scriptsize $(1-\omega)\,D$}};
+\node[boite, fill=white] (etr) at (4,-6.4) {\fren{\textbf{Étranger}\\\scriptsize sort de la boucle}{\textbf{Abroad}\\\scriptsize leaves the loop}};
+\draw[fleche] (Z) -- node[lib, right] {\fren{s'ajoute}{is added}} (D);
+\draw[fleche] (D) -- node[lib, above, sloped] {\fren{salaires $\omega D$}{wages $\omega D$}} (men);
+\draw[fleche] (D) -- node[lib, above, sloped] {\fren{profits}{profits}} (prof);
+\draw[fleche] (prof) -- node[lib, above] {\fren{une part $\tau$ des\\profits en plus\\redistribuée}{a share $\tau$ of\\extra profits\\redistributed}} (men);
+\draw[fleche] (prof) -- node[lib, right] {\fren{une part $f$ des\\profits en plus}{a share $f$ of\\extra profits}} (etr);
+\draw[boucle] (men.west) .. controls (-7.6,-3.6) and (-7.6,0) .. node[lib, text=indus, left, pos=0.5] {\fren{dépensé\\à 90\,\%\\($c_w$)}{90\%\\spent\\($c_w$)}} (D.west);
+\draw[boucle] (prof.east) .. controls (7.6,-3.6) and (7.6,0) .. node[lib, text=indus, right, pos=0.5] {\fren{dépensés\\à 60\,\%\\($c_k$)}{60\%\\spent\\($c_k$)}} (D.east);
+\node[lib, align=left, anchor=west] at (-6,-6.4) {\fren{Le reste (10\,\% du revenu des ménages,\\40\,\% des profits) est épargné :\\il sort aussi de la boucle.}{The rest (10\% of household income,\\40\% of profits) is saved:\\it also leaves the loop.}};
+\end{tikzpicture}

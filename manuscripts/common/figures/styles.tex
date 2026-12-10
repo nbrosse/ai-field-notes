@@ -1,0 +1,119 @@
+% Styles shared by the figures of the books (French and English editions).
+% Colors: France in the foreground (blue), comparisons in gray.
+% Sectors: three categorical hues (checked for color blindness, all pairs).
+\definecolor{france}{HTML}{257DE0}
+\definecolor{autres}{HTML}{A8A8A8}
+\definecolor{serv}{HTML}{257DE0}
+\definecolor{indus}{HTML}{F47230}
+\definecolor{agri}{HTML}{00B894}
+\definecolor{bande}{HTML}{F1F1F1}
+\definecolor{texte2}{HTML}{666666}
+\definecolor{rapide}{HTML}{B5179E}   % 5th series (model), checked for all pairs
+
+\pgfplotsset{
+  % keep only the rows where column #1 equals #2
+  discard if not/.style 2 args={
+    x filter/.append code={%
+      \edef\tempa{\thisrow{#1}}\edef\tempb{#2}%
+      \ifx\tempa\tempb\else\def\pgfmathresult{nan}\fi}},
+}
+\pgfplotsset{table/col sep=comma, table/comment chars={\#}, table/empty cells with={nan}}
+% Number format of tick labels, by language: French 0,5 and 3\,600; English 0.5 and 3,600.
+% A /tikz style, so it works both in axis options and in tick label styles.
+\ifen
+\tikzset{lang numbers/.style={/pgf/number format/use period, /pgf/number format/1000 sep={\mathord{,}}}}
+\else
+\tikzset{lang numbers/.style={/pgf/number format/use comma, /pgf/number format/1000 sep={\,}}}
+\fi
+
+% The five periods of the grid, as background bands (every other one shaded).
+\newcommand{\bandesperiodes}{%
+  \begin{pgfonlayer}{axis background}
+    \fill[bande] ({axis cs:1780,0} |- {rel axis cs:0,0}) rectangle ({axis cs:1914,0} |- {rel axis cs:0,1});
+    \fill[bande] ({axis cs:1945,0} |- {rel axis cs:0,0}) rectangle ({axis cs:1973,0} |- {rel axis cs:0,1});
+  \end{pgfonlayer}}
+
+% Period names, above a panel.
+\newcommand{\nomsperiodes}{%
+  \begin{scope}[font=\scriptsize, text=texte2, anchor=south]
+    \node at ({axis cs:1740,0} |- {rel axis cs:0,1}) {\fren{organique}{organic}};
+    \node at ({axis cs:1847,0} |- {rel axis cs:0,1}) {\fren{industrielle}{industrial}};
+    \node[rotate=90, anchor=west] at ({axis cs:1930,0} |- {rel axis cs:0,1}) {\fren{chocs}{shocks}};
+    \node[rotate=90, anchor=west] at ({axis cs:1959,0} |- {rel axis cs:0,1}) {\fren{30 Gl.}{boom}};
+    \node at ({axis cs:2000,0} |- {rel axis cs:0,1}) {\fren{services}{services}};
+  \end{scope}}
+
+% Style of a panel of the grid of variables (two figures of 2 x 3 panels,
+% at the real size of the page: no \resizebox, to keep the text readable).
+\pgfplotsset{
+  panneau/.style={
+    set layers, clip mode=individual,
+    width=8.2cm, height=5.7cm,
+    xmin=1700, xmax=2030,
+    xtick={1700,1800,1900,2000},
+    x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
+    y tick label style={lang numbers, font=\footnotesize},
+    title style={font=\small\bfseries, align=center, yshift=0.4ex},
+    axis line style={texte2!60}, tick style={texte2!60},
+    ymajorgrids, grid style={gray!18},
+    unbounded coords=discard,
+    every axis plot/.append style={line width=1.3pt},
+  },
+  haut/.style={title style={yshift=6.5ex}},
+  % Reliability of the source (France): indirect estimate, reconstruction, official statistics.
+  fr est/.style={france, only marks, mark=*, mark size=1.5pt},   % isolated benchmark years
+  fr estl/.style={france, densely dotted},                        % annual estimates
+  fr rec/.style={france, dash pattern=on 2.5pt off 1.5pt},
+  fr off/.style={france},
+}
+
+% Legend shared by the two figures of the grid, on two lines:
+% reliability of the source (France), then comparisons and periods.
+\newcommand{\legendegrille}{%
+\begin{tikzpicture}[font=\footnotesize, baseline]
+  \node[anchor=west, text=france, font=\footnotesize\bfseries] at (0,0) {\fren{France :}{France:}};
+  \foreach \x in {1.65,1.9,2.15} \fill[france] (\x,0) circle (1.6pt);
+  \node[anchor=west] at (2.3,0) {\fren{ou}{or}};
+  \draw[france, densely dotted, line width=1.3pt] (2.85,0) -- ++(0.75,0);
+  \node[anchor=west] at (3.65,0) {\fren{estimation indirecte}{indirect estimate}};
+  \draw[france, dash pattern=on 2.5pt off 1.5pt, line width=1.3pt] (7.0,0) -- ++(0.75,0);
+  \node[anchor=west] at (7.8,0) {\fren{reconstruction d'historiens}{historians' reconstruction}};
+  \draw[france, line width=1.3pt] (12.25,0) -- ++(0.75,0);
+  \node[anchor=west] at (13.05,0) {\fren{statistique officielle}{official statistics}};
+  \draw[autres, line width=1.3pt] (1.65,-0.45) -- ++(0.75,0);
+  \node[anchor=west] at (2.45,-0.45) {\fren{autres pays (gris)}{other countries (gray)}};
+  \fill[bande, draw=texte2!40] (7.0,-0.57) rectangle ++(0.75,0.24);
+  \node[anchor=west] at (7.8,-0.45) {\fren{les cinq périodes de la grille, une sur deux grisée}{the five periods of the grid, every other one shaded}};
+\end{tikzpicture}}
+
+% ---- Book 2 (the AI model): one color per scenario, the same in every figure.
+% Green: the gains pass quickly into prices; orange: 10-year pause (central case, captured
+% futures); blue: prices never fall; magenta: x5 shock in 3 years; gray: no AI.
+% Futures: the line style gives the speed (solid: slow; dashed: fast).
+% Assumptions that are not scenarios (cost, kWh): dark gray, solid / dashed / dotted line.
+\tikzset{
+  sc sansia/.style={draw=autres, color=autres, line width=1.4pt},
+  sc prix/.style={draw=agri, color=agri, line width=1.4pt},
+  sc central/.style={draw=indus, color=indus, line width=1.4pt},
+  sc jamais/.style={draw=serv, color=serv, line width=1.4pt},
+  sc rapide/.style={draw=rapide, color=rapide, line width=1.4pt},
+  sc vite/.style={dash pattern=on 5pt off 2.5pt},
+  hyp haut/.style={draw=texte2!90!black, color=texte2!90!black, line width=1.4pt, dash pattern=on 5pt off 2.5pt},
+  hyp central/.style={draw=black, color=black, line width=1.4pt},
+  hyp bas/.style={draw=texte2!90!black, color=texte2!90!black, line width=1.4pt, densely dotted},
+}
+\pgfplotsset{
+  modele panneau/.style={
+    set layers, xmin=2025, xmax=2050, xtick={2025,2030,2035,2040,2045,2050},
+    xticklabels={2025,,2035,,2045,},
+    x tick label style={/pgf/number format/1000 sep={}, font=\footnotesize},
+    y tick label style={lang numbers, font=\footnotesize},
+    title style={font=\small\bfseries, align=center},
+    axis line style={texte2!60}, tick style={texte2!60},
+    ymajorgrids, grid style={gray!18},
+    every axis plot/.append style={line width=1.4pt},
+    legend style={font=\footnotesize, draw=none, fill=white, fill opacity=0.85, text opacity=1,
+                  row sep=0.2ex, cells={anchor=west}},
+    legend cell align=left,
+  },
+}

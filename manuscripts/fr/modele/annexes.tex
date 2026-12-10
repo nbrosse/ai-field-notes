@@ -1,0 +1,121 @@
+% Annexes techniques : toutes les équations, les paramètres et leurs sources.
+\chapter{Toutes les équations}
+\label{ch:m-equations}
+
+Voici le modèle complet, dans l'ordre où l'on calcule une année $t$. Les symboles sont ceux du glossaire (annexe~\ref{ch:m-glossaire}). Le salaire horaire vaut 1, les prix de 2025 valent 1, et les emplois sont en millions de personnes.
+
+\paragraph{0. Calage, une fois pour toutes.} Avec $E_0 = N(1-u_0)$ emplois en 2025 et $D_0 = v_0 E_0$, la dépense autonome est
+\[
+  v_0 = \frac{1}{s_L^0}, \qquad
+  Z = D_0\bigl(1 - c_w s_L^0 - c_k(1-s_L^0)\bigr) - c_w\, b\,(N - E_0).
+\]
+On note aussi $Z_0$ cette valeur de 2025. Dans le seul test des amortisseurs (chapitre~\ref{ch:m-scenarios}), la dépense autonome devient $Z_t = Z_0\bigl(1 + \kappa \max(0,\; u_{t-1} - u_0)\bigr)$ ; partout ailleurs, $\kappa = 0$ et $Z_t = Z_0$.
+
+\paragraph{1. Production.}
+\[
+  S(t) = \frac{1}{1+e^{-(t-t_{1/2})\ln 81/\Delta}}, \qquad
+  a(t) = \frac{S(t)-S(2025)}{1-S(2025)}, \qquad
+  q_e(t) = \frac{1}{(1-a) + a/\gamma}, \qquad q_m = 1.
+\]
+Avant 2025 et sans IA, $q_e(t) = 1$ : on ne calcule $a$ qu'à partir de 2026.
+
+\paragraph{2. Prix et valeur ajoutée par heure.}
+\[
+  p_e(t) = q_e(t-R)^{-\theta}, \qquad p_m = 1, \qquad v_i = v_0\, p_i\, q_i \quad (i = e, m).
+\]
+
+\paragraph{3. Partage de la dépense, part des salaires, heures.}
+\[
+  \sigma_e = \frac{\sigma_0\, p_e^{1-\varepsilon}}{\sigma_0\, p_e^{1-\varepsilon} + (1-\sigma_0)\, p_m^{1-\varepsilon}}, \quad
+  \sigma_m = 1-\sigma_e, \quad
+  \omega = \frac{\sigma_e}{v_e} + \frac{\sigma_m}{v_m}, \quad
+  h = \Bigl(\frac{1}{\omega}\Bigl[\frac{\sigma_e q_e}{v_e} + \frac{\sigma_m q_m}{v_m}\Bigr]\Bigr)^{-\eta}.
+\]
+Le terme entre parenthèses de $h$ est la productivité moyenne $\bar q$, pondérée par les heures de chaque secteur.
+
+\paragraph{4. Profits en plus.}
+\[
+  x = \max\bigl(0,\; (1-\omega) - (1-s_L^0)\bigr).
+\]
+
+\paragraph{5. Dépense, quand $M$ personnes attendent une reconversion.}
+\[
+  D = \frac{c_w\, b\, h\, N \;-\; c_w (1-b)\, h\, M \;+\; Z}
+           {1 - c_w\,\omega(1-b) - c_w\,\tau(1-f)\,x - c_k\bigl[(1-\omega) - f x - \tau(1-f) x\bigr]}.
+\]
+Elle vient de $D = c_w[\text{salaires} + \text{allocations} + \text{redistribution}] + c_k[\text{profits gardés}] + Z$, avec des salaires $\omega D - hM$ et des allocations $b\,h\,(N - \omega D/h + M)$ : chaque personne en attente touche $b\,h$ au lieu de $h$.
+
+\paragraph{6. Emplois demandés.}
+\[
+  E^{d} = \frac{\omega D}{h}, \qquad E_e = \frac{\sigma_e D}{v_e\, h}, \qquad E_m^{d} = \frac{\sigma_m D}{v_m\, h}.
+\]
+Si $E^d > N$, l'emploi plafonne : $E^d = N$ et $D = N h/\omega$.
+
+\paragraph{7. Reconversion} (à partir de 2026 ; en 2025, $M = 0$).
+\[
+  J = \min\Bigl(\delta E_e(t-1),\; \max\bigl(0,\; \delta E_e(t-1) + E_e - E_e(t-1)\bigr)\Bigr),
+\]
+\[
+  E_m = \min\bigl(E_m^{d},\; E_m(t-1) + \delta E_e(t-1) - J + \rho\bigr), \qquad
+  M = E_m^{d} - E_m .
+\]
+$E_m(t-1)$ est l'emploi main \emph{pourvu} de l'année précédente. On répète les étapes 5 à 7 en partant de $M = 0$ jusqu'à ce que $M$ ne bouge plus (point fixe). Chaque tour multiplie l'écart par $-(\sigma_m/v_m)\,c_w(1-b)/\text{dénominateur}$, environ $-0{,}5$ en 2034 et 2035 dans « rapide, partagés », quand l'attente est la plus longue : la suite oscille et converge.
+
+\paragraph{8. Emploi et chômage.}
+\[
+  E = E^{d} - M, \qquad u = 1 - \frac{E}{N}.
+\]
+
+\paragraph{9. Consommation réelle.}
+\[
+  C = \frac{c_w\,\bigl[h E + b\,h\,(N-E) + \tau(1-f)\,x\,D\bigr]}{P}, \qquad
+  P = \bigl(\sigma_0\, p_e^{1-\varepsilon} + (1-\sigma_0)\, p_m^{1-\varepsilon}\bigr)^{1/(1-\varepsilon)},
+\]
+où $P$ est l'indice des prix des deux services (avec $\varepsilon = 1$, $P = p_e^{\sigma_0}$).
+
+\paragraph{10. À côté : patrimoine, énergie, coût.} Sans retour sur les étapes précédentes :
+\[
+  r_0 = \frac{1-s_L^0}{\beta^0}, \qquad \beta = \frac{(1-\omega) - f\,x}{r_0}, \qquad
+  H_{\text{IA}} = (q_e - 1)\, E_e\, h \times 1\,500, \qquad k(t) = k_0(1-g)^{t-2025},
+\]
+\[
+  \text{TWh} = H_{\text{IA}}\, k(t), \qquad
+  \text{GW} = \frac{\text{TWh}}{8{,}76\,\mu}, \qquad
+  K_{\text{IA}} = \text{GW}\, I_{\mathrm{GW}},
+\]
+\[
+  \text{coût annuel} = \text{GW}\, A_{\mathrm{GW}}, \qquad
+  \text{coût par heure} = \frac{k(t)\, A_{\mathrm{GW}}}{8{,}76\,\mu}.
+\]
+
+\chapter{Les paramètres et leurs sources}
+\label{ch:m-parametres}
+
+Fiabilité : \note{A} source primaire lue ; \note{B} résumé secondaire ; \note{C} faible, ou construction.
+
+{\footnotesize
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Paramètre & Valeur & Source \\
+\midrule
+\endhead
+$\sigma_0$, part du secteur écran & 0,47 & Hypothèse haute : de 5 à 60\,\% des emplois exposés selon les études \parencite{tresor2026ia} ; 34\,\% dans les pays riches \parencite{gmyrek2025genai}, environ 60\,\% dans les économies avancées \parencite{cazzaniga2024genai} \note{C} \\
+$\gamma$, gain maximal & ×3 dans les scénarios et les leviers ; ×1,4 et ×5 dans le tableau de sensibilité & ×1,4 $\approx$ +0,7 point de productivité par an \parencite{aghion2024ai} \note{B} ; gains par tâche de +14 à +67\,\% (40\,\% de temps en moins) \parencite{brynjolfsson2025generative,noy2023experimental} \note{A} ; ×3 et ×5 : hypothèses \\
+$t_{1/2}$, $\Delta$, diffusion & Lent : 2035 ; 20 ans. Rapide : 2029 ; 5 ans & L'ordinateur personnel : environ 25 ans de 10 à 75\,\% (États-Unis) \parencite{file2013computer} ; IA dans les entreprises françaises de 10 salariés ou plus : 6\,\% (2023), 18\,\% (2025), INSEE \parencite{lefebvre2025tic,lefebvre2026tic} \note{A} \\
+$\varepsilon$, élasticité & 0,4 (1,2 dans le tableau de sensibilité) & De presque 0 à 0,85 selon la mesure (0,26 et 0,57 chez Comin et al.) \parencite{comin2021structural,herrendorf2013two} \note{A} \\
+$\theta$, $R$, partage et retard & Partagés : $\theta = 1$, $R = 2$ ans ; captés : $\theta = 0{,}5$, $R = 10$ ans ; levier de la concurrence : $\theta = 1$, $R = 5$ ans. Tableau de sensibilité : $R$ = 0, 5 ou 20 ans ; $\theta$ = 0 ou 1 & Hypothèses. Repère historique : la pause d'Engels, environ un demi-siècle de salaires en retard sur la productivité en Grande-Bretagne (1780--1840, le cœur entre 1800 et 1830 ; \chapun{ch:charbon}) \parencite{allen2009engels} \note{C} \\
+$c_w$, $c_k$ & 0,9 ; 0,6 ($c_k$ : 0,5 et 0,8 dans le tableau de sensibilité) & Écart de 0,3 pour la France \parencite{onaran2014income} \note{A} ; les niveaux sont moins sûrs \\
+$b$, allocation & 0,4 du salaire & 72\,\% de l'ancien salaire net en moyenne \parencite{unedic2026assurance} \note{B} ; 32\,\% des inscrits non indemnisables fin 2025 \parencite{francetravail2026indemnisables} \note{A} ; 0,4 : ordre de grandeur \\
+$\tau$, redistribution & 0 dans les scénarios ; 0,3 (levier de la redistribution) ; 0,5 en variante & Hypothèse \\
+$\eta$, temps libre & 0 dans les scénarios ; 0,2 (levier du partage du travail) & France 1950--2023 : heures par personne de 2\,350 à 1\,490, productivité horaire $\times$8,2, d'où $\eta \approx 0{,}22$ \parencite{huberman2007times,bergeaud2016productivity} \note{B} \\
+$f$, fuite & Partagés : 0 ; captés : 0,25 ; 0,5 dans le tableau de sensibilité & Les grandes entreprises dépensent environ 66\,Md€ par an en cloud et en logiciels, dont 83\,\% (54\,Md€) chez des fournisseurs américains \parencite{asteres2025cloud} \note{C : six entretiens} ; importations de services informatiques et de licences : 48\,Md€ en 2025 \parencite{bdf2026balance} \note{A}. La fuite porte sur les profits en plus, pas sur la dépense. Au plus fort, elle vaut environ 4 points de valeur ajoutée, soit 100\,Md€ \parencite{insee2026cna} : une fois et demie toute la dépense actuelle, près de deux fois sa part américaine. 0,25 est un jugement, plutôt haut, gardé pour montrer l'effet d'une rente qui sort du pays (chapitre~\ref{ch:m-scenarios}) \\
+$\delta$, départs & 1/42 par an & Durée d'assurance pour le taux plein : 43 ans \parencite{cor2026rapport} \note{A} ; 718\,000 départs en 2024, 2,3\,\% des actifs \parencite{drees2026effectifs} \note{A} \\
+$\kappa$, réaction de $Z$ au chômage & 0 ; 5 (test des amortisseurs) & Test, pas un calage : environ un point de PIB de dépense en plus par point de chômage, moins qu'en 2009 (chômage de 7,4 à 9,1\,\%, déficit de 3,3 à 7,5\,\% du PIB) \parencite{insee2011chomage,insee2010apu} \note{A} \\
+$\rho$, reconversion & 250\,000 par an (500\,000 dans le tableau de sensibilité) & Record de l'exode rural : 0,8 point de l'emploi par an (1954--1964), INSEE \note{A} \\
+$k_0$, kWh par heure & 0,1 (de 0,005 à 1) & Construction à partir d'environ 0,3\,Wh par requête \parencite{elsworth2025measuring,you2025chatgpt} \note{B} et d'environ 41\,Wh par session d'agent \parencite{couch2026electricity} \note{C} ; l'équivalence entre une session et une heure de travail est le paramètre libre \\
+$g$, baisse des kWh & 10\,\% par an (de 0 à 30\,\%) & L'AIE observe une baisse d'au moins un facteur 10 par an de l'énergie par tâche, mais des usages des centaines ou des milliers de fois plus lourds se répandent \parencite{iea2026keyquestions} \note{A} ; 10\,\% net : hypothèse \\
+$\mu$, utilisation & 0,5 & 71\,\% pour un site d'IA \parencite{epoch2026tco} \note{A} ; environ 20\,\% de la puissance raccordée en 2030 \parencite{rte2025bilan} \note{B} \\
+$I_{\mathrm{GW}}$, $A_{\mathrm{GW}}$ & 29 et 6,6\,Md€ par GW & 37,9\,Md\$ et 8,5\,Md\$ par an par GW de serveurs \parencite{epoch2026tco} \note{A}, divisés par 1,14 (électricité du site sur électricité des serveurs) et par 1,13\,\$ pour un euro (BCE 2026) \note{A} ; Bernstein 35\,Md\$, Nvidia 50 à 60\,Md\$ \note{B} \\
+Coût d'un salarié & 44\,€ de l'heure & Coût horaire du travail en France, 2025, entreprises de 10 salariés ou plus \parencite{eurostat_lc_lci_lev} \note{A} ; utilisé seulement pour comparer \\
+\bottomrule
+\end{xltabular}}

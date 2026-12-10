@@ -1,46 +1,42 @@
 project:
   type: website
   output-dir: _site
-  # Copie dans site/donnees/ les CSV des manuscrits lus par les graphiques.
-  pre-render: python3 -I copier_donnees.py
   resources:
     - pdf/*.pdf
-    - donnees/*.csv
 
-lang: fr
+lang: en
 
 website:
   title: "AI Field Notes"
-  description: "Ce que l'IA change dans la société, à partir des données et d'un modèle simple."
+  description: "What AI changes in society, starting from data and a simple model."
   site-url: https://nbrosse.github.io/ai-field-notes/
   repo-url: https://github.com/nbrosse/ai-field-notes
   page-navigation: true
   navbar:
     left:
       - href: index.qmd
-        text: Accueil
-      - text: Livres
-        menu:
-          - href: livres/histoire.qmd
-            text: "Comment on en est arrivé là"
-          - href: livres/modele-ia.qmd
-            text: "Un modèle simple du choc de l'IA"
+        text: Home
+      - href: books/who-benefits-from-progress.qmd
+        text: "Who Benefits from Progress?"
+      - href: books/who-will-benefit-from-ai.qmd
+        text: "Who Will Benefit from AI?"
       - href: notes/index.qmd
         text: Notes
-      - href: modele/index.qmd
-        text: Modèle interactif
     right:
+      - href: about.qmd
+        text: About
       - icon: github
         href: https://github.com/nbrosse/ai-field-notes
-        aria-label: Code source
+        aria-label: Source code
   page-footer:
-    center: "AI Field Notes · textes, données et code sur [GitHub](https://github.com/nbrosse/ai-field-notes)"
+    center: "AI Field Notes · by [Nicolas Brosse](https://nbrosse.github.io/) · texts, data and code on [GitHub](https://github.com/nbrosse/ai-field-notes)"
 
 format:
   html:
     theme: cosmo
     css: styles.css
     toc: true
-    toc-title: "Sur cette page"
+    # Figures open enlarged on click.
+    lightbox: auto
     smooth-scroll: true
     link-external-newwindow: true

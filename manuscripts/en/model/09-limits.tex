@@ -1,0 +1,50 @@
+% The limits, and why the level is overstated.
+\chapter{What the Model Does Not Do}
+\label{ch:m-limites}
+
+\chapeau{A simple model is judged by what it leaves out. This one has no stabilizers, its wages do not move, and its government does not boost spending: its unemployment figures are those of an economy without defenses. They tell the direction of the effects, not their size.}
+
+\section{The stabilizers are missing}
+
+In a real economy, when household consumption falls, other forces take over. Firms can invest, for example in data centers or in new occupations. Exports can make up the difference: if French services become cheaper, other countries buy more of them. The central bank can cut interest rates, which encourages borrowing and spending. The model has none of this: its autonomous spending $Z$ stays frozen at its 2025 level.
+
+This is the main reason why its unemployment levels are too high. History shows it: from 1982 to 1990, the wage share of value added fell by about 7 points in France, from 69.5 to 62\% (\chapun{ch:services}; \cite{insee2026cna}). Unemployment rose, but nothing comparable to the 30.9\% of the “slow, captured” scenario. So the model presents itself as a model “without stabilizers”: it shows which way the loop turns, not how far it goes. A test puts a number on this (Chapter~\ref{ch:m-scenarios}): if the government supports spending as unemployment rises, the peaks of the four scenarios fall by between a sixth and more than two-fifths, but their order does not change.
+
+\section{What the model simplifies}
+
+\paragraph{Wages are fixed.} The hourly wage is 1 in 2025 and stays there. In the model, the shock therefore goes entirely through employment: either you have a job at the normal wage, or you are unemployed. In reality, part of the shock would go through wages: wages in screen jobs would fall, those in scarce occupations would rise, and hiring would adjust. Wages are also the same in both sectors: the model says nothing about inequality between occupations, only about the split between wages and profits.
+
+\paragraph{The government does not boost demand.} When unemployment rises, the model pays out benefits ($b = 0.4$ of the wage), but nobody pays for them: no extra taxes, no debt counted. In effect this is a deficit, which softens the shock a little, but the model tracks neither debt nor interest rates. Other public spending stays in $Z$, constant. A government that borrows to support demand, as in 2009 or 2020, would be one more stabilizer. A government that raises taxes to pay for benefits would, on the contrary, push spending down further. The model does not decide between the two.
+
+\section{What the model leaves out}
+
+\paragraph{The hands-on sector is untouched.} The refuge in every scenario is the hands-on sector: care, construction, retail, manufacturing. The model assumes that AI does not touch it. If robotics touches it too, the refuge disappears: the jobs lost in front of a screen would have nowhere left to go, and even the scenarios with shared gains would create much more unemployment during the transition.
+
+\paragraph{The screen sector is a single block.} The screen sector is treated as a single occupation, an increasing share of which AI does. The new occupations that AI creates do not appear in it: those who run it, check it, correct it or take responsibility for it. They could absorb some of the jobs lost. Nor does the model distinguish the lawyer from the accountant or the software developer, who will not be affected at the same pace.
+
+\paragraph{Unserved purchases are still counted.} In the fast scenarios, some hands-on jobs are not filled: retraining takes time (Chapter~\ref{ch:m-reconversion}). The people who are waiting, $M$, receive unemployment benefit instead of a wage. The model takes this into account: spending is recalculated with these lower incomes, until the wait and spending are consistent. But it goes no further. It counts purchases from the hands-on sector as if they were served, even when the jobs that should produce them are empty. These unserved purchases stay in spending, and so do their profits. In reality, part of this demand would be postponed, saved, or would push prices up. In the fast scenarios, this slightly overstates demand, and so slightly understates unemployment.
+
+\paragraph{The energy block has no feedback.} AI's electricity use, physical capital and cost are calculated on the side, with no effect on the rest (Chapter~\ref{ch:m-patrimoine}). That is reasonable as long as the cost stays at a few cents an hour. But investment in data centers is spending, which would support employment while they are being built; and if it is made by foreigners, its profits leave with it.
+
+\paragraph{Leakage is a single parameter.} The share of profits that goes abroad is a fixed number, chosen by judgment: 0 in the shared scenarios, 0.25 in the captured scenarios, 0.5 at most in the sensitivity table. It depends neither on competition between providers, nor on the emergence of European players, nor on the price that providers charge. Yet this is precisely what is being debated: a competitive market would bring down the price of AI and reduce leakage; an oligopoly, a market held by a few providers, would increase it.
+
+\paragraph{No ceiling on computing.} The S-curve represents the adoption of AI within organizations; the model assumes the technical capacity is already there. It does not check that chips, data centers and grid connections keep up. With the starting assumptions on electricity, this is not a problem: even “fast, shared” only requires about 0.2\,GW of data centers in France. Under the high assumption (1\,kWh per hour, with no fall), “slow, captured” would require about 3.7\,GW in 2050, and “fast, shared” about 6\,GW, the order of magnitude of the 5.8\,GW secured in early 2026 (Chapter~\ref{ch:m-patrimoine}). What would then slow a very fast shock is chips and grid connections, more than money or electricity.
+
+\section{What to watch}
+
+The model points to four signals, which tell which of the four scenarios we are entering (Chapter~\ref{ch:m-scenarios}).
+\begin{itemize}
+\item \textbf{The prices of screen services}, especially business services. If they fall with the gains, the gains are shared; if they stay fixed, the pause has begun, and we are moving toward a captured scenario.
+\item \textbf{The wage share} of value added. This is $\omega$: if it falls, the gains are staying in the margins.
+\item \textbf{Entry-level hiring} in screen jobs. This is what falls first (Chapter~\ref{ch:m-reconversion}).
+\item \textbf{How long retraining takes}: how long those who change sectors spend unemployed. If it gets longer, the shock is moving faster than retraining: we are in a fast scenario.
+\end{itemize}
+
+\section{The direction is robust, the level is not}
+
+These limits do not all pull the same way. The missing stabilizers, new occupations and a government that borrows would reduce unemployment. Robotics, growing leakage, unserved purchases that drop out of spending and a government that raises taxes to pay for benefits would increase it. So no unemployment figure in this document is a forecast. What withstands all these limits is the mechanism. If AI's gains pass into prices, employment shifts without lasting unemployment; if they passed into wages, which the model does not test, the effect should be the same. If they stay in the margins, the wage share falls, and so does employment, and then household consumption. And if the shock moves faster than retraining, it creates unemployment even when the gains are well shared. \textbf{The direction is robust; the level is not.}
+
+\pourallerplusloin{
+\textcite{humlum2025large} measures, using Danish data, the first effects of AI assistants on wages and hours: they were small for the tools of 2023 and 2024. The signs from late 2026, clearer among young entrants, are gathered in Chapter~\ref{ch:m-scenarios}: they are the first readings of the signals to watch.\\
+\textcite{comin2021structural} estimates the elasticity of substitution between broad sectors, and shows how incomes and prices shift employment from one sector to another: the framework of which the model keeps only a piece.
+}

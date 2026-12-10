@@ -1,0 +1,83 @@
+---
+title: "Who Will Benefit from AI?"
+subtitle: "A Simple Model of the French Economy, 2025–2050"
+author: "Nicolas Brosse"
+date: "2026-12-08"
+date-format: "D MMMM YYYY"
+citation:
+  type: book
+  id: brosse2026ai
+  title: "Who Will Benefit from AI? A Simple Model of the French Economy, 2025–2050"
+---
+
+::: {.standfirst}
+Nearly half of French jobs are exposed to AI, which can do a growing part of this work. What happens to employment? This book does not answer with a forecast. It builds a deliberately simple model, one that can be redone by hand, to show which parameters decide the outcome.
+:::
+
+::: {.downloads}
+[PDF in English](../pdf/ai-model-en.pdf){.btn .btn-primary} [PDF in French](../pdf/ai-model-fr.pdf){.btn .btn-outline-primary} [Before: *Who Benefits from Progress?*](who-benefits-from-progress.qmd){.btn .btn-outline-secondary}
+:::
+
+::: {.callout-note appearance="simple"}
+## Key messages
+
+1. **Unemployment depends less on how fast the machines are than on how their gains are shared.** If the gains pass into prices, employment moves from one sector to the other and unemployment comes back down. If they stay in margins, the wage share falls, and with it spending and employment, for good.
+2. **AI does not cause mass layoffs: it closes the entry door to young people.** Screen jobs shrink first by not replacing those who retire, and the first data, in France and the United States, point the same way.
+3. **Neither money nor electricity is the brake.** An hour of work done by AI costs about 15 cents, against about 44 euros for an employee. What slows AI down is adoption by organizations and the retraining of people.
+4. **Competition is the lever that decides.** Among the state's levers tested, it is the one that passes the gains into prices.
+
+The scenarios are illustrations, not forecasts: **the direction of the effects is robust, their size is exaggerated** by a model without stabilizers.
+:::
+
+## The starting point: France in 2025
+
+The model splits the economy in two. **The screen sector** gathers the work done in front of a screen and exposed to AI: writing, calculating, filing, answering a customer in writing, programming, analyzing. It is set at 47% of jobs, or 13.8 million people, a deliberately high assumption, since estimates of exposure range from 5 to 60% depending on the method. **The hands-on sector** gathers everything else: care, construction, retail, manufacturing, restaurants, transport. AI does not touch it in the model. The starting point is France in 2025: 31.8 million people in the labor force, 7.7% unemployment, 65% of value added paid as wages.
+
+## The model in three steps
+
+**1. Production: an S-curve.** A new technology does not spread all at once: it starts slowly, speeds up, then slows down when almost everyone has adopted it. The model assumes that AI takes over a growing share of screen work in this way, until the sector's productivity is multiplied by 3. Two parameters set everything: the speed of diffusion, and the time AI saves on each task.
+
+![**Two speeds of diffusion.** Left: the share of screen work done by AI. Right: the productivity of the screen sector. Slow: half reached in 2035, over 20 years. Fast: half reached in 2029, over 5 years.](../figures/model-s-curve.svg){.column-page group="model" fig-alt="Two panels of S-shaped curves, for slow and fast diffusion: share of screen work done by AI, and productivity of the screen sector rising to 3."}
+
+**2. Prices: who gets the gain?** When the same hours produce more, the gain goes to someone. Either the price falls and the customer benefits, or the price stays and the company keeps the difference. In the model, part of the gain ends up in prices after a delay, the “pause”, and the rest goes to margins. **This split matters more than anything else in the model, and it is what we know least about.**
+
+![**Who gets the gain?** The price of screen services under four assumptions. The shaded area is the gain kept as margin when only half of it passes into prices, after ten years.](../figures/model-prices.svg){.column-page group="model" fig-alt="Price curves from 2025 to 2050 under four assumptions on how much of the gain passes into prices and how fast; the gap between captured and shared is shaded."}
+
+**3. Spending and employment: the loop.** When screen services get cheaper, people buy a little more of them, but not enough to spend as much as before: spending slides toward the hands-on sector, as it once slid from agriculture to industry, then to services. And what one person spends, another receives and spends again in part. **An employee spends almost everything, an owner much less.** When AI shifts income from wages to profits, total spending hardly falls, but it pays fewer wages, and employment falls. This is the heart of the model.
+
+![**The consumption loop.** Spending pays wages and profits. Households spend 90% of their income, owners 60% of profits; a share of the extra profits leaves the country.](../figures/model-loop.svg){.column-page group="model" fig-alt="Diagram of the loop: total spending is split into wages and profits; households spend 90 percent, profits 60 percent; part of the profits goes abroad."}
+
+Jobs then have to follow spending, but nobody becomes a care assistant or a roofer overnight. The model lets screen employment fall first through retirements that are not replaced, then through moves to the hands-on sector, capped at the record pace of the rural exodus.
+
+## Four possible scenarios
+
+Two questions decide the outcome. Are the gains **shared** (they pass into prices after two years, in full) or **captured** (after ten years, only half of them, and a quarter of the extra profits goes abroad)? Is the shock **slow** or **fast**? Crossing them gives four scenarios, compared with an economy without AI.
+
+| | **shared** | **captured** |
+|---|---|---|
+| **slow** | unemployment peaks at 11.7% in 2038, back to 8.7% in 2050; no young entrants hired for 3 years | unemployment climbs to 30.9% in 2045 and stays near 29%; wage share down to 50%; no young entrants hired for 17 years |
+| **fast** | a retraining shock: unemployment peaks at 21.9% in 2031, then returns to 7.7%; the richest scenario in the end | both shocks at once: unemployment peaks at 39.0% in 2035, wage share down to 45% |
+
+![**The four scenarios, panel by panel.** Green: the gains are shared; orange: captured. Solid: slow diffusion; dashed: fast. Gray: no AI. Six panels in the order of the loop: screen jobs, unemployment, wage share, real consumption, wealth, and hiring of young entrants.](../figures/model-scenarios.svg){group="model" fig-alt="Six panels of curves from 2025 to 2050 for the four scenarios and no AI: screen jobs, unemployment, wage share, real household consumption, wealth over income, and hiring of young entrants."}
+
+**Speed makes unemployment brief; sharing makes it lasting.** A small gain badly shared still produces more unemployment than a large gain well shared. Among the levers tested, competition does most of the work: in “slow, captured”, passing the whole gain into prices brings the peak down from 30.9% to 19.1%. Redistributing 30% of the extra profits helps, but much less.
+
+## What the data say at the end of 2026
+
+**The entry door is closing, as expected.** In the United States, employment of 22- to 25-year-olds in the jobs most exposed to AI is about 19% below that of young people of the same age in less exposed jobs, with no comparable gap among experienced workers. In France, employment of 15- to 29-year-olds fell in one year by 7.4% in IT services, against 0.7% for all private-sector employees. Neither INSEE nor the American authors attribute the whole decline to AI, but **the orders of magnitude agree with the model**.
+
+Diffusion sits between “slow” and “fast”, and capabilities push it toward “fast”. **Sharing cannot be read yet**: in the model, prices do not move for two years even when competition works. The prices of business services and the wage share will tell, from around 2028.
+
+## Neither money nor electricity
+
+![**Electricity and cost.** Top: electricity used by AI in France, under 1 TWh a year with the central assumption, against 451 TWh consumed in the country. Bottom: the cost of an hour of work done by AI, about 15 cents in 2025 and falling, against about 44 euros for an employee.](../figures/model-extensions.svg){.column-page group="model" fig-alt="Three panels: electricity used by AI by scenario and by assumption on efficiency, in TWh per year, and the cost of AI per hour of work on a log scale compared with labor cost."}
+
+AI is not an energy revolution. Even with pessimistic assumptions, what would slow a very fast shock is **chips and grid connections**, more than money or electricity.
+
+## What the model does not do
+
+A simple model is judged by what it leaves out. This one has **no stabilizers**: no investment rebound, no exports, no central bank, no government boosting demand. Its wages do not move, so the whole shock goes through employment. **Its unemployment figures are those of an economy without defenses**: they give the direction of the effects, not their size. From 1982 to 1990, the French wage share fell by about 7 points with no such effect on unemployment. The model also assumes that AI leaves the hands-on sector untouched: if robotics reaches it, the refuge disappears.
+
+## How the book works
+
+Each chapter follows the same sequence: the idea in words, a worked example with numbers, the formula, what it implies and what it misses, and finally its name in the program. All the formulas fit on two pages. The program is in Python ([`manuscripts/scripts/ai_model.py`](https://github.com/nbrosse/ai-field-notes/blob/main/manuscripts/scripts/ai_model.py)) and produces every number, table and figure in the book. Click on a figure to enlarge it.

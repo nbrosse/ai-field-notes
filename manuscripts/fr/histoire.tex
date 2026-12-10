@@ -1,0 +1,31 @@
+% Qui profite du progrès ? Énergie, travail et revenus en France, 1780--2025 (French edition).
+% English edition: en/history.tex. Compile from manuscripts/ (see the Makefile).
+\documentclass[11pt]{report}
+\def\booklang{fr}
+\input{common/preamble}
+\externaldocument[M-]{\auxdir/modele-ia}
+
+\title{\titreun\\[0.4ex]\large Énergie, travail et revenus en France, 1780--2025}
+\newcommand{\dateversion}{8 décembre 2026}
+\date{\dateversion}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\include{fr/histoire/00-introduction}
+\include{fr/histoire/03-paysans}
+\include{fr/histoire/04-charbon-et-machines}
+\include{fr/histoire/05-chocs}
+\include{fr/histoire/06-trente-glorieuses}
+\include{fr/histoire/07-services}
+\include{fr/histoire/08-savoir}
+\include{fr/histoire/09-conclusion}
+
+\printbibliography[heading=bibintoc,title={Références}]
+
+\appendix
+\include{fr/histoire/annexe-mesure}
+\include{fr/histoire/annexe-grille}
+\include{fr/histoire/annexes}
+\end{document}

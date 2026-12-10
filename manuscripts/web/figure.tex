@@ -1,0 +1,28 @@
+% One figure of the books, alone on a cropped page, in English: the source of the SVG figures of the website.
+% Compile from manuscripts/ with the figure path (relative to common/figures/) set before the document:
+%   lualatex -usepretex='\def\figname{history/energy}' web/figure.tex
+% See the target figures-web of the Makefile.
+\documentclass[border=8pt]{standalone}
+\def\booklang{en}
+\input{common/lang}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots,fillbetween}
+\input{common/figures/styles}
+% The width of the text of the books (A4, 2.2 cm margins), which the figures are drawn for.
+\newlength{\bookwidth}
+\setlength{\bookwidth}{16.6cm}
+\begin{document}
+\setlength{\linewidth}{\bookwidth}\setlength{\textwidth}{\bookwidth}%
+\sbox0{\input{common/figures/\figname}}%
+\ifdim\wd0>\bookwidth \resizebox{\bookwidth}{!}{\usebox0}\else\usebox0\fi
+\end{document}

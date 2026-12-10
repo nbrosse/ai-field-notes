@@ -1,0 +1,135 @@
+% How spending is split between sectors, the wage share, hours of work.
+\chapter{Employment: Where Does Spending Go?}
+\label{ch:m-emploi}
+
+\chapeau{When screen services get cheaper, people buy a little more of them, but not enough to spend as much as before. Part of spending therefore slides toward the hands-on sector, just as it once slid from agriculture, then from industry, toward services. This chapter shows how the model splits spending, and how many hours of work each euro spent pays for.}
+
+\section{Half the price, twice as much?}
+
+If the price of bread were cut in half, would we buy twice as much? Probably not: we already eat our fill. We would buy a little more, and keep the money saved for something else: we would spend \emph{less} on bread than before. For other goods, on the contrary, a price cut raises purchases so much that we end up spending more money on them.
+
+Economists measure this reaction with \emph{elasticity}. Elasticity tells us by how many percent the quantities bought respond when the price changes by 1\%. Here, what matters is not the price of a single good, but the price of one sector \emph{relative} to the other. This is called the \emph{elasticity of substitution}, written $\varepsilon$: when screen services become 1\% cheaper than hands-on services, the quantity of screen services bought \emph{relative} to hands-on services rises by $\varepsilon$\%.
+
+There are three cases, and they decide this whole chapter.
+\begin{itemize}
+\item $\varepsilon < 1$: quantities respond less than the price. When the price is halved, we buy more, but less than twice as much. The share of spending that goes to this sector \emph{falls}.
+\item $\varepsilon = 1$: quantities exactly offset the price. Half the price, twice as much bought: the share of spending \emph{does not move}.
+\item $\varepsilon > 1$: quantities respond more than the price. The share of spending \emph{rises}.
+\end{itemize}
+
+The model uses $\varepsilon = 0.4$: the two sectors are \emph{complements}. Nobody replaces a physical therapy session with three audit reports, however cheap.
+
+\section{The rule for splitting spending}
+
+To go from elasticity to the share of spending, just remember that spending is a price times a quantity. If the quantity follows the price to the power $-\varepsilon$, spending follows the price to the power $1-\varepsilon$. The rest is simple proportion.
+
+\begin{pasapas}
+\textbf{Step 1: quantities.} In 2025, all prices are 1 and the screen sector receives $\sigma_0 = 47\%$ of spending. When the screen price becomes $p_e$, the quantity of screen services bought, relative to hands-on services, is multiplied by $p_e^{-\varepsilon}$. With $p_e = 0.5$ and $\varepsilon = 0.4$: $0.5^{-0.4} = 1.32$. We buy 32\% more screen services, not 100\%.
+
+\textbf{Step 2: spending.} Spending is price times quantity: it is multiplied by $p_e \times p_e^{-\varepsilon} = p_e^{1-\varepsilon}$, that is $0.5 \times 1.32 = 0.5^{0.6} = 0.66$. We buy more, but spend a third less on the screen sector, relative to the hands-on sector.
+
+\textbf{Step 3: shares.} Out of €100 spent in 2025, €47 go to the screen sector and €53 to the hands-on sector. After the price cut, the ratio becomes $47 \times 0.66 = 31$ to 53. Brought back to 100\%:
+\[
+\sigma_e = \frac{31}{31 + 53} = 0.37 .
+\]
+The screen sector's share drops from 47\% to 37\%. Ten points of spending pass to the hands-on sector.
+
+\textbf{With $\varepsilon = 1$}, $p_e^{1-\varepsilon} = p_e^0 = 1$: the ratio stays 47 to 53, and the share does not move, whatever the price.
+\end{pasapas}
+
+As a formula, the share of spending that goes to the screen sector is
+\[
+\sigma_e = \frac{\sigma_0\, p_e^{1-\varepsilon}}{\sigma_0\, p_e^{1-\varepsilon} + (1-\sigma_0)\, p_m^{1-\varepsilon}}, \qquad \sigma_m = 1 - \sigma_e ,
+\]
+with $p_m = 1$ in the model, which gives the form $\sigma_0 p_e^{1-\varepsilon} / (\sigma_0 p_e^{1-\varepsilon} + 1 - \sigma_0)$.
+\begin{itemize}
+\item $\sigma_e$ and $\sigma_m$ are the shares of total spending that go to screen services and to hands-on services;
+\item $\sigma_0 = 0.47$ is the screen sector's share in 2025, when all prices are 1;
+\item $p_e$ and $p_m$ are the prices of the two sectors, equal to 1 in 2025 (Chapter~\ref{ch:m-prix});
+\item $\varepsilon$ is the elasticity of substitution, 0.4 in the model.
+\end{itemize}
+Economists call this rule a “CES” function, for \emph{constant elasticity of substitution}: the elasticity is the same whatever the level of prices.
+
+\begin{figure}[t]
+\centering
+\input{common/figures/model/ces}
+\caption[How spending is split]{\textbf{When the price of screen services falls, their share of spending falls, unless demand is very elastic.} The horizontal axis is reversed: we move to the right as the price falls, as AI makes it do over time. With $\varepsilon = 0.4$ (the model), halving the price takes the screen sector's share from 47\% to 37\%. With $\varepsilon = 1$, the share stays at 47\%. With $\varepsilon = 1.2$, it rises.}
+\label{fig:m-ces}
+\end{figure}
+
+Figure~\ref{fig:m-ces} shows these three cases. With $\varepsilon < 1$, the sector that gains productivity \emph{loses} spending, and therefore jobs, even though people consume more of what it produces. This is not a failure: it is the normal shape of progress when needs are complementary.
+
+The rule has its limits: it ignores the income effect (as people get richer, they devote a growing share of their budget to services \parencite{comin2021structural}) and the arrival of new products, which AI could make possible.
+
+\section{Agriculture and industry have been through it}
+
+This rule is not a textbook curiosity. It describes the two great transformations of employment over the last two centuries. Agriculture became very productive: we produce more food than ever, with very few people. In France, it accounted for 29\% of jobs in 1949; it accounts for only 2\% in 2025 \parencite{insee2026emploi}. Industry followed the same path: 25\% of jobs in the mid-1970s, 10\% in 2025, excluding construction. In both cases, productivity pushed relative prices down, and spending, then employment, moved elsewhere: toward services.
+
+The economist William Baumol gave this mechanism its best-known form \parencite{baumol1967unbalanced}. In an economy with two sectors, one progresses fast and the other slowly. Wages even out between the two. The slow-progress sector therefore becomes relatively more expensive, and, if demand responds little to prices, it draws a growing share of employment. This is exactly what the model does, with the screen sector in the role of the progressing sector, and the hands-on sector in that of the slow-progress sector.
+
+\begin{commentlesait}
+\textbf{Where does $\varepsilon = 0.4$ come from?} The elasticity is estimated by comparing, over long periods and across many countries, the relative prices of sectors and the share of spending that goes to each. \textcite{comin2021structural} find 0.26 on US household data, and 0.57 on a panel of 39 countries. \textcite{herrendorf2013two} find a value close to zero when reasoning in value added, and about 0.85 when reasoning in final spending. All these estimates are below 1: the major sectors are complements. The value of 0.4 sits in the middle of the range; Chapter~\ref{ch:m-scenarios} tests elastic demand, $\varepsilon = 1.2$ (Table~\ref{tab:m-sensibilite}).
+\end{commentlesait}
+
+\section{How many hours does a euro pay for?}
+
+Spending decides employment. But a euro spent does not pay for the same number of hours in the two sectors. If an hour of work in front of a screen produces, with AI, twice as much value as before, a euro spent in that sector pays for only half the hours it used to. The rest goes to profits.
+
+The model measures the value produced by an hour of work: it is the \emph{value added per hour}, written $v_e$ in the screen sector and $v_m$ in the hands-on sector (Chapter~\ref{ch:m-prix}). The hourly wage is 1, in every sector and every year. Out of one euro of value added, the share paid in wages is therefore $1/v_i$.
+
+\begin{pasapas}
+\textbf{In 2025.} Here we count in euros to make it concrete: one euro is worth one hour of wages. An hour of work produces $v_0 = 1/s_L^0 = 1/0.65 = 1.54$ euros of value added, in both sectors, and it is paid €1. A euro spent therefore pays for $1/1.54 = 0.65$ hour, that is €0.65 of wages. The rest, €0.35, goes to profits. This is the 2025 wage share, $s_L^0 = 65\%$.
+
+\textbf{In 2035, in the “slow, captured” scenario.} AI has raised the screen sector's productivity by 42\%, but prices have not fallen yet: the pause lasts ten years. An hour in front of a screen produces $v_e = 2.19$ euros (Table~\ref{tab:m-pas-a-pas}, Chapter~\ref{ch:m-boucle}). The hands-on sector has not changed: $v_m = 1.54$ euros. Spending is still split 47\% and 53\%, since prices have not moved. Out of one euro spent:
+\begin{itemize}
+\item €0.47 goes to the screen sector, and pays for $0.47/2.19 = 0.215$ hour;
+\item €0.53 goes to the hands-on sector, and pays for $0.53/1.54 = 0.344$ hour.
+\end{itemize}
+In total, a euro pays for $0.215 + 0.344 = 0.559$ hour, against 0.65 in 2025: 14\% less. The wage share has fallen to 56\%.
+\end{pasapas}
+
+As a formula, the wage share in total spending is
+\[
+\omega = \frac{\sigma_e}{v_e} + \frac{\sigma_m}{v_m} .
+\]
+\begin{itemize}
+\item $\omega$ is the wage share: it is also the number of hours paid per euro spent, since an hour is paid 1;
+\item $\sigma_e/v_e$ and $\sigma_m/v_m$ are the hours paid per euro spent in each sector;
+\item $v_e$ and $v_m$ are the values added per hour, $v_i = v_0\,p_i\,q_i$: they rise with productivity $q_i$, and fall when the price $p_i$ falls.
+\end{itemize}
+
+In 2025, all prices and all productivities are 1, so $v_e = v_m = v_0$, and $\omega = (\sigma_e + \sigma_m)/v_0 = 1/v_0 = s_L^0 = 0.65$. The model does start from the observed wage share.
+
+What the formula implies fits in one sentence: $\omega$ falls when productivity rises \emph{without prices falling}. Chapter~\ref{ch:m-boucle} shows why this is the key to the whole model. The profit share is $1-\omega$.
+
+\section{From spending to jobs}
+
+It remains to go from hours to people. If $D$ is total spending in the year, it pays for $\omega D$ hours of work. If each employed person works $h$ hours, the number of people needed to supply these hours is
+\[
+E^d = \frac{\omega\, D}{h} .
+\]
+\begin{itemize}
+\item $E^d$ is \textbf{employment demanded}, in millions of people. Hands-on jobs are not all filled right away (Chapter~\ref{ch:m-reconversion}): actual employment $E$ can be lower;
+\item $D$ is total spending, counted in millions of 2025 annual wages (one full-time job in 2025 is worth 1); it is calculated in Chapter~\ref{ch:m-boucle};
+\item $h$ is working time per person, equal to 1 in 2025 (about 1,500 hours a year).
+\end{itemize}
+Employment is split between sectors in the same way: $E_e = \sigma_e D/(v_e h)$ in front of a screen, $E_m^d = \sigma_m D/(v_m h)$ in hands-on work, and $E^d = E_e + E_m^d$. We write $E_m$ for the hands-on jobs actually filled.
+
+With the labor force of 100 in the running example, in 2025: 92 people in work, each paid 1, produce $92 \times 1.54 = 142$ of value added. This value is spent: $D = 142$. We check that $\omega D / h = 0.65 \times 142 = 92$. In 2035, in the “slow, captured” scenario, if spending stayed the same, $\omega$ falling to 0.559 would pay for only $0.559 \times 142 = 79$ jobs: 13 more people out of work.
+
+\paragraph{Working time.} Since 1870, part of the productivity gains has been taken as free time: annual hours per person have been more than halved \parencite{huberman2007times}. The model allows for this with one parameter, $\eta$: a share $\eta$ of average productivity gains is taken as shorter hours,
+\[
+h = \bar q^{\,-\eta}, \qquad \bar q = \frac{1}{\omega}\left(\frac{\sigma_e}{v_e}\, q_e + \frac{\sigma_m}{v_m}\, q_m\right).
+\]
+\begin{itemize}
+\item $\bar q$ is the economy's average productivity: the average of the productivities $q_e$ and $q_m$ of the two sectors, weighted by the share of hours worked in each ($\sigma_i/v_i$ divided by $\omega$);
+\item $\eta$ is 0 in the four scenarios, and 0.2 in the “work sharing” lever (Chapter~\ref{ch:m-scenarios}), an order of magnitude drawn from French history: from 1950 to 2023, annual hours per person went from 2,350 to 1,490, while hourly productivity was multiplied by 8.2, giving $\eta = \ln(2{,}350/1{,}490)/\ln 8.2 \approx 0.22$ \parencite{huberman2007times,bergeaud2016productivity}.
+\end{itemize}
+In 2045, in the “slow, captured” scenario, $\sigma_e = 0.444$, $v_e = 3.17$ and $\omega = 0.502$. Screen hours are $0.444/3.17 = 0.140$ hour per euro, out of 0.502: 28\% of hours, with a productivity of 2.45. Hands-on hours make up the remaining 72\%, with a productivity of 1: $\bar q = 0.28 \times 2.45 + 0.72 \times 1 = 1.41$. With $\eta = 0.2$, we get $h = 1.41^{-0.2} = 0.93$: everyone works 7\% less, and 7\% more people are needed to do the same hours.
+
+\paragraph{The full-employment ceiling.} The formula $E^d = \omega D/h$ could give more jobs than there are people in the labor force, if spending rose a lot. The model rules this out: if $E^d$ exceeds $N = 31.8$ million, employment is capped at $N$, and output with it. Spending is then brought back to $D = N h/\omega$. It is a safeguard: none of the scenarios presented, and none of the state's levers, reaches this ceiling.
+
+\pourallerplusloin{%
+\textcite{baumol1967unbalanced}: the founding article on the “cost disease,” ten pages that explain why the hairdresser and the concert become relatively more expensive.\\
+\textcite{comin2021structural}: the recent reference on structural change; it separates the price effect, which this model keeps, from the income effect, which it ignores.\\
+\textcite{herrendorf2013two}: why the estimated elasticity depends on what is measured, value added or final spending.}

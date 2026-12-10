@@ -1,9 +1,9 @@
 ---
 title: "AI Field Notes"
-subtitle: "Ce que l'IA change dans la société, à partir des données et d'un modèle simple"
+subtitle: "Notes on what AI changes in society, starting from data and a simple model"
 toc: false
 listing:
-  id: dernieres-notes
+  id: latest-notes
   contents: notes/*.md
   type: table
   sort: "date desc"
@@ -18,45 +18,41 @@ listing:
   filter-ui: false
 ---
 
-L'intelligence artificielle rend bon marché un travail de l'esprit : écrire, résumer, traduire, programmer, analyser. C'est ce travail qui occupe aujourd'hui près de la moitié des emplois en France. Ce site rassemble des réflexions sur ce que cela peut changer, en partant des chiffres plutôt que des prédictions.
+I have always worked in intellectual jobs, the kind of work that AI is now learning to do. This site started from that question: what does AI change for this work and, more broadly, for the society built around it?
 
-Il y a trois sortes de textes :
+It gathers two books, mostly on the economic side of the question, and shorter notes. They start from data and from a simple model that anyone can redo, rather than from predictions. Nothing here is final: these are lines of thought, shared to open the discussion. [More about this site](about.qmd), or get in touch through [my website](https://nbrosse.github.io/).
 
-- **deux livres courts**, illustrés et sourcés, à lire en PDF ;
-- **des notes**, plus brèves, sur une question précise ;
-- **un modèle interactif**, pour faire varier soi-même les hypothèses du second livre.
-
-## Les livres
+## The books
 
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-6}
-::: {.carte-livre}
-### [Comment on en est arrivé là](livres/histoire.qmd)
-*Énergie, travail, revenus : la longue histoire de la société d'aujourd'hui.*
+::: {.book-card}
+### [Who Benefits from Progress?](books/who-benefits-from-progress.qmd)
+*Energy, Work and Income in France, 1780–2025.*
 
-Il y a deux siècles, six Français sur dix travaillaient la terre. Aujourd'hui, huit sur dix travaillent dans les services. Comment cette société, récente et rare, s'est-elle formée, et sur quoi repose-t-elle ?
+Two centuries ago, six in ten French people worked the land. Today, eight in ten work in services. How did this society, recent and rare, come about, and what does it rest on?
 
-[Présentation](livres/histoire.qmd) · [PDF](pdf/histoire.pdf)
+[Overview](books/who-benefits-from-progress.qmd) · [PDF (English)](pdf/history-en.pdf) · [PDF (French)](pdf/history-fr.pdf)
 :::
 :::
 
 ::: {.g-col-12 .g-col-md-6}
-::: {.carte-livre}
-### [Un modèle simple du choc de l'IA](livres/modele-ia.qmd)
-*France, 2025–2050 : comment il marche, équation par équation.*
+::: {.book-card}
+### [Who Will Benefit from AI?](books/who-will-benefit-from-ai.qmd)
+*A Simple Model of the French Economy, 2025–2050.*
 
-Un modèle à deux secteurs, qu'on peut refaire à la main. Sa réponse principale : le chômage dépend moins de la vitesse des machines que de la façon dont on partage leurs gains.
+A two-sector model that can be redone by hand. Its main answer: unemployment depends less on how fast the machines are than on how their gains are shared.
 
-[Présentation](livres/modele-ia.qmd) · [PDF](pdf/modele-ia.pdf) · [Modèle interactif](modele/index.qmd)
+[Overview](books/who-will-benefit-from-ai.qmd) · [PDF (English)](pdf/ai-model-en.pdf) · [PDF (French)](pdf/ai-model-fr.pdf)
 :::
 :::
 
 :::
 
-## Les dernières notes
+## Latest notes
 
-::: {#dernieres-notes}
+::: {#latest-notes}
 :::
 
-[Toutes les notes](notes/index.qmd)
+[All notes](notes/index.qmd)

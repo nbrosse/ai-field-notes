@@ -1,0 +1,10 @@
+% Language switch, shared by the four books (two titles, French and English editions).
+% Each main file sets \booklang to fr or en before \input{common/preamble}.
+%   \ifen ... \else ... \fi   English or French branch
+%   \fren{<French>}{<English>} the text for the current language (figures, boxes, tables)
+%   \booklang                  fr or en, also the folder of the generated tables (data/tables/<lang>/)
+\providecommand{\booklang}{fr}
+\newif\ifen
+\def\langen{en}
+\ifx\booklang\langen \entrue \fi
+\newcommand{\fren}[2]{\ifen #2\else #1\fi}
