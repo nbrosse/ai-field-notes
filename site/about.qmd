@@ -1,0 +1,13 @@
+---
+title: "About"
+toc: false
+---
+
+I am Nicolas Brosse. I have always worked in intellectual jobs: reading, writing, analyzing, deciding in front of a screen. This is precisely the kind of work that AI is learning to do, and that is why I started asking what it changes, for this work and, more broadly, for the society built around it.
+
+This site gathers what came out of that question: two books, mostly on the economic side, and shorter notes, each on one question. They start from data and from a simple model that anyone can redo, rather than from predictions.
+
+Nothing here is final. These are lines of thought, shared to open the discussion: questions, objections and corrections are welcome.
+
+- **To get in touch:** [my website](https://nbrosse.github.io/).
+- **Texts, data and code:** open [on GitHub](https://github.com/nbrosse/ai-field-notes). Every number in the books is sourced, and the program of the model produces every figure and table.
