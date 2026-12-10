@@ -6,7 +6,7 @@
 #   make data         rerun the scripts: derived CSVs, model outputs and tables (manuscripts/data/)
 #   make site         public PDFs and figures, then render the website (site/_site/)
 #   make preview      live preview of the website
-#   make card         the social card of the website (site/card.png), after make figures-web
+#   make card         the social cards: site/card.png (after make figures-web) and site/card-ai-model.png
 #   make clean        remove every build output
 
 # Main files, relative to manuscripts/: first book, then second book, per edition.
@@ -55,7 +55,7 @@ figures-web:
 	python3 -I manuscripts/web/scale_svg.py $(foreach f,$(WEB_FIGURES),site/figures/$(subst /,-,$(f)).svg)
 
 card:
-	cd manuscripts && python3 -I web/make_card.py
+	cd manuscripts && python3 -I web/make_card.py && python3 -I web/make_card_ai_model.py
 
 data:
 	cd manuscripts && python3 -I scripts/derive_figure_data.py

@@ -4,6 +4,7 @@ project:
   resources:
     - pdf/*.pdf
     - card.png
+    - card-ai-model.png
 
 lang: en
 

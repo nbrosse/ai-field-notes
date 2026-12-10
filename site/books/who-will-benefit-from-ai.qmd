@@ -3,7 +3,8 @@ title: "Who Will Benefit from AI?"
 subtitle: "A Simple Model of the French Economy, 2025–2050"
 author: "Nicolas Brosse"
 date: "2026-12-08"
-image: https://nbrosse.github.io/ai-field-notes/card.png
+image: https://nbrosse.github.io/ai-field-notes/card-ai-model.png
+image-alt: "Unemployment in France under four AI scenarios, 2025–2050: it stays high when the gains of AI are captured as margins, and falls back when they are passed into prices."
 date-format: "D MMMM YYYY"
 citation:
   type: book
