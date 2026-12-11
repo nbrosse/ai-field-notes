@@ -12,7 +12,7 @@ citation:
 ::: {.callout-note appearance="simple"}
 ## In short
 
-Mathematics turns proofs into credit, and credit into careers, on the assumption that **a proof is rare and costly, and therefore a good signal**. AI breaks that assumption: the scarce resource becomes expert human attention. The reorganization I would propose: **unbundle what the paper and the journal used to bundle, attach credit to each function, and make those who consume verification pay for it.**
+Mathematics turns proofs into credit, and credit into careers, on the assumption that **a proof is rare and costly, and therefore a good signal**. AI breaks that assumption: the scarce resource becomes expert human attention. The reorganization I would propose: **unbundle what the paper and the journal used to bundle, attach credit to each function, and make those who consume verification pay for it.** The cheap, reversible steps (labels, citable referee reports) can start now; the pivot is the hiring committee, which decides what counts.
 :::
 
 ## The chain, and where the scarcity moves
@@ -37,6 +37,40 @@ The strain is already visible. Six probability and statistics journals [paused s
 5. **Credit by role, evaluation by reading.** A taxonomy of contributions adapted to mathematics (question, statement, route, proof, formalization, verification, exposition, maintenance), keeping alphabetical order; evaluation on three to five chosen contributions with a narrative. The Harvard [summit report](https://cmsa.fas.harvard.edu/media/2026/10/Summit-on-Math-Research-in-the-Age-of-AI.pdf) points the same way.
 6. **A shared record of attempts.** Citable route reports (routes tried, obstacles, refutations), a common exchange format between platforms, and a priority rule: credit goes to a deposit with its evidence, not to a press release. This is what our [conjecture search](https://human-ai-mathematics.github.io/conjecture-search/proposal.html) tries; the point is to turn tools into a norm.
 7. **Training and autonomy.** A thesis judged on understanding, exposition and the ability to ask questions; formalization as a basic skill; public access to models and compute for academics; arXiv, zbMATH, Mathlib and LMFDB funded as public equipment, like a telescope.
+
+## Who does what
+
+None of these changes belongs to a single actor. Each needs someone with the authority to set a rule, and someone to pay for it.
+
+| actor | what it can do | lever |
+|---|---|---|
+| **Individual mathematicians** | disclose AI use per claim; publish route reports and failed attempts; sign faithfulness reviews; referee, and claim credit for it | reputation, and what they accept to referee |
+| **arXiv and repositories** | mandatory labels (text origin, human understanding); volume caps; persistent identifiers for claims, reports and reviews | the deposit is where priority is fixed |
+| **Journals and editorial boards** | become overlays; publish citable referee reports; ask for formalization or a literature audit before human review when the volume or the AI share is high; open digestion sections | the selection, which remains the scarce signal |
+| **Learned societies** (IMU, EMS, AMS, LMS, SMF) | a shared taxonomy of contributions; a common format for labels and route reports; codes of practice for work with industry | legitimacy: a norm the whole field recognizes |
+| **Hiring and promotion committees** | evaluate three to five chosen contributions with a narrative; count refereeing, formalization, exposition and maintenance; test candidates orally on their own work | careers, which is where incentives bite |
+| **Funders** (ERC, ANR, NSF, foundations) | fund verification and infrastructure, not only results; make open records of attempts a grant condition; finance referee capacity outside the large centers | money, and the conditions attached to it |
+| **AI labs** | deposit in repositories they do not control; publish attempts and selection procedures; disclose prompts and compute; contribute to a verification fund in proportion to their volume | their access to the community's attention and legitimacy |
+| **States and the EU** | public access to models and compute for academics; arXiv, zbMATH, Mathlib and LMFDB as public equipment; a legal framework for the verification levy | infrastructure and law |
+
+The pivot is the hiring committee. As long as it counts papers in prestigious journals, every other change stays optional; **once it reads contributions and counts verification, the rest follows**.
+
+## And when
+
+The order matters: what costs little and can be undone comes first, what needs a negotiation with the labs comes last.
+
+| horizon | what | who | why now, or why later |
+|---|---|---|---|
+| **Now** (2027) | labels on every deposit and submission; citable referee reports; AI statements per claim rather than per paper | arXiv, journals, societies | cheap, reversible, and the [Leiden Declaration](https://leidendeclaration.ai/) already gives the principles |
+| | priority to a deposit with its evidence, not to an announcement | journals, societies, the press | stops the race to announce, which the [Fields medallists' statement](https://mathandai.org/) denounces |
+| **1–2 years** | a taxonomy of contributions adopted by the main journals; evaluation on chosen contributions in a few pilot departments and funding panels | societies, committees, ERC and ANR | careers change slowly: the first cohorts evaluated this way must be visible early |
+| | a common exchange format for route reports and labels; a first registry of statements linking manuscripts and formal declarations | infrastructure projects, Mathlib, zbMATH | the tools exist, the crosswalk does not; it is an engineering problem, not a political one |
+| | doctoral programs that assess understanding and exposition, and teach formalization | departments | students starting in 2027 finish around 2031 |
+| **2–5 years** | a verification fund financed by the labs, with refereeing paid or counted as service | IMU, funders, labs | needs a negotiation, and an independent body so that the fund does not capture the journals |
+| | journals turned into overlays for significance and exposition; correctness certified upstream | publishers, editorial boards | depends on the registry and the labels being trusted |
+| | a public European infrastructure of models and compute for research | the EU, member states | a budget decision, on the timescale of a research infrastructure |
+
+The **first two years decide the rest**. If labels and citable reports do not become routine by then, volume will have settled the question in their place: journals closing their doors one after another, and certification reserved for those who already have prestige.
 
 ## What I would not do
 
