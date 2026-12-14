@@ -3,6 +3,8 @@ title: "Is understanding still necessary?"
 author: "Nicolas Brosse"
 date: 2026-11-16
 description: "Does scientific progress still require humans to understand what they discover? Producing, verifying and understanding no longer necessarily go together."
+image: https://nbrosse.github.io/ai-field-notes/card-understanding.png
+image-alt: "Three steps that AI pulls apart: producing a result, verifying it, understanding it. Understanding may come later, or never. A lack of understanding is tolerable; a lack of verification is not."
 categories: [science, mathematics]
 citation:
   id: brosse2026understanding

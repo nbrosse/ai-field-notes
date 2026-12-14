@@ -3,7 +3,8 @@ title: "Who Benefits from Progress?"
 subtitle: "Energy, Work and Income in France, 1780–2025"
 author: "Nicolas Brosse"
 date: "2026-12-08"
-image: https://nbrosse.github.io/ai-field-notes/card.png
+image: https://nbrosse.github.io/ai-field-notes/card-history.png
+image-alt: "Share of employment by sector in France, 1800–2025: agriculture falls from 59% to 2%, services rise to 81%, industry peaks around 1970 and falls to 17%."
 date-format: "D MMMM YYYY"
 citation:
   type: book
