@@ -5,6 +5,9 @@ project:
     - pdf/*.pdf
     - card.png
     - card-ai-model.png
+    - card-history.png
+    - card-three-channels.png
+    - card-understanding.png
 
 lang: en
 

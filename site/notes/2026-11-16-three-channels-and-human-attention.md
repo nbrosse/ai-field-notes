@@ -3,6 +3,8 @@ title: "Three channels, and the value of human attention"
 author: "Nicolas Brosse"
 date: 2026-11-16
 description: "When machines can produce most texts, requests and decisions, where does human attention go, and how can it be protected where it still matters?"
+image: https://nbrosse.github.io/ai-field-notes/card-three-channels.png
+image-alt: "Three channels of communication: AI–AI carries most of the volume and no one reads it; human–AI is a few windows where a person sets the goal, approves or disputes; human–human is the rarest and the most valuable."
 categories: [society, attention]
 citation:
   id: brosse2026channels
