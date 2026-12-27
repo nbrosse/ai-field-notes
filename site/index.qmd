@@ -50,7 +50,9 @@ A two-sector model that can be redone by hand. Its main answer: unemployment dep
 
 :::
 
-## Latest notes
+## The notes
+
+One question runs through the notes: **where do we still need a human, and what for?** To [understand](notes/2026-11-16-is-understanding-still-necessary.md) what machines find, to [pay attention](notes/2026-11-16-three-channels-and-human-attention.md) where it matters, to [exercise judgment](notes/2026-11-25-from-transmitted-knowledge-to-trained-judgment.md), to [choose](notes/2026-12-24-what-is-worth-proving.md) what is worth knowing. The books ask the companion question: who benefits?
 
 ::: {#latest-notes}
 :::
