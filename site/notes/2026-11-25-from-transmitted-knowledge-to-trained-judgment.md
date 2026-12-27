@@ -4,6 +4,8 @@ author: "Nicolas Brosse"
 date: 2026-11-25
 date-modified: 2026-12-27
 description: "If AI transmits knowledge for almost nothing and does the work of beginners, where do people learn to judge, and who pays for it?"
+image: ../card-judgment.png
+image-alt: "Three tracks on a common base: short and broad for many, long and supervised for fewer, the doctorate for the fewest. Judgment is learned by doing, first without AI, then with it."
 categories: [higher education, research]
 citation:
   id: brosse2026judgment

@@ -6,8 +6,8 @@
 #   make data         rerun the scripts: derived CSVs, model outputs and tables (manuscripts/data/)
 #   make site         public PDFs and figures, then render the website (site/_site/)
 #   make preview      live preview of the website
-#   make card         the social cards: site/card.png (after make figures-web), one per book
-#                     (card-history.png, card-ai-model.png) and those of two notes
+#   make card         the social cards: site/card.png, one per book
+#                     (card-history.png, card-ai-model.png) and those of the notes
 #   make clean        remove every build output
 
 # Main files, relative to manuscripts/: first book, then second book, per edition.

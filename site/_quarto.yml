@@ -6,8 +6,10 @@ project:
     - card.png
     - card-ai-model.png
     - card-history.png
+    - card-judgment.png
     - card-three-channels.png
     - card-understanding.png
+    - card-worth-proving.png
 
 lang: en
 
@@ -18,7 +20,7 @@ website:
   repo-url: https://github.com/nbrosse/ai-field-notes
   # Preview shown when a page is shared (built by `make card`).
   image: https://nbrosse.github.io/ai-field-notes/card.png
-  image-alt: "AI Field Notes: share of employment in agriculture, industry and services, France and Great Britain, 1400–2020."
+  image-alt: "AI Field Notes, two questions. The books: who benefits? The notes: where do we still need a human? To understand, to pay attention, to judge, to choose."
   open-graph: true
   twitter-card: true
   page-navigation: true

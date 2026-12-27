@@ -4,11 +4,14 @@ description: "Short pieces, each on one question."
 toc: false
 listing:
   contents: "*.md"
-  type: default
+  type: grid
+  grid-columns: 2
+  # The cards are 1200x630: shown whole, not cropped to a fixed height.
+  image-height: auto
   sort: "date desc"
   categories: true
   date-format: "D MMMM YYYY"
-  fields: [date, title, description, categories]
+  fields: [image, date, title, description, categories]
   feed: true
 ---
 

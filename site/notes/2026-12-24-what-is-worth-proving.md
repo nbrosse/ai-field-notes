@@ -3,6 +3,8 @@ title: "When proofs are cheap, what is worth proving?"
 author: "Nicolas Brosse"
 date: 2026-12-24
 description: "If machines can produce proofs and check them, who decides which questions deserve the effort, and on what grounds?"
+image: ../card-worth-proving.png
+image-alt: "Proving is largely done by agents; checking is done by machines, and a person signs the statement; choosing what is worth proving is left to people, whose time is the scarce resource."
 categories: [science, mathematics, research]
 citation:
   id: brosse2026worthproving

@@ -1,13 +1,16 @@
-"""Build the 1200x630 social cards of two notes:
+"""Build the 1200x630 social cards of the notes:
 
     site/card-three-channels.png   "Three channels, and the value of human attention"
     site/card-understanding.png    "Is understanding still necessary?"
+    site/card-judgment.png         "From transmitted knowledge to trained judgment"
+    site/card-worth-proving.png    "When proofs are cheap, what is worth proving?"
 
     make card
 
-Both are diagrams drawn from the text of the notes, with the colors of the books' figures.
+They are diagrams drawn from the text of the notes, with the colors of the books' figures.
 No data: in the first card, the width of each channel only illustrates "very large",
-"moderate" and "small". Needs Pillow and the Inter font. Run from manuscripts/.
+"moderate" and "small"; in the third, the size of each block only illustrates how many
+people follow a track and for how long. Needs Pillow and the Inter font. Run from manuscripts/.
 """
 from pathlib import Path
 
@@ -133,6 +136,63 @@ def understanding():
     save(card, d, "AI Field Notes", "card-understanding.png")
 
 
+def judgment():
+    card, d = new_card("Judgment is learned by doing",
+                       "AI transmits knowledge for almost nothing. Where do people learn to judge?")
+    name = font("SemiBold", 26)
+    body = font("Regular", 20)
+    floor, gap = 424, 14
+    x = 60
+    tiers = (  # track, color, width (how many people), height (how long), what the note says
+        ("Short and broad", GREEN, 470, 112, "care, energy, industry,\nwith a lot of work-study"),
+        ("Long and supervised", BLUE, 338, 172, "paid practice; a senior\nchecks the resident's work"),
+        ("Doctorate", ORANGE, 244, 232, "producing knowledge,\nand verifying it"),
+    )
+    for track, color, w, h, text in tiers:
+        top = floor - h
+        d.rectangle([x * S, top * S, (x + w) * S, floor * S], fill=tint(color, 0.18))
+        d.rectangle([x * S, top * S, (x + w) * S, (top + 5) * S], fill=color)
+        d.text(((x + 18) * S, (top + 32) * S), track, font=name, fill=NAVY, anchor="lm")
+        d.text(((x + 18) * S, (top + 52) * S), text, font=body, fill=GREY, spacing=6 * S)
+        x += w + gap
+    d.rectangle([60 * S, (floor + gap) * S, (x - gap) * S, (floor + gap + 62) * S], fill=NAVY)
+    y = floor + gap + 31
+    d.text((78 * S, y * S), "A common base", font=name, fill=BG, anchor="lm")
+    d.text((312 * S, y * S), "writing, reasoning, handling evidence, questioning a machine's answer",
+           font=body, fill=BG, anchor="lm")
+    d.text((60 * S, 548 * S), "First without AI, then with it.", font=name, fill=NAVY, anchor="lm")
+    save(card, d, "AI Field Notes · the sizes illustrate the idea, they are not measurements",
+         "card-judgment.png")
+
+
+def worth_proving():
+    card, d = new_card("What is worth proving?",
+                       "When proofs are cheap, effort no longer filters the questions")
+    name = font("SemiBold", 26)
+    body = font("Regular", 20)
+    tx = 470
+    rows = (  # step, who does it, color, what the note says
+        ("Proving", ("ai",), GREY, "largely done by agents", "except on the hardest problems"),
+        ("Checking", ("ai", "human"), BLUE, "machines check, a person signs",
+         "someone answers for the statement"),
+        ("Choosing", ("human",), ORANGE, "who wants to understand the answer?",
+         "the scarce resource is people's time"),
+    )
+    for i, (step, who, color, head, text) in enumerate(rows):
+        y = 226 + i * 104
+        d.text((60 * S, y * S), step, font=font("SemiBold", 30), fill=ORANGE if i == 2 else NAVY,
+               anchor="lm")
+        for j, kind in enumerate(who):
+            node(d, 290 + j * 76, y, kind, MACHINE if kind == "ai" else color)
+        d.text((tx * S, (y - 15) * S), head, font=name, fill=color, anchor="lm")
+        d.text((tx * S, (y + 17) * S), text, font=body, fill=GREY, anchor="lm")
+    d.text((60 * S, 540 * S), "What is missing is not in the paper: it is a reader.", font=name,
+           fill=NAVY, anchor="lm")
+    save(card, d, "AI Field Notes", "card-worth-proving.png")
+
+
 if __name__ == "__main__":
     three_channels()
     understanding()
+    judgment()
+    worth_proving()
